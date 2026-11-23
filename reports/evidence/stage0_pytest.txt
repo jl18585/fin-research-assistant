@@ -1,0 +1,177 @@
+# 2026-11-23T23:52:11Z  python 3.13.18  2 vCPU  7 GB RAM  Linux 6.18.44-fc-v726
+# pydantic 2.13.5  numpy 2.5.3  pytest 9.1.1
+$ python -m pytest -rA -p no:cacheprovider
+........................................................................ [ 44%]
+........................................................................ [ 88%]
+..................
+[mutation] corruptions=740 escaped=0 escape_rate=0.00%
+.                                                      [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_compute.py::test_yoy_growth
+PASSED tests/test_compute.py::test_yoy_growth_negative_prior_uses_abs
+PASSED tests/test_compute.py::test_gross_margin_and_share
+PASSED tests/test_compute.py::test_difference_keeps_unit_and_scale
+PASSED tests/test_compute.py::test_cagr
+PASSED tests/test_compute.py::test_mixed_scales_are_normalised
+PASSED tests/test_compute.py::test_scale_word_inside_value
+PASSED tests/test_compute.py::test_percent_inputs
+PASSED tests/test_compute.py::test_every_input_needs_a_chunk_id[None]
+PASSED tests/test_compute.py::test_every_input_needs_a_chunk_id[]
+PASSED tests/test_compute.py::test_every_input_needs_a_chunk_id[  ]
+PASSED tests/test_compute.py::test_missing_and_unexpected_inputs
+PASSED tests/test_compute.py::test_unit_kind_mismatch_rejected
+PASSED tests/test_compute.py::test_scale_given_twice_rejected
+PASSED tests/test_compute.py::test_rejections[kwargs0-zero]
+PASSED tests/test_compute.py::test_rejections[kwargs1-division by zero]
+PASSED tests/test_compute.py::test_rejections[kwargs2-years]
+PASSED tests/test_compute.py::test_rejections[kwargs3-params]
+PASSED tests/test_compute.py::test_rejections[kwargs4-unknown formula]
+PASSED tests/test_compute.py::test_rejections[kwargs5-exactly one]
+PASSED tests/test_compute.py::test_rejections[kwargs6-not used]
+PASSED tests/test_compute.py::test_rejections[kwargs7-blank cell]
+PASSED tests/test_compute.py::test_expression_rejects_everything_but_arithmetic[__import__('os').system('id')]
+PASSED tests/test_compute.py::test_expression_rejects_everything_but_arithmetic[a.__class__]
+PASSED tests/test_compute.py::test_expression_rejects_everything_but_arithmetic[a[0]]
+PASSED tests/test_compute.py::test_expression_rejects_everything_but_arithmetic[(lambda: 1)()]
+PASSED tests/test_compute.py::test_expression_rejects_everything_but_arithmetic[[x for x in (1,2)]]
+PASSED tests/test_compute.py::test_expression_rejects_everything_but_arithmetic[a if a else 1]
+PASSED tests/test_compute.py::test_expression_rejects_everything_but_arithmetic[a > 1]
+PASSED tests/test_compute.py::test_expression_rejects_everything_but_arithmetic[a and 1]
+PASSED tests/test_compute.py::test_expression_rejects_everything_but_arithmetic['text']
+PASSED tests/test_compute.py::test_expression_rejects_everything_but_arithmetic[True]
+PASSED tests/test_compute.py::test_expression_rejects_everything_but_arithmetic[open('/etc/passwd')]
+PASSED tests/test_compute.py::test_expression_rejects_everything_but_arithmetic[eval('1')]
+PASSED tests/test_compute.py::test_expression_rejects_everything_but_arithmetic[a ** 9999]
+PASSED tests/test_compute.py::test_expression_rejects_everything_but_arithmetic[a; a]
+PASSED tests/test_compute.py::test_expression_rejects_everything_but_arithmetic[a = 1]
+PASSED tests/test_compute.py::test_expression_rejects_everything_but_arithmetic[abs(a, a)]
+PASSED tests/test_compute.py::test_expression_rejects_everything_but_arithmetic[min()]
+PASSED tests/test_compute.py::test_expression_rejects_everything_but_arithmetic[f'{a}']
+PASSED tests/test_compute.py::test_expression_rejects_everything_but_arithmetic[a @ a]
+PASSED tests/test_compute.py::test_expression_rejects_everything_but_arithmetic[a // 2]
+PASSED tests/test_compute.py::test_expression_rejects_everything_but_arithmetic[a % 2]
+PASSED tests/test_compute.py::test_expression_rejects_everything_but_arithmetic[a << 2]
+PASSED tests/test_compute.py::test_expression_complexity_limits
+PASSED tests/test_compute.py::test_expression_arithmetic
+PASSED tests/test_compute.py::test_decimal_arithmetic_is_exact
+PASSED tests/test_compute.py::test_parse_unit
+PASSED tests/test_ingest.py::test_chunks_respect_size_and_section_boundaries
+PASSED tests/test_ingest.py::test_overlap_within_a_section_is_whole_sentences
+PASSED tests/test_ingest.py::test_pages_are_tracked
+PASSED tests/test_ingest.py::test_table_is_never_cut_and_never_merged_with_prose
+PASSED tests/test_ingest.py::test_oversized_table_splits_on_rows_and_repeats_header
+PASSED tests/test_ingest.py::test_one_enormous_paragraph_is_split
+PASSED tests/test_ingest.py::test_no_text_is_lost
+PASSED tests/test_ingest.py::test_bad_parameters
+PASSED tests/test_ingest.py::test_sha256
+PASSED tests/test_ingest.py::test_exact_repeats_ignore_case_and_whitespace
+PASSED tests/test_ingest.py::test_near_duplicates_group_boilerplate_but_not_different_numbers
+PASSED tests/test_metrics.py::test_recall_at_k
+PASSED tests/test_metrics.py::test_numeric_correct[7.76-7.8-True]
+PASSED tests/test_metrics.py::test_numeric_correct[7.74-7.8-True]
+PASSED tests/test_metrics.py::test_numeric_correct[7.6-7.8-False]
+PASSED tests/test_metrics.py::test_numeric_correct[1000-1009-True]
+PASSED tests/test_metrics.py::test_numeric_correct[1000-1011-False]
+PASSED tests/test_metrics.py::test_numeric_correct[-5-5-False]
+PASSED tests/test_metrics.py::test_numeric_correct[0-0-True]
+PASSED tests/test_metrics.py::test_numeric_correct[0.6-0-False]
+PASSED tests/test_metrics.py::test_numeric_correct[0.4-0-True]
+PASSED tests/test_metrics.py::test_answer_metrics
+PASSED tests/test_metrics.py::test_answer_metrics_edge_cases
+PASSED tests/test_numparse.py::test_parse_number[1,234-1234-1-False]
+PASSED tests/test_numparse.py::test_parse_number[$1,234.50-1234.50-1-False]
+PASSED tests/test_numparse.py::test_parse_number[(1,234)--1234-1-False]
+PASSED tests/test_numparse.py::test_parse_number[$(1,234)--1234-1-False]
+PASSED tests/test_numparse.py::test_parse_number[\u22121,234--1234-1-False]
+PASSED tests/test_numparse.py::test_parse_number[12.5%-12.5-1-True]
+PASSED tests/test_numparse.py::test_parse_number[12.5 percent-12.5-1-True]
+PASSED tests/test_numparse.py::test_parse_number[$1.2 billion-1.2-1000000000-False]
+PASSED tests/test_numparse.py::test_parse_number[$1.2B-1.2-1000000000-False]
+PASSED tests/test_numparse.py::test_parse_number[350 thousand-350-1000-False]
+PASSED tests/test_numparse.py::test_parse_number[4.5 million-4.5-1000000-False]
+PASSED tests/test_numparse.py::test_parse_number[.75-0.75-1-False]
+PASSED tests/test_numparse.py::test_parse_number_rejects[]
+PASSED tests/test_numparse.py::test_parse_number_rejects[-]
+PASSED tests/test_numparse.py::test_parse_number_rejects[\u2014]
+PASSED tests/test_numparse.py::test_parse_number_rejects[n/a]
+PASSED tests/test_numparse.py::test_parse_number_rejects[abc]
+PASSED tests/test_numparse.py::test_parse_number_rejects[12 and 13]
+PASSED tests/test_numparse.py::test_parse_number_rejects[12 apples]
+PASSED tests/test_numparse.py::test_extract_keeps_order_and_ignores_embedded_digits
+PASSED tests/test_numparse.py::test_decimals_and_significant_digits
+PASSED tests/test_numparse.py::test_year_range_is_not_a_negative_number
+PASSED tests/test_retrieval.py::test_rrf_scores_and_order
+PASSED tests/test_retrieval.py::test_rrf_is_deterministic_on_ties_and_ignores_repeats
+PASSED tests/test_retrieval.py::test_rrf_weights_top_n_and_validation
+PASSED tests/test_retrieval.py::test_parse_query[What was Acme's revenue in fiscal 2022?-tickers0-years0-periods0-forms0]
+PASSED tests/test_retrieval.py::test_parse_query[Compare American Express and American Water Works capex in FY2021 and FY2022.-tickers1-years1-periods1-forms1]
+PASSED tests/test_retrieval.py::test_parse_query[What risk factors did AXP list in its 2023 10-K?-tickers2-years2-periods2-forms2]
+PASSED tests/test_retrieval.py::test_parse_query[How did 3M's gross margin change from FY21 to FY22?-tickers3-years3-periods3-forms3]
+PASSED tests/test_retrieval.py::test_parse_query[Amex Q3 2023 net interest income per the 10-Q-tickers4-years4-periods4-forms4]
+PASSED tests/test_retrieval.py::test_parse_query[Did all of Allstate's segments grow in the third quarter of 2022?-tickers5-years5-periods5-forms5]
+PASSED tests/test_retrieval.py::test_parse_query[What does the annual report say about fourth quarter 2022 seasonality at Acme?-tickers6-years6-periods6-forms6]
+PASSED tests/test_retrieval.py::test_parse_query[Which company spent $2,022 million on buybacks?-tickers7-years7-periods7-forms7]
+PASSED tests/test_retrieval.py::test_parse_query[What is a 10-K?-tickers8-years8-periods8-forms8]
+PASSED tests/test_retrieval.py::test_parse_query[Revenue for 2021-2023 at acme-tickers9-years9-periods9-forms9]
+PASSED tests/test_retrieval.py::test_ticker_match_is_case_sensitive_and_whole_word
+PASSED tests/test_validation.py::test_good_answers_pass_untouched[text_fact]
+PASSED tests/test_validation.py::test_good_answers_pass_untouched[table_cell_rescaled_to_billions]
+PASSED tests/test_validation.py::test_good_answers_pass_untouched[table_cell_copied_as_written]
+PASSED tests/test_validation.py::test_good_answers_pass_untouched[rounded_to_fewer_digits]
+PASSED tests/test_validation.py::test_good_answers_pass_untouched[yoy_growth_calculation]
+PASSED tests/test_validation.py::test_good_answers_pass_untouched[difference_calculation_in_dollars]
+PASSED tests/test_validation.py::test_good_answers_pass_untouched[expression_calculation]
+PASSED tests/test_validation.py::test_good_answers_pass_untouched[qualitative_no_numbers]
+PASSED tests/test_validation.py::test_good_answers_pass_untouched[two_companies]
+PASSED tests/test_validation.py::test_good_answers_pass_untouched[quote_with_ellipsis_and_whitespace_noise]
+PASSED tests/test_validation.py::test_good_answers_pass_untouched[written_out_full_value]
+PASSED tests/test_validation.py::test_good_answers_pass_untouched[names_with_digits_are_not_quantities]
+PASSED tests/test_validation.py::test_acceptance_set_has_at_least_20_bad_answers
+PASSED tests/test_validation.py::test_bad_answers_are_intercepted[01_cited_chunk_does_not_exist]
+PASSED tests/test_validation.py::test_bad_answers_are_intercepted[02_quote_invented]
+PASSED tests/test_validation.py::test_bad_answers_are_intercepted[03_quote_from_a_different_chunk]
+PASSED tests/test_validation.py::test_bad_answers_are_intercepted[04_quote_with_digit_changed]
+PASSED tests/test_validation.py::test_bad_answers_are_intercepted[05_trivial_quote]
+PASSED tests/test_validation.py::test_bad_answers_are_intercepted[06_one_real_citation_one_fake]
+PASSED tests/test_validation.py::test_bad_answers_are_intercepted[07_digits_transposed]
+PASSED tests/test_validation.py::test_bad_answers_are_intercepted[08_million_instead_of_billion]
+PASSED tests/test_validation.py::test_bad_answers_are_intercepted[09_table_units_misread]
+PASSED tests/test_validation.py::test_bad_answers_are_intercepted[10_false_precision]
+PASSED tests/test_validation.py::test_bad_answers_are_intercepted[11_wrong_year]
+PASSED tests/test_validation.py::test_bad_answers_are_intercepted[12_invented_number_beside_a_good_claim]
+PASSED tests/test_validation.py::test_bad_answers_are_intercepted[13_extra_number_only_in_answer_text]
+PASSED tests/test_validation.py::test_bad_answers_are_intercepted[14_calculation_result_wrong]
+PASSED tests/test_validation.py::test_bad_answers_are_intercepted[15_calculation_input_without_source]
+PASSED tests/test_validation.py::test_bad_answers_are_intercepted[16_calculation_input_altered]
+PASSED tests/test_validation.py::test_bad_answers_are_intercepted[17_calculation_input_from_unknown_chunk]
+PASSED tests/test_validation.py::test_bad_answers_are_intercepted[18_calculation_input_from_uncited_chunk]
+PASSED tests/test_validation.py::test_bad_answers_are_intercepted[19_code_injection_in_expression]
+PASSED tests/test_validation.py::test_bad_answers_are_intercepted[20_no_citation_at_all]
+PASSED tests/test_validation.py::test_bad_answers_are_intercepted[21_no_claims_just_an_answer]
+PASSED tests/test_validation.py::test_bad_answers_are_intercepted[22_malformed_output]
+PASSED tests/test_validation.py::test_abstains_when_company_not_in_retrieved_evidence
+PASSED tests/test_validation.py::test_abstains_when_period_not_in_retrieved_evidence
+PASSED tests/test_validation.py::test_prior_year_comparative_column_counts_as_coverage
+PASSED tests/test_validation.py::test_bare_year_mention_far_from_report_year_is_not_coverage
+PASSED tests/test_validation.py::test_model_abstention_is_passed_through
+PASSED tests/test_validation.py::test_fail_policy_fails_instead_of_dropping
+PASSED tests/test_validation.py::test_numbers_from_the_question_are_allowed
+PASSED tests/test_validation.py::test_company_names_with_digits_can_be_ignored
+PASSED tests/test_validation.py::test_quote_in_text[revenue increased 7.8% to $12.5 billion-True]
+PASSED tests/test_validation.py::test_quote_in_text[Revenue increased 7.8 % to $ 12.5 billion-True]
+PASSED tests/test_validation.py::test_quote_in_text[Revenue increased 7.8% \u2014 to \u201c$12.5 billion\u201d-True]
+PASSED tests/test_validation.py::test_quote_in_text[Revenue increased 78% to $12.5 billion-False]
+PASSED tests/test_validation.py::test_quote_in_text[Revenue increased 7.8% to $125 billion-False]
+PASSED tests/test_validation.py::test_quote_in_text[Revenue decreased 7.8% to $12.5 billion-False]
+PASSED tests/test_validation.py::test_quote_in_text[to $12.5 billion ... Revenue increased 7.8%-False]
+PASSED tests/test_validation.py::test_quote_in_text[increased 7.8% to-True]
+PASSED tests/test_validation.py::test_quote_in_text[increased 7.8-False]
+PASSED tests/test_validation.py::test_quote_in_text[7.8%-False]
+PASSED tests/test_validation.py::test_bare_number_in_prose_never_supports_a_scaled_amount
+PASSED tests/test_validation.py::test_table_without_unit_caption_accepts_any_thousand_scale
+PASSED tests/test_validation_mutation.py::test_single_number_corruptions_are_caught
+163 passed in 0.47s
+
+$ python -m mypy app eval --ignore-missing-imports
+Success: no issues found in 18 source files

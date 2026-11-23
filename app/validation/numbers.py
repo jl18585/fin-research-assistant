@@ -1,0 +1,144 @@
+"""Check 2 — every number in the answer is traceable.
+
+A number is supported when it appears in a cited chunk (allowing rounding to
+the precision the answer states, and conversion between thousands / millions /
+billions when the scale is known), or when it is the result or an input of a
+verified calculation.
+
+This is a *necessary* condition, not proof that the cited passage supports
+the claim: "12" is "supported" by any chunk containing a 12.  Semantic support
+is measured separately (citation support rate, plan A5).
+"""
+
+from __future__ import annotations
+
+import re
+from decimal import Decimal
+from dataclasses import dataclass
+from typing import Iterable
+
+from app.tools.numparse import SCALE_WORDS, ParsedNumber, extract_numbers
+
+# Tokens that contain digits but are names, not quantities.
+DEFAULT_IGNORE_PATTERNS: tuple[str, ...] = (
+    r"\b(?:10-K|10-Q|8-K|20-F|40-F|6-K|S-1|S-3|DEF\s?14A|10-K405)\b",
+    r"\bForm\s+\d+\b",
+    r"\b(?:Item|Part|Note|Section|Exhibit|Level|Topic|Tier|Schedule|Table|Figure)s?\s+\d+[A-Za-z]?(?:\.\d+)*\b",
+    r"\b(?:ASC|ASU|IFRS|IAS|SFAS|Rule|Regulation)\s+[\dA-Za-z][\w.\-()]*",
+    r"\bS&P\s?500\b|\bFortune\s?\d+\b|\bRussell\s?\d+\b|\bNasdaq-100\b",
+    r"\b401\(k\)|\bCOVID-19\b|\bCO2\b|\b5G\b|\b4G\b|\bWeb\s?3\b",
+    r"\[[^\]\n]{0,60}\]",                       # citation markers: [1], [chunk_12]
+    r"(?m)^\s*\(?\d{1,2}[.)]\s",                # list markers: "1. ", "(2) "
+)
+
+_UNKNOWN_UNIT_SCALES = [Decimal(10) ** (3 * j) for j in range(0, 5)]
+
+
+def mask(text: str, ignore_terms: Iterable[str] = ()) -> str:
+    """Blank out digit-bearing names so they are not read as quantities."""
+    out = text
+    for term in ignore_terms:
+        if term:
+            out = re.sub(re.escape(term), lambda m: " " * len(m.group(0)), out, flags=re.IGNORECASE)
+    for pattern in DEFAULT_IGNORE_PATTERNS:
+        out = re.sub(pattern, lambda m: " " * len(m.group(0)), out, flags=re.IGNORECASE)
+    return out
+
+
+def answer_numbers(text: str, ignore_terms: Iterable[str] = ()) -> list[ParsedNumber]:
+    return extract_numbers(mask(text, ignore_terms))
+
+
+def is_year(n: ParsedNumber) -> bool:
+    """A bare 4-digit integer in 1900..2100 is treated as a period reference."""
+    return (
+        n.decimals == 0 and not n.is_percent and not n.has_currency and not n.has_scale
+        and "," not in n.raw and Decimal(1900) <= abs(n.mantissa) <= Decimal(2100)
+        and len(str(abs(n.mantissa))) == 4
+    )
+
+
+def _tolerance(n: ParsedNumber) -> Decimal:
+    """Half a unit of the last digit the answer wrote: an answer may round a
+    source number, never sharpen it."""
+    return Decimal(5) * Decimal(10) ** (-(n.decimals + 1))
+
+
+def _close(n: ParsedNumber, x: Decimal) -> bool:
+    return abs(abs(x) - abs(n.mantissa)) <= _tolerance(n)
+
+
+_DECLARED_UNIT_RE = re.compile(
+    r"\b(?:in|\$\s*in|dollars\s+in|amounts\s+in)\s+(thousands|millions|billions)\b", re.IGNORECASE)
+
+
+def declared_scale(chunk_text: str) -> Decimal | None:
+    """Scale a table declares for its cells: "(In millions, except per share
+    amounts)" -> 1e6.  None when the chunk declares nothing."""
+    m = _DECLARED_UNIT_RE.search(chunk_text)
+    return SCALE_WORDS[m.group(1).lower()] if m else None
+
+
+@dataclass(frozen=True)
+class SourceNumber:
+    number: ParsedNumber
+    declared: Decimal | None      # scale declared by the chunk the number sits in
+    in_table: bool = False
+
+
+def source_numbers(chunk_text: str, *, is_table: bool = False) -> list[SourceNumber]:
+    declared = declared_scale(chunk_text)
+    return [SourceNumber(n, declared, is_table) for n in extract_numbers(chunk_text)]
+
+
+def supported_by_source(n: ParsedNumber, src: SourceNumber) -> bool:
+    """Is answer number `n` a faithful rendering of source number `src`?
+
+    Scale is part of the claim: "$12.5 million" is not supported by
+    "$12.5 billion", nor by a cell "12,500" in a table declared "in millions".
+    """
+    c = src.number
+    if n.is_percent:
+        return not c.has_scale and _close(n, c.mantissa)
+    if n.has_scale:
+        if c.is_percent:
+            return False
+        if c.has_scale:
+            true_values = [c.value]
+        elif src.declared is not None:
+            # a cell in a table with declared units; per-share cells are unscaled
+            true_values = [c.mantissa * src.declared, c.mantissa]
+        elif src.in_table:
+            # table cell whose unit caption is not in the chunk: any power of 1000
+            true_values = [c.mantissa * k for k in _UNKNOWN_UNIT_SCALES]
+        else:
+            # bare number in prose ("December 31", "4,200 employees") is what it says
+            true_values = [c.mantissa]
+        return any(_close(n, v / n.scale) for v in true_values)
+    # the answer wrote a bare number
+    if c.has_scale:
+        return _close(n, c.value)                 # only the fully written-out value
+    candidates = [c.mantissa]                     # copied as written
+    if src.declared is not None and not c.is_percent:
+        candidates.append(c.mantissa * src.declared)
+    return any(_close(n, v) for v in candidates)
+
+
+def supported_by_numbers(n: ParsedNumber, sources: Iterable[SourceNumber]) -> bool:
+    return any(supported_by_source(n, s) for s in sources)
+
+
+def supported_by_exact(n: ParsedNumber, base_value: Decimal, *, is_ratio: bool,
+                       written: Decimal | None = None) -> bool:
+    """Is `n` a rendering of an exact value in base units (a calculation
+    result, or a calculation input whose as-written magnitude is `written`)?"""
+    if is_ratio:
+        # 0.0779 may be written "7.79%" or "0.078" (or "7.79" next to "percent").
+        if n.has_scale:
+            return False
+        return _close(n, base_value * 100) or (not n.is_percent and _close(n, base_value))
+    if n.is_percent:
+        return False
+    if n.has_scale:
+        return _close(n, base_value / n.scale)
+    return _close(n, base_value) or (written is not None and _close(n, written))

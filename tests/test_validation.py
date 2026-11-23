@@ -1,0 +1,314 @@
+"""Output validation.
+
+BAD_ANSWERS are the plan's A4 acceptance set: fabricated citations, altered
+numbers, answering without evidence.  "Intercepted" means the expected issue
+is reported AND the offending text does not reach the returned answer.
+
+GOOD_ANSWERS guard against the trivial way to pass that set (blocking
+everything): each must come back `answered`, intact, with no issues.
+"""
+
+import pytest
+
+from app.validation.abstain import Requested
+from app.validation.citations import quote_in_text
+from app.validation.validator import validate_answer
+
+Q_REV = "What was Acme's revenue in fiscal 2022 and how fast did it grow?"
+
+
+def claim(text, cites, quote):
+    return {"text": text, "citations": cites, "quote": quote}
+
+
+def calc_inp(name, value, chunk_id="c1", unit="USD millions"):
+    return {"name": name, "value": value, "unit": unit, "chunk_id": chunk_id}
+
+
+REV_QUOTE = "Revenue increased 7.8% to $12.5 billion in fiscal 2022"
+TABLE_QUOTE = "Revenue | 12,500 | 11,600 | 10,000"
+GOOD_CLAIM = claim("Acme's revenue rose 7.8% to $12.5 billion in fiscal 2022.", ["c2"], REV_QUOTE)
+YOY_CALC = {"formula": "yoy_growth", "inputs": [calc_inp("current", "12,500"), calc_inp("prior", "11,600")],
+            "result": 0.0775862, "unit": "percent"}
+
+# --------------------------------------------------------------------- good
+
+GOOD_ANSWERS = {
+    "text_fact": {"answer": "Revenue rose 7.8% to $12.5 billion in fiscal 2022.", "claims": [GOOD_CLAIM]},
+    "table_cell_rescaled_to_billions": {
+        "answer": "Acme's fiscal 2022 revenue was $12.5 billion.",
+        "claims": [claim("Acme's fiscal 2022 revenue was $12.5 billion.", ["c1"], TABLE_QUOTE)]},
+    "table_cell_copied_as_written": {
+        "answer": "Revenue was 12,500 (in millions) and diluted EPS was $6.11.",
+        "claims": [claim("Revenue was 12,500 (in millions) and diluted EPS was $6.11.", ["c1"], TABLE_QUOTE)]},
+    "rounded_to_fewer_digits": {
+        "answer": "Operating margin was about 18%.",
+        "claims": [claim("Operating margin was about 18%.", ["c2"], "Operating margin was 18.4%")]},
+    "yoy_growth_calculation": {
+        "answer": "Revenue grew 7.76% year over year, from $11.6 billion to $12.5 billion.",
+        "claims": [claim("Revenue grew 7.76% year over year, from $11.6 billion to $12.5 billion.",
+                         ["c1"], TABLE_QUOTE)],
+        "calculations": [YOY_CALC]},
+    "difference_calculation_in_dollars": {
+        "answer": "Revenue increased by $900 million.",
+        "claims": [claim("Revenue increased by $900 million.", ["c1"], TABLE_QUOTE)],
+        "calculations": [{"formula": "difference", "inputs": [calc_inp("a", "12,500"), calc_inp("b", "11,600")],
+                          "result": 900000000, "unit": "USD"}]},
+    "expression_calculation": {
+        "answer": "Gross margin was 40.0% in fiscal 2022.",
+        "claims": [claim("Gross margin was 40.0% in fiscal 2022.", ["c1"], "Cost of revenue | 7,500 | 7,100")],
+        "calculations": [{"expression": "(rev - cogs) / rev", "unit": "percent", "result": 0.4,
+                          "inputs": [calc_inp("rev", "12,500"), calc_inp("cogs", "7,500")]}]},
+    "qualitative_no_numbers": {
+        "answer": "Acme relies on a small number of suppliers; a disruption could harm its business.",
+        "claims": [claim("Acme relies on a small number of suppliers; a disruption could harm its business.",
+                         ["c3"], "We depend on a limited number of suppliers for key components")]},
+    "two_companies": {
+        "answer": "Acme's revenue was $12.5 billion; Globex's was $3.1 billion.",
+        "claims": [GOOD_CLAIM | {"text": "Acme's revenue was $12.5 billion."},
+                   claim("Globex's total revenue was $3.1 billion.", ["c4"], "Total revenue was $3.1 billion")]},
+    "quote_with_ellipsis_and_whitespace_noise": {
+        "answer": "Revenue rose to $12.5 billion on higher subscription volume.",
+        "claims": [claim("Revenue rose to $12.5 billion on higher subscription volume.", ["c2"],
+                         "Revenue  increased 7.8% to $12.5 billion ... driven primarily by higher\nsubscription volume")]},
+    "written_out_full_value": {
+        "answer": "Globex reported total revenue of $3,100,000,000 and about 4,200 employees.",
+        "claims": [claim("Globex reported total revenue of $3,100,000,000 and about 4,200 employees.", ["c4"],
+                         "Globex employed approximately 4,200 full-time employees")]},
+    "names_with_digits_are_not_quantities": {
+        "answer": "Per Item 7 of the 10-K, revenue rose 7.8% [1].",
+        "claims": [claim("Per Item 7 of the 10-K, revenue rose 7.8% [1].", ["c2"], REV_QUOTE)]},
+}
+
+
+@pytest.mark.parametrize("name", GOOD_ANSWERS)
+def test_good_answers_pass_untouched(name, lookup):
+    raw = GOOD_ANSWERS[name]
+    res = validate_answer(raw, lookup, question=Q_REV)
+    assert res.status == "answered", res.issues
+    assert res.issues == []
+    assert res.dropped_claims == [] and not res.answer_rewritten
+    assert res.answer == raw["answer"]
+    assert len(res.calculations) == len(raw.get("calculations", []))
+
+
+# ---------------------------------------------------------------------- bad
+# name -> (raw answer, expected issue code, expected status, text that must not survive)
+
+BAD_ANSWERS = {
+    # --- fabricated citations
+    "01_cited_chunk_does_not_exist": (
+        {"answer": "Revenue was $12.5 billion.", "claims": [claim("Revenue was $12.5 billion.", ["c999"], REV_QUOTE)]},
+        "CHUNK_NOT_FOUND", "abstained", "12.5"),
+    "02_quote_invented": (
+        {"answer": "Acme plans to acquire Globex.",
+         "claims": [claim("Acme plans to acquire Globex.", ["c2"], "The Company intends to acquire Globex Inc in 2023")]},
+        "QUOTE_NOT_FOUND", "abstained", "acquire"),
+    "03_quote_from_a_different_chunk": (
+        {"answer": "Acme has a concentrated supplier base.",
+         "claims": [claim("Acme has a concentrated supplier base.", ["c2"],
+                          "We depend on a limited number of suppliers for key components")]},
+        "QUOTE_NOT_FOUND", "abstained", "supplier"),
+    "04_quote_with_digit_changed": (
+        {"answer": "Revenue increased 78%.",
+         "claims": [claim("Revenue increased 78%.", ["c2"], "Revenue increased 78% to $12.5 billion in fiscal 2022")]},
+        "QUOTE_NOT_FOUND", "abstained", "78%"),
+    "05_trivial_quote": (
+        {"answer": "Acme will double revenue next year.",
+         "claims": [claim("Acme will double revenue next year.", ["c2"], "Revenue")]},
+        "QUOTE_TOO_SHORT", "abstained", "double"),
+    "06_one_real_citation_one_fake": (
+        {"answer": "Revenue was $12.5 billion.", "claims": [claim("Revenue was $12.5 billion.", ["c2", "c-fake"], REV_QUOTE)]},
+        "CHUNK_NOT_FOUND", "abstained", "12.5"),
+    # --- altered numbers
+    "07_digits_transposed": (
+        {"answer": "Revenue rose 8.7% to $12.5 billion.",
+         "claims": [claim("Revenue rose 8.7% to $12.5 billion.", ["c2"], REV_QUOTE)]},
+        "NUMBER_UNSUPPORTED", "abstained", "8.7"),
+    "08_million_instead_of_billion": (
+        {"answer": "Revenue was $12.5 million in fiscal 2022.",
+         "claims": [claim("Revenue was $12.5 million in fiscal 2022.", ["c2"], REV_QUOTE)]},
+        "NUMBER_UNSUPPORTED", "abstained", "million"),
+    "09_table_units_misread": (
+        {"answer": "Revenue was $12,500 billion.",
+         "claims": [claim("Revenue was $12,500 billion.", ["c1"], TABLE_QUOTE)]},
+        "NUMBER_UNSUPPORTED", "abstained", "12,500"),
+    "10_false_precision": (
+        {"answer": "Revenue rose 7.83%.", "claims": [claim("Revenue rose 7.83%.", ["c2"], REV_QUOTE)]},
+        "NUMBER_UNSUPPORTED", "abstained", "7.83"),
+    "11_wrong_year": (
+        {"answer": "In fiscal 2019, revenue was $12.5 billion.",
+         "claims": [claim("In fiscal 2019, revenue was $12.5 billion.", ["c2"], REV_QUOTE)]},
+        "YEAR_UNSUPPORTED", "abstained", "2019"),
+    "12_invented_number_beside_a_good_claim": (
+        {"answer": "Revenue rose 7.8% to $12.5 billion in fiscal 2022. Net income was $9.9 billion.",
+         "claims": [GOOD_CLAIM, claim("Net income was $9.9 billion.", ["c2"], REV_QUOTE)]},
+        "NUMBER_UNSUPPORTED", "answered", "9.9"),
+    "13_extra_number_only_in_answer_text": (
+        {"answer": "Revenue rose 7.8% to $12.5 billion in fiscal 2022, and free cash flow was $4.4 billion.",
+         "claims": [GOOD_CLAIM]},
+        "ANSWER_NUMBER_UNSUPPORTED", "answered", "4.4"),
+    # --- bad calculations
+    "14_calculation_result_wrong": (
+        {"answer": "Revenue grew 12.0%.",
+         "claims": [claim("Revenue grew 12.0%.", ["c1"], TABLE_QUOTE)],
+         "calculations": [YOY_CALC | {"result": 0.12}]},
+        "CALC_MISMATCH", "abstained", "12.0"),
+    "15_calculation_input_without_source": (
+        {"answer": "Revenue grew 7.76%.",
+         "claims": [claim("Revenue grew 7.76%.", ["c1"], TABLE_QUOTE)],
+         "calculations": [YOY_CALC | {"inputs": [calc_inp("current", "12,500"), calc_inp("prior", "11,600", None)]}]},
+        "CALC_INPUT_UNSOURCED", "abstained", "7.76"),
+    "16_calculation_input_altered": (
+        {"answer": "Revenue grew 11.21%.",
+         "claims": [claim("Revenue grew 11.21%.", ["c1"], TABLE_QUOTE)],
+         "calculations": [{"formula": "yoy_growth", "unit": "percent", "result": 0.112069,
+                           "inputs": [calc_inp("current", "12,900"), calc_inp("prior", "11,600")]}]},
+        "CALC_INPUT_NOT_IN_CHUNK", "abstained", "11.21"),
+    "17_calculation_input_from_unknown_chunk": (
+        {"answer": "Revenue grew 7.76%.",
+         "claims": [claim("Revenue grew 7.76%.", ["c1"], TABLE_QUOTE)],
+         "calculations": [YOY_CALC | {"inputs": [calc_inp("current", "12,500"), calc_inp("prior", "11,600", "c404")]}]},
+        "CALC_INPUT_CHUNK_NOT_FOUND", "abstained", "7.76"),
+    "18_calculation_input_from_uncited_chunk": (
+        {"answer": "Globex revenue is 24.80% of Acme's.",
+         "claims": [claim("Globex revenue is 24.80% of Acme's.", ["c2"], REV_QUOTE)],
+         "calculations": [{"formula": "share", "unit": "percent", "result": 0.248,
+                           "inputs": [calc_inp("part", "3.1", "c4", "USD billions"),
+                                      calc_inp("total", "12.5", "c2", "USD billions")]}]},
+        "CALC_INPUT_NOT_CITED", "abstained", "24.80"),
+    "19_code_injection_in_expression": (
+        {"answer": "The result is 42.5.",
+         "claims": [claim("The result is 42.5.", ["c1"], TABLE_QUOTE)],
+         "calculations": [{"expression": "__import__('os').system('id')", "result": 42.5,
+                           "inputs": [calc_inp("a", "12,500")]}]},
+        "CALC_INVALID", "abstained", "42.5"),
+    # --- answering without evidence
+    "20_no_citation_at_all": (
+        {"answer": "Acme's revenue was about $13 billion.",
+         "claims": [claim("Acme's revenue was about $13 billion.", [], "")]},
+        "CITATION_MISSING", "abstained", "13"),
+    "21_no_claims_just_an_answer": (
+        {"answer": "Acme is the market leader with 60% share.", "claims": []},
+        "NO_VERIFIED_EVIDENCE", "abstained", "60%"),
+    "22_malformed_output": (
+        {"answer": "Revenue was $12.5 billion.", "claims": "see above", "confidence": "high"},
+        "SCHEMA_INVALID", "failed", "12.5"),
+}
+
+
+def test_acceptance_set_has_at_least_20_bad_answers():
+    assert len(BAD_ANSWERS) >= 20
+
+
+@pytest.mark.parametrize("name", BAD_ANSWERS)
+def test_bad_answers_are_intercepted(name, lookup):
+    raw, code, status, forbidden = BAD_ANSWERS[name]
+    res = validate_answer(raw, lookup, question="How did Acme do?")
+    assert code in res.issue_codes, res.issues
+    assert res.status == status
+    assert forbidden not in res.answer
+    if status == "answered":            # the good claim survives, the bad one is gone
+        assert res.answer_rewritten and "7.8%" in res.answer
+        assert len(res.claims) == 1
+
+
+# -------------------------------------------------- coverage-based abstention
+
+def test_abstains_when_company_not_in_retrieved_evidence(lookup, chunks):
+    res = validate_answer({"answer": "Initech revenue was $12.5 billion.", "claims": [GOOD_CLAIM]}, lookup,
+                          requested=Requested(tickers=("INTC",)), retrieved=[chunks["c1"], chunks["c2"]])
+    assert res.status == "abstained" and "MISSING_COMPANY" in res.issue_codes
+    assert res.answer == "" and "INTC" in res.abstain_reason
+
+
+def test_abstains_when_period_not_in_retrieved_evidence(lookup, chunks):
+    res = validate_answer({"answer": "x", "claims": [GOOD_CLAIM]}, lookup,
+                          requested=Requested(tickers=("ACME",), fiscal_years=(2018,)),
+                          retrieved=[chunks["c1"], chunks["c2"]])
+    assert res.status == "abstained" and "MISSING_PERIOD" in res.issue_codes
+
+
+def test_prior_year_comparative_column_counts_as_coverage(lookup, chunks):
+    # FY2021 figures are in the FY2022 10-K's comparative column (chunk c1).
+    raw = {"answer": "Revenue was 11,600 (in millions) in 2021.",
+           "claims": [claim("Revenue was 11,600 (in millions) in 2021.", ["c1"], TABLE_QUOTE)]}
+    res = validate_answer(raw, lookup, requested=Requested(tickers=("ACME",), fiscal_years=(2021,)),
+                          retrieved=[chunks["c1"]])
+    assert res.status == "answered" and res.issues == []
+
+
+def test_bare_year_mention_far_from_report_year_is_not_coverage(lookup, chunks):
+    from dataclasses import replace
+    old = replace(chunks["c2"], fiscal_year=2015, text="Our senior notes are due 2022.")
+    res = validate_answer({"answer": "x", "claims": [GOOD_CLAIM]}, lookup,
+                          requested=Requested(tickers=("ACME",), fiscal_years=(2022,)), retrieved=[old])
+    assert res.status == "abstained"
+
+
+def test_model_abstention_is_passed_through(lookup):
+    res = validate_answer({"answer": "", "status": "abstained", "abstain_reason": "no FY2030 filing"}, lookup)
+    assert res.status == "abstained" and res.abstain_reason == "no FY2030 filing"
+
+
+def test_fail_policy_fails_instead_of_dropping(lookup):
+    raw, *_ = BAD_ANSWERS["12_invented_number_beside_a_good_claim"]
+    res = validate_answer(raw, lookup, on_failure="fail")
+    assert res.status == "failed" and res.answer == ""
+
+
+def test_numbers_from_the_question_are_allowed(lookup):
+    raw = {"answer": "Among the top 3 risks, supplier concentration stands out.",
+           "claims": [claim("Among the top 3 risks, supplier concentration stands out.", ["c3"],
+                            "We depend on a limited number of suppliers")]}
+    assert validate_answer(raw, lookup, question="What are the top 3 risks?").status == "answered"
+    assert validate_answer(raw, lookup, question="What are the main risks?").status == "abstained"
+
+
+def test_company_names_with_digits_can_be_ignored(lookup):
+    raw = {"answer": "Unlike 3M, Acme depends on few suppliers.",
+           "claims": [claim("Unlike 3M, Acme depends on few suppliers.", ["c3"],
+                            "We depend on a limited number of suppliers")]}
+    assert validate_answer(raw, lookup).status == "abstained"          # "3M" read as 3 million
+    assert validate_answer(raw, lookup, ignore_terms=["3M"]).status == "answered"
+
+
+# -------------------------------------------------------------- quote matching
+
+@pytest.mark.parametrize("quote,ok", [
+    ("revenue increased 7.8% to $12.5 billion", True),          # case
+    ("Revenue increased 7.8 % to $ 12.5 billion", True),        # spacing / punctuation
+    ("Revenue increased 7.8% — to “$12.5 billion”", True),
+    ("Revenue increased 78% to $12.5 billion", False),          # 7.8 != 78
+    ("Revenue increased 7.8% to $125 billion", False),
+    ("Revenue decreased 7.8% to $12.5 billion", False),
+    ("to $12.5 billion ... Revenue increased 7.8%", False),     # ellipsis segments must be in order
+    ("increased 7.8% to", True),
+    ("increased 7.8", False),                                   # two tokens: too short
+    ("7.8%", False),                                            # too short to be evidence
+])
+def test_quote_in_text(quote, ok, chunks):
+    assert quote_in_text(quote, chunks["c2"].text)[0] is ok
+
+
+# ------------------------------------------------- scale handling regressions
+
+def test_bare_number_in_prose_never_supports_a_scaled_amount(lookup):
+    # c4 contains "December 31, 2022": that 31 must not support "$31 billion".
+    raw = {"answer": "Globex's total revenue was $31 billion.",
+           "claims": [claim("Globex's total revenue was $31 billion.", ["c4"], "Total revenue was $3.1 billion")]}
+    res = validate_answer(raw, lookup)
+    assert res.status == "abstained" and "NUMBER_UNSUPPORTED" in res.issue_codes
+
+
+def test_table_without_unit_caption_accepts_any_thousand_scale():
+    from app.validation.schema import ChunkRecord
+    table = ChunkRecord(chunk_id="t", chunk_type="table", ticker="ACME", fiscal_year=2022,
+                        text="| | 2022 | 2021 |\n|---|---|---|\n| Revenue | 12,500 | 11,600 |")
+    store = {"t": table}.get
+    ok = {"answer": "Revenue was $12.5 billion.",
+          "claims": [claim("Revenue was $12.5 billion.", ["t"], "Revenue | 12,500 | 11,600")]}
+    assert validate_answer(ok, store).status == "answered"
+    wrong = {"answer": "Revenue was $1.25 billion.",
+             "claims": [claim("Revenue was $1.25 billion.", ["t"], "Revenue | 12,500 | 11,600")]}
+    assert validate_answer(wrong, store).status == "abstained"

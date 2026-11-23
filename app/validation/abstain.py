@@ -1,0 +1,76 @@
+"""Check 3 — does the retrieved evidence cover what the question asks about?
+
+If the question names a company or a fiscal year that no retrieved chunk
+covers, the system abstains and says what is missing, instead of answering
+from the wrong company or period.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from typing import Iterable
+
+from app.validation.schema import ChunkRecord
+
+
+@dataclass(frozen=True)
+class Requested:
+    """What the question refers to (output of query parsing)."""
+
+    tickers: tuple[str, ...] = ()
+    fiscal_years: tuple[int, ...] = ()
+
+
+@dataclass
+class Coverage:
+    missing_companies: list[str] = field(default_factory=list)
+    missing_periods: list[tuple[str, int]] = field(default_factory=list)   # (ticker or "*", year)
+
+    @property
+    def ok(self) -> bool:
+        return not self.missing_companies and not self.missing_periods
+
+    def reason(self) -> str:
+        parts = []
+        if self.missing_companies:
+            parts.append("no evidence retrieved for: " + ", ".join(self.missing_companies))
+        if self.missing_periods:
+            parts.append("no evidence retrieved for period(s): " + ", ".join(
+                f"{t} FY{y}" if t != "*" else f"FY{y}" for t, y in self.missing_periods))
+        return "; ".join(parts)
+
+
+COMPARATIVE_YEARS = 2   # a 10-K presents the two prior fiscal years alongside the current one
+
+
+def _covers_year(chunk: ChunkRecord, year: int) -> bool:
+    """A chunk covers a fiscal year if it comes from that year's report, or it
+    comes from a report at most COMPARATIVE_YEARS later *and* the year is
+    written in it (prior-year comparative columns).  A bare mention is not
+    enough: "notes due 2019" in a FY2015 report says nothing about FY2019."""
+    if chunk.fiscal_year == year:
+        return True
+    mentioned = re.search(rf"(?<!\d){year}(?!\d)", chunk.text) is not None
+    if chunk.fiscal_year is None:
+        return mentioned
+    return mentioned and 0 < chunk.fiscal_year - year <= COMPARATIVE_YEARS
+
+
+def check_coverage(requested: Requested, retrieved: Iterable[ChunkRecord]) -> Coverage:
+    chunks = list(retrieved)
+    cov = Coverage()
+    by_ticker: dict[str, list[ChunkRecord]] = {}
+    for c in chunks:
+        by_ticker.setdefault(c.ticker.upper(), []).append(c)
+    for t in requested.tickers:
+        if t.upper() not in by_ticker:
+            cov.missing_companies.append(t)
+    scopes = [t for t in requested.tickers if t.upper() in by_ticker] or (
+        ["*"] if not requested.tickers else [])
+    for scope in scopes:
+        pool = chunks if scope == "*" else by_ticker[scope.upper()]
+        for year in requested.fiscal_years:
+            if not any(_covers_year(c, year) for c in pool):
+                cov.missing_periods.append((scope, year))
+    return cov
