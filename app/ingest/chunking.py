@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
-from typing import Callable, Literal
+from typing import Any, Callable, Literal
 
 BlockType = Literal["text", "table"]
 
@@ -35,6 +35,7 @@ class Block:
     text: str
     section: str = ""
     page: int | None = None
+    meta: dict[str, Any] | None = field(default=None, compare=False, hash=False)   # table facts: unit, header ...
 
 
 @dataclass
@@ -167,6 +168,7 @@ def chunk_blocks(
                     text=part, chunk_type="table", section=block.section,
                     page_start=block.page, page_end=block.page, para_start=idx, para_end=idx,
                     table_part=p_i if len(parts) > 1 else None, n_tokens=count_tokens(part),
+                    meta=dict(block.meta) if block.meta else {},
                 ))
             continue
         budget = max_tokens - count_tokens(carry) if carry else max_tokens

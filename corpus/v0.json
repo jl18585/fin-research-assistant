@@ -1,0 +1,72 @@
+{
+  "corpus_version": "v0.1",
+  "note": "V0 corpus. PDFs come from the FinanceBench repository at the pinned commit; source_url is the original location FinanceBench recorded. The 10-Q HTML document planned for V0 is not included yet (EDGAR was unreachable from the development machine).",
+  "sources": {
+    "financebench": {
+      "repo": "https://github.com/patronus-ai/financebench",
+      "commit": "cc39aeb4afdf33909ee1412188bf89035950c2eb",
+      "license": "No licence file or licence statement in the repository at this commit. The project plan records the open-source sample as non-commercial use only; confirm against the dataset card before any redistribution."
+    }
+  },
+  "documents": [
+    {
+      "doc_key": "AMD_2022_10K",
+      "company": "Advanced Micro Devices, Inc.",
+      "ticker": "AMD",
+      "aliases": [
+        "Advanced Micro Devices",
+        "AMD"
+      ],
+      "match_ticker": true,
+      "form_type": "10-K",
+      "fiscal_year": 2022,
+      "fiscal_period": "FY",
+      "report_date": "2022-12-31",
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/AMD_2022_10K.pdf",
+      "source_url": "https://ir.amd.com/sec-filings/content/0000002488-23-000047/0000002488-23-000047.pdf",
+      "sha256": "a3bd74088fae0ad4aa03d04998a1f4c64fd0b3c693841601b0ac49b46cf5c1f4"
+    },
+    {
+      "doc_key": "AMERICANEXPRESS_2022_10K",
+      "company": "American Express Company",
+      "ticker": "AXP",
+      "aliases": [
+        "American Express",
+        "AmEx",
+        "AMEX",
+        "American Express Company"
+      ],
+      "match_ticker": true,
+      "form_type": "10-K",
+      "fiscal_year": 2022,
+      "fiscal_period": "FY",
+      "report_date": "2022-12-31",
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/AMERICANEXPRESS_2022_10K.pdf",
+      "source_url": "https://s26.q4cdn.com/747928648/files/doc_financials/2022/q4/AMEX-10K-4Q22.pdf",
+      "sha256": "d3bbc7ab23d6160e07eab50a359e4d68c40efff9fde3baa168e7c40e06f568e6"
+    },
+    {
+      "doc_key": "BOEING_2022_10K",
+      "company": "The Boeing Company",
+      "ticker": "BA",
+      "aliases": [
+        "Boeing",
+        "The Boeing Company"
+      ],
+      "match_ticker": false,
+      "form_type": "10-K",
+      "fiscal_year": 2022,
+      "fiscal_period": "FY",
+      "report_date": "2022-12-31",
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/BOEING_2022_10K.pdf",
+      "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000012927/c93682a4-8b3c-4251-a2ed-97c4e474a214.pdf",
+      "sha256": "09285ff7ee737d3302977104aa05cc53c9dfb0161f3461a89b583dc38b9f2ab6"
+    }
+  ]
+}

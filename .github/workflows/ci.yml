@@ -8,11 +8,46 @@ jobs:
     strategy:
       matrix:
         python-version: ["3.11", "3.13"]
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: fra
+          POSTGRES_PASSWORD: fra
+          POSTGRES_DB: fra
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U fra" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      FRA_TEST_DATABASE_URL: postgresql://fra:fra@127.0.0.1:5432/fra
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - run: pip install pydantic numpy pytest mypy
+      - run: pip install pydantic numpy pytest mypy "psycopg[binary]>=3.1" pdfplumber
       - run: python -m mypy app eval --ignore-missing-imports
-      - run: python -m pytest -q
+      - name: unit + integration tests (psycopg backend)
+        run: python -m pytest -q -rs
+        env:
+          FRA_DB_BACKEND: psycopg
+      - name: integration tests again through the psql backend
+        run: python -m pytest -q -rs tests/test_db_integration.py
+        env:
+          FRA_DB_BACKEND: psql
+      - name: pgvector migration applied
+        run: |
+          python - <<'PY'
+          import os
+          from app.db.client import connect
+          from app.db.migrate import migrate
+          db = connect(os.environ["FRA_TEST_DATABASE_URL"])
+          report = migrate(db)
+          print(report)
+          assert not report["skipped"], report
+          cols = {r["column_name"] for r in db.query(
+              "SELECT column_name FROM information_schema.columns WHERE table_name = 'chunks'")}
+          assert {"embedding", "embedding_model", "tsv"} <= cols, cols
+          print(db.query("SELECT extversion FROM pg_extension WHERE extname = 'vector'"))
+          PY

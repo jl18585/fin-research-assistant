@@ -1,0 +1,68 @@
+"""Materialise the raw files of a corpus manifest and verify their sha256.
+
+    python scripts/fetch_corpus.py --manifest corpus/v0.json --out data/raw \
+        [--financebench /path/to/local/clone]
+
+FinanceBench files are read from a local clone when one is given (git object
+at the pinned commit), otherwise downloaded from raw.githubusercontent.com at
+the pinned commit.  Nothing is trusted until the sha256 matches the manifest.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import subprocess
+import sys
+import urllib.request
+from pathlib import Path
+
+
+def _from_clone(clone: Path, commit: str, rel: str) -> bytes:
+    return subprocess.run(["git", "-C", str(clone), "show", f"{commit}:{rel}"],
+                          check=True, capture_output=True).stdout
+
+
+def _from_github(repo_url: str, commit: str, rel: str) -> bytes:
+    owner_repo = repo_url.rstrip("/").split("github.com/")[1]
+    url = f"https://raw.githubusercontent.com/{owner_repo}/{commit}/{rel}"
+    with urllib.request.urlopen(url, timeout=120) as resp:      # noqa: S310 - fixed https host
+        return resp.read()
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--manifest", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--financebench", help="path to a local clone of the FinanceBench repository")
+    args = ap.parse_args()
+
+    manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    failures = 0
+    for doc in manifest["documents"]:
+        target = out / f"{doc['doc_key']}.{doc['source_format']}"
+        if target.exists() and hashlib.sha256(target.read_bytes()).hexdigest() == doc["sha256"]:
+            print(f"ok (present)   {target.name}")
+            continue
+        src = manifest["sources"][doc["source"]]
+        if doc["source"] != "financebench":
+            print(f"SKIP           {doc['doc_key']}: source {doc['source']!r} not implemented")
+            failures += 1
+            continue
+        data = (_from_clone(Path(args.financebench), src["commit"], doc["source_path"]) if args.financebench
+                else _from_github(src["repo"], src["commit"], doc["source_path"]))
+        digest = hashlib.sha256(data).hexdigest()
+        if digest != doc["sha256"]:
+            print(f"SHA MISMATCH   {doc['doc_key']}: got {digest}, manifest says {doc['sha256']}")
+            failures += 1
+            continue
+        target.write_bytes(data)
+        print(f"ok (fetched)   {target.name}  {len(data):,} bytes")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
