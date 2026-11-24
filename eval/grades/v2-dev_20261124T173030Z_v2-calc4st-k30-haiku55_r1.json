@@ -1,0 +1,59 @@
+{
+ "_meta": {
+  "run": "ci-results v2-dev/20261124T173030Z_a3f5042",
+  "config": "v2-calc4st-k30-haiku55",
+  "repeat": 1,
+  "graded_by": "Claude (project tech lead), reading each FinanceBench answer against its reference; the 20 self-written questions are graded by eval.run_eval.numeric_answer_correct and each was read to confirm the direction and the period; not double-checked by a second person",
+  "date": "2026-11-24",
+  "rule": "graded against the reference answer as written; correct when every key point of the reference is present, 'partial' counts as not correct. v1-fb-00283 is screened (eval/testset/v2_screening.json): graded here, reported outside the denominators."
+ },
+ "v1-fb-00215": {
+  "correct": true,
+  "note": "yes; total assets 2.77 times revenue"
+ },
+ "v1-fb-00283": {
+  "correct": false,
+  "root_cause": "other",
+  "note": "$105 million from the FY2022 10-K (700 x 15%); reference 77.78. Screened."
+ },
+ "v1-fb-00438": {
+  "correct": true,
+  "note": "no; 36.76% to 34.64%, -2.12 points"
+ },
+ "v1-fb-00499": {
+  "correct": true,
+  "note": "no, not strongly; capex 5.11% of sales, net PP&E 19.76% of total assets (reference 5.1%, 20%); return on assets not given"
+ },
+ "v1-fb-00517": {
+  "correct": true,
+  "note": "yes; segments 38.83%, 34.77%, 26.44%"
+ },
+ "v1-fb-00563": {
+  "correct": true,
+  "note": "Data Center, +64%"
+ },
+ "v1-fb-00566": {
+  "correct": true,
+  "note": "no; $150,868 million to $150,639 million"
+ },
+ "v1-fb-00678": {
+  "correct": true,
+  "note": "yes; 4.84% to 5.26%"
+ },
+ "v1-fb-00685": {
+  "correct": true,
+  "note": "yes; at most about 1.1 points a year"
+ },
+ "v1-fb-00807": {
+  "correct": true,
+  "note": "no; 0.9578, below one"
+ },
+ "v1-fb-03620": {
+  "correct": true,
+  "note": "$9,068 million"
+ },
+ "v1-fb-04481": {
+  "correct": true,
+  "note": "16.52%"
+ }
+}
