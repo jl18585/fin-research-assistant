@@ -52,12 +52,39 @@ def build(fb_rows: list[dict], corpus: dict, seed: int, calc: set[str] | None = 
     return out
 
 
+def unanswerable(spec: dict, seed: int) -> list[dict]:
+    """Self-written questions the corpus cannot answer, split in half within each category."""
+    rng = random.Random(seed + 1)
+    by_cat: dict[str, list[dict]] = collections.defaultdict(list)
+    for q in spec["questions"]:
+        by_cat[q["category"]].append(q)
+    out: list[dict] = []
+    flip = False
+    for cat in sorted(by_cat):
+        qs = sorted(by_cat[cat], key=lambda q: q["n"])
+        rng.shuffle(qs)
+        for q in qs:
+            out.append({
+                "id": f"v1-u{q['n']:02d}", "type": "unanswerable", "needs_calculation": False,
+                "question": q["question"], "companies": q["companies"], "answerable": False,
+                "gold_answer": None, "gold_evidence": [], "gold_formula": None,
+                "unanswerable_reason": cat, "source": "self", "source_id": None,
+                "split": "holdout" if flip else "dev",
+            })
+            flip = not flip
+    out.sort(key=lambda r: r["id"])
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--financebench-jsonl", required=True)
     ap.add_argument("--corpus", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--calc-out", default=str(Path(__file__).resolve().parents[1] / "eval/testset/v2_calculation_pool.jsonl"))
     ap.add_argument("--seed", type=int, default=20261123)
+    ap.add_argument("--unanswerable", default=str(Path(__file__).resolve().parents[1] / "eval/testset/v1_unanswerable.json"),
+                    help="self-written questions the corpus cannot answer")
     ap.add_argument("--calc-labels", default=str(Path(__file__).resolve().parents[1] / "eval/testset/v1_calc_labels.json"),
                     help="hand labels: which questions need arithmetic (see the rule inside the file)")
     args = ap.parse_args()
@@ -67,8 +94,15 @@ def main() -> None:
     unknown = calc - {r["id"] for r in rows}
     if unknown:
         raise SystemExit(f"labels for questions that are not in the set: {sorted(unknown)}")
+    rows += unanswerable(json.loads(Path(args.unanswerable).read_text(encoding="utf-8")), args.seed)
+    # V1 is measured on fact and unanswerable questions; the calculation questions keep their
+    # dev / holdout half and wait in a separate file for V2
+    pool = [r for r in rows if r["type"] == "calculation"]
+    rows = [r for r in rows if r["type"] != "calculation"]
+    Path(args.calc_out).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in pool), encoding="utf-8")
     Path(args.out).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
-    counts = collections.Counter((r["split"], r["companies"][0]) for r in rows)
+    print(len(pool), "calculation questions ->", args.calc_out, dict(collections.Counter(r["split"] for r in pool)))
+    counts = collections.Counter((r["split"], r["companies"][0]) for r in rows if r["answerable"])
     print(len(rows), "questions;", dict(collections.Counter(r["split"] for r in rows)),
           dict(collections.Counter((r["split"], r["type"]) for r in rows)))
     for t in sorted({c for _, c in counts}):

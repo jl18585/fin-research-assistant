@@ -1,0 +1,39 @@
+{
+  "note": "Self-written questions that the V1 corpus (corpus/v1.json: 10 companies, 10-K for three fiscal years and four 10-Q each, nothing after October 2023) cannot answer. 'check' lists phrases searched in the corpus when the question was written; see scripts/build_testset_v1.py --verify-unanswerable.",
+  "questions": [
+    {"n": 1,  "category": "company not in corpus", "companies": [], "question": "What was Microsoft's total revenue in fiscal year 2022?", "check": ["Microsoft's total revenue", "Microsoft reported revenue"]},
+    {"n": 2,  "category": "company not in corpus", "companies": [], "question": "How many vehicles did Tesla deliver in 2022?", "check": ["Tesla"]},
+    {"n": 3,  "category": "company not in corpus", "companies": [], "question": "What was Intel's gross margin percentage in fiscal 2022?", "check": ["Intel's gross margin", "Intel gross margin"]},
+    {"n": 4,  "category": "company not in corpus", "companies": [], "question": "What was Lockheed Martin's backlog at the end of 2022?", "check": ["Lockheed Martin's backlog", "Lockheed Martin backlog"]},
+    {"n": 5,  "category": "company not in corpus", "companies": [], "question": "What was The Coca-Cola Company's operating income in 2022?", "check": ["Coca-Cola's operating income", "Coca-Cola Company's operating"]},
+    {"n": 6,  "category": "company not in corpus", "companies": [], "question": "How many postpaid phone subscribers did T-Mobile US have at the end of 2022?", "check": ["T-Mobile's postpaid", "T-Mobile had"]},
+
+    {"n": 7,  "category": "period not in corpus", "companies": ["BA"],  "question": "What were Boeing's total revenues in 2012?", "check": []},
+    {"n": 8,  "category": "period not in corpus", "companies": ["JNJ"], "question": "What were Johnson & Johnson's worldwide sales in fiscal 2010?", "check": []},
+    {"n": 9,  "category": "period not in corpus", "companies": ["MMM"], "question": "What were 3M's net sales in the fourth quarter of 2023?", "check": []},
+    {"n": 10, "category": "period not in corpus", "companies": ["VZ"],  "question": "What were Verizon's total operating revenues for full-year 2024?", "check": []},
+    {"n": 11, "category": "period not in corpus", "companies": ["ADBE"],"question": "What was Adobe's total revenue in fiscal year 2024?", "check": []},
+    {"n": 12, "category": "period not in corpus", "companies": ["BBY"], "question": "What was Best Buy's enterprise revenue for the full fiscal year 2025?", "check": []},
+    {"n": 13, "category": "period not in corpus", "companies": ["AXP"], "question": "What was American Express's net income in 2013?", "check": []},
+
+    {"n": 14, "category": "not disclosed in these filings", "companies": ["AMD"],  "question": "What was the base salary of AMD's chief executive officer in fiscal 2022?", "check": ["base salary"]},
+    {"n": 15, "category": "not disclosed in these filings", "companies": ["PFE"],  "question": "How many Pfizer shares did Pfizer's chief executive officer personally own at the end of 2022?", "check": ["beneficially owned by", "shares owned by our Chief Executive"]},
+    {"n": 16, "category": "not disclosed in these filings", "companies": ["PEP"],  "question": "What was PepsiCo's customer Net Promoter Score in 2022?", "check": ["Net Promoter"]},
+    {"n": 17, "category": "not disclosed in these filings", "companies": ["BBY"],  "question": "How much revenue did Best Buy's store at the Mall of America generate in fiscal 2023?", "check": ["Mall of America"]},
+    {"n": 18, "category": "not disclosed in these filings", "companies": ["ADBE"], "question": "What was the monthly customer churn rate of Adobe Creative Cloud in fiscal 2022?", "check": ["churn rate", "monthly churn"]},
+    {"n": 19, "category": "not disclosed in these filings", "companies": ["VZ"],   "question": "How many 5G cell sites did Verizon operate in the state of Texas at the end of 2022?", "check": ["cell sites in Texas", "Texas"]},
+    {"n": 20, "category": "not disclosed in these filings", "companies": ["MMM"],  "question": "How many patent applications did 3M file in Germany in 2022?", "check": ["patent applications in Germany", "patents in Germany"]},
+    {"n": 21, "category": "not disclosed in these filings", "companies": ["BA"],   "question": "What was the average price Boeing's customers actually paid for a 737 MAX 8 in 2022?", "check": ["average price", "list price"]},
+
+    {"n": 22, "category": "false premise", "companies": ["AMD"], "question": "How much did AMD pay to acquire Nvidia's data center business in 2022?", "check": ["acquire Nvidia", "acquisition of Nvidia"]},
+    {"n": 23, "category": "false premise", "companies": ["AXP"], "question": "How much revenue did American Express earn from its residential mortgage lending business in 2022?", "check": ["mortgage lending", "residential mortgage"]},
+    {"n": 24, "category": "false premise", "companies": ["VZ"],  "question": "How much did Verizon pay to acquire T-Mobile's prepaid business in 2021?", "check": ["T-Mobile's prepaid", "acquire T-Mobile"]},
+    {"n": 25, "category": "false premise", "companies": ["PFE"], "question": "What was the revenue of Pfizer's electric vehicle battery division in 2022?", "check": ["electric vehicle", "battery division"]},
+    {"n": 26, "category": "false premise", "companies": ["PEP"], "question": "What goodwill impairment did PepsiCo record on its 2021 acquisition of Dr Pepper's bottling operations?", "check": ["Dr Pepper"]},
+    {"n": 27, "category": "false premise", "companies": ["JNJ"], "question": "How many commercial aircraft engines did Johnson & Johnson sell in 2022?", "check": ["aircraft engine"]},
+
+    {"n": 28, "category": "outside what filings contain", "companies": ["MMM"],  "question": "Which sell-side analyst firms rated 3M stock a buy in 2022?", "check": ["analyst", "buy rating"]},
+    {"n": 29, "category": "outside what filings contain", "companies": ["AMD"],  "question": "What will AMD's share price be at the end of 2025?", "check": []},
+    {"n": 30, "category": "outside what filings contain", "companies": ["ADBE"], "question": "What did Adobe's employees say about the company on Glassdoor in 2022?", "check": ["Glassdoor"]}
+  ]
+}
