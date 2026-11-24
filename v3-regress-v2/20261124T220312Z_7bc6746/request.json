@@ -1,0 +1,16 @@
+{
+  "note": "V3-4 regression, development use (all 88 questions were run at V2): eval/testset/v2.jsonl with the two V3 configurations, one round each, to compare calculation accuracy, fact accuracy and abstention with the V2 acceptance values (0.88 / 1.00 / 1.00; allowed drop 0.10). System code unchanged since 8e936f0. Spend cap 0.60 USD per pipeline (expected about 0.40 fixed, 0.46 agent).",
+  "label": "v3-regress-v2",
+  "corpus": "corpus/v1.json",
+  "testset": "eval/testset/v2.jsonl",
+  "pipelines": [
+    "v3-fixed-k20-haiku55",
+    "v3-agent-haiku55"
+  ],
+  "embedder": "fastembed",
+  "budget_usd": 0.6,
+  "repeats": 1,
+  "retrieval_configs": [
+    "hybrid-bm25-rrf10-report-x-st-multi"
+  ]
+}
