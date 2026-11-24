@@ -17,6 +17,8 @@ from dataclasses import dataclass
 from typing import Any, Callable
 
 SUBMISSIONS_URL = "https://data.sec.gov/submissions/CIK{cik:010d}.json"
+SUBMISSIONS_PAGE_URL = "https://data.sec.gov/submissions/{name}"
+CONCEPT_URL = "https://data.sec.gov/api/xbrl/companyconcept/CIK{cik:010d}/{taxonomy}/{concept}.json"
 ARCHIVE_URL = "https://www.sec.gov/Archives/edgar/data/{cik}/{accession}/{document}"
 MIN_INTERVAL = 0.25
 
@@ -71,20 +73,48 @@ class EdgarClient:
         self._last = self._clock()
         return self._fetch(url, self._headers)
 
+    def company(self, cik: int) -> dict[str, Any]:
+        """Name and tickers EDGAR has on record for a CIK (to check a hand-entered CIK)."""
+        data: dict[str, Any] = json.loads(self.get(SUBMISSIONS_URL.format(cik=cik)))
+        return {"cik": cik, "name": data.get("name"), "tickers": data.get("tickers", []),
+                "fiscal_year_end": data.get("fiscalYearEnd")}
+
+    def list_filings(self, cik: int, forms: tuple[str, ...]) -> list[FilingRef]:
+        """Every filing of the given form types, newest first.  EDGAR returns
+        the most recent ~1000 filings inline and older ones in extra pages; a
+        company that files many prospectuses needs the pages to reach its
+        annual reports of a few years ago."""
+        data: dict[str, Any] = json.loads(self.get(SUBMISSIONS_URL.format(cik=cik)))
+        pages = [data["filings"]["recent"]]
+        for extra in data["filings"].get("files", []):
+            pages.append(json.loads(self.get(SUBMISSIONS_PAGE_URL.format(name=extra["name"]))))
+        out: list[FilingRef] = []
+        for page in pages:
+            for i, f in enumerate(page["form"]):
+                if f in forms and page["primaryDocument"][i]:
+                    out.append(FilingRef(cik, f, page["reportDate"][i], page["filingDate"][i],
+                                         page["accessionNumber"][i], page["primaryDocument"][i]))
+        out.sort(key=lambda r: (r.report_date, r.filing_date), reverse=True)
+        return out
+
     def find_filing(self, cik: int, form: str, report_date: str) -> FilingRef:
         """The filing of type `form` whose period of report is `report_date` (YYYY-MM-DD)."""
-        data: dict[str, Any] = json.loads(self.get(SUBMISSIONS_URL.format(cik=cik)))
-        recent = data["filings"]["recent"]
-        seen: list[str] = []
-        for i, f in enumerate(recent["form"]):
-            if f != form:
-                continue
-            seen.append(recent["reportDate"][i])
-            if recent["reportDate"][i] == report_date:
-                return FilingRef(cik, f, report_date, recent["filingDate"][i], recent["accessionNumber"][i],
-                                 recent["primaryDocument"][i])
+        filings = self.list_filings(cik, (form,))
+        for ref in filings:
+            if ref.report_date == report_date:
+                return ref
         raise EdgarError(f"no {form} with report date {report_date} for CIK {cik}; "
-                         f"recent {form} report dates: {seen[:12]}")
+                         f"recent {form} report dates: {[r.report_date for r in filings[:12]]}")
+
+    def concept(self, cik: int, concept: str, taxonomy: str = "us-gaap") -> dict[str, Any] | None:
+        """All reported values of one XBRL concept for a company, or None if
+        the company never reported it."""
+        try:
+            return json.loads(self.get(CONCEPT_URL.format(cik=cik, taxonomy=taxonomy, concept=concept)))
+        except EdgarError as exc:
+            if "HTTP 404" in str(exc):
+                return None
+            raise
 
     def download(self, ref: FilingRef) -> bytes:
         return self.get(ref.url)

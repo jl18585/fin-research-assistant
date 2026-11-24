@@ -1,0 +1,135 @@
+{
+ "note": "V1 companies. CIK numbers were entered by hand; scripts/build_corpus.py checks each against the ticker EDGAR has on record and refuses a mismatch.",
+ "selection": {
+  "n_10k": 3,
+  "tenk_period_end_on_or_before": "2023-02-28",
+  "n_10q": 4,
+  "tenq_period_end_on_or_before": "2023-10-31"
+ },
+ "xbrl_concepts": [
+  "Assets",
+  "Liabilities",
+  "StockholdersEquity",
+  "Revenues",
+  "RevenueFromContractWithCustomerExcludingAssessedTax",
+  "NetIncomeLoss",
+  "OperatingIncomeLoss",
+  "CashAndCashEquivalentsAtCarryingValue",
+  "EarningsPerShareDiluted"
+ ],
+ "companies": [
+  {
+   "prefix": "AMD",
+   "name": "Advanced Micro Devices, Inc.",
+   "ticker": "AMD",
+   "aliases": [
+    "Advanced Micro Devices",
+    "AMD"
+   ],
+   "match_ticker": true,
+   "cik": 2488
+  },
+  {
+   "prefix": "AMERICANEXPRESS",
+   "name": "American Express Company",
+   "ticker": "AXP",
+   "aliases": [
+    "American Express",
+    "AmEx",
+    "AMEX",
+    "American Express Company"
+   ],
+   "match_ticker": true,
+   "cik": 4962
+  },
+  {
+   "prefix": "BOEING",
+   "name": "The Boeing Company",
+   "ticker": "BA",
+   "aliases": [
+    "Boeing",
+    "The Boeing Company"
+   ],
+   "match_ticker": false,
+   "cik": 12927
+  },
+  {
+   "prefix": "PEPSICO",
+   "name": "PepsiCo, Inc.",
+   "ticker": "PEP",
+   "aliases": [
+    "PepsiCo",
+    "Pepsico",
+    "Pepsi"
+   ],
+   "match_ticker": true,
+   "cik": 77476
+  },
+  {
+   "prefix": "3M",
+   "name": "3M Company",
+   "ticker": "MMM",
+   "aliases": [
+    "3M",
+    "3M Company"
+   ],
+   "match_ticker": true,
+   "cik": 66740
+  },
+  {
+   "prefix": "JOHNSON_JOHNSON",
+   "name": "Johnson & Johnson",
+   "ticker": "JNJ",
+   "aliases": [
+    "Johnson & Johnson",
+    "J&J",
+    "JnJ",
+    "Johnson and Johnson"
+   ],
+   "match_ticker": true,
+   "cik": 200406
+  },
+  {
+   "prefix": "PFIZER",
+   "name": "Pfizer Inc.",
+   "ticker": "PFE",
+   "aliases": [
+    "Pfizer"
+   ],
+   "match_ticker": true,
+   "cik": 78003
+  },
+  {
+   "prefix": "VERIZON",
+   "name": "Verizon Communications Inc.",
+   "ticker": "VZ",
+   "aliases": [
+    "Verizon",
+    "Verizon Communications"
+   ],
+   "match_ticker": true,
+   "cik": 732712
+  },
+  {
+   "prefix": "BESTBUY",
+   "name": "Best Buy Co., Inc.",
+   "ticker": "BBY",
+   "aliases": [
+    "Best Buy",
+    "BestBuy"
+   ],
+   "match_ticker": true,
+   "cik": 764478
+  },
+  {
+   "prefix": "ADOBE",
+   "name": "Adobe Inc.",
+   "ticker": "ADBE",
+   "aliases": [
+    "Adobe"
+   ],
+   "match_ticker": true,
+   "cik": 796343
+  }
+ ]
+}

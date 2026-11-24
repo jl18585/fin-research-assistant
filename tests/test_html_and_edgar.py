@@ -61,19 +61,56 @@ SUBMISSIONS = {"filings": {"recent": {
 }}}
 
 
-def _client(now=None):
+OLDER_PAGE = {"form": ["10-K", "424B2"], "reportDate": ["2020-12-26", ""], "filingDate": ["2021-01-29", "2020-06-01"],
+              "accessionNumber": ["0000002488-21-000014", "0000002488-20-000099"],
+              "primaryDocument": ["amd-20201226.htm", "p.htm"]}
+ASSETS = {"units": {"USD": [
+    {"end": "2023-04-01", "val": 67634000000, "accn": "0000002488-23-000076", "fy": 2023, "fp": "Q1", "form": "10-Q", "filed": "2023-05-03"},
+    {"end": "2022-12-31", "val": 67580000000, "accn": "0000002488-23-000076", "fy": 2023, "fp": "Q1", "form": "10-Q", "filed": "2023-05-03"},
+    {"end": "2022-12-31", "val": 67580000000, "accn": "0000002488-23-000047", "fy": 2022, "fp": "FY", "form": "10-K", "filed": "2023-02-27"},
+]}}
+
+
+def _client(now=None, paged=False):
     calls, sleeps = [], []
-    clock = iter(now or [0.0, 0.0, 0.1, 0.1, 5.0, 5.0])
+    clock = iter(now or [float(i) for i in range(40)])
+    subs = json.loads(json.dumps(SUBMISSIONS))
+    subs.update({"name": "ADVANCED MICRO DEVICES INC", "tickers": ["AMD"], "fiscalYearEnd": "1231"})
+    if paged:
+        subs["filings"]["files"] = [{"name": "CIK0000002488-submissions-001.json"}]
 
     def fetch(url, headers):
         calls.append((url, headers))
-        return json.dumps(SUBMISSIONS).encode() if "submissions" in url else b"<html>filing</html>"
+        if "submissions-001" in url:
+            return json.dumps(OLDER_PAGE).encode()
+        if "submissions" in url:
+            return json.dumps(subs).encode()
+        if "companyconcept" in url:
+            if url.endswith("/Assets.json"):
+                return json.dumps(ASSETS).encode()
+            raise EdgarError(f"HTTP 404 for {url}")
+        return b"<html>filing</html>"
     c = EdgarClient("Test User test@example.edu", fetch=fetch, sleep=sleeps.append, clock=lambda: next(clock))
     return c, calls, sleeps
 
 
+def test_list_filings_reads_older_pages_and_sorts_newest_first():
+    c, calls, _ = _client(paged=True)
+    refs = c.list_filings(2488, ("10-K", "10-Q"))
+    assert [r.report_date for r in refs] == ["2023-04-01", "2022-12-31", "2022-09-24", "2020-12-26"]
+    assert refs[-1].primary_document == "amd-20201226.htm"
+    assert any("submissions-001" in u for u, _ in calls)
+
+
+def test_company_and_concept_lookups():
+    c, _, _ = _client()
+    assert c.company(2488)["tickers"] == ["AMD"]
+    assert c.concept(2488, "Assets")["units"]["USD"][0]["fp"] == "Q1"
+    assert c.concept(2488, "NoSuchConcept") is None
+
+
 def test_find_and_download_a_filing_with_identity_and_spacing():
-    c, calls, sleeps = _client()
+    c, calls, sleeps = _client(now=[0.0, 0.0, 0.1, 0.1, 5.0, 5.0])
     ref = c.find_filing(2488, "10-Q", "2023-04-01")
     assert ref.url == "https://www.sec.gov/Archives/edgar/data/2488/000000248823000076/amd-20230401.htm"
     assert c.download(ref) == b"<html>filing</html>"

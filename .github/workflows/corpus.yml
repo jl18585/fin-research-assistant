@@ -1,0 +1,55 @@
+name: corpus-build
+# Resolve and download the corpus from SEC EDGAR.  Starts when runs/corpus/request.json
+# changes on dev, or manually.  The manifest goes to the `ci-results` branch under corpus/;
+# the filings themselves (gzip) and the XBRL concept files go to the `corpus-raw` branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev]
+    paths: ["runs/corpus/request.json"]
+permissions:
+  contents: write
+concurrency:
+  group: corpus-build
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: build
+        run: |
+          set +e
+          python scripts/build_corpus.py --companies corpus/companies_v1.json --out "$RUNNER_TEMP/corpus" --version v1.0 2>&1 | tee "$RUNNER_TEMP/build.log"
+          echo "BUILD_RC=${PIPESTATUS[0]}" >> "$GITHUB_ENV"
+      - name: publish
+        if: always()
+        run: |
+          set -e
+          OUT="$RUNNER_TEMP/corpus"
+          [ -f "$OUT/manifest.json" ] || { echo "nothing to publish"; exit 0; }
+          REMOTE="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          STAMP="$(date -u +%Y%m%dT%H%M%SZ)_${GITHUB_SHA::7}"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cd "$RUNNER_TEMP"
+          # manifest and report -> ci-results
+          git clone --quiet --depth 1 --branch ci-results "$REMOTE" res
+          mkdir -p "res/corpus/$STAMP"
+          cp "$OUT/manifest.json" "$OUT/build_report.json" "$RUNNER_TEMP/build.log" "res/corpus/$STAMP/"
+          (cd res && git add -A && git commit --quiet -m "corpus build $STAMP" && git push --quiet origin ci-results)
+          # filings and XBRL files -> corpus-raw (one commit, replacing what was there)
+          mkdir raw && cd raw && git init --quiet -b corpus-raw && git remote add origin "$REMOTE"
+          cp -r "$OUT/edgar" "$OUT/xbrl" . && cp "$OUT/manifest.json" manifest.json
+          git add -A && git commit --quiet -m "corpus v1.0 raw files, build $STAMP" && git push --quiet --force origin corpus-raw
+          du -sh .git | sed 's/^/corpus-raw size: /'
+          echo "published corpus/$STAMP"
+      - name: fail if the build reported errors
+        if: env.BUILD_RC != '0'
+        run: exit 1

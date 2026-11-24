@@ -45,10 +45,15 @@ V0 于 2026-11-23 验收（`reports/v0-acceptance.md`）。负责人同日决定
 
 **语料**（`corpus/v1.json`）
 
+负责人 2026-11-23 决定：语料改用 EDGAR 的 HTML 原件。原因是 PDF 的表格识别依赖生成工具的画法，
+31 份 FinanceBench PDF 里有 9 份基本识别不出表格（`reports/v1a-groundwork.md`）。
+
 - 10 家公司：AMD、American Express、Boeing、PepsiCo、3M、Johnson & Johnson、Pfizer、Verizon、Best Buy、Adobe。
-- 10-K：各 3 个财年。FinanceBench 有 PDF 的用 PDF（28 份），American Express 缺的两年从 EDGAR 取 HTML。
-- 10-Q：每家 4 份。FinanceBench 有 3 份 PDF，其余从 EDGAR 取 HTML。
-- 合计约 70 份。XBRL 财务数据（R1.8）从 EDGAR 的 companyfacts 接口取，同时用它核对每份文件的财年和报告期。
+- 每家 3 份 10-K（报告期在 2023-02-28 及以前的最近三份）和 4 份 10-Q（报告期在 2023-10-31 及以前的最近四份），共 70 份，
+  全部是 EDGAR 上的主 HTML 文档，由 `scripts/build_corpus.py` 解析地址并下载。
+- 财年和报告期用 EDGAR 的 XBRL 接口给每份文件打的标签。XBRL 财务数据（R1.8）取自同一接口。
+- HTML 没有页码：引用用"章节 + 块序号 + 原文片段"。FinanceBench 的题目按证据原文匹配，不依赖页码。
+- PDF 解析器保留，用于以后用户上传 PDF 的场景，不再是语料入口。V0 的 4 份文件语料（`corpus/v0.json`）保留作回归。
 
 **测试集**
 
