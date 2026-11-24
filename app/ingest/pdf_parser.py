@@ -26,7 +26,12 @@ from app.ingest.tables import (Grid, Unit, drop_empty_columns, find_unit, max_ab
                                normalize_grid, to_markdown)
 
 PARSER_NAME = "pdfplumber-lattice"
-PARSER_VERSION = "4"
+PARSER_VERSION = "5"
+
+# A section-level unit ("Dollars in millions") is not applied to a table that
+# contains a number this large: in millions that would be a trillion dollars,
+# so the table is counting something else (shares, units, accounts).
+SECTION_UNIT_MAX_VALUE = 1_000_000
 
 _ITEM = re.compile(
     r"^items?\s+(\d{1,2}[A-C]?(?:\s*(?:,|and|&|,\s*and)\s*\d{1,2}[A-C]?)*)\s*[.:\-–—]?\s*(.{0,140})$",
@@ -391,7 +396,10 @@ def parse_pdf(path: str | Path, *, max_pages: int | None = None) -> ParsedDocume
                     gap = l.top - prev.bottom
                     table_between = any(prev.bottom <= bb[1] and bb[3] <= l.top + 2 for bb, _ in found)
                     heading = (not toc_page) and (item_heading(l.text) or item_heading(prev.text))
-                    if gap > 0.45 * h or gap < -h or table_between or heading:
+                    # column heads set over the right-hand columns directly under a sentence
+                    # are not a continuation of that sentence
+                    shifted = l.x0 - prev.x0 > 60 and prev.text.rstrip().endswith((".", ":"))
+                    if gap > 0.45 * h or gap < -h or table_between or heading or shifted:
                         paras.append(cur)
                         cur = []
                 cur.append(l)
@@ -473,7 +481,7 @@ def parse_pdf(path: str | Path, *, max_pages: int | None = None) -> ParsedDocume
                 if unit and unit_source in ("page_above", "page_below"):
                     note = f"[unit caption found elsewhere on this page: {unit.caption}]"
                 elif unit is None and needs_unit(grid.rows) and section_unit is not None \
-                        and max_abs_value(grid.rows) < 10_000_000:
+                        and max_abs_value(grid.rows) < SECTION_UNIT_MAX_VALUE:
                     unit, unit_source = section_unit[0], "section_default"
                     note = (f"[unit caption stated for this section on page {section_unit[1]}: "
                             f"{unit.caption}]")

@@ -62,14 +62,18 @@ jobs:
           print("export EMBEDDER=" + shlex.quote(r.get("embedder", "fastembed")))
           PY
           )"
+          set +e
           bash scripts/run_v0.sh "$RUNNER_TEMP/data" 2>&1 | tee "$RUNNER_TEMP/run.log"
-          echo "OUT=$(tail -1 "$RUNNER_TEMP/run.log" | sed 's/^done: //')" >> "$GITHUB_ENV"
+          rc=${PIPESTATUS[0]}
+          echo "OUT=$(grep '^done: ' "$RUNNER_TEMP/run.log" | tail -1 | sed 's/^done: //')" >> "$GITHUB_ENV"
+          exit "$rc"
       - name: publish results to the ci-results branch
         if: always()
         run: |
           set -e
-          [ -n "${OUT:-}" ] || OUT="$(ls -d "$RUNNER_TEMP"/data/results/*/ 2>/dev/null | tail -1)"
-          [ -n "$OUT" ] || { echo "no results directory"; exit 0; }
+          [ -d "${OUT:-/nonexistent}" ] || OUT="$(ls -d "$RUNNER_TEMP"/data/results/*/ 2>/dev/null | tail -1)"
+          OUT="${OUT%/}"
+          [ -d "$OUT" ] || { echo "no results directory"; exit 0; }
           cp "$RUNNER_TEMP/run.log" "$OUT/run.log" || true
           cp runs/v0/request.json "$OUT/request.json"
           REMOTE="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"

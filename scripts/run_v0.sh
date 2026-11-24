@@ -61,11 +61,12 @@ fi
     "${RETRIEVAL[@]}" --out-dir "$OUT"
 
 GENERATION="skipped: ANTHROPIC_API_KEY not set"
+GEN_RC=0
 if [ -n "${ANTHROPIC_API_KEY:-}" ] && [ -n "$PIPELINES" ]; then
   GENERATION="ran: $PIPELINES"
   for cfg in $PIPELINES; do
     "$PY" "$ROOT/eval/run_eval.py" --config "$cfg" --testset "$ROOT/eval/testset/v0.jsonl" \
-        --embedder "$EMBEDDER" --budget-usd "$BUDGET_USD" --out-dir "$OUT"
+        --embedder "$EMBEDDER" --budget-usd "$BUDGET_USD" --out-dir "$OUT" || { GEN_RC=$?; GENERATION="$GENERATION ($cfg exited $GEN_RC)"; }
   done
 elif [ -z "$PIPELINES" ]; then
   GENERATION="skipped: no pipeline requested"
@@ -88,3 +89,4 @@ json.dump(meta, open(out + "/run.json", "w"), indent=2)
 print(meta)
 PY
 echo "done: $OUT"
+exit "$GEN_RC"

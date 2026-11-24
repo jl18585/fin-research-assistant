@@ -88,8 +88,9 @@
       "source_format": "html",
       "source": "edgar",
       "cik": 2488,
-      "sha256": null,
-      "required": false
+      "sha256": "e8316fabf1993d63583465a4d873f8d309fb7e7a78a9df232106326e314c6768",
+      "required": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248823000076/amd-20230401.htm"
     }
   ]
 }

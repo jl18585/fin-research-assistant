@@ -1,9 +1,7 @@
 {
-  "note": "second full run: adds the AMD Q1 2023 10-Q from EDGAR (HTML path); retries generation after the 401 on the first run",
-  "pipelines": [
-    "fixed-hybrid-haiku55"
-  ],
+  "note": "third run: parser v5 (unit inheritance threshold, column heads under a sentence), new table sample seed, HTML dump. No generation: the ANTHROPIC_API_KEY secret is not a valid key (HTTP 401 on runs 1 and 2).",
+  "pipelines": [],
   "embedder": "fastembed",
-  "table_seed": 11,
+  "table_seed": 23,
   "budget_usd": 1.0
 }

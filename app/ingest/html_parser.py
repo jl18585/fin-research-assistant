@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any
 
 from app.ingest.chunking import Block
-from app.ingest.pdf_parser import ParsedDocument, TableInfo, item_heading
+from app.ingest.pdf_parser import SECTION_UNIT_MAX_VALUE, ParsedDocument, TableInfo, item_heading
 from app.ingest.tables import Unit, find_unit, max_abs_value, needs_unit, normalize_grid, to_markdown
 
 PARSER_NAME = "bs4-edgar-html"
@@ -126,7 +126,7 @@ def parse_html(path: str | Path) -> ParsedDocument:
                 caption_text = "\n".join(t for t in recent_text[-2:] if len(t) <= 250)
                 unit = find_unit(caption_text, last=True)
                 source = "caption" if unit else None
-            if unit is None and section_unit is not None and max_abs_value(grid.rows) < 10_000_000:
+            if unit is None and section_unit is not None and max_abs_value(grid.rows) < SECTION_UNIT_MAX_VALUE:
                 unit, source = section_unit, "section_default"
                 note = f"[unit caption stated earlier in this section: {unit.caption}]"
         text = "\n".join(x for x in (note, to_markdown(grid.rows)) if x)
