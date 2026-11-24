@@ -45,6 +45,7 @@ class SearchConfig:
     relax_year: bool = True
     ranker: str = "ts_rank"         # keyword ranker: "ts_rank" | "bm25"
     scope: str = "fields"           # "fields" | "report" (see module docstring)
+    dense: str = "chunk"            # "chunk": one vector per chunk | "window": also its sentence windows
     rerank: str | None = None       # alias in app.retrieval.rerank.RERANKERS
     rerank_candidates: int = 50     # how many first-stage results the cross-encoder reads
 
@@ -66,10 +67,10 @@ def _run(db: Database, question: str, cfg: SearchConfig, filters: QueryFilters |
     if qvec is None:
         raise ValueError(f"retrieval mode {cfg.mode!r} needs an embedder")
     if cfg.mode == "vector":
-        return vector_search(db, qvec, k=cfg.k, filters=filters), {}
+        return vector_search(db, qvec, k=cfg.k, filters=filters, windows=cfg.dense == "window"), {}
     kw = keyword_search(db, question, k=cfg.candidates, filters=filters, normalization=cfg.normalization,
                         ranker=cfg.ranker)
-    vec = vector_search(db, qvec, k=cfg.candidates, filters=filters)
+    vec = vector_search(db, qvec, k=cfg.candidates, filters=filters, windows=cfg.dense == "window")
     by_id = {h.chunk_id: h for h in vec}
     by_id.update({h.chunk_id: h for h in kw})
     fused = rrf_fuse([[h.chunk_id for h in kw], [h.chunk_id for h in vec]], k=cfg.rrf_k, top_n=cfg.k)

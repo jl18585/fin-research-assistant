@@ -10,6 +10,7 @@
 #   CORPUS              corpus manifest (default corpus/v0.json)
 #   TESTSET             test set (default eval/testset/v0.jsonl)
 #   RETRIEVAL_CONFIGS   retrieval configurations to compare (names in eval/configs.py); default: the V0 list
+#   WINDOWS             1: also embed sentence windows of the text chunks (needed by the "-win" configurations)
 #   SPLIT               evaluate only this split of the test set: dev | holdout (default: all questions)
 #   EDGAR_CACHE         checkout of the corpus-raw branch; EDGAR filings are read from it instead of downloaded
 #   FRA_DATABASE_URL    PostgreSQL with an EMPTY database (default postgresql://fra:fra@127.0.0.1:5432/fra)
@@ -71,12 +72,18 @@ if [ "$HAS_PDF" = "1" ]; then      # checks that need page numbers and page imag
   "$PY" "$ROOT/scripts/sample_tables.py" --raw "$DATA_DIR/raw" --n 10 --seed "$TABLE_SEED" > "$OUT/tables_sample_seed${TABLE_SEED}.md"
 fi
 "$PY" "$ROOT/scripts/dump_document.py" --format html --tables 3 --text 3 > "$OUT/html_documents_dump.md"
+if [ -n "${EDGAR_CACHE:-}" ] && [ -d "$EDGAR_CACHE/xbrl" ]; then
+  # the companies' own XBRL figures: loaded beside the text, then looked for in the parsed tables
+  "$PY" "$ROOT/scripts/load_xbrl.py" --manifest "$CORPUS" --xbrl-dir "$EDGAR_CACHE/xbrl" --report "$OUT/xbrl_load.json" | cut -c1-300
+  "$PY" "$ROOT/scripts/check_xbrl_against_tables.py" --out "$OUT/xbrl_check.json"
+fi
 
 # Which retrieval configurations to compare: RETRIEVAL_CONFIGS (space separated) or the default list.
 if [ "$EMBEDDER" != "none" ]; then
   CACHE_ARGS=()
   if [ -n "${EMBED_CACHE:-}" ]; then CACHE_ARGS=(--cache "$EMBED_CACHE"); fi
-  "$PY" "$ROOT/scripts/embed_corpus.py" --embedder "$EMBEDDER" "${CACHE_ARGS[@]}"
+  WINDOW_ARGS=(); if [ "${WINDOWS:-0}" = "1" ]; then WINDOW_ARGS=(--windows); fi
+  "$PY" "$ROOT/scripts/embed_corpus.py" --embedder "$EMBEDDER" "${CACHE_ARGS[@]}" "${WINDOW_ARGS[@]}"
   DEFAULT_CONFIGS="keyword-nofilter keyword-filtered keyword keyword-bm25 vector hybrid vector-nofilter hybrid-nofilter hybrid-rrf10 hybrid-c20 hybrid-bm25 hybrid-bm25-rrf10"
 else
   DEFAULT_CONFIGS="keyword-nofilter keyword-filtered keyword keyword-bm25-nofilter keyword-bm25"

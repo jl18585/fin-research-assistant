@@ -74,6 +74,7 @@ jobs:
           ex("EMBEDDER", r.get("embedder", "fastembed"))
           ex("REPEATS", r.get("repeats", 1))
           ex("RETRIEVAL_CONFIGS", " ".join(r.get("retrieval_configs", [])))
+          ex("WINDOWS", 1 if r.get("windows") else 0)
           ex("CORPUS", r.get("corpus", "corpus/v0.json"))
           ex("TESTSET", r.get("testset", "eval/testset/v0.jsonl"))
           ex("SPLIT", r.get("split", ""))

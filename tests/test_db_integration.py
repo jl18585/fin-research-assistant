@@ -300,3 +300,65 @@ def test_vector_and_hybrid_search(db, migrated):
     assert hybrid.hits[0].ticker == "GLBX" and set(hybrid.rankings) == {"keyword", "vector"}
     with pytest.raises(ValueError):
         search(db, "employees", SearchConfig(mode="vector"), companies, None)
+
+
+def test_xbrl_facts_are_linked_to_corpus_filings(db, migrated, tmp_path):
+    import gzip
+    import json as _json
+
+    from app.ingest.xbrl import load_facts
+
+    concept = {"cik": 99, "taxonomy": "us-gaap", "tag": "Revenues", "units": {"USD": [
+        {"start": "2022-01-01", "end": "2022-12-31", "val": 12500000000, "accn": "0000000099-23-000001", "fy": 2022, "fp": "FY"},
+        {"start": "2022-01-01", "end": "2022-12-31", "val": 12500000000, "accn": "0000000099-23-000001", "frame": "CY2022"},
+        {"start": "2021-01-01", "end": "2021-12-31", "val": 11600000000, "accn": "0000000099-23-000001"},
+        {"start": "2019-01-01", "end": "2019-12-31", "val": 9000000000, "accn": "0000000099-20-000007"}]}}
+    with gzip.open(tmp_path / "ACME_Revenues.json.gz", "wt", encoding="utf-8") as f:
+        _json.dump(concept, f)
+    (tmp_path / "ACME_Assets.json").write_text(_json.dumps({"cik": 99, "taxonomy": "us-gaap", "tag": "Assets", "units": {
+        "USD": [{"end": "2022-12-31", "val": 30000000000, "accn": "0000000099-23-000001"}]}}), encoding="utf-8")
+    manifest = {"documents": [{"doc_key": "ACME_2022_10K", "ticker": "ACME", "cik": 99, "accession": "0000000099-23-000001"}]}
+    stats = load_facts(db, tmp_path, manifest)
+    assert stats["facts_loaded"] == 3 and stats["values_outside_corpus"] == 1 and stats["documents_with_facts"] == 1
+    assert load_facts(db, tmp_path, manifest)["facts_loaded"] == 3              # reload replaces, does not add
+    rows = db.query("SELECT f.concept, f.period_start::text AS s, f.period_end::text AS e, f.value::text AS v, d.doc_key "
+                    "FROM financial_facts f JOIN documents d ON d.id = f.document_id ORDER BY f.concept, f.period_end")
+    assert [(r["concept"], r["s"], r["e"], r["v"]) for r in rows] == [
+        ("Assets", None, "2022-12-31", "30000000000"), ("Revenues", "2021-01-01", "2021-12-31", "11600000000"),
+        ("Revenues", "2022-01-01", "2022-12-31", "12500000000")]
+    assert {r["doc_key"] for r in rows} == {"ACME_2022_10K"}
+
+
+def test_sentence_window_search(db, migrated):
+    """Kept last: it rewrites one chunk's text and puts it back."""
+    if not _has_vector(db):
+        pytest.skip("pgvector is not available on this server")
+    from app.retrieval.vector import embed_windows
+
+    emb = HashingEmbedder()
+    row = db.query("SELECT c.id, c.text FROM chunks c JOIN documents d ON d.id = c.document_id "
+                   "WHERE d.doc_key = 'ACME_2022_10K' AND c.chunk_type = 'text' ORDER BY c.id LIMIT 1")[0]
+    filler = [f"Unrelated remark number {w} about {w}berries and {w}stone quarries in the valley." for w in
+              ("alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel")]
+    long_text = " ".join(filler[:4] + ["Card member retention remained high."] + filler[4:])
+    try:
+        db.execute("UPDATE chunks SET text = %(t)s::text, embedding = NULL WHERE id = %(id)s::bigint",
+                   {"t": long_text, "id": row["id"]})
+        embed_missing(db, emb)
+        stats = embed_windows(db, emb)
+        assert stats["windows"] >= 4 and stats["computed"] == stats["windows"]
+        assert embed_windows(db, emb)["windows"] == 0                      # nothing left to do
+        q = emb.embed_query("card member retention remained high")
+        scope = QueryFilters(doc_keys=["ACME_2022_10K"])
+        plain = {h.chunk_id: h.score for h in vector_search(db, q, k=50, filters=scope)}
+        fine = vector_search(db, q, k=50, filters=scope, windows=True)
+        assert fine[0].chunk_id == row["id"] and fine[0].score > plain[row["id"]] + 0.05
+        assert {h.doc_key for h in fine} == {"ACME_2022_10K"} and len(fine) == len(plain)
+        res = search(db, "Was Acme's card member retention high?",
+                     SearchConfig("hybrid", ranker="bm25", scope="report", dense="window", k=3), load_companies(db), emb)
+        assert row["id"] in [h.chunk_id for h in res.hits]
+    finally:
+        db.execute("DELETE FROM chunk_windows")
+        db.execute("UPDATE chunks SET text = %(t)s::text, embedding = NULL WHERE id = %(id)s::bigint",
+                   {"t": row["text"], "id": row["id"]})
+        embed_missing(db, emb)

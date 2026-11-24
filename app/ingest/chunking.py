@@ -189,3 +189,26 @@ def chunk_blocks(
     for i, c in enumerate(chunks):
         c.seq = i
     return chunks
+
+
+WINDOW_SENTENCES = 3
+WINDOW_STRIDE = 2
+WINDOW_MAX_WORDS = 120
+
+
+def sentence_windows(text: str, size: int = WINDOW_SENTENCES, stride: int = WINDOW_STRIDE,
+                     max_words: int = WINDOW_MAX_WORDS) -> list[str]:
+    """Overlapping runs of `size` sentences, `stride` apart, for the finer embeddings
+    (migration 0004).  Paragraph breaks count as sentence ends; a sentence longer
+    than `max_words` is cut into pieces of that length.  A text of one window or
+    less gives no windows: the chunk's own embedding already is that window."""
+    units: list[str] = []
+    for para in text.split("\n"):
+        for sent in split_sentences(para):
+            words = sent.split()
+            for i in range(0, len(words), max_words):
+                units.append(" ".join(words[i:i + max_words]))
+    if len(units) <= size:
+        return []
+    out = [" ".join(units[i:i + size]) for i in range(0, len(units) - size + stride, stride)]
+    return [w for w in out if w]

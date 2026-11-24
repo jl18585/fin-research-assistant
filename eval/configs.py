@@ -38,6 +38,10 @@ RETRIEVAL: dict[str, SearchConfig] = {
     "hybrid-bm25-report-rr-bge": SearchConfig("hybrid", ranker="bm25", scope="report", rerank="bge-base"),
     "hybrid-bm25-report-rr-jina": SearchConfig("hybrid", ranker="bm25", scope="report", rerank="jina-turbo"),
     "hybrid-bm25-rr-minilm12": SearchConfig("hybrid", ranker="bm25", rerank="minilm-l12"),
+    # V1: sentence-window embeddings next to the chunk embeddings (needs scripts/embed_corpus.py --windows)
+    "vector-report-win": SearchConfig("vector", scope="report", dense="window"),
+    "hybrid-bm25-rrf10-report-win": SearchConfig("hybrid", ranker="bm25", rrf_k=10, scope="report", dense="window"),
+    "hybrid-bm25-report-win": SearchConfig("hybrid", ranker="bm25", scope="report", dense="window"),
     "vector-nofilter": SearchConfig("vector", use_filters=False),
     "hybrid-nofilter": SearchConfig("hybrid", use_filters=False),
 }

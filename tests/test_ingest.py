@@ -107,3 +107,16 @@ def test_near_duplicates_group_boilerplate_but_not_different_numbers():
     assert groups[0] == groups[1] == groups[5]         # boilerplate, lightly reworded
     assert groups[2] != groups[3]                      # same wording, different facts
     assert len({groups[0], groups[2], groups[3], groups[4]}) == 4
+
+
+def test_sentence_windows_overlap_and_cover_every_sentence():
+    from app.ingest.chunking import sentence_windows
+
+    text = "One. Two two. Three three three. Four. Five five.\nSix. Seven."
+    w = sentence_windows(text)
+    assert w == ["One. Two two. Three three three.", "Three three three. Four. Five five.", "Five five. Six. Seven."]
+    assert sentence_windows("Only one. And two.") == []                 # the chunk's own vector is enough
+    long = " ".join(f"w{i}" for i in range(300)) + ". Short one. Short two. Short three."
+    assert max(len(x.split()) for x in sentence_windows(long)) <= 3 * 120
+    joined = " ".join(sentence_windows(long))
+    assert "w0 " in joined and "w299." in joined and "Short three." in joined

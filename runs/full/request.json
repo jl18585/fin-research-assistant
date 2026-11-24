@@ -1,5 +1,5 @@
 {
-  "note": "third V1 run: filings resolved per question (annual report for a fiscal year, quarterly when a quarter is named), cross-encoder second stage with four models, results 50 deep, answer-key yardstick next to the evidence-text match. Development half only. No generation.",
+  "note": "fourth V1 run: sentence-window embeddings (about 56,000 windows of the text chunks, computed once and cached) next to the chunk embeddings; XBRL facts loaded and checked against the parsed tables. Development half only. No generation.",
   "label": "v1",
   "corpus": "corpus/v1.json",
   "testset": "eval/testset/v1.jsonl",
@@ -8,17 +8,13 @@
   "embedder": "fastembed",
   "budget_usd": 1.0,
   "repeats": 1,
+  "windows": true,
   "retrieval_configs": [
-    "keyword-bm25",
     "keyword-bm25-report",
-    "vector",
     "vector-report",
-    "hybrid-bm25-rrf10",
+    "vector-report-win",
     "hybrid-bm25-rrf10-report",
-    "hybrid-bm25-report-rr-minilm6",
-    "hybrid-bm25-report-rr-minilm12",
-    "hybrid-bm25-report-rr-jina",
-    "hybrid-bm25-report-rr-bge",
-    "hybrid-bm25-rr-minilm12"
+    "hybrid-bm25-rrf10-report-win",
+    "hybrid-bm25-report-win"
   ]
 }
