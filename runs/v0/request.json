@@ -1,6 +1,8 @@
 {
-  "note": "third run: parser v5 (unit inheritance threshold, column heads under a sentence), new table sample seed, HTML dump. No generation: the ANTHROPIC_API_KEY secret is not a valid key (HTTP 401 on runs 1 and 2).",
-  "pipelines": [],
+  "note": "fourth run: generation with Claude Haiku 5.5 on the 20-question dev set after the API key was replaced; also the two exploratory RRF configs and HTML parser v2",
+  "pipelines": [
+    "fixed-hybrid-haiku55"
+  ],
   "embedder": "fastembed",
   "table_seed": 23,
   "budget_usd": 1.0

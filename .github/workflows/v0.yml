@@ -67,6 +67,7 @@ jobs:
           PY
           )"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then export PIPELINES="${{ inputs.pipelines }}"; fi
+          if [ -n "$PIPELINES" ]; then python scripts/check_model_access.py; fi
           set +e
           bash scripts/run_v0.sh "$RUNNER_TEMP/data" 2>&1 | tee "$RUNNER_TEMP/run.log"
           rc=${PIPESTATUS[0]}
