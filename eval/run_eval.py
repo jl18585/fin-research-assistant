@@ -123,7 +123,7 @@ def run(db: Database, llm: LLMClient, testset_path: Path, config_name: str, corp
             "abstain_reason": res.abstain_reason, "issues": res.issues, "auto_correct": auto,
             "evidence_ranks_in_context": evidence_ranks(shown, gold),
             "cites_gold_page": (any(covers(d, a, b, e) for d, a, b in cited for e in gold) if gold and cited else None),
-            "n_context_chunks": len(res.retrieved), "filters": res.filters,
+            "n_context_chunks": len(res.retrieved), "retrieved": res.retrieved, "filters": res.filters,
             "tokens_in": res.tokens_in, "tokens_out": res.tokens_out, "cost_usd": res.cost_usd,
             "latency_ms": res.latency_ms, "model_calls": res.model_calls, "answer_id": answer_id,
             "raw_model_output": res.raw_model_output,

@@ -150,6 +150,18 @@ def parse_model_json(text: str) -> dict[str, Any] | None:
     return None
 
 
+_ID_WRAPPED = re.compile(r"^\s*(?:chunk|id|#|\[)?[\s\-_:#=\"']*(\d+)[\s\]\"']*$", re.IGNORECASE)
+
+
+def _chunk_id(value: Any) -> str:
+    """Models write a chunk id as 35, "35", "chunk 35", "chunk-35" or "[35]".
+    All mean the same chunk; the bare number is what the validator looks up.
+    Anything else is passed through unchanged and will fail the lookup."""
+    text = str(value)
+    m = _ID_WRAPPED.match(text)
+    return m.group(1) if m else text
+
+
 def _normalise(obj: dict[str, Any]) -> dict[str, Any]:
     """Coerce harmless shape differences (ids as numbers, null lists) before
     schema validation; anything else is left for the validator to reject."""
@@ -161,7 +173,7 @@ def _normalise(obj: dict[str, Any]) -> dict[str, Any]:
             cites = c.get("citations")
             if isinstance(cites, (str, int)):
                 cites = [cites]
-            c["citations"] = [str(x) for x in (cites or [])]
+            c["citations"] = [_chunk_id(x) for x in (cites or [])]
             c["quote"] = c.get("quote") or ""
         claims.append(c)
     out["claims"] = claims

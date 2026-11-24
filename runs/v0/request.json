@@ -1,7 +1,8 @@
 {
-  "note": "fifth run: same request as the fourth. The key was still rejected (401), so the workflow now runs everything that needs no model (RRF variants, HTML parser v2) and fails only at the end.",
+  "note": "sixth run: both hybrid pipelines with Haiku 5.5 after the citation-id fix (the first generation run lost two answers to ids written as 'chunk 35'). Parser unchanged.",
   "pipelines": [
-    "fixed-hybrid-haiku55"
+    "fixed-hybrid-haiku55",
+    "fixed-hybridrrf10-haiku55"
   ],
   "embedder": "fastembed",
   "table_seed": 23,

@@ -5,7 +5,7 @@ import json
 import pytest
 
 from app.llm.client import AnthropicClient, LLMError, LLMResponse
-from app.orchestration.fixed_pipeline import _normalise, format_chunk, parse_model_json
+from app.orchestration.fixed_pipeline import _chunk_id, _normalise, format_chunk, parse_model_json
 from app.retrieval.embedder import BGE_QUERY_PREFIX, HashingEmbedder
 from app.retrieval.keyword import Hit
 from app.validation.abstain import Requested, check_coverage
@@ -146,3 +146,13 @@ def test_key_is_cleaned_of_pasted_whitespace_and_quotes():
     c = AnthropicClient(api_key='  "sk-ant-test"\n', transport=t, sleep=lambda s: None)
     c.complete("s", "u")
     assert t.requests[0][1]["x-api-key"] == "sk-ant-test"
+
+
+@pytest.mark.parametrize("written,expected", [
+    (35, "35"), ("35", "35"), ("chunk 35", "35"), ("chunk-800", "800"), ("Chunk_12", "12"), ("[7]", "7"),
+    ("#7", "7"), ("id=42", "42"), (' "9" ', "9"),
+    # not a wrapped number: left alone, so the lookup fails instead of guessing
+    ("35 and 36", "35 and 36"), ("AMD_2022_10K p56", "AMD_2022_10K p56"), ("chunk", "chunk"), ("3.5", "3.5"),
+])
+def test_chunk_id_forms_seen_in_real_model_output(written, expected):
+    assert _chunk_id(written) == expected

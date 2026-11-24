@@ -1,0 +1,76 @@
+{
+ "_meta": {
+  "run": "ci-results v0/20261124T030141Z_e302a2d",
+  "config": "fixed-hybrid-haiku55",
+  "graded_by": "Claude (project tech lead), reading each answer against the gold answer and the cited chunks; not double-checked by a second person",
+  "date": "2026-11-23"
+ },
+ "v0-f01": {
+  "correct": true,
+  "citation_supported": true,
+  "note": "lists the product groups in the gold answer"
+ },
+ "v0-f02": {
+  "root_cause": "validator_false_block",
+  "note": "model cited \"chunk 35\" instead of \"35\"; the chunk exists and contains the quotes. The blocked answer was incomplete anyway: the revenue-driver paragraph on the gold page was not in the context (another chunk of the same page was)"
+ },
+ "v0-f03": {
+  "correct": false,
+  "citation_supported": true,
+  "root_cause": "retrieval_miss",
+  "note": "gold: one customer = 16% of revenue. Evidence not retrieved; the model returned 'the excerpts do not report...' with status answered instead of abstaining"
+ },
+ "v0-f04": {
+  "correct": true,
+  "citation_supported": true,
+  "note": "no debt securities listed; matches gold 'none'"
+ },
+ "v0-f05": {
+  "correct": false,
+  "citation_supported": true,
+  "root_cause": "retrieval_miss",
+  "note": "gold: US, EMEA, APAC, LACC (segment note, not retrieved). Answer lists UK, EU, Australia, Japan, Canada, Mexico from the business section: true to the filing, not the gold answer"
+ },
+ "v0-f06": {
+  "root_cause": "retrieval_miss",
+  "note": "legal proceedings chunk not in context; model abstained, which was right given what it was shown"
+ },
+ "v0-f07": {
+  "root_cause": "validator_false_block",
+  "note": "model cited \"chunk-800\" instead of \"800\"; chunk exists and contains both quotes; the blocked answer agreed with gold"
+ },
+ "v0-f08": {
+  "correct": true,
+  "citation_supported": true,
+  "note": "787 to 5/month, 777X to resume, 737 gradual increases"
+ },
+ "v0-t01": {
+  "correct": true,
+  "citation_supported": true
+ },
+ "v0-t02": {
+  "correct": true,
+  "citation_supported": true
+ },
+ "v0-t03": {
+  "correct": true,
+  "citation_supported": true
+ },
+ "v0-t04": {
+  "correct": true,
+  "citation_supported": true
+ },
+ "v0-t05": {
+  "correct": true,
+  "citation_supported": true,
+  "note": "reports ($167) million as written"
+ },
+ "v0-t06": {
+  "correct": true,
+  "citation_supported": true
+ },
+ "v0-t07": {
+  "correct": true,
+  "citation_supported": true
+ }
+}

@@ -30,7 +30,7 @@ ROOT_CAUSES = ("retrieval_miss", "period_mismatch", "table_parsing", "unit_scale
 def grade(answers: dict[str, Any], grades: dict[str, Any]) -> dict[str, Any]:
     rows = []
     for q in answers["per_question"]:
-        g = grades.get(q["question_id"], {})
+        g = grades.get(q["question_id"], {})        # keys starting with "_" (e.g. "_meta") are not questions
         if "root_cause" in g and g["root_cause"] is not None and g["root_cause"] not in ROOT_CAUSES:
             raise ValueError(f"{q['question_id']}: unknown root cause {g['root_cause']!r}")
         correct = g["correct"] if "correct" in g else q["auto_correct"]
