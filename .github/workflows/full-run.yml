@@ -73,6 +73,7 @@ jobs:
           ex("BUDGET_USD", r.get("budget_usd", 1.0))
           ex("EMBEDDER", r.get("embedder", "fastembed"))
           ex("REPEATS", r.get("repeats", 1))
+          ex("RETRIEVAL_CONFIGS", " ".join(r.get("retrieval_configs", [])))
           ex("CORPUS", r.get("corpus", "corpus/v0.json"))
           ex("TESTSET", r.get("testset", "eval/testset/v0.jsonl"))
           ex("SPLIT", r.get("split", ""))

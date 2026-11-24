@@ -26,6 +26,7 @@ WHERE d.status = 'ready' AND c.embedding IS NOT NULL
   AND (%(tickers)s::text[] IS NULL OR d.ticker = ANY (%(tickers)s::text[]))
   AND (%(years)s::int[] IS NULL OR d.fiscal_year = ANY (%(years)s::int[]))
   AND (%(forms)s::text[] IS NULL OR d.form_type = ANY (%(forms)s::text[]))
+      AND (%(docs)s::text[] IS NULL OR d.doc_key = ANY (%(docs)s::text[]))
 ORDER BY {order}, c.id
 LIMIT %(k)s::int
 """
@@ -36,12 +37,13 @@ _ORDER_EXACT = "(c.embedding <=> %(q)s::real[]::vector) + 0"
 def vector_search(db: Database, query_embedding: list[float], *, k: int = 10,
                   filters: QueryFilters | None = None) -> list[Hit]:
     f = filters or QueryFilters()
-    filtered = bool(f.tickers or f.fiscal_years or f.form_types)
+    filtered = bool(f.tickers or f.fiscal_years or f.form_types or f.doc_keys)
     if not filtered:
         db.execute(f"SET hnsw.ef_search = {min(1000, max(100, 4 * int(k)))}")
     rows = db.query(_SQL.format(order=_ORDER_EXACT if filtered else _ORDER_INDEX), {
         "q": [round(x, 6) for x in query_embedding], "k": k,
         "tickers": f.tickers or None, "years": f.fiscal_years or None, "forms": f.form_types or None,
+        "docs": f.doc_keys or None,
     })
     rows.sort(key=lambda r: (-r["score"], r["chunk_id"]))
     return [Hit(**{**r, "meta": r["meta"] or {}}) for r in rows]

@@ -9,6 +9,7 @@
 # Environment:
 #   CORPUS              corpus manifest (default corpus/v0.json)
 #   TESTSET             test set (default eval/testset/v0.jsonl)
+#   RETRIEVAL_CONFIGS   retrieval configurations to compare (names in eval/configs.py); default: the V0 list
 #   SPLIT               evaluate only this split of the test set: dev | holdout (default: all questions)
 #   EDGAR_CACHE         checkout of the corpus-raw branch; EDGAR filings are read from it instead of downloaded
 #   FRA_DATABASE_URL    PostgreSQL with an EMPTY database (default postgresql://fra:fra@127.0.0.1:5432/fra)
@@ -71,15 +72,17 @@ if [ "$HAS_PDF" = "1" ]; then      # checks that need page numbers and page imag
 fi
 "$PY" "$ROOT/scripts/dump_document.py" --format html --tables 3 --text 3 > "$OUT/html_documents_dump.md"
 
-RETRIEVAL=(--config keyword-nofilter --config keyword-filtered --config keyword
-           --config keyword-bm25-nofilter --config keyword-bm25)
+# Which retrieval configurations to compare: RETRIEVAL_CONFIGS (space separated) or the default list.
 if [ "$EMBEDDER" != "none" ]; then
   CACHE_ARGS=()
   if [ -n "${EMBED_CACHE:-}" ]; then CACHE_ARGS=(--cache "$EMBED_CACHE"); fi
   "$PY" "$ROOT/scripts/embed_corpus.py" --embedder "$EMBEDDER" "${CACHE_ARGS[@]}"
-  RETRIEVAL+=(--config vector --config hybrid --config vector-nofilter --config hybrid-nofilter
-              --config hybrid-rrf10 --config hybrid-c20 --config hybrid-bm25 --config hybrid-bm25-rrf10)
+  DEFAULT_CONFIGS="keyword-nofilter keyword-filtered keyword keyword-bm25 vector hybrid vector-nofilter hybrid-nofilter hybrid-rrf10 hybrid-c20 hybrid-bm25 hybrid-bm25-rrf10"
+else
+  DEFAULT_CONFIGS="keyword-nofilter keyword-filtered keyword keyword-bm25-nofilter keyword-bm25"
 fi
+RETRIEVAL=()
+for c in ${RETRIEVAL_CONFIGS:-$DEFAULT_CONFIGS}; do RETRIEVAL+=(--config "$c"); done
 "$PY" "$ROOT/eval/run_retrieval_eval.py" --testset "$TESTSET" --corpus-manifest "$CORPUS" --embedder "$EMBEDDER" \
     "${SPLIT_ARGS[@]}" "${RETRIEVAL[@]}" --out-dir "$OUT"
 

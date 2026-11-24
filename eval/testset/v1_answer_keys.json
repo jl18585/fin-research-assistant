@@ -1,0 +1,116 @@
+{
+ "note": "Strings that a chunk must contain to hold the answer, for the development half only. Written from the reference answer and FinanceBench's evidence text, not from system output. A list of alternatives; every string of one alternative must be in the chunk. Used as a second yardstick next to the evidence-text match (eval.common.answer_key_rank).",
+ "keys": {
+  "v1-fb-00460": [
+   [
+    "969",
+    "982"
+   ]
+  ],
+  "v1-fb-00464": [
+   [
+    "cyclical"
+   ]
+  ],
+  "v1-fb-00476": [
+   [
+    "registered pursuant to Section 12(b)"
+   ]
+  ],
+  "v1-fb-00494": [
+   [
+    "per month",
+    "2023",
+    "787"
+   ],
+   [
+    "per month",
+    "2023",
+    "737"
+   ]
+  ],
+  "v1-fb-00757": [
+   [
+    "One customer accounted for 16%"
+   ]
+  ],
+  "v1-fb-00859": [
+   [
+    "Cross currency swaps",
+    "32,502"
+   ]
+  ],
+  "v1-fb-00917": [
+   [
+    "driven by amortization of intangible assets"
+   ]
+  ],
+  "v1-fb-00956": [
+   [
+    "worldwide sales increased 1.3%"
+   ]
+  ],
+  "v1-fb-00995": [
+   [
+    "server microprocessors",
+    "FPGAs"
+   ]
+  ],
+  "v1-fb-01077": [
+   [
+    "Current Health",
+    "Yardbird"
+   ]
+  ],
+  "v1-fb-01328": [
+   [
+    "Productivity Plan",
+    "411"
+   ]
+  ],
+  "v1-fb-01865": [
+   [
+    "Organic",
+    "Consumer",
+    "(0.9)"
+   ]
+  ],
+  "v1-fb-01964": [
+   [
+    "Customer deposits",
+    "Total liabilities"
+   ]
+  ],
+  "v1-fb-01981": [
+   [
+    "Card Member retention"
+   ]
+  ],
+  "v1-fb-02024": [
+   [
+    "1,097",
+    "862"
+   ]
+  ],
+  "v1-fb-02416": [
+   [
+    "Trillium",
+    "Array"
+   ],
+   [
+    "Array",
+    "Therachon"
+   ],
+   [
+    "Trillium",
+    "Therachon"
+   ]
+  ],
+  "v1-fb-02419": [
+   [
+    "Upjohn",
+    "separat"
+   ]
+  ]
+ }
+}

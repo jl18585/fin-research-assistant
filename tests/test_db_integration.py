@@ -22,7 +22,7 @@ from app.llm.client import LLMError, ScriptedClient
 from app.orchestration.fixed_pipeline import PipelineConfig, answer_question
 from app.retrieval.embedder import HashingEmbedder
 from app.retrieval.filters import QueryFilters
-from app.retrieval.keyword import keyword_search, load_companies
+from app.retrieval.keyword import keyword_search, load_companies, load_documents
 from app.retrieval.search import SearchConfig, search
 from app.retrieval.vector import embed_missing, vector_search
 
@@ -169,6 +169,24 @@ def test_bm25_weighs_rare_words_and_keeps_the_same_filters(db, migrated):
         keyword_search(db, "revenue", ranker="tfidf")
     res = search(db, "What was Acme's revenue?", SearchConfig("keyword", ranker="bm25"), load_companies(db))
     assert res.hits and res.hits[0].ticker == "ACME"
+
+
+def test_report_scope_and_rerank(db, migrated):
+    docs = load_documents(db)
+    assert {d.doc_key for d in docs} >= {"ACME_2022_10K", "GLBX_2022_10K"}
+    only = keyword_search(db, "revenue employees anvils", k=20, ranker="bm25", filters=QueryFilters(doc_keys=["GLBX_2022_10K"]))
+    assert only and {h.doc_key for h in only} == {"GLBX_2022_10K"}
+    companies = load_companies(db)
+    res = search(db, "What was Acme's revenue in FY2022?", SearchConfig("keyword", ranker="bm25", scope="report"), companies)
+    assert res.hits and res.applied.doc_keys == ["ACME_2022_10K"] and not res.year_relaxed
+    # a year the corpus does not have: fall back to the company's filings and say so
+    res = search(db, "What was Acme's revenue in FY2019?", SearchConfig("keyword", ranker="bm25", scope="report"), companies)
+    assert res.hits and res.year_relaxed and res.applied.tickers == ["ACME"]
+    # second stage: same candidates, re-ordered by the reranker, cut to k
+    cfg = SearchConfig("keyword", ranker="bm25", scope="report", k=2, rerank="overlap", rerank_candidates=10)
+    res = search(db, "Does Acme sell anvils and rocket skates (2022)?", cfg, companies)
+    assert len(res.hits) == 2 and "anvils" in res.hits[0].text.lower()
+    assert res.hits[0].score >= res.hits[1].score and len(res.rankings["first_stage"]) >= 2
 
 
 # ------------------------------------------------------------ fixed pipeline

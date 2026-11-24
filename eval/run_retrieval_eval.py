@@ -33,11 +33,11 @@ from app.db.client import Database, connect                      # noqa: E402
 from app.retrieval.embedder import Embedder                       # noqa: E402
 from app.retrieval.keyword import load_companies                  # noqa: E402
 from app.retrieval.search import search                           # noqa: E402
-from eval.common import (corpus_version, evidence_ranks, load_testset, make_embedder, passage_ranks,   # noqa: E402
-                         start_run)
+from eval.common import (answer_key_rank, corpus_version, evidence_ranks, load_testset, make_embedder,   # noqa: E402
+                         passage_ranks, start_run)
 from eval.configs import RETRIEVAL, needs_embedder, search_settings   # noqa: E402
 
-KS = (5, 10, 20)
+KS = (5, 10, 20, 50)
 
 
 def run(db: Database, testset_path: Path, config_name: str, corpus: str,
@@ -62,11 +62,15 @@ def run(db: Database, testset_path: Path, config_name: str, corpus: str,
             "best_rank": min(got) if got else None,
             "worst_rank": max(got) if ranks and len(got) == len(ranks) else None,
             "best_passage_rank": min(pgot) if pgot else None,
+            "has_answer_keys": bool(q.get("answer_keys")),
+            "answer_key_rank": answer_key_rank([(h.doc_key, h.text) for h in hits], q),
             "filters": {"tickers": found.applied.tickers, "fiscal_years": found.applied.fiscal_years,
-                        "form_types": found.applied.form_types, "year_relaxed": found.year_relaxed},
+                        "form_types": found.applied.form_types, "doc_keys": found.applied.doc_keys,
+                        "year_relaxed": found.year_relaxed},
             "latency_ms": round(ms, 1),
             "top": [{"chunk_id": h.chunk_id, "doc": h.doc_key, "page": h.page_start, "type": h.chunk_type,
                      "score": round(h.score, 5)} for h in hits[:5]],
+            "top_ids": [h.chunk_id for h in hits],
         })
 
     def recall(rows: list[dict[str, Any]], key: str) -> dict[str, float | None]:
@@ -77,6 +81,7 @@ def run(db: Database, testset_path: Path, config_name: str, corpus: str,
                 for k in KS}
 
     answerable = [r for r in per_question if r["answerable"]]
+    keyed = [r for r in answerable if r["has_answer_keys"]]
     summary: dict[str, Any] = {
         "n_questions": len(per_question), "n_answerable": len(answerable),
         "passage": recall(per_question, "best_passage_rank"),
@@ -87,6 +92,11 @@ def run(db: Database, testset_path: Path, config_name: str, corpus: str,
         "by_type_any": {t: {"n": sum(1 for r in answerable if r["type"] == t),
                             **recall([r for r in per_question if r["type"] == t], "best_rank")}
                         for t in sorted({r["type"] for r in answerable})},
+        # same questions, other yardstick: a top-k chunk contains the answer strings (dev questions only)
+        "answer_keys": {"n": len(keyed), **recall(keyed, "answer_key_rank")},
+        "by_type_answer_keys": {t: {"n": sum(1 for r in keyed if r["type"] == t),
+                                    **recall([r for r in keyed if r["type"] == t], "answer_key_rank")}
+                                for t in sorted({r["type"] for r in keyed})},
         "unanswerable_with_zero_hits": sum(1 for r in per_question if not r["answerable"] and r["n_hits"] == 0),
         "n_unanswerable": sum(1 for r in per_question if not r["answerable"]),
         "median_latency_ms": sorted(r["latency_ms"] for r in per_question)[len(per_question) // 2],
@@ -117,14 +127,30 @@ def main() -> int:
     corpus = corpus_version(Path(args.corpus_manifest))
     db = connect()
     embedder = make_embedder(args.embedder)
+    failed: list[str] = []
     for name in args.config:
-        result = run(db, Path(args.testset), name, corpus, embedder, args.split)
+        try:
+            result = run(db, Path(args.testset), name, corpus, embedder, args.split)
+        except Exception as exc:        # one broken configuration (a model that cannot be loaded) must not lose the others
+            failed.append(name)
+            print(f"{name:26s} FAILED: {type(exc).__name__}: {str(exc)[:600]}")
+            if args.out_dir:
+                Path(args.out_dir).mkdir(parents=True, exist_ok=True)
+                (Path(args.out_dir) / f"retrieval_{Path(args.testset).stem}_{name}.FAILED.txt").write_text(
+                    f"{type(exc).__name__}: {exc}\n", encoding="utf-8")
+            try:
+                db.execute("ROLLBACK")
+            except Exception:
+                pass
+            continue
         result["split"] = args.split
         s = result["summary"]
         print(f"{name:26s} run_id={result['run_id']} n_answerable={s['n_answerable']} passage={s['passage']} "
               f"page={s['any']}")
         for t, v in s["by_type_passage"].items():
             print(f"    {t:8s} passage {v}")
+        for t, v in s["by_type_answer_keys"].items():
+            print(f"    {t:8s} answer keys {v}")
         print(f"    unanswerable with zero hits: {s['unanswerable_with_zero_hits']}/{s['n_unanswerable']}  "
               f"median latency {s['median_latency_ms']} ms")
         if args.out_dir:
@@ -133,7 +159,9 @@ def main() -> int:
             (out / f"retrieval_{Path(args.testset).stem}_{name}.json").write_text(
                 json.dumps(result, indent=2), encoding="utf-8")
     db.close()
-    return 0
+    if failed:
+        print("configurations that failed:", ", ".join(failed))
+    return 0 if len(failed) < len(args.config) else 1
 
 
 if __name__ == "__main__":

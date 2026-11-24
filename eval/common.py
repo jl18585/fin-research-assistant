@@ -118,6 +118,27 @@ def passage_ranks(ranked: list[tuple[str, int | None, int | None, str]], gold: l
     return out
 
 
+def answer_key_rank(ranked: list[tuple[str, str]], question: dict[str, Any]) -> int | None:
+    """Rank of the first chunk that holds the answer itself.  ranked: (doc_key, chunk text).
+
+    `answer_keys` is a list of alternatives, each a list of strings; a chunk holds the
+    answer when it comes from a gold-evidence document and contains every string of one
+    alternative (case and whitespace ignored, table pipes removed).  This complements the
+    evidence-text match, which misses a table rendered differently from FinanceBench's
+    PDF text and a neighbouring chunk that carries the same figure."""
+    keys = question.get("answer_keys")
+    if not keys:
+        return None
+    docs = {e["doc"] for e in question.get("gold_evidence", [])}
+    for i, (doc, text) in enumerate(ranked, start=1):
+        if doc not in docs:
+            continue
+        folded = " ".join(text.replace("|", " ").split()).casefold()
+        if any(all(" ".join(str(k).split()).casefold() in folded for k in alt) for alt in keys):
+            return i
+    return None
+
+
 def make_embedder(kind: str) -> Embedder | None:
     if kind == "none":
         return None

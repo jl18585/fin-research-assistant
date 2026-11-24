@@ -4,6 +4,7 @@ name, not editing one."""
 
 from __future__ import annotations
 
+import dataclasses
 from typing import Any
 
 from app.orchestration.fixed_pipeline import DEFAULT_PROMPT_VERSION, PipelineConfig
@@ -27,6 +28,16 @@ RETRIEVAL: dict[str, SearchConfig] = {
     "keyword-bm25-nofilter": SearchConfig("keyword", ranker="bm25", use_filters=False),
     "hybrid-bm25": SearchConfig("hybrid", ranker="bm25"),
     "hybrid-bm25-rrf10": SearchConfig("hybrid", ranker="bm25", rrf_k=10),
+    # V1: the filings a question is about are resolved first (annual report for a fiscal year, ...)
+    "keyword-bm25-report": SearchConfig("keyword", ranker="bm25", scope="report"),
+    "vector-report": SearchConfig("vector", scope="report"),
+    "hybrid-bm25-rrf10-report": SearchConfig("hybrid", ranker="bm25", rrf_k=10, scope="report"),
+    # V1: cross-encoder second stage over the first 50 hybrid results
+    "hybrid-bm25-report-rr-minilm6": SearchConfig("hybrid", ranker="bm25", scope="report", rerank="minilm-l6"),
+    "hybrid-bm25-report-rr-minilm12": SearchConfig("hybrid", ranker="bm25", scope="report", rerank="minilm-l12"),
+    "hybrid-bm25-report-rr-bge": SearchConfig("hybrid", ranker="bm25", scope="report", rerank="bge-base"),
+    "hybrid-bm25-report-rr-jina": SearchConfig("hybrid", ranker="bm25", scope="report", rerank="jina-turbo"),
+    "hybrid-bm25-rr-minilm12": SearchConfig("hybrid", ranker="bm25", rerank="minilm-l12"),
     "vector-nofilter": SearchConfig("vector", use_filters=False),
     "hybrid-nofilter": SearchConfig("hybrid", use_filters=False),
 }
@@ -47,15 +58,11 @@ def needs_embedder(retrieval_name: str) -> bool:
 
 
 def search_settings(name: str) -> dict[str, Any]:
-    c = RETRIEVAL[name]
-    return {"mode": c.mode, "use_filters": c.use_filters, "k": c.k, "candidates": c.candidates,
-            "rrf_k": c.rrf_k, "normalization": c.normalization, "relax_year": c.relax_year}
+    return dataclasses.asdict(RETRIEVAL[name])
 
 
 def pipeline_config(name: str, k: int = 10) -> PipelineConfig:
     p = PIPELINES[name]
     base = RETRIEVAL[p["retrieval"]]
-    return PipelineConfig(
-        search=SearchConfig(base.mode, base.use_filters, k, base.candidates, base.rrf_k, base.normalization,
-                            base.relax_year),
-        validate=p["validate"], prompt_version=p.get("prompt", DEFAULT_PROMPT_VERSION))
+    return PipelineConfig(search=dataclasses.replace(base, k=k), validate=p["validate"],
+                          prompt_version=p.get("prompt", DEFAULT_PROMPT_VERSION))

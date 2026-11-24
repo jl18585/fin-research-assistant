@@ -56,3 +56,52 @@ def test_parse_query(question, tickers, years, periods, forms):
 def test_ticker_match_is_case_sensitive_and_whole_word():
     assert parse_query("we hit our acme of performance, said AXPO", COMPANIES).tickers == ["ACME"]
     assert parse_query("axp", COMPANIES).tickers == []
+
+
+# ------------------------------------------------------------- report scope
+from app.retrieval.filters import DocInfo, resolve_scope          # noqa: E402
+from app.retrieval.rerank import OverlapReranker                  # noqa: E402
+
+DOCS = ([DocInfo(f"BA_{y}_10K", "BA", y, "FY", "10-K") for y in (2020, 2021, 2022)]
+        + [DocInfo("BA_2022Q3_10Q", "BA", 2022, "Q3", "10-Q")]
+        + [DocInfo(f"BA_2023Q{q}_10Q", "BA", 2023, f"Q{q}", "10-Q") for q in (1, 2, 3)]
+        + [DocInfo("VZ_2022_10K", "VZ", 2022, "FY", "10-K"), DocInfo("VZ_2021_10K", "VZ", 2021, "FY", "10-K")])
+CO = [Company("BA", "Boeing"), Company("VZ", "Verizon")]
+
+
+def _scope(question):
+    return resolve_scope(parse_query(question, CO), DOCS)
+
+
+def test_a_fiscal_year_means_the_annual_report_not_the_quarterly_ones():
+    assert _scope("What was Boeing's revenue in FY2022?") == ["BA_2022_10K"]
+    assert _scope("Has Verizon increased its debt between 2022 and the 2021 fiscal period?") == ["VZ_2022_10K", "VZ_2021_10K"]
+
+
+def test_a_named_quarter_means_that_quarterly_report():
+    assert _scope("What was Boeing's backlog at the end of Q3 2022?") == ["BA_2022Q3_10Q"]
+    assert _scope("Boeing 10-Q filings of 2023: what changed in inventory?") == ["BA_2023Q1_10Q", "BA_2023Q2_10Q", "BA_2023Q3_10Q"]
+
+
+def test_a_year_in_progress_is_its_quarterlies_plus_the_previous_annual_report():
+    assert _scope("What production rate changes is Boeing forecasting for FY2023?") == [
+        "BA_2023Q1_10Q", "BA_2023Q2_10Q", "BA_2023Q3_10Q", "BA_2022_10K"]
+
+
+def test_period_outside_the_corpus_gives_an_empty_scope_and_no_period_gives_the_company():
+    assert _scope("What were Boeing's total revenues in 2012?") == []
+    assert _scope("What was Boeing's revenue in the fourth quarter of 2023?") == []
+    assert len(_scope("Is Boeing's business subject to cyclicality?")) == 7
+    assert _scope("What is the capital of France?") is None
+
+
+def test_year_followed_by_a_comma_is_still_a_year():
+    assert parse_query("As of Q2'2023, is Boeing spinning off anything?", CO).fiscal_years == [2023]
+    assert parse_query("Revenue was 2,023 million", CO).fiscal_years == []
+    assert parse_query("In 2022, 2021 and 2020 what did Boeing sell?", CO).fiscal_years == [2022, 2021, 2020]
+
+
+def test_overlap_reranker_orders_by_shared_words():
+    r = OverlapReranker()
+    s = r.scores("customer concentration revenue", ["nothing relevant here", "one customer made up 16% of revenue"])
+    assert s[1] > s[0]

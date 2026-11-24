@@ -27,12 +27,22 @@ class QueryFilters:
     fiscal_years: list[int] = field(default_factory=list)
     fiscal_periods: list[str] = field(default_factory=list)    # "FY", "Q1".."Q4"
     form_types: list[str] = field(default_factory=list)        # "10-K", "10-Q"
+    doc_keys: list[str] = field(default_factory=list)          # explicit filings (see resolve_scope)
+
+
+@dataclass(frozen=True)
+class DocInfo:
+    doc_key: str
+    ticker: str
+    fiscal_year: int
+    fiscal_period: str            # "FY", "Q1".."Q3"
+    form_type: str                # "10-K", "10-Q"
 
 
 _YEAR_MIN, _YEAR_MAX = 1990, 2100
 _FY4 = re.compile(r"\b(?:FY|fiscal(?:\s+year)?)\s*'?((?:19|20)\d{2})\b", re.IGNORECASE)
 _FY2 = re.compile(r"\bFY\s*'?(\d{2})\b", re.IGNORECASE)
-_BARE_YEAR = re.compile(r"(?<![\d$.,])((?:19|20)\d{2})(?![\d,]|\.\d|\s*(?:million|billion|thousand|shares|employees|%))")
+_BARE_YEAR = re.compile(r"(?<![\d$.,])((?:19|20)\d{2})(?!\d|,\d|\.\d|\s*(?:million|billion|thousand|shares|employees|%))")
 _QUARTER = re.compile(
     r"\b(?:Q([1-4])|([1-4])Q|(first|second|third|fourth)\s+(?:fiscal\s+)?quarter)\b", re.IGNORECASE)
 _ORDINAL = {"first": 1, "second": 2, "third": 3, "fourth": 4}
@@ -91,3 +101,45 @@ def parse_query(question: str, companies: Iterable[Company] = ()) -> QueryFilter
         f.form_types.append("10-Q")
     f.form_types = _dedupe(f.form_types)
     return f
+
+
+def resolve_scope(parsed: QueryFilters, docs: Iterable[DocInfo]) -> list[str] | None:
+    """Which filings a question is about, as a list of doc keys.
+
+    None: no restriction can be derived (no company, year or form named).
+    []:   the question names a period that no filing in the corpus reports.
+
+    A fiscal year is reported in that year's annual report.  A 10-Q of the same
+    fiscal year repeats the statements for a shorter period, so searching both
+    doubles the candidates and puts near-duplicates of every table in the list;
+    the quarterly filings are used only when the question names a quarter or
+    asks for 10-Q.  A year whose annual report is not filed yet (the current
+    year) is covered by its quarterly filings plus the previous annual report,
+    which is where the outlook for it was written.
+    """
+    pool = [d for d in docs if not parsed.tickers or d.ticker in parsed.tickers]
+    forms, years, quarters = parsed.form_types, parsed.fiscal_years, parsed.fiscal_periods
+    if not years:
+        if not parsed.tickers and not forms:
+            return None
+        return [d.doc_key for d in pool if not forms or d.form_type in forms]
+    picked: list[str] = []
+    for ticker in dict.fromkeys(d.ticker for d in pool):
+        own = [d for d in pool if d.ticker == ticker]
+        for y in years:
+            in_year = [d for d in own if d.fiscal_year == y]
+            annual = [d for d in in_year if d.form_type == "10-K"]
+            quarterly = [d for d in in_year if d.form_type == "10-Q"]
+            if quarters:
+                sel = [d for d in quarterly if d.fiscal_period in quarters]
+                if "Q4" in quarters or "10-K" in forms:
+                    sel += annual
+            elif forms == ["10-Q"]:
+                sel = quarterly
+            elif annual:
+                sel = annual
+            else:
+                previous = [d for d in own if d.fiscal_year == y - 1 and d.form_type == "10-K"]
+                sel = (quarterly + previous) if quarterly else []        # nothing filed for y: not in the corpus
+            picked += [d.doc_key for d in sel]
+    return list(dict.fromkeys(picked))

@@ -20,7 +20,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from app.db.client import Database
-from app.retrieval.filters import Company, QueryFilters, parse_query
+from app.retrieval.filters import Company, DocInfo, QueryFilters, parse_query
 
 
 @dataclass(frozen=True)
@@ -57,6 +57,7 @@ WHERE d.status = 'ready' AND c.tsv @@ q.query
   AND (%(tickers)s::text[] IS NULL OR d.ticker = ANY (%(tickers)s::text[]))
   AND (%(years)s::int[] IS NULL OR d.fiscal_year = ANY (%(years)s::int[]))
   AND (%(forms)s::text[] IS NULL OR d.form_type = ANY (%(forms)s::text[]))
+      AND (%(docs)s::text[] IS NULL OR d.doc_key = ANY (%(docs)s::text[]))
 ORDER BY score DESC, c.id
 LIMIT %(k)s::int
 """
@@ -79,6 +80,7 @@ WITH ql AS (
       AND (%(tickers)s::text[] IS NULL OR d.ticker = ANY (%(tickers)s::text[]))
       AND (%(years)s::int[] IS NULL OR d.fiscal_year = ANY (%(years)s::int[]))
       AND (%(forms)s::text[] IS NULL OR d.form_type = ANY (%(forms)s::text[]))
+      AND (%(docs)s::text[] IS NULL OR d.doc_key = ANY (%(docs)s::text[]))
 ), stats AS (
     SELECT count(*)::float8 AS n, NULLIF(avg(n_tokens), 0)::float8 AS avgdl FROM scope
 ), tf AS (
@@ -106,6 +108,13 @@ ORDER BY scored.score DESC, c.id
 """
 
 
+def load_documents(db: Database) -> list[DocInfo]:
+    """The filings that can be searched, for `filters.resolve_scope`."""
+    return [DocInfo(r["doc_key"], r["ticker"], int(r["fiscal_year"]), r["fiscal_period"], r["form_type"])
+            for r in db.query("SELECT doc_key, ticker, fiscal_year, fiscal_period, form_type FROM documents "
+                              "WHERE status = 'ready' ORDER BY doc_key")]
+
+
 def load_companies(db: Database) -> list[Company]:
     rows = db.query("SELECT ticker, name, aliases, match_ticker FROM companies ORDER BY ticker")
     return [Company(r["ticker"], r["name"], tuple(r["aliases"] or ()), r["match_ticker"]) for r in rows]
@@ -124,7 +133,7 @@ def keyword_search(
     ranker: "ts_rank" or "bm25".
     normalization: ts_rank flag (0 = none, 1 = divide by 1 + log(length)); ignored by bm25."""
     f = filters or QueryFilters()
-    params = {"question": question, "k": k,
+    params = {"question": question, "k": k, "docs": f.doc_keys or None,
               "tickers": f.tickers or None, "years": f.fiscal_years or None, "forms": f.form_types or None}
     if ranker == "bm25":
         rows = db.query(_SQL_BM25, {**params, "k1": BM25_K1, "b": BM25_B})
