@@ -16,6 +16,7 @@ COPY app ./app
 COPY eval ./eval
 COPY scripts ./scripts
 COPY corpus ./corpus
+COPY loadtest ./loadtest
 ENV PYTHONPATH=/srv/fra PYTHONUNBUFFERED=1
 
 CMD ["python", "scripts/smoke.py"]

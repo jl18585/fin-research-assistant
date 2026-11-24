@@ -8,7 +8,7 @@
 # For real answers set FRA_LLM=anthropic and ANTHROPIC_API_KEY in the environment of `api`.
 # The database password and the API key below are local development defaults, not secrets.
 x-app-env: &app-env
-  FRA_DATABASE_URL: postgresql://fra:fra@db:5432/fra
+  FRA_DATABASE_URL: ${FRA_DATABASE_URL:-postgresql://fra:fra@db:5432/fra}
   FRA_UPLOAD_DIR: /srv/fra/data/uploads
   FRA_API_KEYS: ${FRA_API_KEYS:-local:local-dev-key}
   FRA_LLM: ${FRA_LLM:-stub}
@@ -18,6 +18,10 @@ x-app-env: &app-env
   FRA_CACHE: ${FRA_CACHE:-1}
   FRA_JOB_TIMEOUT_SECONDS: ${FRA_JOB_TIMEOUT_SECONDS:-600}
   FRA_WEB_WORKERS: ${FRA_WEB_WORKERS:-1}
+  FRA_MAX_UPLOAD_MB: ${FRA_MAX_UPLOAD_MB:-50}
+  FRA_LLM_TIMEOUT_SECONDS: ${FRA_LLM_TIMEOUT_SECONDS:-120}
+  FRA_LLM_MAX_ATTEMPTS: ${FRA_LLM_MAX_ATTEMPTS:-4}
+  FRA_ANTHROPIC_URL: ${FRA_ANTHROPIC_URL:-}
   ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
 
 services:

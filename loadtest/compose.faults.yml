@@ -1,0 +1,28 @@
+# Added to docker-compose.yml for fault injection (plan A7):
+#   docker compose -f docker-compose.yml -f loadtest/compose.faults.yml up -d --build --wait
+# The API and the worker reach PostgreSQL through Toxiproxy (so the connection can be cut), and the
+# API talks to a stand-in model endpoint through its real HTTP client (so it can be made to hang).
+services:
+  toxiproxy:
+    image: ghcr.io/shopify/toxiproxy:2.9.0
+    command: ["-host=0.0.0.0", "-config=/config/toxiproxy.json"]
+    volumes:
+      - ./loadtest/toxiproxy.json:/config/toxiproxy.json:ro
+    ports:
+      - "8474:8474"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  fakemodel:
+    build: .
+    command: ["python", "loadtest/fake_model.py", "--port", "9000"]
+    ports:
+      - "9000:9000"
+
+  api:
+    depends_on:
+      toxiproxy:
+        condition: service_started
+      fakemodel:
+        condition: service_started

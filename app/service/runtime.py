@@ -11,6 +11,8 @@
     FRA_CACHE               1 (default) | 0
     FRA_JOB_TIMEOUT_SECONDS time limit of an ingest job (default 600)
     FRA_JOB_MAX_ATTEMPTS    default 3
+    FRA_LLM_TIMEOUT_SECONDS / FRA_LLM_MAX_ATTEMPTS   per model call (defaults 120 s, 4)
+    FRA_ANTHROPIC_URL       another messages endpoint (fault injection against a stand-in server)
 """
 
 from __future__ import annotations
@@ -79,7 +81,11 @@ def make_llm(settings: Settings) -> LLMClient:
         return ExtractiveStub(delay_seconds=settings.stub_delay_ms / 1000.0, fail=settings.stub_fail)
     if settings.llm == "anthropic":
         from app.llm.client import AnthropicClient
-        return AnthropicClient(cache=True)
+        client = AnthropicClient(cache=True, timeout=float(os.environ.get("FRA_LLM_TIMEOUT_SECONDS", "120")),
+                                 max_attempts=int(os.environ.get("FRA_LLM_MAX_ATTEMPTS", "4")))
+        if os.environ.get("FRA_ANTHROPIC_URL"):            # a stand-in endpoint for fault injection, never the default
+            client.URL = os.environ["FRA_ANTHROPIC_URL"]
+        return client
     raise ValueError(f"unknown FRA_LLM {settings.llm!r}")
 
 
