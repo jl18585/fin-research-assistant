@@ -130,3 +130,15 @@ def test_identity_is_required(monkeypatch):
     monkeypatch.delenv("SEC_USER_AGENT", raising=False)
     with pytest.raises(EdgarError):
         EdgarClient()
+
+
+def test_annual_fiscal_year_label_follows_the_period_end():
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    from build_corpus import annual_fiscal_year
+    assert annual_fiscal_year("2022-12-31") == 2022
+    assert annual_fiscal_year("2023-01-01") == 2022          # Johnson & Johnson fiscal 2022
+    assert annual_fiscal_year("2021-01-03") == 2020
+    assert annual_fiscal_year("2021-01-30") == 2021          # Best Buy fiscal 2021
+    assert annual_fiscal_year("2022-12-02") == 2022          # Adobe

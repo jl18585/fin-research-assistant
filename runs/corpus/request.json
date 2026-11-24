@@ -1,3 +1,3 @@
 {
- "note": "first build of the V1 corpus from EDGAR: 3 annual + 4 quarterly reports for each of 10 companies"
+ "note": "second build: annual fiscal year from the period end (EDGAR's label for Best Buy's year ended 2021-01-30 is inconsistent with its other years)"
 }

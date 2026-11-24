@@ -36,6 +36,18 @@ def fiscal_labels(assets: dict[str, Any] | None) -> dict[str, tuple[int | None, 
     return out
 
 
+def annual_fiscal_year(period_end: str) -> int:
+    """Fiscal-year label of an annual report from its period end: the calendar
+    year the period ends in, except that a year ending in the first week of
+    January belongs to the year before (52/53-week calendars: Johnson &
+    Johnson's fiscal 2022 ended 2023-01-01).  A retailer's year ending in late
+    January keeps the year it ends in (Best Buy's fiscal 2023 ended 2023-01-28).
+    EDGAR's own label is not used for annual reports: for Best Buy it says 2020
+    for the year ended 2021-01-30 but 2022 and 2023 for the next two."""
+    year, month, day = (int(x) for x in period_end.split("-"))
+    return year - 1 if (month == 1 and day <= 7) else year
+
+
 def pick(filings: list[FilingRef], form: str, n: int, cutoff: str) -> list[FilingRef]:
     """The n newest filings of `form` whose period ended on or before `cutoff`."""
     seen: set[str] = set()
@@ -74,8 +86,10 @@ def build(client: EdgarClient, spec: dict[str, Any], out: Path, version: str) ->
                 labelled = fy is not None and fp is not None
                 if not labelled:                          # fall back to the calendar year of the period end
                     fy, fp = int(ref.report_date[:4]), ("FY" if ref.form == "10-K" else "Q?")
+                xbrl_fy = fy
                 if ref.form == "10-K":
                     fp = "FY"
+                    fy = annual_fiscal_year(ref.report_date)
                 doc_key = (f"{co['prefix']}_{fy}_10K" if ref.form == "10-K"
                            else f"{co['prefix']}_{fy}{fp}_10Q")
                 data = client.download(ref)
@@ -88,12 +102,13 @@ def build(client: EdgarClient, spec: dict[str, Any], out: Path, version: str) ->
                     "fiscal_year": fy, "fiscal_period": fp, "report_date": ref.report_date,
                     "filing_date": ref.filing_date, "accession": ref.accession, "source_format": "html",
                     "source": "edgar", "source_url": ref.url, "sha256": digest, "bytes": len(data),
-                    "fiscal_labels_from_xbrl": labelled,
+                    "fiscal_labels_from_xbrl": labelled, "xbrl_fiscal_year": xbrl_fy if labelled else None,
                 })
                 entry["filings"].append({"doc_key": doc_key, "form": ref.form, "report_date": ref.report_date,
                                          "fy": fy, "fp": fp, "labelled": labelled, "bytes": len(data)})
                 print(f"ok  {doc_key:28s} {ref.form:5s} period {ref.report_date} filed {ref.filing_date} "
-                      f"{len(data):>10,} bytes  labelled={labelled}", flush=True)
+                      f"{len(data):>10,} bytes  labelled={labelled}"
+                      + (f"  NOTE xbrl says fy={xbrl_fy}" if labelled and xbrl_fy != fy else ""), flush=True)
             entry["xbrl_concepts"] = {}
             for concept in spec.get("xbrl_concepts", []):
                 data_c = client.concept(co["cik"], concept)
