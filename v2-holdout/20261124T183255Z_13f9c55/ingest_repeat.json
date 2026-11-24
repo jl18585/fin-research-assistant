@@ -1,0 +1,652 @@
+{
+  "corpus_version": "v1.0",
+  "db_backend": "psycopg",
+  "migrations": {
+    "applied": [],
+    "skipped": [],
+    "already": [
+      "0001_init.sql",
+      "0002_pgvector.sql",
+      "0003_financial_facts.sql",
+      "0004_chunk_windows.sql"
+    ]
+  },
+  "results": [
+    {
+      "doc_key": "AMD_2022_10K",
+      "status": "skipped_duplicate",
+      "document_id": 1,
+      "n_chunks": 0,
+      "seconds": 0.004389524459838867,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "AMD_2021_10K",
+      "status": "skipped_duplicate",
+      "document_id": 2,
+      "n_chunks": 0,
+      "seconds": 0.0027570724487304688,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "AMD_2020_10K",
+      "status": "skipped_duplicate",
+      "document_id": 3,
+      "n_chunks": 0,
+      "seconds": 0.0029401779174804688,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "AMD_2023Q3_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 4,
+      "n_chunks": 0,
+      "seconds": 0.0018744468688964844,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "AMD_2023Q2_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 5,
+      "n_chunks": 0,
+      "seconds": 0.0018825531005859375,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "AMD_2023Q1_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 6,
+      "n_chunks": 0,
+      "seconds": 0.0021636486053466797,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "AMD_2022Q3_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 7,
+      "n_chunks": 0,
+      "seconds": 0.0024261474609375,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "AMERICANEXPRESS_2022_10K",
+      "status": "skipped_duplicate",
+      "document_id": 8,
+      "n_chunks": 0,
+      "seconds": 0.004954814910888672,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "AMERICANEXPRESS_2021_10K",
+      "status": "skipped_duplicate",
+      "document_id": 9,
+      "n_chunks": 0,
+      "seconds": 0.004874467849731445,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "AMERICANEXPRESS_2020_10K",
+      "status": "skipped_duplicate",
+      "document_id": 10,
+      "n_chunks": 0,
+      "seconds": 0.004922389984130859,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "AMERICANEXPRESS_2023Q3_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 11,
+      "n_chunks": 0,
+      "seconds": 0.0032606124877929688,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "AMERICANEXPRESS_2023Q2_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 12,
+      "n_chunks": 0,
+      "seconds": 0.003250598907470703,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "AMERICANEXPRESS_2023Q1_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 13,
+      "n_chunks": 0,
+      "seconds": 0.0030591487884521484,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "AMERICANEXPRESS_2022Q3_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 14,
+      "n_chunks": 0,
+      "seconds": 0.0036339759826660156,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "BOEING_2022_10K",
+      "status": "skipped_duplicate",
+      "document_id": 15,
+      "n_chunks": 0,
+      "seconds": 0.003945112228393555,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "BOEING_2021_10K",
+      "status": "skipped_duplicate",
+      "document_id": 16,
+      "n_chunks": 0,
+      "seconds": 0.003948211669921875,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "BOEING_2020_10K",
+      "status": "skipped_duplicate",
+      "document_id": 17,
+      "n_chunks": 0,
+      "seconds": 0.004067659378051758,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "BOEING_2023Q3_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 18,
+      "n_chunks": 0,
+      "seconds": 0.002427339553833008,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "BOEING_2023Q2_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 19,
+      "n_chunks": 0,
+      "seconds": 0.0024008750915527344,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "BOEING_2023Q1_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 20,
+      "n_chunks": 0,
+      "seconds": 0.0023696422576904297,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "BOEING_2022Q3_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 21,
+      "n_chunks": 0,
+      "seconds": 0.002883434295654297,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "PEPSICO_2022_10K",
+      "status": "skipped_duplicate",
+      "document_id": 22,
+      "n_chunks": 0,
+      "seconds": 0.0043680667877197266,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "PEPSICO_2021_10K",
+      "status": "skipped_duplicate",
+      "document_id": 23,
+      "n_chunks": 0,
+      "seconds": 0.004277706146240234,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "PEPSICO_2020_10K",
+      "status": "skipped_duplicate",
+      "document_id": 24,
+      "n_chunks": 0,
+      "seconds": 0.004343509674072266,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "PEPSICO_2023Q3_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 25,
+      "n_chunks": 0,
+      "seconds": 0.0028603076934814453,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "PEPSICO_2023Q2_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 26,
+      "n_chunks": 0,
+      "seconds": 0.0028345584869384766,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "PEPSICO_2023Q1_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 27,
+      "n_chunks": 0,
+      "seconds": 0.0025789737701416016,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "PEPSICO_2022Q3_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 28,
+      "n_chunks": 0,
+      "seconds": 0.003328084945678711,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "3M_2022_10K",
+      "status": "skipped_duplicate",
+      "document_id": 29,
+      "n_chunks": 0,
+      "seconds": 0.0053026676177978516,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "3M_2021_10K",
+      "status": "skipped_duplicate",
+      "document_id": 30,
+      "n_chunks": 0,
+      "seconds": 0.005428314208984375,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "3M_2020_10K",
+      "status": "skipped_duplicate",
+      "document_id": 31,
+      "n_chunks": 0,
+      "seconds": 0.0070841312408447266,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "3M_2023Q3_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 32,
+      "n_chunks": 0,
+      "seconds": 0.0032134056091308594,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "3M_2023Q2_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 33,
+      "n_chunks": 0,
+      "seconds": 0.003202676773071289,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "3M_2023Q1_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 34,
+      "n_chunks": 0,
+      "seconds": 0.002936840057373047,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "3M_2022Q3_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 35,
+      "n_chunks": 0,
+      "seconds": 0.003430604934692383,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "JOHNSON_JOHNSON_2022_10K",
+      "status": "skipped_duplicate",
+      "document_id": 36,
+      "n_chunks": 0,
+      "seconds": 0.004606485366821289,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "JOHNSON_JOHNSON_2021_10K",
+      "status": "skipped_duplicate",
+      "document_id": 37,
+      "n_chunks": 0,
+      "seconds": 0.004640102386474609,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "JOHNSON_JOHNSON_2020_10K",
+      "status": "skipped_duplicate",
+      "document_id": 38,
+      "n_chunks": 0,
+      "seconds": 0.004624843597412109,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "JOHNSON_JOHNSON_2023Q3_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 39,
+      "n_chunks": 0,
+      "seconds": 0.0032372474670410156,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "JOHNSON_JOHNSON_2023Q2_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 40,
+      "n_chunks": 0,
+      "seconds": 0.003283262252807617,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "JOHNSON_JOHNSON_2023Q1_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 41,
+      "n_chunks": 0,
+      "seconds": 0.003081798553466797,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "JOHNSON_JOHNSON_2022Q3_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 42,
+      "n_chunks": 0,
+      "seconds": 0.0037543773651123047,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "PFIZER_2022_10K",
+      "status": "skipped_duplicate",
+      "document_id": 43,
+      "n_chunks": 0,
+      "seconds": 0.005480527877807617,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "PFIZER_2021_10K",
+      "status": "skipped_duplicate",
+      "document_id": 44,
+      "n_chunks": 0,
+      "seconds": 0.005804777145385742,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "PFIZER_2020_10K",
+      "status": "skipped_duplicate",
+      "document_id": 45,
+      "n_chunks": 0,
+      "seconds": 0.005918979644775391,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "PFIZER_2023Q3_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 46,
+      "n_chunks": 0,
+      "seconds": 0.003227710723876953,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "PFIZER_2023Q2_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 47,
+      "n_chunks": 0,
+      "seconds": 0.0032300949096679688,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "PFIZER_2023Q1_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 48,
+      "n_chunks": 0,
+      "seconds": 0.003124237060546875,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "PFIZER_2022Q3_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 49,
+      "n_chunks": 0,
+      "seconds": 0.00372314453125,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "VERIZON_2022_10K",
+      "status": "skipped_duplicate",
+      "document_id": 50,
+      "n_chunks": 0,
+      "seconds": 0.004370212554931641,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "VERIZON_2021_10K",
+      "status": "skipped_duplicate",
+      "document_id": 51,
+      "n_chunks": 0,
+      "seconds": 0.0044062137603759766,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "VERIZON_2020_10K",
+      "status": "skipped_duplicate",
+      "document_id": 52,
+      "n_chunks": 0,
+      "seconds": 0.004448413848876953,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "VERIZON_2023Q3_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 53,
+      "n_chunks": 0,
+      "seconds": 0.003269672393798828,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "VERIZON_2023Q2_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 54,
+      "n_chunks": 0,
+      "seconds": 0.0029850006103515625,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "VERIZON_2023Q1_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 55,
+      "n_chunks": 0,
+      "seconds": 0.0027801990509033203,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "VERIZON_2022Q3_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 56,
+      "n_chunks": 0,
+      "seconds": 0.003352642059326172,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "BESTBUY_2023_10K",
+      "status": "skipped_duplicate",
+      "document_id": 57,
+      "n_chunks": 0,
+      "seconds": 0.005791664123535156,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "BESTBUY_2022_10K",
+      "status": "skipped_duplicate",
+      "document_id": 58,
+      "n_chunks": 0,
+      "seconds": 0.005895853042602539,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "BESTBUY_2021_10K",
+      "status": "skipped_duplicate",
+      "document_id": 59,
+      "n_chunks": 0,
+      "seconds": 0.006130695343017578,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "BESTBUY_2024Q3_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 60,
+      "n_chunks": 0,
+      "seconds": 0.00456690788269043,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "BESTBUY_2024Q2_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 61,
+      "n_chunks": 0,
+      "seconds": 0.0045015811920166016,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "BESTBUY_2024Q1_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 62,
+      "n_chunks": 0,
+      "seconds": 0.0036649703979492188,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "BESTBUY_2023Q3_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 63,
+      "n_chunks": 0,
+      "seconds": 0.004416465759277344,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "ADOBE_2022_10K",
+      "status": "skipped_duplicate",
+      "document_id": 64,
+      "n_chunks": 0,
+      "seconds": 0.0031807422637939453,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "ADOBE_2021_10K",
+      "status": "skipped_duplicate",
+      "document_id": 65,
+      "n_chunks": 0,
+      "seconds": 0.0031883716583251953,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "ADOBE_2020_10K",
+      "status": "skipped_duplicate",
+      "document_id": 66,
+      "n_chunks": 0,
+      "seconds": 0.0035390853881835938,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "ADOBE_2023Q3_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 67,
+      "n_chunks": 0,
+      "seconds": 0.0023353099822998047,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "ADOBE_2023Q2_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 68,
+      "n_chunks": 0,
+      "seconds": 0.0024187564849853516,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "ADOBE_2023Q1_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 69,
+      "n_chunks": 0,
+      "seconds": 0.002156496047973633,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "ADOBE_2022Q3_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 70,
+      "n_chunks": 0,
+      "seconds": 0.002780914306640625,
+      "error": null,
+      "stats": {}
+    }
+  ],
+  "totals": {
+    "documents": 70,
+    "ready": 70,
+    "failed": 0,
+    "chunks": 16006
+  }
+}
