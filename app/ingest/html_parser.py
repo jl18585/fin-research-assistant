@@ -21,7 +21,7 @@ from app.ingest.pdf_parser import SECTION_UNIT_MAX_VALUE, ParsedDocument, TableI
 from app.ingest.tables import Unit, find_unit, max_abs_value, needs_unit, normalize_grid, to_markdown
 
 PARSER_NAME = "bs4-edgar-html"
-PARSER_VERSION = "1"
+PARSER_VERSION = "2"
 
 _BLOCK_TAGS = {"p", "div", "table", "h1", "h2", "h3", "h4", "h5", "h6", "li", "ul", "ol", "tr", "td", "th",
                "section", "article", "blockquote", "center", "body", "html", "hr", "pre"}
@@ -30,8 +30,15 @@ _FURNITURE = re.compile(r"^(table\s+of\s+contents|\d{1,3}|[ivxlc]{1,6})$", re.IG
 _WS = re.compile(r"\s+")
 
 
+_SPACE_BEFORE_CLOSE = re.compile(r"(?<=\d)\s+(?=[)%])")       # "(1,593 )" and "15 %" come from adjacent <span>s
+
+
+_SPACE_BEFORE_PUNCT = re.compile(r"(?<=[\w%)])\s+(?=[.,;:](?:\s|$))")
+
+
 def _text(node: Any) -> str:
-    return _WS.sub(" ", node.get_text(" ", strip=True).replace("\xa0", " ")).strip()
+    text = _WS.sub(" ", node.get_text(" ", strip=True).replace("\xa0", " ")).strip()
+    return _SPACE_BEFORE_PUNCT.sub("", _SPACE_BEFORE_CLOSE.sub("", text))
 
 
 def _hidden(tag: Any) -> bool:

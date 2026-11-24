@@ -55,7 +55,8 @@ rm -f "$OUT/fb_questions.jsonl"
 RETRIEVAL=(--config keyword-nofilter --config keyword-filtered --config keyword)
 if [ "$EMBEDDER" != "none" ]; then
   "$PY" "$ROOT/scripts/embed_corpus.py" --embedder "$EMBEDDER"
-  RETRIEVAL+=(--config vector --config hybrid --config vector-nofilter --config hybrid-nofilter)
+  RETRIEVAL+=(--config vector --config hybrid --config vector-nofilter --config hybrid-nofilter
+              --config hybrid-rrf10 --config hybrid-c20)
 fi
 "$PY" "$ROOT/eval/run_retrieval_eval.py" --testset "$ROOT/eval/testset/v0.jsonl" --embedder "$EMBEDDER" \
     "${RETRIEVAL[@]}" --out-dir "$OUT"

@@ -18,6 +18,10 @@ RETRIEVAL: dict[str, SearchConfig] = {
     "keyword": SearchConfig("keyword"),
     "vector": SearchConfig("vector"),
     "hybrid": SearchConfig("hybrid"),
+    # exploratory: plain RRF lets a chunk that is mediocre in both lists outrank one that is
+    # first in a single list; these two weight the top of each list more
+    "hybrid-rrf10": SearchConfig("hybrid", rrf_k=10),
+    "hybrid-c20": SearchConfig("hybrid", candidates=20),
     "vector-nofilter": SearchConfig("vector", use_filters=False),
     "hybrid-nofilter": SearchConfig("hybrid", use_filters=False),
 }

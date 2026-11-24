@@ -4,6 +4,10 @@ name: v0-run
 # Results are committed to the `ci-results` branch under v0/<timestamp>_<sha>/.
 on:
   workflow_dispatch:
+    inputs:
+      pipelines:
+        description: "Pipeline configs to run (space separated; empty = none)"
+        default: "fixed-hybrid-haiku55"
   push:
     branches: [dev]
     paths: ["runs/v0/request.json"]
@@ -62,6 +66,7 @@ jobs:
           print("export EMBEDDER=" + shlex.quote(r.get("embedder", "fastembed")))
           PY
           )"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then export PIPELINES="${{ inputs.pipelines }}"; fi
           set +e
           bash scripts/run_v0.sh "$RUNNER_TEMP/data" 2>&1 | tee "$RUNNER_TEMP/run.log"
           rc=${PIPESTATUS[0]}

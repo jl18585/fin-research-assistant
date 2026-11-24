@@ -34,6 +34,7 @@ def test_statement_table_is_one_block_with_merged_cells_and_unit(parsed):
     assert "| Net revenue | $5,353 | $5,887 |" in t.text
     assert "| Cost of sales | 2,689 | 2,883 |" in t.text
     assert "| Operating income (loss) | $(145) | $951 |" in t.text
+    assert "| Accumulated depreciation | (1,593) | (1,507) |" in t.text     # no "(1,593 )"
     assert "April 1, 2023" in t.text and "March 26, 2022" in t.text
     assert t.meta["unit"] == "millions" and t.meta["unit_source"] == "table"
     assert t.section == "Part I, Item 1. FINANCIAL STATEMENTS"
@@ -46,7 +47,7 @@ def test_layout_tables_become_prose_and_furniture_is_dropped(parsed):
     assert "4" not in texts and "Table of Contents" not in texts
     assert not any("0001234567" in t for t in texts), "hidden XBRL header leaked into the text"
     para = [t for t in texts if t.startswith("Net revenue for the three months")][0]
-    assert para.endswith("lower Client segment revenue.")
+    assert para.endswith("lower Client segment revenue.") and "a decrease of 9%." in para
 
 
 # ----------------------------------------------------------------------- EDGAR

@@ -22,11 +22,12 @@ HTML = """<html><head><title>acme-20230401</title></head><body>
  <tr><td></td><td colspan="6">(In millions, except per share amounts)</td></tr>
  <tr><td>Net revenue</td><td>$</td><td>5,353</td><td></td><td>$</td><td>5,887</td><td></td></tr>
  <tr><td>Cost of sales</td><td colspan="2">2,689</td><td></td><td colspan="2">2,883</td><td></td></tr>
+ <tr><td>Accumulated depreciation</td><td colspan="2"><span>(1,593</span><span>)</span></td><td></td><td colspan="2"><span>(1,507</span><span>)</span></td><td></td></tr>
  <tr><td>Operating income (loss)</td><td>$</td><td>(145</td><td>)</td><td>$</td><td>951</td><td></td></tr>
 </table></div>
 <div><span>4</span></div>
 <div><span>ITEM 2. MANAGEMENT&#8217;S DISCUSSION AND ANALYSIS</span></div>
-<div><span>Net revenue for the three months ended April 1, 2023 was $5.4 billion, a decrease of 9%.</span>
+<div><span>Net revenue for the three months ended April 1, 2023 was $5.4 billion, a decrease of <span>9</span><span>%</span>.</span>
 <span> The decrease was driven by lower Client segment revenue.</span></div>
 <table><tr><td>&#8226;</td><td>lower processor shipments;</td></tr><tr><td>&#8226;</td><td>a weak PC market.</td></tr></table>
 <div><span>PART II. OTHER INFORMATION</span></div>
