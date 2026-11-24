@@ -23,7 +23,7 @@ from app.ingest.tables import (Unit, find_unit, is_layout_grid, max_abs_value, m
                                normalize_grid, to_markdown)
 
 PARSER_NAME = "bs4-edgar-html"
-PARSER_VERSION = "5"
+PARSER_VERSION = "6"
 
 _BLOCK_TAGS = {"p", "div", "table", "h1", "h2", "h3", "h4", "h5", "h6", "li", "ul", "ol", "tr", "td", "th",
                "section", "article", "blockquote", "center", "body", "html", "hr", "pre"}
@@ -46,6 +46,9 @@ _RUNNING = re.compile(
     r"(?:\s*[-–—]?\s*\(?(?:continued|unaudited)\)?)*"
     r"|.{0,60}\band\s+subsidiar(?:y|ies)(?:\s+companies)?|\(unaudited\)|\(continued\))$", re.IGNORECASE)
 RUNNING_MIN_REPEATS = 4
+# A stock-performance table is indexed to $100; a unit stated elsewhere in the section is not its unit.
+_INDEXED_VALUES = re.compile(r"(?:share|stock)holder\s+return|performance\s+graph|cumulative\s+total\s+return",
+                             re.IGNORECASE)
 CAPTION_MAX_LINES = 3
 CAPTION_MAX_CHARS = 200
 
@@ -227,7 +230,8 @@ def _extract(soup: Any, running: frozenset[str]) -> tuple[list[Block], list[Tabl
                 unit = find_unit(caption_text, last=True) if money_like(grid.rows) else None
                 source = "caption" if unit else None
             if unit is None and section_unit is not None and money_like(grid.rows) \
-                    and max_abs_value(grid.rows) < SECTION_UNIT_MAX_VALUE:
+                    and max_abs_value(grid.rows) < SECTION_UNIT_MAX_VALUE \
+                    and not _INDEXED_VALUES.search(" ".join(caption)):
                 unit, source = section_unit, "section_default"
                 note = f"[unit caption stated earlier in this section: {unit.caption}]"
         text = "\n".join(x for x in ("\n".join(caption), note, to_markdown(grid.rows)) if x)

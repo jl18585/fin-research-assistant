@@ -143,6 +143,22 @@ def test_table_after_a_long_paragraph_gets_a_copy_of_its_lead_in_sentence(tmp_pa
     assert [b.text for b in doc.blocks if b.type == "text"] == [para]          # the paragraph keeps the sentence
 
 
+def test_stock_performance_table_does_not_inherit_the_section_unit(tmp_path):
+    doc = _doc(tmp_path, "<div>Item 8. Financial Statements</div><div>(Dollars in Millions)</div>"
+                         "<div>The notes that follow describe our accounting policies in the usual detail.</div>"
+                         "<div>5 Year Shareholder Return Performance</div>"
+                         "<table><tr><td></td><td>2019</td><td>2020</td></tr>"
+                         "<tr><td>Acme</td><td>$100.00</td><td>$109.89</td></tr>"
+                         "<tr><td>S&amp;P 500</td><td>$100.00</td><td>$118.40</td></tr></table>"
+                         "<div>Receivables were as follows.</div>"
+                         "<table><tr><td></td><td>2019</td><td>2020</td></tr>"
+                         "<tr><td>Trade receivables</td><td>$1,250</td><td>$1,310</td></tr>"
+                         "<tr><td>Other receivables</td><td>210</td><td>190</td></tr></table>")
+    perf, recv = [b for b in doc.blocks if b.type == "table"]
+    assert perf.meta["unit"] is None
+    assert recv.meta["unit"] == "millions" and recv.meta["unit_source"] == "section_default"
+
+
 # ----------------------------------------------------------------------- EDGAR
 
 SUBMISSIONS = {"filings": {"recent": {
