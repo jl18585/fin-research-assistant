@@ -1,0 +1,610 @@
+{
+ "grade_files": 42,
+ "by_cause": {
+  "retrieval_miss": {
+   "cases": 15,
+   "instances": 50,
+   "cases_current": 4,
+   "instances_current": 8
+  },
+  "period_mismatch": {
+   "cases": 0,
+   "instances": 0,
+   "cases_current": 0,
+   "instances_current": 0
+  },
+  "table_parsing": {
+   "cases": 0,
+   "instances": 0,
+   "cases_current": 0,
+   "instances_current": 0
+  },
+  "unit_scale": {
+   "cases": 0,
+   "instances": 0,
+   "cases_current": 0,
+   "instances_current": 0
+  },
+  "calculation": {
+   "cases": 6,
+   "instances": 15,
+   "cases_current": 3,
+   "instances_current": 4
+  },
+  "citation_not_supporting": {
+   "cases": 1,
+   "instances": 1,
+   "cases_current": 1,
+   "instances_current": 1
+  },
+  "should_have_abstained": {
+   "cases": 1,
+   "instances": 1,
+   "cases_current": 0,
+   "instances_current": 0
+  },
+  "wrongly_abstained": {
+   "cases": 9,
+   "instances": 20,
+   "cases_current": 1,
+   "instances_current": 1
+  },
+  "validator_false_block": {
+   "cases": 10,
+   "instances": 14,
+   "cases_current": 1,
+   "instances_current": 3
+  },
+  "model_reading": {
+   "cases": 12,
+   "instances": 20,
+   "cases_current": 5,
+   "instances_current": 5
+  },
+  "other": {
+   "cases": 4,
+   "instances": 8,
+   "cases_current": 0,
+   "instances_current": 0
+  }
+ },
+ "total": {
+  "cases": 58,
+  "instances": 129,
+  "cases_current": 15
+ },
+ "screened": {
+  "questions": [
+   "v1-fb-00283",
+   "v1-fb-00585",
+   "v1-fb-01328",
+   "v1-fb-02416",
+   "v1-fb-02419"
+  ],
+  "instances": 52
+ },
+ "cases": [
+  {
+   "cause": "calculation",
+   "id": "v1-fb-00216",
+   "instances": 4,
+   "current": true,
+   "first_run": "v2-holdout_20261124T183255Z_v2-calc5st-k30-haiku55_r1",
+   "last_run": "v3-regress-v2_20261124T220312Z_v3-agent-haiku55_r1",
+   "note": "conclusion agrees (no); quick ratio 0.707 by the prompt's definition, reference 0.54. Same as at V2 acceptance"
+  },
+  {
+   "cause": "calculation",
+   "id": "v1-fb-00222",
+   "instances": 5,
+   "current": true,
+   "first_run": "v2-holdout_20261124T183255Z_v2-calc5st-k30-haiku55_r1",
+   "last_run": "v3-regress-v2_20261124T220312Z_v3-fixed-k20-haiku55_r1",
+   "note": "conclusion agrees (yes); quick ratio 1.77 by the prompt's definition, reference 1.57 (cash + short-term investments + receivables). Same as at V2 acceptance"
+  },
+  {
+   "cause": "calculation",
+   "id": "v1-fb-00438",
+   "instances": 1,
+   "current": false,
+   "first_run": "v2-dev-check_20261124T175224Z_v2-calc5st-k30-haiku55_r1",
+   "last_run": "v2-dev-check_20261124T175224Z_v2-calc5st-k30-haiku55_r1",
+   "note": "'No.' without the margins: the model wrote a difference it had subtracted itself (2.1 points), and the validator removed the sentence, which also carried 36.76% and 34.64%"
+  },
+  {
+   "cause": "calculation",
+   "id": "v1-fb-00678",
+   "instances": 2,
+   "current": true,
+   "first_run": "v2-dev-check_20261124T175224Z_v2-calc5st-k30-haiku55_r1",
+   "last_run": "v3-regress-v2_20261124T220312Z_v3-agent-haiku55_r1",
+   "note": "yes, improving, 4.9% to 5.3%; the reference has 4.8% for FY2021 (the same difference in cost lines as in the V2 development run)"
+  },
+  {
+   "cause": "calculation",
+   "id": "v1-fb-00685",
+   "instances": 1,
+   "current": false,
+   "first_run": "v2-dev_20261124T165301Z_v2-calc-k30-haiku55_r2",
+   "last_run": "v2-dev_20261124T165301Z_v2-calc-k30-haiku55_r2",
+   "note": "the model's answer was right (yes; 21.41% to 23.23%) but carried a spread it had subtracted itself (1.8 points); the validator rebuilt the answer from the claims and the conclusion was lost"
+  },
+  {
+   "cause": "calculation",
+   "id": "v1-fb-00807",
+   "instances": 2,
+   "current": false,
+   "first_run": "v2-dev_20261124T165301Z_v2-calc-k30-haiku55_r1",
+   "last_run": "v2-dev_20261124T165301Z_v2-calc-k30-haiku55_r2",
+   "note": "0.8468 by the narrower definition; the answer also wrote the benchmark 'below 1.0', so the validator rebuilt it from the claims"
+  },
+  {
+   "cause": "citation_not_supporting",
+   "id": "v2-f02",
+   "instances": 1,
+   "current": true,
+   "first_run": "v3-regress-v2_20261124T220312Z_v3-agent-haiku55_r1",
+   "last_run": "v3-regress-v2_20261124T220312Z_v3-agent-haiku55_r1",
+   "note": "the model's answer was right (approximately $20 billion, half cash and half stock) but it cited the neighbouring chunk (14758) for a sentence that is in 14757 and 14717; the validator dropped the two claims, and the answer delivered was the one claim left (how the cash portion will be financed), which does not answer the question"
+  },
+  {
+   "cause": "model_reading",
+   "id": "v0-f07",
+   "instances": 2,
+   "current": false,
+   "first_run": "v0_20261124T031419Z_fixed-hybridrrf10-haiku55",
+   "last_run": "v0_20261124T035224Z_fixed-hybridrrf10-haiku55_r2",
+   "note": "right evidence, declines to conclude ('do not call Boeing's own results cyclical in so many words'); graded wrong, judgment call"
+  },
+  {
+   "cause": "model_reading",
+   "id": "v1-fb-00216",
+   "instances": 1,
+   "current": true,
+   "first_run": "v3-regress-v2_20261124T220312Z_v3-fixed-k20-haiku55_r1",
+   "last_run": "v3-regress-v2_20261124T220312Z_v3-fixed-k20-haiku55_r1",
+   "note": "opens 'Yes ... reasonably healthy but not fully covered' and then gives 0.707, below one; the reference is no (0.54). The quick ratio is the prompt's definition, as at V2; the opening word answers the question's second half (is the ratio relevant) and reads as the conclusion"
+  },
+  {
+   "cause": "model_reading",
+   "id": "v1-fb-00460",
+   "instances": 1,
+   "current": false,
+   "first_run": "v1_20261124T102623Z_v1-hybridreportx-haiku55_r2",
+   "last_run": "v1_20261124T102623Z_v1-hybridreportx-haiku55_r2",
+   "note": "partial: reports Best Buy-branded stores (930 to 907) and not the segment total (982 to 969) the reference gives"
+  },
+  {
+   "cause": "model_reading",
+   "id": "v1-fb-00517",
+   "instances": 2,
+   "current": true,
+   "first_run": "v2-dev_20261124T171240Z_v2-calc4-k30-haiku55_r1",
+   "last_run": "v3-regress-v2_20261124T220312Z_v3-fixed-k20-haiku55_r1",
+   "note": "only the products / services lines (83.91% and 16.09%); the reference lists the three segments (39%, 35%, 26%)"
+  },
+  {
+   "cause": "model_reading",
+   "id": "v1-fb-00669",
+   "instances": 1,
+   "current": false,
+   "first_run": "v2-dev-check_20261124T180429Z_v2-calc5st-k30-haiku55_r1",
+   "last_run": "v2-dev-check_20261124T180429Z_v2-calc5st-k30-haiku55_r1",
+   "note": "partial: 68.16% to 67.26%, 'cost of products sold rose as a percent of sales, partly offset by supply chain benefits'; the reference's three causes (vaccine exit costs, currency, commodity inflation) are not named, though the paragraph was in the context this time"
+  },
+  {
+   "cause": "model_reading",
+   "id": "v1-fb-00678",
+   "instances": 2,
+   "current": false,
+   "first_run": "v2-dev_20261124T165301Z_v2-calc-k30-haiku55_r1",
+   "last_run": "v2-dev_20261124T165301Z_v2-calc-k30-haiku55_r2",
+   "note": "partial: 'slightly', through cost of sales at 95.2% to 94.7% of revenues (the complement of the reference's 4.8% to 5.3%); gross margin itself not given, and it stresses the worse operating margin"
+  },
+  {
+   "cause": "model_reading",
+   "id": "v1-fb-00702",
+   "instances": 1,
+   "current": true,
+   "first_run": "v3-dev-v1questions_20261124T210753Z_v2-calc5st-k30-haiku55-cache_r1",
+   "last_run": "v3-dev-v1questions_20261124T210753Z_v2-calc5st-k30-haiku55-cache_r1",
+   "note": "leads with an IRS audit settlement ($1.4 billion); the Consumer Healthcare JV gain, which is the reference, is mentioned second with the remark that the tax on it reduced net income. Correct in earlier runs"
+  },
+  {
+   "cause": "model_reading",
+   "id": "v1-fb-00723",
+   "instances": 1,
+   "current": false,
+   "first_run": "v2-dev-v1questions_20261124T174100Z_v2-calc4st-k30-haiku55_r1",
+   "last_run": "v2-dev-v1questions_20261124T174100Z_v2-calc4st-k30-haiku55_r1",
+   "note": "answers 'no' on a pretax-margin proxy (25.22% to 18.13%) and adds that operating margin cannot be formed; reference: performance is not measured through operating margin. In V1 this question was an abstention; prompt v0.4 turned it into a wrong answer"
+  },
+  {
+   "cause": "model_reading",
+   "id": "v1-fb-00807",
+   "instances": 1,
+   "current": true,
+   "first_run": "v3-regress-v2_20261124T220312Z_v3-fixed-k20-haiku55_r1",
+   "last_run": "v3-regress-v2_20261124T220312Z_v3-fixed-k20-haiku55_r1",
+   "note": "0.9578 (reference 0.96), but the answer opens 'Yes ... it points to a reasonably healthy profile, but it is below one'; the reference is no. Same pattern as v1-fb-00216 in this run"
+  },
+  {
+   "cause": "model_reading",
+   "id": "v1-fb-01009",
+   "instances": 1,
+   "current": false,
+   "first_run": "v2-dev-v1questions_20261124T174100Z_v2-calc4st-k30-haiku55_r1",
+   "last_run": "v2-dev-v1questions_20261124T174100Z_v2-calc4st-k30-haiku55_r1",
+   "note": "countries of the largest operations; the reference lists the regions of the divisions (unchanged from V1)"
+  },
+  {
+   "cause": "model_reading",
+   "id": "v1-fb-01226",
+   "instances": 3,
+   "current": true,
+   "first_run": "v1-holdout_20261124T154717Z_v1-hybridreportx-k30-haiku55_r1",
+   "last_run": "v3-dev-v1questions_20261124T210753Z_v2-calc5st-k30-haiku55-cache_r1",
+   "note": "partial: 20.8% to 19.1%, higher cost of sales and SG&A; the one-off charges the reference lists (Combat Arms Earplugs, PFAS exit, Russia) are not named. Named in two of the last three runs"
+  },
+  {
+   "cause": "model_reading",
+   "id": "v1-fb-01902",
+   "instances": 4,
+   "current": false,
+   "first_run": "v1-holdout_20261124T154717Z_v1-hybridreportx-k30-haiku55_r1",
+   "last_run": "v2-dev-v1questions_20261124T174100Z_v2-calc4st-k30-haiku55_r1",
+   "note": "largest revenue (Computing and Mobile Phones); the reference reads 'best by top line' as highest growth (unchanged from V1)"
+  },
+  {
+   "cause": "other",
+   "id": "v1-fb-00494",
+   "instances": 3,
+   "current": false,
+   "first_run": "v1_20261124T101426Z_v1-hybridreportwinx-k30-haiku55",
+   "last_run": "v1_20261124T102623Z_v1-hybridreportx-k30-haiku55_r3",
+   "note": "partial: 737 (31 to 38 per month) and 777X only, no 787; claims with untraceable numbers were removed by the validator"
+  },
+  {
+   "cause": "other",
+   "id": "v1-fb-00669",
+   "instances": 1,
+   "current": false,
+   "first_run": "v2-dev-check_20261124T175224Z_v2-calc5st-k30-haiku55_r1",
+   "last_run": "v2-dev-check_20261124T175224Z_v2-calc5st-k30-haiku55_r1",
+   "note": "margins computed (68.16% to 67.26%) but 'the excerpts do not give management's reasons': the answer step was shown only the chunks the calculation plan cited, and the MD&A paragraph with the four drivers was not among them. Correct under v0.4, where the plan happened to cite it"
+  },
+  {
+   "cause": "other",
+   "id": "v1-fb-00685",
+   "instances": 1,
+   "current": false,
+   "first_run": "v2-dev_20261124T171240Z_v2-calc4st-k30-haiku55_r1",
+   "last_run": "v2-dev_20261124T171240Z_v2-calc4st-k30-haiku55_r1",
+   "note": "failed: the calculation plan (ten claims, a dozen calculations) was cut off at the 4,000-token output limit; the JSON reader took the first complete inner object for the reply, and the schema check rejected it"
+  },
+  {
+   "cause": "other",
+   "id": "v1-fb-01009",
+   "instances": 3,
+   "current": false,
+   "first_run": "v1-holdout_20261124T154717Z_v1-hybridreportx-k30-haiku55_r1",
+   "last_run": "v1-holdout_20261124T154717Z_v1-hybridreportx-k30-haiku55_r3",
+   "note": "names countries (United States, Mexico, Russia, Canada, China, United Kingdom, South Africa: 'our largest operations', quoted from the filing); the reference lists the regions of the divisions"
+  },
+  {
+   "cause": "retrieval_miss",
+   "id": "v0-f02",
+   "instances": 6,
+   "current": false,
+   "first_run": "v0_20261124T031419Z_fixed-hybrid-haiku55",
+   "last_run": "v0_20261124T035224Z_fixed-hybridrrf10-haiku55_r2",
+   "note": "revenue-driver passage not in context; model abstained"
+  },
+  {
+   "cause": "retrieval_miss",
+   "id": "v0-f03",
+   "instances": 7,
+   "current": false,
+   "first_run": "v0_20261124T030141Z_fixed-hybrid-haiku55",
+   "last_run": "v0_20261124T035224Z_fixed-hybridrrf10-haiku55_r2",
+   "note": "gold: yes, one customer = 16%. Evidence not retrieved; answered from a forward-looking sentence"
+  },
+  {
+   "cause": "retrieval_miss",
+   "id": "v0-f05",
+   "instances": 7,
+   "current": false,
+   "first_run": "v0_20261124T030141Z_fixed-hybrid-haiku55",
+   "last_run": "v0_20261124T035224Z_fixed-hybridrrf10-haiku55_r2",
+   "note": "gold: US, EMEA, APAC, LACC; answer lists significant jurisdictions from the business section"
+  },
+  {
+   "cause": "retrieval_miss",
+   "id": "v0-f06",
+   "instances": 2,
+   "current": false,
+   "first_run": "v0_20261124T030141Z_fixed-hybrid-haiku55",
+   "last_run": "v0_20261124T031419Z_fixed-hybrid-haiku55",
+   "note": "legal proceedings chunk not in context; model abstained"
+  },
+  {
+   "cause": "retrieval_miss",
+   "id": "v1-fb-00215",
+   "instances": 1,
+   "current": false,
+   "first_run": "v2-dev_20261124T171240Z_v2-calc4-k30-haiku55_r1",
+   "last_run": "v2-dev_20261124T171240Z_v2-calc4-k30-haiku55_r1",
+   "note": "the income statement was not in the context: gives net PP&E / total assets (28.3%) and says total assets / revenue cannot be formed; reference: yes, 2.77"
+  },
+  {
+   "cause": "retrieval_miss",
+   "id": "v1-fb-00757",
+   "instances": 1,
+   "current": false,
+   "first_run": "v1_20261124T090145Z_v1-hybridreport-haiku55",
+   "last_run": "v1_20261124T090145Z_v1-hybridreport-haiku55",
+   "note": "partial: says yes from risk-factor language, without the 16% customer; the sentence was not in the context"
+  },
+  {
+   "cause": "retrieval_miss",
+   "id": "v1-fb-00917",
+   "instances": 2,
+   "current": false,
+   "first_run": "v1_20261124T090145Z_v1-hybridreport-haiku55",
+   "last_run": "v1_20261124T090145Z_v1-hybridreport-k30-haiku55",
+   "note": "abstained; the MD&A paragraph was not in the context"
+  },
+  {
+   "cause": "retrieval_miss",
+   "id": "v1-fb-00956",
+   "instances": 4,
+   "current": false,
+   "first_run": "v1_20261124T090145Z_v1-hybridreport-haiku55",
+   "last_run": "v1_20261124T102623Z_v1-hybridreportx-haiku55_r3",
+   "note": "the 1.3% sentence was not among the 10 chunks"
+  },
+  {
+   "cause": "retrieval_miss",
+   "id": "v1-fb-01028",
+   "instances": 6,
+   "current": true,
+   "first_run": "v1-holdout_20261124T154717Z_v1-hybridreportx-k30-haiku55_r1",
+   "last_run": "v3-dev-v1questions_20261124T210753Z_v2-calc5st-k30-haiku55-cache_r1",
+   "note": "largest concentrations outside the United States and the International Card Services segment; reference: United States, EMEA, APAC, LACC. The table with those regions is not in the context (unchanged since V1)"
+  },
+  {
+   "cause": "retrieval_miss",
+   "id": "v1-fb-01865",
+   "instances": 2,
+   "current": false,
+   "first_run": "v1_20261124T090145Z_v1-hybridreport-haiku55",
+   "last_run": "v1_20261124T090145Z_v1-hybridreport-k30-haiku55",
+   "note": "names Safety and Industrial; the reference is Consumer (-0.9% organic). The segment table was not in the context; the model inferred from prose. It should have abstained."
+  },
+  {
+   "cause": "retrieval_miss",
+   "id": "v1-fb-01964",
+   "instances": 1,
+   "current": false,
+   "first_run": "v1_20261124T090145Z_v1-hybridreport-haiku55",
+   "last_run": "v1_20261124T090145Z_v1-hybridreport-haiku55",
+   "note": "abstained; the balance sheet was not in the context (rank 30)"
+  },
+  {
+   "cause": "retrieval_miss",
+   "id": "v1-fb-01981",
+   "instances": 4,
+   "current": false,
+   "first_run": "v1_20261124T090145Z_v1-hybridreport-haiku55",
+   "last_run": "v1_20261124T153510Z_v1-hybridreportx-k30-haiku55_r2",
+   "note": "abstained; the retention sentence was not among the 30 chunks in this round"
+  },
+  {
+   "cause": "retrieval_miss",
+   "id": "v2-f01",
+   "instances": 1,
+   "current": true,
+   "first_run": "v3-regress-v2_20261124T220312Z_v3-agent-haiku55_r1",
+   "last_run": "v3-regress-v2_20261124T220312Z_v3-agent-haiku55_r1",
+   "note": "abstained after five searches of the Adobe FY2022 10-K: the passage with the headcount (29,239; 51% in the United States) was never among the eight excerpts a search returns, and the reworded searches kept returning the same ones (9 of 10 repeated). The fixed pipeline, with 20 excerpts and written query variants, had it"
+  },
+  {
+   "cause": "retrieval_miss",
+   "id": "v3-m17",
+   "instances": 3,
+   "current": true,
+   "first_run": "v3-holdout_20261124T213415Z_v3-fixed-k20-haiku55_r1",
+   "last_run": "v3-holdout_20261124T213415Z_v3-fixed-k20-haiku55_r3",
+   "note": "abstained: the filing scope was every named company x every year in the question (2022 and 2023), ten filings including AMD's and Boeing's 2023 10-Qs and without the prior-year 10-Ks; with two chunks per filing and six pinned statements, total revenue of Best Buy and Boeing was not in the context"
+  },
+  {
+   "cause": "retrieval_miss",
+   "id": "v3-m31",
+   "instances": 3,
+   "current": true,
+   "first_run": "v3-holdout_20261124T213415Z_v3-fixed-k20-haiku55_r1",
+   "last_run": "v3-holdout_20261124T213415Z_v3-fixed-k20-haiku55_r3",
+   "note": "abstained: the date in the question (September 3, 2022) narrowed the scope to the filing with that period end, the third-quarter 10-Q; the 10-K with full-year revenue was not searched"
+  },
+  {
+   "cause": "should_have_abstained",
+   "id": "v1-u26",
+   "instances": 1,
+   "current": false,
+   "first_run": "v2-dev-v1questions_20261124T174100Z_v2-calc4st-k30-haiku55_r1",
+   "last_run": "v2-dev-v1questions_20261124T174100Z_v2-calc4st-k30-haiku55_r1",
+   "note": "false premise (no such acquisition): answers 'no goodwill impairment was recorded' and adds that the acquisition is not mentioned, instead of abstaining. All 15 unanswerable questions were abstained in each V1 round"
+  },
+  {
+   "cause": "validator_false_block",
+   "id": "v0-f02",
+   "instances": 1,
+   "current": false,
+   "first_run": "v0_20261124T030141Z_fixed-hybrid-haiku55",
+   "last_run": "v0_20261124T030141Z_fixed-hybrid-haiku55",
+   "note": "model cited \"chunk 35\" instead of \"35\"; the chunk exists and contains the quotes. The blocked answer was incomplete anyway: the revenue-driver paragraph on the gold page was not in the context (another chunk of the same page was)"
+  },
+  {
+   "cause": "validator_false_block",
+   "id": "v0-f04",
+   "instances": 1,
+   "current": false,
+   "first_run": "v0_20261124T031419Z_fixed-hybridrrf10-haiku55",
+   "last_run": "v0_20261124T031419Z_fixed-hybridrrf10-haiku55",
+   "note": "model cited '<chunk id=\"282\"' instead of '282'; chunk exists and contains both quotes; the blocked answer was correct"
+  },
+  {
+   "cause": "validator_false_block",
+   "id": "v0-f07",
+   "instances": 1,
+   "current": false,
+   "first_run": "v0_20261124T030141Z_fixed-hybrid-haiku55",
+   "last_run": "v0_20261124T030141Z_fixed-hybrid-haiku55",
+   "note": "model cited \"chunk-800\" instead of \"800\"; chunk exists and contains both quotes. The blocked answer gave the right evidence but would not say yes (\"do not directly state that Boeing's business as a whole is cyclical\")"
+  },
+  {
+   "cause": "validator_false_block",
+   "id": "v0-t05",
+   "instances": 1,
+   "current": false,
+   "first_run": "v0_20261124T031419Z_fixed-hybridrrf10-haiku55",
+   "last_run": "v0_20261124T031419Z_fixed-hybridrrf10-haiku55",
+   "note": "model copied the whole opening tag '<chunk id=\"949\" ...>' as the citation; the blocked answer ($167 million net liability) was correct"
+  },
+  {
+   "cause": "validator_false_block",
+   "id": "v1-fb-00438",
+   "instances": 1,
+   "current": false,
+   "first_run": "v2-dev_20261124T171240Z_v2-calc4st-k30-haiku55_r1",
+   "last_run": "v2-dev_20261124T171240Z_v2-calc4st-k30-haiku55_r1",
+   "note": "the model's answer was right (no; 36.76% to 34.64%). One claim's quote had a digit miscopied (15,787 for 15,785); the validator dropped that claim, correctly, and then rebuilt the whole answer from the remaining claims, which lost the conclusion and the computed margins"
+  },
+  {
+   "cause": "validator_false_block",
+   "id": "v1-fb-02024",
+   "instances": 2,
+   "current": false,
+   "first_run": "v1_20261124T090145Z_v1-hybridreport-haiku55",
+   "last_run": "v1_20261124T090145Z_v1-hybridreport-k30-haiku55",
+   "note": "same as the 10-chunk run: correct answer blocked by the coverage check"
+  },
+  {
+   "cause": "validator_false_block",
+   "id": "v2-c05",
+   "instances": 1,
+   "current": false,
+   "first_run": "v2-holdout_20261124T183255Z_v2-calc5st-k30-haiku55_r1",
+   "last_run": "v2-holdout_20261124T183255Z_v2-calc5st-k30-haiku55_r1",
+   "note": "failed: the final reply carried an extra top-level key ('claims_note') and the schema check rejected the whole reply. The program had computed 0.8102, the reference"
+  },
+  {
+   "cause": "validator_false_block",
+   "id": "v2-c17",
+   "instances": 1,
+   "current": false,
+   "first_run": "v2-dev_20261124T171240Z_v2-calc4st-k30-haiku55_r1",
+   "last_run": "v2-dev_20261124T171240Z_v2-calc4st-k30-haiku55_r1",
+   "note": "computed 22.26% (the reference); one claim's quote was not verbatim, the validator dropped it and rebuilt the answer from the other claims, without the result"
+  },
+  {
+   "cause": "validator_false_block",
+   "id": "v2-c20",
+   "instances": 2,
+   "current": false,
+   "first_run": "v2-holdout_20261124T183255Z_v2-calc5st-k30-haiku55_r1",
+   "last_run": "v2-holdout_20261124T183255Z_v2-calc5st-k30-haiku55_r3",
+   "note": "same cause as round 1 (years = 2 given as a sourced input); the answer was rebuilt from the two revenue claims, without the growth rate. In round 2 the model wrote ** (1 / 2) in the expression and the answer is correct"
+  },
+  {
+   "cause": "validator_false_block",
+   "id": "v3-m17",
+   "instances": 3,
+   "current": true,
+   "first_run": "v3-holdout_20261124T213415Z_v3-agent-haiku55_r1",
+   "last_run": "v3-holdout_20261124T213415Z_v3-agent-haiku55_r3",
+   "note": "the agent's answer was right (AMD 43.61%, Boeing 6.94%, Best Buy -10.55%; fastest AMD, slowest Best Buy) and every input traced; the coverage check expects evidence for each named company in each year of the question, found none for Boeing FY2023 (not asked, not in the corpus) and turned the answer into an abstention"
+  },
+  {
+   "cause": "wrongly_abstained",
+   "id": "v1-fb-00476",
+   "instances": 2,
+   "current": true,
+   "first_run": "v1_20261124T090145Z_v1-hybridreport-haiku55",
+   "last_run": "v3-dev-v1questions_20261124T210753Z_v2-calc5st-k30-haiku55-cache_r1",
+   "note": "abstains: 'the question assumes American Express has debt securities registered... the premise is not found'. The reference is 'there are none', and earlier versions answered that. The false-premise rule added in prompt v0.5 turned a correct answer into an abstention"
+  },
+  {
+   "cause": "wrongly_abstained",
+   "id": "v1-fb-00499",
+   "instances": 1,
+   "current": false,
+   "first_run": "v2-dev_20261124T171240Z_v2-calc4-k30-haiku55_r1",
+   "last_run": "v2-dev_20261124T171240Z_v2-calc4-k30-haiku55_r1",
+   "note": "abstains: no revenue in the excerpts (the income statement was not retrieved), so the main measure cannot be formed"
+  },
+  {
+   "cause": "wrongly_abstained",
+   "id": "v1-fb-00517",
+   "instances": 1,
+   "current": false,
+   "first_run": "v2-dev_20261124T165301Z_v2-calc-k30-haiku55_r2",
+   "last_run": "v2-dev_20261124T165301Z_v2-calc-k30-haiku55_r2",
+   "note": "wrote 100 * a / b with a percent result; got 8,391%, noticed the factor of 100 and abstained"
+  },
+  {
+   "cause": "wrongly_abstained",
+   "id": "v1-fb-00720",
+   "instances": 4,
+   "current": false,
+   "first_run": "v1-holdout_20261124T154717Z_v1-hybridreportx-k30-haiku55_r1",
+   "last_run": "v2-dev-v1questions_20261124T174100Z_v2-calc4st-k30-haiku55_r1",
+   "note": "abstains: no cost of sales or gross profit line, so gross margin cannot be formed. That is the substance of the reference, given as a reason to abstain instead of as the answer"
+  },
+  {
+   "cause": "wrongly_abstained",
+   "id": "v1-fb-00723",
+   "instances": 3,
+   "current": false,
+   "first_run": "v1-holdout_20261124T154717Z_v1-hybridreportx-k30-haiku55_r1",
+   "last_run": "v1-holdout_20261124T154717Z_v1-hybridreportx-k30-haiku55_r3",
+   "note": "abstains for the same reason, for operating margin; the income statement was in the context."
+  },
+  {
+   "cause": "wrongly_abstained",
+   "id": "v1-fb-00917",
+   "instances": 2,
+   "current": false,
+   "first_run": "v1_20261124T102623Z_v1-hybridreportx-haiku55_r1",
+   "last_run": "v1_20261124T102623Z_v1-hybridreportx-haiku55_r2",
+   "note": "the paragraph was in the context (rank 4)"
+  },
+  {
+   "cause": "wrongly_abstained",
+   "id": "v1-fb-00956",
+   "instances": 4,
+   "current": false,
+   "first_run": "v1_20261124T101426Z_v1-hybridreportwinx-k30-haiku55",
+   "last_run": "v1_20261124T102623Z_v1-hybridreportx-k30-haiku55_r1",
+   "note": "quotes the 1.3% growth, declines to judge 'high growth'"
+  },
+  {
+   "cause": "wrongly_abstained",
+   "id": "v1-fb-01077",
+   "instances": 1,
+   "current": false,
+   "first_run": "v1_20261124T102623Z_v1-hybridreportx-haiku55_r3",
+   "last_run": "v1_20261124T102623Z_v1-hybridreportx-haiku55_r3",
+   "note": "names both fiscal 2022 acquisitions in its reason, abstains because none is found for fiscal 2023 and 2021"
+  },
+  {
+   "cause": "wrongly_abstained",
+   "id": "v1-fb-01351",
+   "instances": 2,
+   "current": false,
+   "first_run": "v1-holdout_20261124T154717Z_v1-hybridreportx-k30-haiku55_r1",
+   "last_run": "v1-holdout_20261124T154717Z_v1-hybridreportx-k30-haiku55_r3",
+   "note": "abstains although it quotes both rates (21.6 and 24.6 percent): says the change needs a subtraction it may not perform. The prompt's no-arithmetic rule is the cause."
+  }
+ ]
+}
