@@ -1,0 +1,18 @@
+{
+  "note": "V2 groundwork: the 11 development questions of the calculation pool with the V1 configuration as it stands (retrieval and one generation round), to get a baseline before any calculation tooling exists. Also the first run with html parser v7 (count tables no longer inherit a unit). Spend cap 0.10 USD; expected about 0.03 USD.",
+  "label": "v2-baseline",
+  "corpus": "corpus/v1.json",
+  "testset": "eval/testset/v2_calculation_pool.jsonl",
+  "split": "dev",
+  "pipelines": [
+    "v1-hybridreportx-k30-haiku55"
+  ],
+  "embedder": "fastembed",
+  "budget_usd": 0.1,
+  "repeats": 1,
+  "retrieval_configs": [
+    "keyword-bm25-report",
+    "hybrid-bm25-rrf10-report",
+    "hybrid-bm25-rrf10-report-x"
+  ]
+}

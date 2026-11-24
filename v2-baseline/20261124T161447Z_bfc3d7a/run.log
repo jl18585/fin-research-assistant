@@ -1,0 +1,79 @@
+code=bfc3d7a99250b0d04971786613b8d28535edd991 dirty_files=0 out=/home/runner/work/_temp/data/results/20261124T161447Z_bfc3d7a corpus=v1.json testset=v2_calculation_pool.jsonl split=dev embedder=fastembed pipelines=[v1-hybridreportx-k30-haiku55]
+ok (corpus-raw) ADOBE_2020_10K.html  3,594,723 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q3_10Q.html  1,816,782 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q2_10Q.html  1,902,277 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q1_10Q.html  1,597,163 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2022Q3_10Q.html  2,334,687 bytes  sha256 matches manifest
+ingested           ADOBE_2020_10K               chunks=  302    1.4s
+ingested           ADOBE_2023Q3_10Q             chunks=  148    0.9s
+ingested           ADOBE_2023Q2_10Q             chunks=  146    0.8s
+ingested           ADOBE_2023Q1_10Q             chunks=  144    0.9s
+ingested           ADOBE_2022Q3_10Q             chunks=  153    0.9s
+totals: {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+totals: {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+repeat ingest: no new rows {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+{"files": 81, "values_read": 16045, "values_outside_corpus": 14503, "facts_loaded": 1542, "documents_with_facts": 70, "documents_in_corpus": 70, "by_concept": {"Assets": 154, "CashAndCashEquivalentsAtCarryingValue": 138, "EarningsPerShareDiluted": 267, "Liabilities": 98, "NetIncomeLoss": 270, "Opera
+{"facts": 1542, "found_in_tables": 1535, "found_only_in_prose": 0, "not_found": 7, "by_concept": {"Assets": {"facts": 154, "in_tables": 147, "only_in_prose": 0}, "CashAndCashEquivalentsAtCarryingValue": {"facts": 138, "in_tables": 138, "only_in_prose": 0}, "EarningsPerShareDiluted": {"facts": 267, "in_tables": 267, "only_in_prose": 0}, "Liabilities": {"facts": 98, "in_tables": 98, "only_in_prose": 0}, "NetIncomeLoss": {"facts": 270, "in_tables": 270, "only_in_prose": 0}, "OperatingIncomeLoss": {"facts": 177, "in_tables": 177, "only_in_prose": 0}, "RevenueFromContractWithCustomerExcludingAssessedTax": {"facts": 104, "in_tables": 104, "only_in_prose": 0}, "Revenues": {"facts": 167, "in_tables": 167, "only_in_prose": 0}, "StockholdersEquity": {"facts": 167, "in_tables": 167, "only_in_prose": 0}}}
+[0;93m2026-11-24 16:16:35.074169038 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 5 files:  80%|████████  | 4/5 [00:00<00:00, 32.64it/s]Fetching 5 files: 100%|██████████| 5/5 [00:01<00:00,  4.08it/s]
+embedding cache: 15977 reused, 29 computed
+embedded 16006 chunks with BAAI/bge-small-en-v1.5 (fastembed 0.9.1) in 50.6s; table now: {'n': 16006, 'with_embedding': 16006}
+[0;93m2026-11-24 16:17:28.476176476 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+keyword-bm25-report        run_id=1 n_answerable=11 passage={'recall@5': 0.0909, 'recall@10': 0.0909, 'recall@20': 0.0909, 'recall@50': 0.2727} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    calculation passage {'n': 11, 'recall@5': 0.0909, 'recall@10': 0.0909, 'recall@20': 0.0909, 'recall@50': 0.2727}
+    unanswerable with zero hits: 0/0  median latency 114.9 ms
+hybrid-bm25-rrf10-report   run_id=2 n_answerable=11 passage={'recall@5': 0.1818, 'recall@10': 0.2727, 'recall@20': 0.2727, 'recall@50': 0.5455} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    calculation passage {'n': 11, 'recall@5': 0.1818, 'recall@10': 0.2727, 'recall@20': 0.2727, 'recall@50': 0.5455}
+    unanswerable with zero hits: 0/0  median latency 138.1 ms
+hybrid-bm25-rrf10-report-x run_id=3 n_answerable=11 passage={'recall@5': 0.5455, 'recall@10': 0.5455, 'recall@20': 0.7273, 'recall@50': 0.8182} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    calculation passage {'n': 11, 'recall@5': 0.5455, 'recall@10': 0.5455, 'recall@20': 0.7273, 'recall@50': 0.8182}
+    unanswerable with zero hits: 0/0  median latency 1592.3 ms
+query expansion: {"model": "claude-haiku-5-5", "prompt_version": "x1", "calls": 11, "unusable_replies": 1, "tokens_in": 3897, "tokens_out": 1617, "cost_usd": 0.001198}
+[0;93m2026-11-24 16:17:55.785736567 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+v1-fb-00283 answered  auto=None  in= 26374 out= 1646  10104ms  "Pfizer's FY2020 10-K says it expects to incur total costs of approximately $700 million to"
+v1-fb-00438 abstained auto=False in= 21111 out=  603   3905ms  ''
+v1-fb-00499 abstained auto=False in= 24661 out=  552   4048ms  ''
+v1-fb-00517 abstained auto=False in= 19591 out=  727   4845ms  ''
+v1-fb-00563 answered  auto=None  in= 23162 out=  932   5423ms  'Data Center. Excluding Embedded, the filing states that Data Center segment revenue rose 6'
+v1-fb-00566 answered  auto=None  in= 22143 out= 1132   5963ms  'No. Total debt decreased from 2021 to 2022: MD&A reports total debt of $150.6 billion at D'
+v1-fb-00678 answered  auto=None  in= 24477 out= 1982   8952ms  'No, the excerpts do not show an improving gross margin profile for FY2022. Cost of sales a'
+v1-fb-00685 abstained auto=False in= 22979 out= 1012   7152ms  ''
+v1-fb-00807 abstained auto=False in= 20161 out=  700   4714ms  ''
+v1-fb-03620 abstained auto=False in= 24801 out=  573   4216ms  ''
+v1-fb-04481 abstained auto=False in= 24876 out=  607   4228ms  ''
+{
+  "state": "complete",
+  "abort_reason": null,
+  "n_questions": 11,
+  "n_planned": 11,
+  "status_counts": {
+    "answered": 4,
+    "abstained": 7,
+    "failed": 0
+  },
+  "by_type": {
+    "calculation": {
+      "n": 11,
+      "answered": 4,
+      "abstained": 7,
+      "failed": 0,
+      "auto_correct": 0,
+      "auto_ungraded": 4
+    }
+  },
+  "abstain_recall_unanswerable": null,
+  "model_abstained_then_validator": {
+    "model_answered_validator_blocked": 0,
+    "model_abstained": 7
+  },
+  "tokens_in": 254336,
+  "tokens_out": 10466,
+  "cost_usd": 0.030667,
+  "median_latency_ms_total": 4845,
+  "median_latency_ms_model": 3317,
+  "median_tokens_in": 23162
+}
+generation: ran: v1-hybridreportx-k30-haiku55
+{'code_sha': 'bfc3d7a99250b0d04971786613b8d28535edd991', 'dirty_files': 0, 'python': '3.11.18', 'packages': {'pdfplumber': '0.11.11', 'psycopg': '3.3.9', 'fastembed': '0.9.1', 'onnxruntime': '1.32.0', 'pydantic': '2.14.4', 'numpy': '2.4.6'}, 'psql': 'psql (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg26.04+2)', 'corpus': 'v1.0', 'db_backend': 'psycopg', 'embedder': 'fastembed', 'generation': 'ran: v1-hybridreportx-k30-haiku55', 'testset': 'v2_calculation_pool.jsonl', 'split': 'dev'}
+done: /home/runner/work/_temp/data/results/20261124T161447Z_bfc3d7a
