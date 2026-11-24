@@ -1,15 +1,15 @@
 {
-  "note": "Last check before V2 acceptance, on ten development questions that have all been run before: the answer step of a calculation now gets the same excerpts as the plan (v1-fb-00669 lost its drivers when it only got the cited chunks), and an answer with an untraceable number gets one rewrite request (v1-fb-00438 lost its figures to sentence removal). One round. Spend cap 0.08 USD; expected about 0.05 USD.",
-  "label": "v2-dev-check",
+  "note": "V2 ACCEPTANCE RUN. Held-out half of eval/testset/v2.jsonl: 56 questions (26 calculation, 15 fact, 15 unanswerable), none run before; v1-fb-00585 is screened and reported outside the denominators. Code frozen at 478757f (this commit changes only the screening record, documents and this request). Configuration v2-calc5st-k30-haiku55, three rounds. Spend cap 0.37 USD per round (expected about 0.30), approved ceiling for V2 1.9 USD.",
+  "label": "v2-holdout",
   "corpus": "corpus/v1.json",
-  "testset": "eval/testset/v2_dev_check_small.jsonl",
-  "split": "dev",
+  "testset": "eval/testset/v2.jsonl",
+  "split": "holdout",
   "pipelines": [
     "v2-calc5st-k30-haiku55"
   ],
   "embedder": "fastembed",
-  "budget_usd": 0.08,
-  "repeats": 1,
+  "budget_usd": 0.37,
+  "repeats": 3,
   "retrieval_configs": [
     "hybrid-bm25-rrf10-report-x-st"
   ]

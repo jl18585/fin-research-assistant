@@ -4,12 +4,27 @@
     "1": "The question points at one filing ('this 10-K', 'this report') without giving a year, a period or a document name, and the corpus holds several filings of that company.",
     "2": "Read on its own terms (including any condition the question states), the filing gives an answer opposite to or different from the reference answer."
   },
-  "applied": "Development half: 2026-11-24, by one person, to the FinanceBench calculation questions, after the first V2 run. Held-out half: the FinanceBench calculation questions are screened once, from the question, the reference and the filing, after the code is frozen for acceptance and before the held-out run; nothing is run on them first, and their references are not read before that point. The self-written questions are not screened: their references are computed from XBRL facts or were read in the filing when written.",
+  "applied": "Development half: 2026-11-24, by one person, to the FinanceBench calculation questions, after the first V2 run. Held-out half: 2026-11-24, by one person, to the five held-out FinanceBench calculation questions, from the question, the reference, its justification and the filing, with the code frozen at 478757f and before anything was run on them; their references had not been read before. The self-written questions are not screened: their references are computed from XBRL facts or statement rows, or were read in the filing when written.",
   "screened": {
-    "v1-fb-00283": {"rule": "2", "split": "dev", "reason": "The reference (77.78) comes from '700/9', treating the $700 million total as the 90% already incurred; the filing it cites (Q2 2023 10-Q) says about $700 million in total of which about 90% has been incurred, which leaves about $70 million. The question also names no period, and the FY2022 10-K says 85%."}
+    "v1-fb-00283": {
+      "rule": "2",
+      "split": "dev",
+      "reason": "The reference (77.78) comes from '700/9', treating the $700 million total as the 90% already incurred; the filing it cites (Q2 2023 10-Q) says about $700 million in total of which about 90% has been incurred, which leaves about $70 million. The question also names no period, and the FY2022 10-K says 85%."
+    },
+    "v1-fb-00585": {
+      "rule": "2",
+      "split": "holdout",
+      "reason": "The reference gives Boeing's effective tax rate as 0.62% for FY2022 and -14.76% for FY2021. The filing prints the rate itself: 'Effective income tax rate | (0.6)% | 14.8% | 17.5%' (FY2022 10-K, consolidated results table), that is -0.6% and +14.8%. The reference divided the signed tax line by the signed pre-tax loss and has both signs opposite to the filing."
+    }
   },
   "not_screened_but_noted": {
     "v1-fb-00807": "quick ratio: the reference (0.96) uses (current assets - inventories) / current liabilities; the narrower textbook form (cash + securities + receivables) gives 0.85. Both are standard; the reference stands, and the prompt (v0.4) now fixes the definition.",
-    "v1-fb-00499": "the reference lists three measures (capex / revenue, fixed assets / total assets, return on assets). Graded correct when the conclusion (not capital-intensive) is given with at least one of them."
-  }
+    "v1-fb-00499": "the reference lists three measures (capex / revenue, fixed assets / total assets, return on assets). Graded correct when the conclusion (not capital-intensive) is given with at least one of them.",
+    "v1-fb-00216": "quick ratio: the reference (0.54) is (current assets - inventories - prepaid expenses) / current liabilities. The filing prints no quick ratio, so rule 2 does not apply. Grading note fixed before the run: correct only when the answer's conclusion matches and its ratio is within 1% of the reference or equal after rounding; a ratio by another standard definition (0.71 without the prepaid deduction) is not correct, as v1-fb-00807 was graded in development.",
+    "v1-fb-00222": "quick ratio: the reference (1.57) is (cash + short-term investments + receivables) / current liabilities. Same grading note as v1-fb-00216; (current assets - inventories) / current liabilities gives 1.77.",
+    "quick ratio in general": "the three FinanceBench quick-ratio questions on this corpus use three different definitions (v1-fb-00807: current assets less inventories; v1-fb-00216: also less prepaid expenses; v1-fb-00222: cash, short-term investments and receivables). The prompt fixes one, chosen from the development question before the held-out references were read, so at most one of the three can match by number.",
+    "v1-fb-00591": "free cash flow conversion = (operating cash flow - purchases of property and equipment) / net income: 155.5% in FY2022 against 142.7% in FY2021. Checked against the cash flow statement; stands.",
+    "v1-fb-00711": "inventory turnover = cost of products sold / average inventories = 31,089 / ((12,483 + 10,387) / 2) = 2.72. Checked against the statements; stands."
+  },
+  "held_out_result": "One of the five held-out FinanceBench calculation questions meets rule 2 (v1-fb-00585); none meets rule 1. Denominators on the held-out half: 25 calculation questions (4 FinanceBench, 13 on XBRL inputs, 8 on statement rows), 15 fact, 15 unanswerable; 55 in total."
 }
