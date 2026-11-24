@@ -1,0 +1,94 @@
+import json
+
+import pytest
+
+from app.ingest.edgar import EdgarClient, EdgarError
+from app.ingest.html_parser import parse_html
+from tests.fixtures_edgar import HTML
+
+
+@pytest.fixture
+def parsed(tmp_path):
+    f = tmp_path / "acme.html"
+    f.write_text(HTML, encoding="utf-8")
+    return parse_html(f)
+
+
+def test_sections_carry_the_part_because_item_numbers_repeat(parsed):
+    sections = parsed.stats["sections"]
+    assert "Part I, Item 1. FINANCIAL STATEMENTS" in sections
+    assert "Part II, Item 1. LEGAL PROCEEDINGS" in sections
+    legal = [b for b in parsed.blocks if "legal proceedings, see Note 12" in b.text][0]
+    assert legal.section == "Part II, Item 1. LEGAL PROCEEDINGS" and legal.page is None
+
+
+def test_table_of_contents_rows_do_not_start_sections(parsed):
+    first_item = next(i for i, b in enumerate(parsed.blocks) if b.section.startswith("Part I, Item 1"))
+    assert all(not b.section.startswith("Item") for b in parsed.blocks[:first_item])
+
+
+def test_statement_table_is_one_block_with_merged_cells_and_unit(parsed):
+    tables = [b for b in parsed.blocks if b.type == "table" and "Net revenue" in b.text]
+    assert len(tables) == 1                                  # (the contents table is a table too)
+    t = tables[0]
+    assert "| Net revenue | $5,353 | $5,887 |" in t.text
+    assert "| Cost of sales | 2,689 | 2,883 |" in t.text
+    assert "| Operating income (loss) | $(145) | $951 |" in t.text
+    assert "April 1, 2023" in t.text and "March 26, 2022" in t.text
+    assert t.meta["unit"] == "millions" and t.meta["unit_source"] == "table"
+    assert t.section == "Part I, Item 1. FINANCIAL STATEMENTS"
+
+
+def test_layout_tables_become_prose_and_furniture_is_dropped(parsed):
+    texts = [b.text for b in parsed.blocks if b.type == "text"]
+    assert any("lower processor shipments;" in t for t in texts)
+    assert parsed.stats["layout_tables_as_text"] >= 2
+    assert "4" not in texts and "Table of Contents" not in texts
+    assert not any("0001234567" in t for t in texts), "hidden XBRL header leaked into the text"
+    para = [t for t in texts if t.startswith("Net revenue for the three months")][0]
+    assert para.endswith("lower Client segment revenue.")
+
+
+# ----------------------------------------------------------------------- EDGAR
+
+SUBMISSIONS = {"filings": {"recent": {
+    "form": ["8-K", "10-Q", "10-K", "10-Q"],
+    "reportDate": ["2023-05-02", "2023-04-01", "2022-12-31", "2022-09-24"],
+    "filingDate": ["2023-05-02", "2023-05-03", "2023-02-27", "2022-11-02"],
+    "accessionNumber": ["0000002488-23-000070", "0000002488-23-000076", "0000002488-23-000047", "0000002488-22-000170"],
+    "primaryDocument": ["a8k.htm", "amd-20230401.htm", "amd-20221231.htm", "amd-20220924.htm"],
+}}}
+
+
+def _client(now=None):
+    calls, sleeps = [], []
+    clock = iter(now or [0.0, 0.0, 0.1, 0.1, 5.0, 5.0])
+
+    def fetch(url, headers):
+        calls.append((url, headers))
+        return json.dumps(SUBMISSIONS).encode() if "submissions" in url else b"<html>filing</html>"
+    c = EdgarClient("Test User test@example.edu", fetch=fetch, sleep=sleeps.append, clock=lambda: next(clock))
+    return c, calls, sleeps
+
+
+def test_find_and_download_a_filing_with_identity_and_spacing():
+    c, calls, sleeps = _client()
+    ref = c.find_filing(2488, "10-Q", "2023-04-01")
+    assert ref.url == "https://www.sec.gov/Archives/edgar/data/2488/000000248823000076/amd-20230401.htm"
+    assert c.download(ref) == b"<html>filing</html>"
+    assert calls[0][0] == "https://data.sec.gov/submissions/CIK0000002488.json"
+    assert all(h["User-Agent"] == "Test User test@example.edu" for _, h in calls)
+    assert sleeps and abs(sleeps[0] - 0.15) < 1e-9          # second request came 0.1 s after the first
+
+
+def test_unknown_period_lists_what_exists():
+    c, _, _ = _client()
+    with pytest.raises(EdgarError) as e:
+        c.find_filing(2488, "10-Q", "2023-07-01")
+    assert "2023-04-01" in str(e.value)
+
+
+def test_identity_is_required(monkeypatch):
+    monkeypatch.delenv("SEC_USER_AGENT", raising=False)
+    with pytest.raises(EdgarError):
+        EdgarClient()

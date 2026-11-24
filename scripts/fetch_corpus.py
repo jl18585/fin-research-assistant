@@ -18,6 +18,8 @@ import sys
 import urllib.request
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 
 def _from_clone(clone: Path, commit: str, rel: str) -> bytes:
     return subprocess.run(["git", "-C", str(clone), "show", f"{commit}:{rel}"],
@@ -29,6 +31,30 @@ def _from_github(repo_url: str, commit: str, rel: str) -> bytes:
     url = f"https://raw.githubusercontent.com/{owner_repo}/{commit}/{rel}"
     with urllib.request.urlopen(url, timeout=120) as resp:      # noqa: S310 - fixed https host
         return resp.read()
+
+
+def _fetch_edgar(doc: dict, target: Path) -> bool:
+    """Resolve the filing on EDGAR, download it, check or report its sha256 and
+    write `<file>.source.json` with where it came from."""
+    from app.ingest.edgar import EdgarClient, EdgarError
+
+    try:
+        client = EdgarClient()
+        ref = client.find_filing(int(doc["cik"]), doc["form_type"], doc["report_date"])
+        data = client.download(ref)
+    except EdgarError as exc:
+        print(f"EDGAR FAILED   {doc['doc_key']}: {exc}")
+        return False
+    digest = hashlib.sha256(data).hexdigest()
+    if doc.get("sha256") and digest != doc["sha256"]:
+        print(f"SHA MISMATCH   {doc['doc_key']}: got {digest}, manifest says {doc['sha256']}")
+        return False
+    target.write_bytes(data)
+    Path(str(target) + ".source.json").write_text(json.dumps(
+        {"url": ref.url, "accession": ref.accession, "filing_date": ref.filing_date, "sha256": digest}, indent=2))
+    pinned = "matches manifest" if doc.get("sha256") else "NOT PINNED YET - record it in the manifest"
+    print(f"ok (edgar)     {target.name}  {len(data):,} bytes  {ref.url}  sha256={digest} ({pinned})")
+    return True
 
 
 def main() -> int:
@@ -56,10 +82,15 @@ def main() -> int:
     failures = 0
     for doc in manifest["documents"]:
         target = out / f"{doc['doc_key']}.{doc['source_format']}"
-        if target.exists() and hashlib.sha256(target.read_bytes()).hexdigest() == doc["sha256"]:
+        if target.exists() and doc.get("sha256") and hashlib.sha256(target.read_bytes()).hexdigest() == doc["sha256"]:
             print(f"ok (present)   {target.name}")
             continue
         src = manifest["sources"][doc["source"]]
+        if doc["source"] == "edgar":
+            ok = _fetch_edgar(doc, target)
+            if not ok and doc.get("required", True):
+                failures += 1
+            continue
         if doc["source"] != "financebench":
             print(f"SKIP           {doc['doc_key']}: source {doc['source']!r} not implemented")
             failures += 1

@@ -53,6 +53,9 @@ def _parse(path: Path, source_format: str):  # type: ignore[no-untyped-def]
     if source_format == "pdf":
         from app.ingest.pdf_parser import parse_pdf
         return parse_pdf(path)
+    if source_format == "html":
+        from app.ingest.html_parser import parse_html
+        return parse_html(path)
     raise ValueError(f"unsupported source format: {source_format}")
 
 
@@ -125,7 +128,7 @@ def ingest_document(db: Database, path: str | Path, meta: DocMeta) -> IngestResu
         db.execute(
             "UPDATE documents SET status = 'ready', n_pages = %(n)s::int, parser = %(parser)s::text, "
             "parse_stats = %(stats)s::jsonb, updated_at = now() WHERE id = %(id)s::bigint",
-            {"n": parsed.n_pages, "parser": f"{stats['parser']}/{stats['parser_version']}",
+            {"n": parsed.n_pages or None, "parser": f"{stats['parser']}/{stats['parser_version']}",
              "stats": stats, "id": doc_id})
         return IngestResult(meta.doc_key, "ingested", doc_id, len(kept), time.time() - t0, stats=stats)
     except Exception as exc:                      # recorded, then reported to the caller

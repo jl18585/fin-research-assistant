@@ -42,6 +42,15 @@ jobs:
           for n in ANTHROPIC_API_KEY SEC_USER_AGENT; do
             if [ -n "${!n}" ]; then echo "$n: present"; else echo "$n: MISSING"; fi
           done
+          python - <<'PY'
+          import os
+          k = os.environ.get("ANTHROPIC_API_KEY", "")
+          c = k.strip().strip("\"'").strip()
+          print("ANTHROPIC_API_KEY shape: length", len(k), "| surrounding whitespace or quotes:", k != c,
+                "| starts with sk-ant-:", c.startswith("sk-ant-"), "| contains whitespace inside:", any(ch.isspace() for ch in c))
+          u = os.environ.get("SEC_USER_AGENT", "")
+          print("SEC_USER_AGENT shape: length", len(u), "| contains @:", "@" in u)
+          PY
       - name: run
         run: |
           eval "$(python - <<'PY'

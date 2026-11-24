@@ -89,11 +89,18 @@ def run(db: Database, llm: LLMClient, testset_path: Path, config_name: str, corp
     rows: list[dict[str, Any]] = []
     spent = 0.0
     stopped_for_budget = False
+    aborted: str | None = None
     for q in questions:
         if budget_usd is not None and spent >= budget_usd:
             stopped_for_budget = True
             break
         res = answer_question(db, llm, q["question"], cfg, companies, embedder)
+        if res.status == "failed" and any(i["code"] == "MODEL_CALL_FAILED" and "client:" in i["message"]
+                                          for i in res.issues):
+            # the request itself is rejected (bad key, bad parameter): every further call would fail the same way
+            aborted = res.issues[0]["message"]
+            print(f"aborting: {aborted}", flush=True)
+            break
         spent += res.cost_usd or 0.0
         answer_id = save_answer(db, res, cfg_id)
         gold = q.get("gold_evidence", [])
@@ -132,7 +139,9 @@ def run(db: Database, llm: LLMClient, testset_path: Path, config_name: str, corp
     called = [r for r in rows if r["model_calls"]]
     unans = [r for r in rows if not r["answerable"]]
     summary: dict[str, Any] = {
-        "state": "stopped_for_budget" if stopped_for_budget else "complete",
+        "state": "aborted_model_rejects_requests" if aborted else (
+            "stopped_for_budget" if stopped_for_budget else "complete"),
+        "abort_reason": aborted,
         "n_questions": len(rows), "n_planned": len(questions),
         "status_counts": {s: sum(1 for r in rows if r["status"] == s) for s in ("answered", "abstained", "failed")},
         "by_type": {t: {"n": sum(1 for r in rows if r["type"] == t),

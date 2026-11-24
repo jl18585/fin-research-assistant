@@ -30,7 +30,8 @@ def main() -> None:
     rows = db.query(
         "SELECT c.id, d.doc_key, c.page_start, c.section, c.meta, c.text FROM chunks c "
         "JOIN documents d ON d.id = c.document_id "
-        "WHERE c.chunk_type = 'table' AND (c.meta->>'numeric')::boolean ORDER BY d.doc_key, c.seq")
+        "WHERE c.chunk_type = 'table' AND (c.meta->>'numeric')::boolean AND d.source_format = 'pdf' "
+        "ORDER BY d.doc_key, c.seq")
     rows.sort(key=lambda r: (r["doc_key"], r["id"]))
     sample = random.Random(args.seed).sample(rows, args.n)
     print(f"# Table sample: {args.n} of {len(rows)} numeric table chunks, seed {args.seed}\n")

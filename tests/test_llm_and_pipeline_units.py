@@ -139,3 +139,10 @@ def test_coverage_accepts_next_year_outlook_but_not_further_ahead():
     assert check_coverage(Requested(("BA",), (2023,)), [outlook]).ok
     assert not check_coverage(Requested(("BA",), (2024,)), [_chunk(2022, "deliveries through 2024")]).ok
     assert not check_coverage(Requested(("BA",), (2023,)), [_chunk(2022, "Revenue was $66,608 in 2022.")]).ok
+
+
+def test_key_is_cleaned_of_pasted_whitespace_and_quotes():
+    t = _Transport([_ok()])
+    c = AnthropicClient(api_key='  "sk-ant-test"\n', transport=t, sleep=lambda s: None)
+    c.complete("s", "u")
+    assert t.requests[0][1]["x-api-key"] == "sk-ant-test"

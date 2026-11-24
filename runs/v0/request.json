@@ -1,6 +1,8 @@
 {
-  "note": "first full V0 run: pgvector + bge-small embeddings + Claude Haiku 5.5 on the 20-question dev set",
-  "pipelines": ["fixed-hybrid-haiku55"],
+  "note": "second full run: adds the AMD Q1 2023 10-Q from EDGAR (HTML path); retries generation after the 401 on the first run",
+  "pipelines": [
+    "fixed-hybrid-haiku55"
+  ],
   "embedder": "fastembed",
   "table_seed": 11,
   "budget_usd": 1.0

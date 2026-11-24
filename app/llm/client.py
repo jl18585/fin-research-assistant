@@ -76,7 +76,9 @@ class AnthropicClient:
                  timeout: float = 120.0, max_attempts: int = 4, transport: Transport = _urllib_transport,
                  sleep: Callable[[float], None] = time.sleep):
         self.model = model
-        self._key = api_key if api_key is not None else os.environ.get("ANTHROPIC_API_KEY", "")
+        key = api_key if api_key is not None else os.environ.get("ANTHROPIC_API_KEY", "")
+        # a key pasted into a secrets form often carries a trailing newline or quotes
+        self._key = key.strip().strip("\"'").strip()
         if not self._key:
             raise LLMError("client", "ANTHROPIC_API_KEY is not set")
         self.effort = effort

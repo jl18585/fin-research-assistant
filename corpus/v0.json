@@ -1,11 +1,15 @@
 {
-  "corpus_version": "v0.1",
-  "note": "V0 corpus. PDFs come from the FinanceBench repository at the pinned commit; source_url is the original location FinanceBench recorded. The 10-Q HTML document planned for V0 is not included yet (EDGAR was unreachable from the development machine).",
+  "corpus_version": "v0.2",
+  "note": "V0 corpus: three FY2022 10-K PDFs from the FinanceBench repository at the pinned commit (source_url is the original location FinanceBench recorded) and one 10-Q in HTML from SEC EDGAR.",
   "sources": {
     "financebench": {
       "repo": "https://github.com/patronus-ai/financebench",
       "commit": "cc39aeb4afdf33909ee1412188bf89035950c2eb",
       "license": "No licence file or licence statement in the repository at this commit. The project plan records the open-source sample as non-commercial use only; confirm against the dataset card before any redistribution."
+    },
+    "edgar": {
+      "site": "https://www.sec.gov/edgar",
+      "note": "resolved through data.sec.gov/submissions by CIK, form and period of report"
     }
   },
   "documents": [
@@ -67,6 +71,25 @@
       "source_path": "pdfs/BOEING_2022_10K.pdf",
       "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000012927/c93682a4-8b3c-4251-a2ed-97c4e474a214.pdf",
       "sha256": "09285ff7ee737d3302977104aa05cc53c9dfb0161f3461a89b583dc38b9f2ab6"
+    },
+    {
+      "doc_key": "AMD_2023Q1_10Q",
+      "company": "Advanced Micro Devices, Inc.",
+      "ticker": "AMD",
+      "aliases": [
+        "Advanced Micro Devices",
+        "AMD"
+      ],
+      "match_ticker": true,
+      "form_type": "10-Q",
+      "fiscal_year": 2023,
+      "fiscal_period": "Q1",
+      "report_date": "2023-04-01",
+      "source_format": "html",
+      "source": "edgar",
+      "cik": 2488,
+      "sha256": null,
+      "required": false
     }
   ]
 }

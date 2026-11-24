@@ -40,6 +40,15 @@ def main() -> int:
             source_url=doc.get("source_url"), aliases=tuple(doc.get("aliases", ())),
             match_ticker=doc.get("match_ticker", True))
         path = Path(args.raw) / f"{doc['doc_key']}.{doc['source_format']}"
+        if not path.exists():
+            results.append({"doc_key": doc["doc_key"], "status": "missing", "required": doc.get("required", True),
+                            "error": "raw file was not fetched", "n_chunks": 0, "seconds": 0.0, "stats": {}})
+            print(f"{'missing':18s} {doc['doc_key']:28s} (raw file was not fetched)")
+            continue
+        sidecar = Path(str(path) + ".source.json")
+        if sidecar.exists():
+            from dataclasses import replace
+            meta = replace(meta, source_url=json.loads(sidecar.read_text(encoding="utf-8"))["url"])
         res = ingest_document(db, path, meta)
         results.append(asdict(res))
         print(f"{res.status:18s} {res.doc_key:28s} chunks={res.n_chunks:5d} {res.seconds:6.1f}s"
@@ -55,7 +64,8 @@ def main() -> int:
             {"corpus_version": manifest["corpus_version"], "db_backend": db.backend, "migrations": mig,
              "results": results, "totals": counts}, indent=2, default=str), encoding="utf-8")
     db.close()
-    return 1 if any(r["status"] == "failed" for r in results) else 0
+    bad = [r for r in results if r["status"] == "failed" or (r["status"] == "missing" and r.get("required", True))]
+    return 1 if bad else 0
 
 
 if __name__ == "__main__":

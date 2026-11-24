@@ -34,6 +34,7 @@ echo "code=$SHA dirty_files=$DIRTY out=$OUT embedder=$EMBEDDER pipelines=[$PIPEL
 FB_ARGS=()
 if [ -n "${FB_CLONE:-}" ]; then FB_ARGS=(--financebench "$FB_CLONE"); fi
 "$PY" "$ROOT/scripts/fetch_corpus.py" --manifest "$ROOT/corpus/v0.json" --out "$DATA_DIR/raw" "${FB_ARGS[@]}"
+cp "$DATA_DIR"/raw/*.source.json "$OUT"/ 2>/dev/null || true
 
 "$PY" "$ROOT/scripts/ingest_corpus.py" --manifest "$ROOT/corpus/v0.json" --raw "$DATA_DIR/raw" --report "$OUT/ingest.json"
 "$PY" "$ROOT/scripts/ingest_corpus.py" --manifest "$ROOT/corpus/v0.json" --raw "$DATA_DIR/raw" --report "$OUT/ingest_repeat.json"
@@ -41,7 +42,7 @@ if [ -n "${FB_CLONE:-}" ]; then FB_ARGS=(--financebench "$FB_CLONE"); fi
 import json, sys
 a = json.load(open(sys.argv[1] + "/ingest.json")); b = json.load(open(sys.argv[1] + "/ingest_repeat.json"))
 assert a["totals"] == b["totals"], (a["totals"], b["totals"])
-assert all(r["status"] == "skipped_duplicate" for r in b["results"]), b["results"]
+assert all(r["status"] in ("skipped_duplicate", "missing") for r in b["results"]), b["results"]
 print("repeat ingest: no new rows", b["totals"])
 PY
 
@@ -49,6 +50,7 @@ PY
 "$PY" "$ROOT/scripts/check_page_alignment.py" --financebench-jsonl "$OUT/fb_questions.jsonl" --out "$OUT/page_alignment.json" | tail -1
 rm -f "$OUT/fb_questions.jsonl"
 "$PY" "$ROOT/scripts/sample_tables.py" --raw "$DATA_DIR/raw" --n 10 --seed "$TABLE_SEED" > "$OUT/tables_sample_seed${TABLE_SEED}.md"
+"$PY" "$ROOT/scripts/dump_document.py" --format html --tables 8 --text 12 > "$OUT/html_documents_dump.md"
 
 RETRIEVAL=(--config keyword-nofilter --config keyword-filtered --config keyword)
 if [ "$EMBEDDER" != "none" ]; then
