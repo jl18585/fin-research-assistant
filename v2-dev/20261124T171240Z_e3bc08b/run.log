@@ -1,0 +1,146 @@
+code=e3bc08bdd2ec653bfb93be65609914bbdb895402 dirty_files=0 out=/home/runner/work/_temp/data/results/20261124T171240Z_e3bc08b corpus=v1.json testset=v2.jsonl split=dev embedder=fastembed pipelines=[v2-calc4-k30-haiku55 v2-calc4st-k30-haiku55]
+ok (corpus-raw) ADOBE_2020_10K.html  3,594,723 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q3_10Q.html  1,816,782 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q2_10Q.html  1,902,277 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q1_10Q.html  1,597,163 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2022Q3_10Q.html  2,334,687 bytes  sha256 matches manifest
+ingested           ADOBE_2020_10K               chunks=  302    1.0s
+ingested           ADOBE_2023Q3_10Q             chunks=  148    0.6s
+ingested           ADOBE_2023Q2_10Q             chunks=  146    0.6s
+ingested           ADOBE_2023Q1_10Q             chunks=  144    0.6s
+ingested           ADOBE_2022Q3_10Q             chunks=  153    0.7s
+totals: {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+totals: {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+repeat ingest: no new rows {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+{"files": 81, "values_read": 16045, "values_outside_corpus": 14503, "facts_loaded": 1542, "documents_with_facts": 70, "documents_in_corpus": 70, "by_concept": {"Assets": 154, "CashAndCashEquivalentsAtCarryingValue": 138, "EarningsPerShareDiluted": 267, "Liabilities": 98, "NetIncomeLoss": 270, "Opera
+{"facts": 1542, "found_in_tables": 1535, "found_only_in_prose": 0, "not_found": 7, "by_concept": {"Assets": {"facts": 154, "in_tables": 147, "only_in_prose": 0}, "CashAndCashEquivalentsAtCarryingValue": {"facts": 138, "in_tables": 138, "only_in_prose": 0}, "EarningsPerShareDiluted": {"facts": 267, "in_tables": 267, "only_in_prose": 0}, "Liabilities": {"facts": 98, "in_tables": 98, "only_in_prose": 0}, "NetIncomeLoss": {"facts": 270, "in_tables": 270, "only_in_prose": 0}, "OperatingIncomeLoss": {"facts": 177, "in_tables": 177, "only_in_prose": 0}, "RevenueFromContractWithCustomerExcludingAssessedTax": {"facts": 104, "in_tables": 104, "only_in_prose": 0}, "Revenues": {"facts": 167, "in_tables": 167, "only_in_prose": 0}, "StockholdersEquity": {"facts": 167, "in_tables": 167, "only_in_prose": 0}}}
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 5 files:  20%|██        | 1/5 [00:00<00:00,  8.81it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00,  7.55it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00,  7.61it/s]
+embedding cache: 16006 reused, 0 computed
+embedded 16006 chunks with BAAI/bge-small-en-v1.5 (fastembed 0.9.1) in 24.7s; table now: {'n': 16006, 'with_embedding': 16006}
+hybrid-bm25-rrf10-report-x run_id=1 n_answerable=25 passage={'recall@5': 0.72, 'recall@10': 0.84, 'recall@20': 0.88, 'recall@50': 1.0} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    calculation passage {'n': 25, 'recall@5': 0.72, 'recall@10': 0.84, 'recall@20': 0.88, 'recall@50': 1.0}
+    calculation answer keys {'n': 13, 'recall@5': 0.6154, 'recall@10': 0.7692, 'recall@20': 0.8462, 'recall@50': 0.8462}
+    unanswerable with zero hits: 0/0  median latency 1498.4 ms
+hybrid-bm25-rrf10-report-x-st run_id=2 n_answerable=25 passage={'recall@5': 0.84, 'recall@10': 0.88, 'recall@20': 0.92, 'recall@50': 1.0} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    calculation passage {'n': 25, 'recall@5': 0.84, 'recall@10': 0.88, 'recall@20': 0.92, 'recall@50': 1.0}
+    calculation answer keys {'n': 13, 'recall@5': 0.8462, 'recall@10': 0.8462, 'recall@20': 0.8462, 'recall@50': 0.8462}
+    unanswerable with zero hits: 0/0  median latency 357.1 ms
+query expansion: {"model": "claude-haiku-5-5", "prompt_version": "x1", "calls": 25, "unusable_replies": 0, "tokens_in": 8577, "tokens_out": 3564, "cost_usd": 0.00264}
+v1-fb-00215 answered  auto=None  in= 32316 out= 2409  12302ms  'The excerpts support only a partial answer. Net property, plant and equipment is 28.3% of '
+v1-fb-00283 answered  auto=None  in= 59698 out= 2914  15010ms  'Pfizer expects about $105 million of Upjohn separation costs remaining after December 31, '
+v1-fb-00438 answered  auto=None  in= 28244 out= 2704  12362ms  "No. Adobe's operating margin declined in FY2022: it was 34.64% versus 36.76% in FY2021, a "
+v1-fb-00499 abstained auto=False in= 29609 out= 2024  10813ms  ''
+v1-fb-00517 answered  auto=None  in= 25452 out= 2099  10013ms  'Yes. Sales of products, at 83.91% of total FY2022 revenues, is the only category above 20%'
+v1-fb-00563 answered  auto=None  in= 28670 out= 2426  11243ms  'Data Center had the largest proportional increase in sales from FY21 to FY22 among the seg'
+v1-fb-00566 answered  auto=None  in= 21574 out= 1221   6156ms  "No. Total debt on Verizon's balance sheet fell slightly, from $150.9 billion at December 3"
+v1-fb-00678 answered  auto=None  in= 27649 out= 2856  13382ms  "Yes. Boeing's computed gross margin rose from 4.84% in FY2021 to 5.26% in FY2022, using to"
+v1-fb-00685 answered  auto=None  in= 31935 out= 4871  20781ms  "Yes, on a percentage-point reading. Best Buy's gross margin moved from 23.03% in FY2020 to"
+v1-fb-00807 answered  auto=None  in= 25524 out= 1706   9331ms  'No, not on a quick-ratio basis. The computed quick ratio is 0.9578, which is below one, so'
+v1-fb-03620 answered  auto=None  in= 31303 out= 1802   8442ms  "PepsiCo's FY2022 unadjusted EBITDA less capital spending was $9,068 million. This is unadj"
+v1-fb-04481 answered  auto=None  in= 29995 out= 1646   8502ms  "PepsiCo's FY2022 unadjusted EBITDA margin was 16.52%, computed as (operating profit of $11"
+v2-c01   answered  auto=True  in= 26615 out=  640   4185ms  "Adobe's net profit margin in fiscal 2022 was 27.01%, computed as net income of $4,756 mill"
+v2-c03   answered  auto=True  in= 28883 out=  924   5527ms  "Cash and cash equivalents were about 14.11% of Adobe's total assets at the end of fiscal 2"
+v2-c04   answered  auto=True  in= 26276 out= 1270   8480ms  "AMD's operating income fell by 65.35% from fiscal 2021 to fiscal 2022, dropping from $3,64"
+v2-c07   answered  auto=True  in= 31653 out= 1016   5725ms  "American Express's ratio of total liabilities to total shareholders' equity at December 31"
+v2-c09   answered  auto=True  in= 28222 out=  881   5189ms  "American Express's net income in Q2 2023 was about 10.69% higher than in Q2 2022, rising f"
+v2-c11   answered  auto=True  in= 28637 out= 2746  12223ms  'Cash and cash equivalents (excluding restricted cash) declined by $7,803 million, from $14'
+v2-c13   answered  auto=True  in= 24767 out= 1459   7505ms  "Best Buy's diluted earnings per share fell about 36.08% from fiscal 2022 to fiscal 2023, f"
+v2-c15   answered  auto=True  in= 27662 out= 1059   5997ms  "Best Buy's fiscal 2022 revenue was about 2.96 dollars per dollar of year-end total assets,"
+v2-c17   answered  auto=True  in= 27938 out=  949   6388ms  "Johnson & Johnson's FY2021 net earnings were 22.26% of sales to customers. Net earnings we"
+v2-c18   answered  auto=True  in= 28730 out= 1620   8308ms  "3M's net income attributable to 3M for 2022 was $5,777 million. 3M's total assets were $46"
+v2-c21   answered  auto=True  in= 23674 out=  636   3850ms  "PepsiCo's operating margin for the 12 weeks ended June 17, 2023 was 16.4%, as printed in t"
+v2-c22   answered  auto=True  in= 33346 out=  722   4770ms  "Pfizer's total Pfizer Inc. shareholders' equity of $95,661 million represented about 48.51"
+v2-c25   answered  auto=True  in= 28904 out=  930   5213ms  "Verizon's total operating revenues increased by $8,543 million from 2020 to 2022, rising f"
+{
+  "state": "complete",
+  "abort_reason": null,
+  "n_questions": 25,
+  "n_planned": 25,
+  "status_counts": {
+    "answered": 24,
+    "abstained": 1,
+    "failed": 0
+  },
+  "by_type": {
+    "calculation": {
+      "n": 25,
+      "answered": 24,
+      "abstained": 1,
+      "failed": 0,
+      "auto_correct": 13,
+      "auto_ungraded": 11
+    }
+  },
+  "abstain_recall_unanswerable": null,
+  "model_abstained_then_validator": {
+    "model_answered_validator_blocked": 0,
+    "model_abstained": 1
+  },
+  "tokens_in": 737276,
+  "tokens_out": 43530,
+  "cost_usd": 0.095493,
+  "median_latency_ms_total": 8442,
+  "median_latency_ms_model": 6892,
+  "median_tokens_in": 28637
+}
+v1-fb-00215 answered  auto=None  in= 34669 out= 2577  10544ms  "Yes. Verizon's FY2022 figures show substantial capital intensity: total assets were 2.77 t"
+v1-fb-00283 answered  auto=None  in= 32111 out= 2407  13121ms  'Pfizer expects about $105 million of Upjohn separation costs still to be incurred after De'
+v1-fb-00438 answered  auto=None  in= 29514 out= 1874   8394ms  'Operating income for FY2022 was $6,098 million. Operating income for FY2021 was $5,802 mil'
+v1-fb-00499 answered  auto=None  in= 32826 out= 2495  10742ms  'The excerpts give no industry benchmark, so this cannot be settled against peers. On the m'
+v1-fb-00517 answered  auto=None  in= 29616 out= 3434  14113ms  'Yes. Sales of products (83.91% of FY2022 total revenues), Commercial Airplanes (38.83%), D'
+v1-fb-00563 answered  auto=None  in= 34210 out= 2534  11268ms  'Data Center, whose net revenue grew about 63.59% from FY21 to FY22, the largest proportion'
+v1-fb-00566 answered  auto=None  in= 27042 out= 1462   7786ms  "No. Verizon's total debt declined slightly, from $150,868 million at December 31, 2021 to "
+v1-fb-00678 answered  auto=None  in= 30501 out= 2942  13152ms  "Yes. Boeing's gross margin improved in FY2022, rising from 4.84% in FY2021 to 5.26%, an in"
+v1-fb-00685 failed    auto=False in= 26600 out= 4114  17322ms  ''
+v1-fb-00807 answered  auto=None  in= 27576 out= 1780   8367ms  'Not on this measure. The Q2 FY2023 quick ratio is 0.9578, below one, so liquid assets (cur'
+v1-fb-03620 answered  auto=None  in= 32318 out= 1882   8535ms  "PepsiCo's FY2022 unadjusted EBITDA less capex is $9,068 million, calculated as operating p"
+v1-fb-04481 answered  auto=None  in= 33100 out= 1515   6948ms  "PepsiCo's FY2022 unadjusted EBITDA margin is 16.52%. This is unadjusted operating profit o"
+v2-c01   answered  auto=True  in= 27331 out=  903   4822ms  "Adobe's net profit margin in fiscal 2022 was 27.01%, computed as net income of $4,756 mill"
+v2-c03   answered  auto=True  in= 29827 out=  679   4007ms  "About 14.11% of Adobe's total assets at the end of fiscal 2021 (December 3, 2021) was cash"
+v2-c04   answered  auto=True  in= 31148 out=  931   5435ms  "AMD's operating income fell by about 65.35% from fiscal 2021 to fiscal 2022, going from $3"
+v2-c07   answered  auto=True  in= 32887 out=  702   4045ms  "American Express's ratio of total liabilities to total shareholders' equity at December 31"
+v2-c09   answered  auto=True  in= 29698 out=  676   4138ms  "American Express's net income in the second quarter of 2023 was about 10.69% higher than i"
+v2-c11   answered  auto=True  in= 31411 out=  994   5348ms  "Boeing's cash and cash equivalents declined by $7,803 million, from $14,614 million at Dec"
+v2-c13   answered  auto=True  in= 27511 out= 1945   9195ms  "Best Buy's diluted earnings per share fell by about 36.08% from fiscal 2022 to fiscal 2023"
+v2-c15   answered  auto=True  in= 26707 out=  940   4969ms  'Best Buy generated about 2.96 dollars of revenue per dollar of year-end total assets in fi'
+v2-c17   answered  auto=False in= 30059 out=  964   4952ms  'FY2021 net earnings were $20,878 million. FY2021 sales to customers were $93,775 million. '
+v2-c18   answered  auto=True  in= 29156 out= 1607   7701ms  "3M's 2022 return on assets was 12.35%, using net income attributable to 3M of $5,777 milli"
+v2-c21   answered  auto=True  in= 26764 out=  671   3818ms  "PepsiCo's operating margin for the 12 weeks ended June 17, 2023 was 16.4%, as reported in "
+v2-c22   answered  auto=True  in= 35609 out=  863   4745ms  "Total Pfizer Inc. shareholders' equity represented about 48.51% of total assets at Decembe"
+v2-c25   answered  auto=True  in= 33878 out= 1148   6425ms  "Verizon's total operating revenues increased by $8,543 million from 2020 to 2022, from $12"
+{
+  "state": "complete",
+  "abort_reason": null,
+  "n_questions": 25,
+  "n_planned": 25,
+  "status_counts": {
+    "answered": 24,
+    "abstained": 0,
+    "failed": 1
+  },
+  "by_type": {
+    "calculation": {
+      "n": 25,
+      "answered": 24,
+      "abstained": 0,
+      "failed": 1,
+      "auto_correct": 12,
+      "auto_ungraded": 11
+    }
+  },
+  "abstain_recall_unanswerable": null,
+  "model_abstained_then_validator": {
+    "model_answered_validator_blocked": 0,
+    "model_abstained": 0
+  },
+  "tokens_in": 762069,
+  "tokens_out": 42039,
+  "cost_usd": 0.097227,
+  "median_latency_ms_total": 7701,
+  "median_latency_ms_model": 6059,
+  "median_tokens_in": 30059
+}
+generation: ran: v2-calc4-k30-haiku55 v2-calc4st-k30-haiku55
+{'code_sha': 'e3bc08bdd2ec653bfb93be65609914bbdb895402', 'dirty_files': 0, 'python': '3.11.18', 'packages': {'pdfplumber': '0.11.11', 'psycopg': '3.3.9', 'fastembed': '0.9.1', 'onnxruntime': '1.32.0', 'pydantic': '2.14.4', 'numpy': '2.4.6'}, 'psql': 'psql (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg26.04+2)', 'corpus': 'v1.0', 'db_backend': 'psycopg', 'embedder': 'fastembed', 'generation': 'ran: v2-calc4-k30-haiku55 v2-calc4st-k30-haiku55', 'testset': 'v2.jsonl', 'split': 'dev'}
+done: /home/runner/work/_temp/data/results/20261124T171240Z_e3bc08b

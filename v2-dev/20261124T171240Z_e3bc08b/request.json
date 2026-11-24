@@ -1,0 +1,18 @@
+{
+  "note": "V2 second increment on the 25 development calculation questions (12 FinanceBench, 13 self-written): prompt v0.4 (percent rules, metric definitions, number-source rule, second calculation round), the validator's sentence-level removal, date-based report scope; with and without the filing's primary statements put in front of the ranked chunks. One round each. Spend cap 0.20 USD per pipeline; expected about 0.11 USD each.",
+  "label": "v2-dev",
+  "corpus": "corpus/v1.json",
+  "testset": "eval/testset/v2.jsonl",
+  "split": "dev",
+  "pipelines": [
+    "v2-calc4-k30-haiku55",
+    "v2-calc4st-k30-haiku55"
+  ],
+  "embedder": "fastembed",
+  "budget_usd": 0.2,
+  "repeats": 1,
+  "retrieval_configs": [
+    "hybrid-bm25-rrf10-report-x",
+    "hybrid-bm25-rrf10-report-x-st"
+  ]
+}
