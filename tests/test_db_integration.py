@@ -6,6 +6,7 @@ development database is not disturbed.  The backend under test is whatever
 `connect()` picks, or FRA_DB_BACKEND.
 """
 
+import json
 import os
 import uuid
 from urllib.parse import quote
@@ -528,3 +529,84 @@ def test_sentence_window_search(db, migrated):
         db.execute("UPDATE chunks SET text = %(t)s::text, embedding = NULL WHERE id = %(id)s::bigint",
                    {"t": row["text"], "id": row["id"]})
         embed_missing(db, emb)
+
+
+# ------------------------------------------------------------------ agent orchestration (V3)
+from app.orchestration import agent  # noqa: E402
+
+AGENT_Q = "By how much did Acme's revenue grow from 2021 to 2022?"
+AGENT_CFG = PipelineConfig(search=SearchConfig("keyword", ranker="bm25", scope="report"), prompt_version="v0.5", cache_context=True)
+SEARCH = {"status": "search", "answer": "", "claims": [],
+          "searches": [{"company": "ACME", "fiscal_year": 2022, "form": "10-K", "query": "revenue"}]}
+
+
+def _table_id(db):
+    return str(db.query("SELECT id FROM chunks WHERE chunk_type = 'table'")[0]["id"])
+
+
+def _agent_calc(table):
+    return {"status": "calculate", "answer": "", "claims": [],
+            "calculations": [{"id": "c1", "label": "revenue growth", "expression": "(current - prior) / prior", "unit": "percent",
+                              "inputs": [{"name": "current", "value": "12,500", "unit": "USD millions", "chunk_id": table},
+                                         {"name": "prior", "value": "11,600", "unit": "USD millions", "chunk_id": table}]}]}
+
+
+def _agent_answer(table, text="Acme's revenue grew 7.76% from 2021 to 2022."):
+    return {"status": "answered", "answer": text, "calculations": [], "abstain_reason": None,
+            "claims": [{"text": text, "citations": [table], "quote": "| Revenue | $12,500 | $11,600 |"}]}
+
+
+def _agent_run(db, replies, driver="loop", question=AGENT_Q):
+    llm = ScriptedClient([r if isinstance(r, str) else json.dumps(r) for r in replies])
+    return agent.run_agent(db, llm, question, AGENT_CFG, load_companies(db), driver=driver), llm
+
+
+def test_search_then_calculate_then_answer(db, migrated):
+    table = _table_id(db)
+    res, llm = _agent_run(db, [SEARCH, _agent_calc(table), _agent_answer(table)])
+    assert res.status == "answered" and "7.76%" in res.answer and not res.issues, res.issues
+    assert res.model_calls == 3 and res.filters["orchestration"] == "agent" and res.filters["driver"] == "loop"
+    assert res.filters["searches"][0]["docs"] == ["ACME_2022_10K"] and res.calculations[0]["display"] == "7.76%"
+    first, second, third = (c[1] for c in llm.calls)
+    assert "Filings available:" in first and "ACME" in first and "<chunk id=" not in first        # no excerpts up front
+    assert "<chunk id=" in second and "Steps left: 5." in second
+    assert "Computed results" in third and "c1, revenue growth = 7.76%" in third
+    # each step extends the previous message, so the earlier parts are reusable prefixes
+    assert llm.parts[1][:1] == llm.parts[0] and llm.parts[2][:2] == llm.parts[1]
+    assert "search" in agent.SYSTEM and "HOW YOU WORK HERE" in agent.SYSTEM
+
+
+def test_the_same_validator_applies(db, migrated):
+    table = _table_id(db)
+    res, _ = _agent_run(db, [SEARCH, _agent_calc(table), _agent_answer(table, "Acme's revenue grew 9.5% from 2021 to 2022.")])
+    assert "9.5" not in res.answer and "NUMBER_UNSUPPORTED" in {i["code"] for i in res.issues}
+    # a chunk the agent was never shown cannot be cited
+    res, _ = _agent_run(db, [_agent_answer(table)])
+    assert res.status != "answered"
+
+
+def test_step_limit_and_abstention(db, migrated):
+    res, llm = _agent_run(db, [SEARCH] * agent.MAX_STEPS)
+    assert res.status == "abstained" and res.issues[0]["code"] == "STEP_LIMIT" and res.model_calls == agent.MAX_STEPS
+    assert "This is your last step" in llm.calls[-1][1]
+    assert res.filters["searches"][1]["new_chunks"] == [] and res.filters["searches"][1]["repeated_chunks"] > 0
+    res, _ = _agent_run(db, [{"status": "abstained", "answer": "", "claims": [], "abstain_reason": "Globex is not among the filings"}],
+                  question="Compare Acme's 2022 revenue with Globex's.")
+    assert res.status == "abstained" and res.model_calls == 1 and "Globex" in res.abstain_reason
+
+
+def test_a_filing_that_does_not_exist_is_reported_to_the_model(db, migrated):
+    table = _table_id(db)
+    missing = {"status": "search", "searches": [{"company": "ACME", "fiscal_year": 2015, "form": "10-K", "query": "revenue"}]}
+    res, llm = _agent_run(db, [missing, SEARCH, _agent_calc(table), _agent_answer(table)])
+    assert "no such filing" in llm.calls[1][1] and res.status == "answered" and res.model_calls == 4
+
+
+def test_langgraph_drives_the_same_nodes(db, migrated):
+    pytest.importorskip("langgraph")
+    table = _table_id(db)
+    res, llm = _agent_run(db, [SEARCH, _agent_calc(table), _agent_answer(table)], driver="langgraph")
+    assert res.status == "answered" and "7.76%" in res.answer and res.model_calls == 3
+    assert res.filters["driver"] == "langgraph"
+    res, _ = _agent_run(db, [SEARCH] * agent.MAX_STEPS, driver="langgraph")
+    assert res.status == "abstained" and res.issues[0]["code"] == "STEP_LIMIT"

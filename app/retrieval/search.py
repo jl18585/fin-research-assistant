@@ -24,6 +24,8 @@ results are re-scored by a cross-encoder (`app.retrieval.rerank`).
 
 from __future__ import annotations
 
+import dataclasses
+
 from dataclasses import dataclass, field, replace
 from typing import Callable, Literal
 
@@ -55,6 +57,9 @@ class SearchConfig:
     rerank: str | None = None       # alias in app.retrieval.rerank.RERANKERS
     rerank_candidates: int = 50     # how many first-stage results the cross-encoder reads
     statements: bool = False        # put the filing's three primary statements in front of the ranked chunks
+    statement_docs: int = STATEMENT_DOCS_MAX   # ... when the question is scoped to at most this many filings
+    across_filings: bool = False    # scope rules for questions that need several filings (filters.resolve_scope)
+    per_doc: bool = False           # with several filings in scope, take the ranked chunks from them in turn
 
 
 @dataclass
@@ -122,7 +127,7 @@ def _first_stage(db: Database, question: str, cfg: SearchConfig, companies: list
         return SearchResult(hits, parsed, QueryFilters(), rankings=rankings)
     company_only = QueryFilters(tickers=parsed.tickers)
     if cfg.scope == "report":
-        docs = resolve_scope(parsed, load_documents(db))
+        docs = resolve_scope(parsed, load_documents(db), across_filings=cfg.across_filings)
         if docs is None:
             hits, rankings = _run(db, question, cfg, None, embedder, qvec, extra)
             return SearchResult(hits, parsed, QueryFilters(), rankings=rankings)
@@ -147,12 +152,30 @@ def _first_stage(db: Database, question: str, cfg: SearchConfig, companies: list
     return SearchResult(hits, parsed, relaxed, year_relaxed=True, rankings=rankings)
 
 
+def _in_turn(hits: list[Hit], k: int) -> list[Hit]:
+    """The first k hits taking one filing after another, each filing's hits in ranked order.  With
+    two companies in scope a plain top-k is often all from one of them."""
+    queues: dict[str, list[Hit]] = {}
+    for h in hits:
+        queues.setdefault(h.doc_key, []).append(h)
+    out: list[Hit] = []
+    while len(out) < k and any(queues.values()):
+        for q in queues.values():
+            if q and len(out) < k:
+                out.append(q.pop(0))
+    return out
+
+
 def search(db: Database, question: str, cfg: SearchConfig, companies: list[Company],
            embedder: Embedder | None = None, reranker: Reranker | None = None,
            expander: Callable[[str], list[str]] | None = None) -> SearchResult:
-    found = _search(db, question, cfg, companies, embedder, reranker, expander)
+    deep = cfg.per_doc and cfg.rerank is None
+    found = _search(db, question, dataclasses.replace(cfg, k=max(cfg.k, cfg.candidates)) if deep else cfg,
+                    companies, embedder, reranker, expander)
     docs = found.applied.doc_keys or []
-    if cfg.statements and found.hits and 0 < len(docs) <= STATEMENT_DOCS_MAX:
+    if deep:
+        found.hits = _in_turn(found.hits, cfg.k) if len(docs) > 1 else found.hits[: cfg.k]
+    if cfg.statements and found.hits and 0 < len(docs) <= cfg.statement_docs:
         # numeric questions need the statements, and text search ranks them badly (see statements.py).
         # They go in front, in addition to the k ranked chunks, so a context cut drops ranked tail first.
         pinned = statement_hits(db, list(docs))

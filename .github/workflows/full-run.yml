@@ -41,7 +41,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install pydantic numpy "psycopg[binary]>=3.1" pdfplumber "fastembed>=0.4" beautifulsoup4 lxml
+      - run: pip install pydantic numpy "psycopg[binary]>=3.1" pdfplumber "fastembed>=0.4" beautifulsoup4 lxml "langgraph>=0.2"
       - name: restore cached embedding vectors
         uses: actions/cache/restore@v4
         with:

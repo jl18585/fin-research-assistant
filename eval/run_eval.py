@@ -32,6 +32,7 @@ sys.path.insert(0, str(ROOT))
 from app.db.client import Database, connect                                  # noqa: E402
 from app.llm.client import AnthropicClient, LLMClient                         # noqa: E402
 from app.orchestration.fixed_pipeline import PipelineResult, answer_question  # noqa: E402
+from app.orchestration.agent import run_agent  # noqa: E402
 from app.retrieval.embedder import Embedder                                   # noqa: E402
 from app.retrieval.keyword import load_companies                              # noqa: E402
 from app.tools.numparse import extract_numbers                                # noqa: E402
@@ -75,6 +76,9 @@ def numeric_answer_correct(answer: str, gold_value: str | float | int, gold_unit
         elif gold_unit == "ratio":
             if n.scale == 1 and not n.is_percent and not n.has_currency and _numeric_match(n.mantissa, n.decimals, gold):
                 return True
+        elif gold_unit == "USD per share":
+            if n.scale == 1 and not n.is_percent and _numeric_match(n.mantissa, n.decimals, gold):
+                return True
         elif not n.is_percent:
             # an amount: "8,543" and "$8,543 million" for a reference in millions, or "$8.5 billion"
             if n.scale == 1 and _numeric_match(n.mantissa, n.decimals, gold):
@@ -117,7 +121,7 @@ def run(db: Database, llm: LLMClient, testset_path: Path, config_name: str, corp
         db, config_name=config_name, retrieval_mode=cfg.search.mode, k=cfg.search.k,
         params={"search": dataclasses.asdict(cfg.search), "validate": cfg.validate,
                 "max_context_tokens": cfg.max_context_tokens}, llm=spec["llm"], embedding_model=emb_name,
-        prompt_version=cfg.prompt_version, orchestration="fixed", testset_name=testset_path.name,
+        prompt_version=cfg.prompt_version, orchestration=spec.get("orchestration", "fixed"), testset_name=testset_path.name,
         testset_sha=testset_sha, corpus=corpus, summary={"state": "running"})
 
     rows: list[dict[str, Any]] = []
@@ -128,7 +132,10 @@ def run(db: Database, llm: LLMClient, testset_path: Path, config_name: str, corp
         if budget_usd is not None and spent >= budget_usd:
             stopped_for_budget = True
             break
-        res = answer_question(db, llm, q["question"], cfg, companies, embedder)
+        if spec.get("orchestration") == "agent":
+            res = run_agent(db, llm, q["question"], cfg, companies, embedder)
+        else:
+            res = answer_question(db, llm, q["question"], cfg, companies, embedder)
         if res.status == "failed" and any(i["code"] == "MODEL_CALL_FAILED" and "client:" in i["message"]
                                           for i in res.issues):
             # the request itself is rejected (bad key, bad parameter): every further call would fail the same way
@@ -153,6 +160,9 @@ def run(db: Database, llm: LLMClient, testset_path: Path, config_name: str, corp
             auto = table_answer_correct(res.answer, q["gold_value"], q["gold_unit"])
         elif q["type"] == "calculation" and q.get("gold_value") is not None:
             auto = numeric_answer_correct(res.answer, q["gold_value"], q["gold_unit"])
+        elif q["type"] == "multidoc":
+            # every key value of the reference is stated; order and direction are read by a person
+            auto = all(numeric_answer_correct(res.answer, g["value"], g["unit"]) for g in q["gold_values"] if g["key"])
         else:
             auto = None
         row = {

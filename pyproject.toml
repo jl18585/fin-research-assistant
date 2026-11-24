@@ -12,6 +12,7 @@ dependencies = [
 ingest = ["pdfplumber>=0.11", "beautifulsoup4>=4.12", "lxml>=5"]
 db = ["psycopg[binary]>=3.1"]
 embed = ["fastembed>=0.4"]
+agent = ["langgraph>=0.2"]
 dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10"]
 
 [tool.pytest.ini_options]

@@ -49,6 +49,12 @@ RETRIEVAL: dict[str, SearchConfig] = {
     "hybrid-bm25-rrf10-report-x-st": SearchConfig("hybrid", ranker="bm25", rrf_k=10, scope="report", expand=True,
                                                   statements=True),
     "keyword-bm25-report-st": SearchConfig("keyword", ranker="bm25", scope="report", statements=True),
+    # V3: questions that need several filings.  Comparative years and fourth quarters are scoped to the
+    # filings that print them, ranked chunks are taken from the filings in turn, statements of up to six filings
+    "hybrid-bm25-rrf10-report-x-st-multi": SearchConfig("hybrid", ranker="bm25", rrf_k=10, scope="report", expand=True,
+                                                        statements=True, statement_docs=6, across_filings=True, per_doc=True),
+    "keyword-bm25-report-st-multi": SearchConfig("keyword", ranker="bm25", scope="report", statements=True,
+                                                 statement_docs=6, across_filings=True, per_doc=True),
     "hybrid-bm25-rrf10-report-win-x": SearchConfig("hybrid", ranker="bm25", rrf_k=10, scope="report", dense="window",
                                                    expand=True),
     "vector-nofilter": SearchConfig("vector", use_filters=False),
@@ -85,6 +91,12 @@ PIPELINES: dict[str, dict[str, Any]] = {
                                "validate": True, "prompt": "v0.4", "k": 30},
     "v2-calc5st-k30-haiku55": {"retrieval": "hybrid-bm25-rrf10-report-x-st", "llm": "claude-haiku-5-5",
                                "validate": True, "prompt": "v0.5", "k": 30},
+    # V3: questions that need several filings.  The two orchestrations share the model, the prompt rules
+    # (v0.5), the search and compute tools, the validator and prompt caching.
+    "v3-fixed-k20-haiku55": {"retrieval": "hybrid-bm25-rrf10-report-x-st-multi", "llm": "claude-haiku-5-5",
+                             "validate": True, "prompt": "v0.5", "k": 20, "cache": True, "max_context_tokens": 40000},
+    "v3-agent-haiku55": {"retrieval": "hybrid-bm25-rrf10-report-x-st-multi", "llm": "claude-haiku-5-5",
+                         "validate": True, "prompt": "v0.5", "k": 20, "cache": True, "orchestration": "agent"},
     # the V2 configuration with prompt caching: the system prompt across questions, the excerpts
     # across the calls of one question (code after the three fixes of aa2bd10)
     "v2-calc5st-k30-haiku55-cache": {"retrieval": "hybrid-bm25-rrf10-report-x-st", "llm": "claude-haiku-5-5",

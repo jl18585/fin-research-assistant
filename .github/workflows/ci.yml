@@ -26,7 +26,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - run: pip install pydantic numpy pytest mypy "psycopg[binary]>=3.1" pdfplumber beautifulsoup4 lxml
+      - run: pip install pydantic numpy pytest mypy "psycopg[binary]>=3.1" pdfplumber beautifulsoup4 lxml "langgraph>=0.2"
       - run: python -m mypy app eval --ignore-missing-imports
       - name: unit + integration tests (psycopg backend)
         run: python -m pytest -q -rs

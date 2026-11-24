@@ -1,0 +1,1779 @@
+{
+ "note": "V3 multi-document questions: every answerable question needs figures from two or more filings (two or three companies; one company across filings; an annual report together with a quarterly report). Inputs are read by scripts/build_testset_v3.py and never typed: ['x', filing, concept, k] is the XBRL fact of that filing for the k-th most recent fiscal year or balance sheet date; ['ytd', filing, concept, k] the year-to-date fact of a 10-Q; ['r', filing, statement, row label, column] a row of a primary statement. 'Revenue' stands for the filing's own revenue concept. Values marked key must be stated in a correct answer; 'rank' lists the values whose order the answer must get right; 'direction' the sign of the change. Written 2026-11-24 before any V3 run; the split is drawn by the build script.",
+ "questions": [
+  {
+   "n": 1,
+   "kind": "cross-company",
+   "question": "Which company had the higher net profit margin in fiscal 2022, Adobe or AMD, and what were the two margins?",
+   "inputs": {
+    "a_ni": [
+     "x",
+     "ADOBE_2022_10K",
+     "NetIncomeLoss",
+     0
+    ],
+    "a_rev": [
+     "x",
+     "ADOBE_2022_10K",
+     "Revenue",
+     0
+    ],
+    "b_ni": [
+     "x",
+     "AMD_2022_10K",
+     "NetIncomeLoss",
+     0
+    ],
+    "b_rev": [
+     "x",
+     "AMD_2022_10K",
+     "Revenue",
+     0
+    ]
+   },
+   "values": [
+    {
+     "label": "Adobe net margin, fiscal 2022",
+     "expr": "a_ni / a_rev",
+     "unit": "percent",
+     "key": true,
+     "entity": "Adobe"
+    },
+    {
+     "label": "AMD net margin, fiscal 2022",
+     "expr": "b_ni / b_rev",
+     "unit": "percent",
+     "key": true,
+     "entity": "AMD"
+    }
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "companies": [
+    "ADBE",
+    "AMD"
+   ]
+  },
+  {
+   "n": 2,
+   "kind": "cross-company",
+   "question": "Compare the 2022 operating margins of PepsiCo and 3M: which was higher, and by how many percentage points?",
+   "inputs": {
+    "a_oi": [
+     "x",
+     "PEPSICO_2022_10K",
+     "OperatingIncomeLoss",
+     0
+    ],
+    "a_rev": [
+     "x",
+     "PEPSICO_2022_10K",
+     "Revenue",
+     0
+    ],
+    "b_oi": [
+     "x",
+     "3M_2022_10K",
+     "OperatingIncomeLoss",
+     0
+    ],
+    "b_rev": [
+     "x",
+     "3M_2022_10K",
+     "Revenue",
+     0
+    ]
+   },
+   "values": [
+    {
+     "label": "PepsiCo operating margin, 2022",
+     "expr": "a_oi / a_rev",
+     "unit": "percent",
+     "key": false,
+     "entity": "PepsiCo"
+    },
+    {
+     "label": "3M operating margin, 2022",
+     "expr": "b_oi / b_rev",
+     "unit": "percent",
+     "key": false,
+     "entity": "3M"
+    },
+    {
+     "label": "difference",
+     "expr": "b_oi / b_rev - a_oi / a_rev",
+     "unit": "pp",
+     "key": true
+    }
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "companies": [
+    "PEP",
+    "MMM"
+   ]
+  },
+  {
+   "n": 3,
+   "kind": "cross-company",
+   "question": "Which had more total assets at its fiscal 2022 year-end, Pfizer or Johnson & Johnson, and what was the difference?",
+   "inputs": {
+    "a": [
+     "x",
+     "PFIZER_2022_10K",
+     "Assets",
+     0
+    ],
+    "b": [
+     "x",
+     "JOHNSON_JOHNSON_2022_10K",
+     "Assets",
+     0
+    ]
+   },
+   "values": [
+    {
+     "label": "Pfizer total assets",
+     "expr": "a",
+     "unit": "USD",
+     "key": false,
+     "entity": "Pfizer"
+    },
+    {
+     "label": "Johnson & Johnson total assets",
+     "expr": "b",
+     "unit": "USD",
+     "key": false,
+     "entity": "Johnson & Johnson"
+    },
+    {
+     "label": "difference",
+     "expr": "a - b",
+     "unit": "USD",
+     "key": true
+    }
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "companies": [
+    "PFE",
+    "JNJ"
+   ]
+  },
+  {
+   "n": 4,
+   "kind": "cross-company",
+   "question": "Whose revenue grew faster in 2022, Verizon's or PepsiCo's? Give both growth rates.",
+   "inputs": {
+    "a1": [
+     "x",
+     "VERIZON_2022_10K",
+     "Revenue",
+     0
+    ],
+    "a0": [
+     "x",
+     "VERIZON_2022_10K",
+     "Revenue",
+     1
+    ],
+    "b1": [
+     "x",
+     "PEPSICO_2022_10K",
+     "Revenue",
+     0
+    ],
+    "b0": [
+     "x",
+     "PEPSICO_2022_10K",
+     "Revenue",
+     1
+    ]
+   },
+   "values": [
+    {
+     "label": "Verizon revenue growth, 2022",
+     "expr": "(a1 - a0) / a0",
+     "unit": "percent",
+     "key": true,
+     "entity": "Verizon"
+    },
+    {
+     "label": "PepsiCo revenue growth, 2022",
+     "expr": "(b1 - b0) / b0",
+     "unit": "percent",
+     "key": true,
+     "entity": "PepsiCo"
+    }
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "companies": [
+    "VZ",
+    "PEP"
+   ]
+  },
+  {
+   "n": 5,
+   "kind": "cross-company",
+   "question": "What was the combined fiscal 2022 net income of Pfizer (attributable to Pfizer Inc. common shareholders) and Johnson & Johnson (net earnings)?",
+   "inputs": {
+    "a": [
+     "x",
+     "PFIZER_2022_10K",
+     "NetIncomeLoss",
+     0
+    ],
+    "b": [
+     "x",
+     "JOHNSON_JOHNSON_2022_10K",
+     "NetIncomeLoss",
+     0
+    ]
+   },
+   "values": [
+    {
+     "label": "combined net income",
+     "expr": "a + b",
+     "unit": "USD",
+     "key": true
+    }
+   ],
+   "companies": [
+    "PFE",
+    "JNJ"
+   ]
+  },
+  {
+   "n": 6,
+   "kind": "cross-company",
+   "question": "Which company reported higher diluted earnings per share for fiscal 2022, Adobe or 3M?",
+   "inputs": {
+    "a": [
+     "x",
+     "ADOBE_2022_10K",
+     "EarningsPerShareDiluted",
+     0
+    ],
+    "b": [
+     "x",
+     "3M_2022_10K",
+     "EarningsPerShareDiluted",
+     0
+    ]
+   },
+   "values": [
+    {
+     "label": "Adobe diluted EPS, fiscal 2022",
+     "expr": "a",
+     "unit": "per_share",
+     "key": true,
+     "entity": "Adobe"
+    },
+    {
+     "label": "3M diluted EPS, 2022",
+     "expr": "b",
+     "unit": "per_share",
+     "key": true,
+     "entity": "3M"
+    }
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "companies": [
+    "ADBE",
+    "MMM"
+   ]
+  },
+  {
+   "n": 7,
+   "kind": "cross-company",
+   "question": "At the end of 2022, was the ratio of total liabilities to total assets higher at Boeing or at 3M? Give both ratios.",
+   "inputs": {
+    "al": [
+     "x",
+     "BOEING_2022_10K",
+     "Liabilities",
+     0
+    ],
+    "aa": [
+     "x",
+     "BOEING_2022_10K",
+     "Assets",
+     0
+    ],
+    "bl": [
+     "x",
+     "3M_2022_10K",
+     "Liabilities",
+     0
+    ],
+    "ba": [
+     "x",
+     "3M_2022_10K",
+     "Assets",
+     0
+    ]
+   },
+   "values": [
+    {
+     "label": "Boeing liabilities to assets",
+     "expr": "al / aa",
+     "unit": "percent",
+     "key": true,
+     "entity": "Boeing"
+    },
+    {
+     "label": "3M liabilities to assets",
+     "expr": "bl / ba",
+     "unit": "percent",
+     "key": true,
+     "entity": "3M"
+    }
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "companies": [
+    "BA",
+    "MMM"
+   ]
+  },
+  {
+   "n": 8,
+   "kind": "cross-company",
+   "question": "Compare Best Buy's fiscal 2023 net margin with Verizon's 2022 net margin (net income attributable to Verizon): what were the two margins?",
+   "inputs": {
+    "a_ni": [
+     "x",
+     "BESTBUY_2023_10K",
+     "NetIncomeLoss",
+     0
+    ],
+    "a_rev": [
+     "x",
+     "BESTBUY_2023_10K",
+     "Revenue",
+     0
+    ],
+    "b_ni": [
+     "x",
+     "VERIZON_2022_10K",
+     "NetIncomeLoss",
+     0
+    ],
+    "b_rev": [
+     "x",
+     "VERIZON_2022_10K",
+     "Revenue",
+     0
+    ]
+   },
+   "values": [
+    {
+     "label": "Best Buy net margin, fiscal 2023",
+     "expr": "a_ni / a_rev",
+     "unit": "percent",
+     "key": true,
+     "entity": "Best Buy"
+    },
+    {
+     "label": "Verizon net margin, 2022",
+     "expr": "b_ni / b_rev",
+     "unit": "percent",
+     "key": true,
+     "entity": "Verizon"
+    }
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "companies": [
+    "BBY",
+    "VZ"
+   ]
+  },
+  {
+   "n": 9,
+   "kind": "cross-company",
+   "question": "How many times larger was Verizon's 2022 revenue than AMD's 2022 net revenue?",
+   "inputs": {
+    "a": [
+     "x",
+     "VERIZON_2022_10K",
+     "Revenue",
+     0
+    ],
+    "b": [
+     "x",
+     "AMD_2022_10K",
+     "Revenue",
+     0
+    ]
+   },
+   "values": [
+    {
+     "label": "multiple",
+     "expr": "a / b",
+     "unit": "ratio",
+     "key": true
+    }
+   ],
+   "companies": [
+    "VZ",
+    "AMD"
+   ]
+  },
+  {
+   "n": 10,
+   "kind": "cross-company",
+   "question": "Which company held more cash and cash equivalents at the end of 2022, Boeing or PepsiCo, and by how much?",
+   "inputs": {
+    "a": [
+     "x",
+     "BOEING_2022_10K",
+     "CashAndCashEquivalentsAtCarryingValue",
+     0
+    ],
+    "b": [
+     "x",
+     "PEPSICO_2022_10K",
+     "CashAndCashEquivalentsAtCarryingValue",
+     0
+    ]
+   },
+   "values": [
+    {
+     "label": "Boeing cash",
+     "expr": "a",
+     "unit": "USD",
+     "key": false,
+     "entity": "Boeing"
+    },
+    {
+     "label": "PepsiCo cash",
+     "expr": "b",
+     "unit": "USD",
+     "key": false,
+     "entity": "PepsiCo"
+    },
+    {
+     "label": "difference",
+     "expr": "a - b",
+     "unit": "USD",
+     "key": true
+    }
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "companies": [
+    "BA",
+    "PEP"
+   ]
+  },
+  {
+   "n": 11,
+   "kind": "cross-company",
+   "question": "Compare the gross margins of 3M (2022) and Adobe (fiscal 2022).",
+   "inputs": {
+    "a_rev": [
+     "r",
+     "3M_2022_10K",
+     "income",
+     "Net sales",
+     0
+    ],
+    "a_cost": [
+     "r",
+     "3M_2022_10K",
+     "income",
+     "Cost of sales",
+     0
+    ],
+    "b_rev": [
+     "r",
+     "ADOBE_2022_10K",
+     "income",
+     "Total revenue",
+     0
+    ],
+    "b_cost": [
+     "r",
+     "ADOBE_2022_10K",
+     "income",
+     "Total cost of revenue",
+     0
+    ]
+   },
+   "values": [
+    {
+     "label": "3M gross margin, 2022",
+     "expr": "(a_rev - a_cost) / a_rev",
+     "unit": "percent",
+     "key": true,
+     "entity": "3M"
+    },
+    {
+     "label": "Adobe gross margin, fiscal 2022",
+     "expr": "(b_rev - b_cost) / b_rev",
+     "unit": "percent",
+     "key": true,
+     "entity": "Adobe"
+    }
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "companies": [
+    "MMM",
+    "ADBE"
+   ]
+  },
+  {
+   "n": 12,
+   "kind": "cross-company",
+   "question": "Which generated more free cash flow in 2022, AMD or Boeing? Use operating cash flow less purchases of property, plant and equipment.",
+   "inputs": {
+    "a_ocf": [
+     "r",
+     "AMD_2022_10K",
+     "cash_flow",
+     "Net cash provided by operating activities",
+     0
+    ],
+    "a_capex": [
+     "r",
+     "AMD_2022_10K",
+     "cash_flow",
+     "Purchases of property and equipment",
+     0
+    ],
+    "b_ocf": [
+     "r",
+     "BOEING_2022_10K",
+     "cash_flow",
+     "Net cash provided/(used) by operating activities",
+     0
+    ],
+    "b_capex": [
+     "r",
+     "BOEING_2022_10K",
+     "cash_flow",
+     "Payments to acquire property, plant and equipment",
+     0
+    ]
+   },
+   "values": [
+    {
+     "label": "AMD free cash flow, 2022",
+     "expr": "a_ocf - abs(a_capex)",
+     "unit": "USD",
+     "key": true,
+     "entity": "AMD"
+    },
+    {
+     "label": "Boeing free cash flow, 2022",
+     "expr": "b_ocf - abs(b_capex)",
+     "unit": "USD",
+     "key": true,
+     "entity": "Boeing"
+    }
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "companies": [
+    "AMD",
+    "BA"
+   ]
+  },
+  {
+   "n": 13,
+   "kind": "cross-company",
+   "question": "Compare the 2022 effective tax rates of PepsiCo and Pfizer (provision for taxes divided by pre-tax income).",
+   "inputs": {
+    "a_tax": [
+     "r",
+     "PEPSICO_2022_10K",
+     "income",
+     "Provision for income taxes",
+     0
+    ],
+    "a_pre": [
+     "r",
+     "PEPSICO_2022_10K",
+     "income",
+     "Income before income taxes",
+     0
+    ],
+    "b_tax": [
+     "r",
+     "PFIZER_2022_10K",
+     "income",
+     "Provision/(benefit) for taxes on income",
+     0
+    ],
+    "b_pre": [
+     "r",
+     "PFIZER_2022_10K",
+     "income",
+     "Income from continuing operations before provision/(benefit) for taxes on income",
+     0
+    ]
+   },
+   "values": [
+    {
+     "label": "PepsiCo effective tax rate, 2022",
+     "expr": "a_tax / a_pre",
+     "unit": "percent",
+     "key": true,
+     "entity": "PepsiCo"
+    },
+    {
+     "label": "Pfizer effective tax rate, 2022",
+     "expr": "b_tax / b_pre",
+     "unit": "percent",
+     "key": true,
+     "entity": "Pfizer"
+    }
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "companies": [
+    "PEP",
+    "PFE"
+   ]
+  },
+  {
+   "n": 14,
+   "kind": "cross-company",
+   "question": "Which spent a larger share of 2022 revenue on research and development, Pfizer or AMD? Give both percentages.",
+   "inputs": {
+    "a_rd": [
+     "r",
+     "PFIZER_2022_10K",
+     "income",
+     "Research and development expenses(a)",
+     0
+    ],
+    "a_rev": [
+     "r",
+     "PFIZER_2022_10K",
+     "income",
+     "Revenues",
+     0
+    ],
+    "b_rd": [
+     "r",
+     "AMD_2022_10K",
+     "income",
+     "Research and development",
+     0
+    ],
+    "b_rev": [
+     "r",
+     "AMD_2022_10K",
+     "income",
+     "Net revenue",
+     0
+    ]
+   },
+   "values": [
+    {
+     "label": "Pfizer R&D share of revenue, 2022",
+     "expr": "a_rd / a_rev",
+     "unit": "percent",
+     "key": true,
+     "entity": "Pfizer"
+    },
+    {
+     "label": "AMD R&D share of revenue, 2022",
+     "expr": "b_rd / b_rev",
+     "unit": "percent",
+     "key": true,
+     "entity": "AMD"
+    }
+   ],
+   "rank": [
+    0,
+    1
+   ],
+   "companies": [
+    "PFE",
+    "AMD"
+   ]
+  },
+  {
+   "n": 15,
+   "kind": "ranking",
+   "question": "Rank Adobe (fiscal 2022), PepsiCo (2022) and 3M (2022) by operating margin, highest first, with the margins.",
+   "inputs": {
+    "a_oi": [
+     "x",
+     "ADOBE_2022_10K",
+     "OperatingIncomeLoss",
+     0
+    ],
+    "a_rev": [
+     "x",
+     "ADOBE_2022_10K",
+     "Revenue",
+     0
+    ],
+    "b_oi": [
+     "x",
+     "PEPSICO_2022_10K",
+     "OperatingIncomeLoss",
+     0
+    ],
+    "b_rev": [
+     "x",
+     "PEPSICO_2022_10K",
+     "Revenue",
+     0
+    ],
+    "c_oi": [
+     "x",
+     "3M_2022_10K",
+     "OperatingIncomeLoss",
+     0
+    ],
+    "c_rev": [
+     "x",
+     "3M_2022_10K",
+     "Revenue",
+     0
+    ]
+   },
+   "values": [
+    {
+     "label": "Adobe operating margin",
+     "expr": "a_oi / a_rev",
+     "unit": "percent",
+     "key": true,
+     "entity": "Adobe"
+    },
+    {
+     "label": "PepsiCo operating margin",
+     "expr": "b_oi / b_rev",
+     "unit": "percent",
+     "key": true,
+     "entity": "PepsiCo"
+    },
+    {
+     "label": "3M operating margin",
+     "expr": "c_oi / c_rev",
+     "unit": "percent",
+     "key": true,
+     "entity": "3M"
+    }
+   ],
+   "rank": [
+    0,
+    1,
+    2
+   ],
+   "companies": [
+    "ADBE",
+    "PEP",
+    "MMM"
+   ]
+  },
+  {
+   "n": 16,
+   "kind": "ranking",
+   "question": "Rank Pfizer, Verizon and Johnson & Johnson by fiscal 2022 revenue, largest first.",
+   "inputs": {
+    "a": [
+     "x",
+     "PFIZER_2022_10K",
+     "Revenue",
+     0
+    ],
+    "b": [
+     "x",
+     "VERIZON_2022_10K",
+     "Revenue",
+     0
+    ],
+    "c": [
+     "x",
+     "JOHNSON_JOHNSON_2022_10K",
+     "Revenue",
+     0
+    ]
+   },
+   "values": [
+    {
+     "label": "Pfizer revenues, 2022",
+     "expr": "a",
+     "unit": "USD",
+     "key": true,
+     "entity": "Pfizer"
+    },
+    {
+     "label": "Verizon operating revenues, 2022",
+     "expr": "b",
+     "unit": "USD",
+     "key": true,
+     "entity": "Verizon"
+    },
+    {
+     "label": "Johnson & Johnson sales, fiscal 2022",
+     "expr": "c",
+     "unit": "USD",
+     "key": true,
+     "entity": "Johnson & Johnson"
+    }
+   ],
+   "rank": [
+    0,
+    1,
+    2
+   ],
+   "companies": [
+    "PFE",
+    "VZ",
+    "JNJ"
+   ]
+  },
+  {
+   "n": 17,
+   "kind": "ranking",
+   "question": "Among AMD (2022), Best Buy (fiscal 2023) and Boeing (2022), which had the fastest and which the slowest revenue growth over the prior fiscal year? Give the three growth rates.",
+   "inputs": {
+    "a1": [
+     "x",
+     "AMD_2022_10K",
+     "Revenue",
+     0
+    ],
+    "a0": [
+     "x",
+     "AMD_2022_10K",
+     "Revenue",
+     1
+    ],
+    "b1": [
+     "x",
+     "BESTBUY_2023_10K",
+     "Revenue",
+     0
+    ],
+    "b0": [
+     "x",
+     "BESTBUY_2023_10K",
+     "Revenue",
+     1
+    ],
+    "c1": [
+     "x",
+     "BOEING_2022_10K",
+     "Revenue",
+     0
+    ],
+    "c0": [
+     "x",
+     "BOEING_2022_10K",
+     "Revenue",
+     1
+    ]
+   },
+   "values": [
+    {
+     "label": "AMD revenue growth",
+     "expr": "(a1 - a0) / a0",
+     "unit": "percent",
+     "key": true,
+     "entity": "AMD"
+    },
+    {
+     "label": "Best Buy revenue growth",
+     "expr": "(b1 - b0) / b0",
+     "unit": "percent",
+     "key": true,
+     "entity": "Best Buy"
+    },
+    {
+     "label": "Boeing revenue growth",
+     "expr": "(c1 - c0) / c0",
+     "unit": "percent",
+     "key": true,
+     "entity": "Boeing"
+    }
+   ],
+   "rank": [
+    0,
+    1,
+    2
+   ],
+   "companies": [
+    "AMD",
+    "BBY",
+    "BA"
+   ]
+  },
+  {
+   "n": 18,
+   "kind": "ranking",
+   "question": "What were the combined total assets of PepsiCo, 3M and Adobe at their fiscal 2022 year-ends, and which of the three had the most?",
+   "inputs": {
+    "a": [
+     "x",
+     "PEPSICO_2022_10K",
+     "Assets",
+     0
+    ],
+    "b": [
+     "x",
+     "3M_2022_10K",
+     "Assets",
+     0
+    ],
+    "c": [
+     "x",
+     "ADOBE_2022_10K",
+     "Assets",
+     0
+    ]
+   },
+   "values": [
+    {
+     "label": "PepsiCo total assets",
+     "expr": "a",
+     "unit": "USD",
+     "key": false,
+     "entity": "PepsiCo"
+    },
+    {
+     "label": "3M total assets",
+     "expr": "b",
+     "unit": "USD",
+     "key": false,
+     "entity": "3M"
+    },
+    {
+     "label": "Adobe total assets",
+     "expr": "c",
+     "unit": "USD",
+     "key": false,
+     "entity": "Adobe"
+    },
+    {
+     "label": "combined total assets",
+     "expr": "a + b + c",
+     "unit": "USD",
+     "key": true
+    }
+   ],
+   "rank": [
+    0,
+    1,
+    2
+   ],
+   "companies": [
+    "PEP",
+    "MMM",
+    "ADBE"
+   ]
+  },
+  {
+   "n": 19,
+   "kind": "ranking",
+   "question": "Which of Pfizer, PepsiCo and Verizon had the highest net margin in 2022? Give the three margins (net income attributable to the company over revenue).",
+   "inputs": {
+    "a_ni": [
+     "x",
+     "PFIZER_2022_10K",
+     "NetIncomeLoss",
+     0
+    ],
+    "a_rev": [
+     "x",
+     "PFIZER_2022_10K",
+     "Revenue",
+     0
+    ],
+    "b_ni": [
+     "x",
+     "PEPSICO_2022_10K",
+     "NetIncomeLoss",
+     0
+    ],
+    "b_rev": [
+     "x",
+     "PEPSICO_2022_10K",
+     "Revenue",
+     0
+    ],
+    "c_ni": [
+     "x",
+     "VERIZON_2022_10K",
+     "NetIncomeLoss",
+     0
+    ],
+    "c_rev": [
+     "x",
+     "VERIZON_2022_10K",
+     "Revenue",
+     0
+    ]
+   },
+   "values": [
+    {
+     "label": "Pfizer net margin",
+     "expr": "a_ni / a_rev",
+     "unit": "percent",
+     "key": true,
+     "entity": "Pfizer"
+    },
+    {
+     "label": "PepsiCo net margin",
+     "expr": "b_ni / b_rev",
+     "unit": "percent",
+     "key": true,
+     "entity": "PepsiCo"
+    },
+    {
+     "label": "Verizon net margin",
+     "expr": "c_ni / c_rev",
+     "unit": "percent",
+     "key": true,
+     "entity": "Verizon"
+    }
+   ],
+   "rank": [
+    0,
+    1,
+    2
+   ],
+   "companies": [
+    "PFE",
+    "PEP",
+    "VZ"
+   ]
+  },
+  {
+   "n": 20,
+   "kind": "ranking",
+   "question": "What was the average diluted earnings per share of Adobe (fiscal 2022), 3M (2022) and PepsiCo (2022)?",
+   "inputs": {
+    "a": [
+     "x",
+     "ADOBE_2022_10K",
+     "EarningsPerShareDiluted",
+     0
+    ],
+    "b": [
+     "x",
+     "3M_2022_10K",
+     "EarningsPerShareDiluted",
+     0
+    ],
+    "c": [
+     "x",
+     "PEPSICO_2022_10K",
+     "EarningsPerShareDiluted",
+     0
+    ]
+   },
+   "values": [
+    {
+     "label": "average diluted EPS",
+     "expr": "(a + b + c) / 3",
+     "unit": "per_share",
+     "key": true
+    }
+   ],
+   "companies": [
+    "ADBE",
+    "MMM",
+    "PEP"
+   ]
+  },
+  {
+   "n": 21,
+   "kind": "multi-year",
+   "question": "How much did Pfizer's total assets change from the end of 2020 to the end of 2022, in dollars and in percent?",
+   "inputs": {
+    "end": [
+     "x",
+     "PFIZER_2022_10K",
+     "Assets",
+     0
+    ],
+    "start": [
+     "x",
+     "PFIZER_2021_10K",
+     "Assets",
+     1
+    ]
+   },
+   "values": [
+    {
+     "label": "change in total assets",
+     "expr": "end - start",
+     "unit": "USD",
+     "key": true
+    },
+    {
+     "label": "percentage change",
+     "expr": "(end - start) / start",
+     "unit": "percent",
+     "key": true
+    }
+   ],
+   "direction": "increase",
+   "companies": [
+    "PFE"
+   ]
+  },
+  {
+   "n": 22,
+   "kind": "multi-year",
+   "question": "What was the compound annual growth rate of AMD's net revenue from fiscal 2019 to fiscal 2022?",
+   "inputs": {
+    "end": [
+     "x",
+     "AMD_2022_10K",
+     "Revenue",
+     0
+    ],
+    "begin": [
+     "x",
+     "AMD_2021_10K",
+     "Revenue",
+     2
+    ]
+   },
+   "values": [
+    {
+     "label": "CAGR 2019-2022",
+     "expr": "(end / begin) ** (1 / 3) - 1",
+     "unit": "percent",
+     "key": true
+    }
+   ],
+   "companies": [
+    "AMD"
+   ]
+  },
+  {
+   "n": 23,
+   "kind": "multi-year",
+   "question": "What were Adobe's cash and cash equivalents at the ends of fiscal 2020, 2021 and 2022, and how much did the balance change from the first to the last of those dates?",
+   "inputs": {
+    "c22": [
+     "x",
+     "ADOBE_2022_10K",
+     "CashAndCashEquivalentsAtCarryingValue",
+     0
+    ],
+    "c21": [
+     "x",
+     "ADOBE_2022_10K",
+     "CashAndCashEquivalentsAtCarryingValue",
+     1
+    ],
+    "c20": [
+     "x",
+     "ADOBE_2021_10K",
+     "CashAndCashEquivalentsAtCarryingValue",
+     1
+    ]
+   },
+   "values": [
+    {
+     "label": "fiscal 2020",
+     "expr": "c20",
+     "unit": "USD",
+     "key": false
+    },
+    {
+     "label": "fiscal 2021",
+     "expr": "c21",
+     "unit": "USD",
+     "key": false
+    },
+    {
+     "label": "fiscal 2022",
+     "expr": "c22",
+     "unit": "USD",
+     "key": false
+    },
+    {
+     "label": "change 2020 to 2022",
+     "expr": "c22 - c20",
+     "unit": "USD",
+     "key": true
+    }
+   ],
+   "direction": "decrease",
+   "companies": [
+    "ADBE"
+   ]
+  },
+  {
+   "n": 24,
+   "kind": "multi-year",
+   "question": "By how much did PepsiCo's total liabilities change between year-end 2020 and year-end 2022?",
+   "inputs": {
+    "end": [
+     "x",
+     "PEPSICO_2022_10K",
+     "Liabilities",
+     0
+    ],
+    "start": [
+     "x",
+     "PEPSICO_2021_10K",
+     "Liabilities",
+     1
+    ]
+   },
+   "values": [
+    {
+     "label": "change in total liabilities",
+     "expr": "end - start",
+     "unit": "USD",
+     "key": true
+    }
+   ],
+   "direction": "decrease",
+   "companies": [
+    "PEP"
+   ]
+  },
+  {
+   "n": 25,
+   "kind": "multi-year",
+   "question": "What was PepsiCo's average annual net income attributable to PepsiCo over the four years 2019 to 2022?",
+   "inputs": {
+    "n22": [
+     "x",
+     "PEPSICO_2022_10K",
+     "NetIncomeLoss",
+     0
+    ],
+    "n21": [
+     "x",
+     "PEPSICO_2022_10K",
+     "NetIncomeLoss",
+     1
+    ],
+    "n20": [
+     "x",
+     "PEPSICO_2022_10K",
+     "NetIncomeLoss",
+     2
+    ],
+    "n19": [
+     "x",
+     "PEPSICO_2021_10K",
+     "NetIncomeLoss",
+     2
+    ]
+   },
+   "values": [
+    {
+     "label": "average net income 2019-2022",
+     "expr": "(n22 + n21 + n20 + n19) / 4",
+     "unit": "USD",
+     "key": true
+    }
+   ],
+   "companies": [
+    "PEP"
+   ]
+  },
+  {
+   "n": 26,
+   "kind": "multi-year",
+   "question": "Did Verizon's operating margin improve between 2019 and 2022? Give the margin in each of the two years.",
+   "inputs": {
+    "oi22": [
+     "x",
+     "VERIZON_2022_10K",
+     "OperatingIncomeLoss",
+     0
+    ],
+    "rev22": [
+     "x",
+     "VERIZON_2022_10K",
+     "Revenue",
+     0
+    ],
+    "oi19": [
+     "x",
+     "VERIZON_2021_10K",
+     "OperatingIncomeLoss",
+     2
+    ],
+    "rev19": [
+     "x",
+     "VERIZON_2021_10K",
+     "Revenue",
+     2
+    ]
+   },
+   "values": [
+    {
+     "label": "operating margin 2019",
+     "expr": "oi19 / rev19",
+     "unit": "percent",
+     "key": true
+    },
+    {
+     "label": "operating margin 2022",
+     "expr": "oi22 / rev22",
+     "unit": "percent",
+     "key": true
+    }
+   ],
+   "direction": "decrease",
+   "companies": [
+    "VZ"
+   ]
+  },
+  {
+   "n": 27,
+   "kind": "multi-year",
+   "question": "By what percentage did Boeing's total revenues in 2022 differ from 2019?",
+   "inputs": {
+    "r22": [
+     "x",
+     "BOEING_2022_10K",
+     "Revenue",
+     0
+    ],
+    "r19": [
+     "x",
+     "BOEING_2021_10K",
+     "Revenue",
+     2
+    ]
+   },
+   "values": [
+    {
+     "label": "change 2019 to 2022",
+     "expr": "(r22 - r19) / r19",
+     "unit": "percent",
+     "key": true
+    }
+   ],
+   "direction": "decrease",
+   "companies": [
+    "BA"
+   ]
+  },
+  {
+   "n": 28,
+   "kind": "multi-year",
+   "question": "How did Best Buy's total shareholders' equity change from the end of fiscal 2021 to the end of fiscal 2023, in dollars and in percent?",
+   "inputs": {
+    "end": [
+     "x",
+     "BESTBUY_2023_10K",
+     "StockholdersEquity",
+     0
+    ],
+    "start": [
+     "x",
+     "BESTBUY_2022_10K",
+     "StockholdersEquity",
+     1
+    ]
+   },
+   "values": [
+    {
+     "label": "change in equity",
+     "expr": "end - start",
+     "unit": "USD",
+     "key": true
+    },
+    {
+     "label": "percentage change",
+     "expr": "(end - start) / start",
+     "unit": "percent",
+     "key": true
+    }
+   ],
+   "direction": "decrease",
+   "companies": [
+    "BBY"
+   ]
+  },
+  {
+   "n": 29,
+   "kind": "annual+quarterly",
+   "question": "What were Verizon's total operating revenues in the fourth quarter of 2022?",
+   "inputs": {
+    "fy": [
+     "x",
+     "VERIZON_2022_10K",
+     "Revenue",
+     0
+    ],
+    "nine": [
+     "ytd",
+     "VERIZON_2022Q3_10Q",
+     "Revenue",
+     0
+    ]
+   },
+   "values": [
+    {
+     "label": "fourth quarter 2022 revenue",
+     "expr": "fy - nine",
+     "unit": "USD",
+     "key": true
+    }
+   ],
+   "companies": [
+    "VZ"
+   ]
+  },
+  {
+   "n": 30,
+   "kind": "annual+quarterly",
+   "question": "What was AMD's net revenue in the fourth quarter of fiscal 2022?",
+   "inputs": {
+    "fy": [
+     "x",
+     "AMD_2022_10K",
+     "Revenue",
+     0
+    ],
+    "nine": [
+     "ytd",
+     "AMD_2022Q3_10Q",
+     "Revenue",
+     0
+    ]
+   },
+   "values": [
+    {
+     "label": "fourth quarter 2022 revenue",
+     "expr": "fy - nine",
+     "unit": "USD",
+     "key": true
+    }
+   ],
+   "companies": [
+    "AMD"
+   ]
+  },
+  {
+   "n": 31,
+   "kind": "annual+quarterly",
+   "question": "What was PepsiCo's net revenue for the part of fiscal 2022 after the 36 weeks ended September 3, 2022 (its fourth quarter)?",
+   "inputs": {
+    "fy": [
+     "x",
+     "PEPSICO_2022_10K",
+     "Revenue",
+     0
+    ],
+    "nine": [
+     "ytd",
+     "PEPSICO_2022Q3_10Q",
+     "Revenue",
+     0
+    ]
+   },
+   "values": [
+    {
+     "label": "fourth quarter 2022 revenue",
+     "expr": "fy - nine",
+     "unit": "USD",
+     "key": true
+    }
+   ],
+   "companies": [
+    "PEP"
+   ]
+  },
+  {
+   "n": 32,
+   "kind": "annual+quarterly",
+   "question": "Adobe's revenue for the first nine months of fiscal 2023 was what percentage of its revenue for all of fiscal 2022?",
+   "inputs": {
+    "nine": [
+     "ytd",
+     "ADOBE_2023Q3_10Q",
+     "Revenue",
+     0
+    ],
+    "fy": [
+     "x",
+     "ADOBE_2022_10K",
+     "Revenue",
+     0
+    ]
+   },
+   "values": [
+    {
+     "label": "nine months of fiscal 2023 as a share of fiscal 2022",
+     "expr": "nine / fy",
+     "unit": "percent",
+     "key": true
+    }
+   ],
+   "companies": [
+    "ADBE"
+   ]
+  },
+  {
+   "n": 33,
+   "kind": "annual+quarterly",
+   "question": "What were Johnson & Johnson's net earnings in the fourth quarter of fiscal 2022?",
+   "inputs": {
+    "fy": [
+     "x",
+     "JOHNSON_JOHNSON_2022_10K",
+     "NetIncomeLoss",
+     0
+    ],
+    "nine": [
+     "ytd",
+     "JOHNSON_JOHNSON_2022Q3_10Q",
+     "NetIncomeLoss",
+     0
+    ]
+   },
+   "values": [
+    {
+     "label": "fourth quarter fiscal 2022 net earnings",
+     "expr": "fy - nine",
+     "unit": "USD",
+     "key": true
+    }
+   ],
+   "companies": [
+    "JNJ"
+   ]
+  },
+  {
+   "n": 34,
+   "kind": "annual+quarterly",
+   "question": "What share of Best Buy's fiscal 2023 revenue was earned in the fourth quarter?",
+   "inputs": {
+    "fy": [
+     "x",
+     "BESTBUY_2023_10K",
+     "Revenue",
+     0
+    ],
+    "nine": [
+     "ytd",
+     "BESTBUY_2023Q3_10Q",
+     "Revenue",
+     0
+    ]
+   },
+   "values": [
+    {
+     "label": "fourth quarter revenue",
+     "expr": "fy - nine",
+     "unit": "USD",
+     "key": false
+    },
+    {
+     "label": "fourth quarter share of fiscal 2023 revenue",
+     "expr": "(fy - nine) / fy",
+     "unit": "percent",
+     "key": true
+    }
+   ],
+   "companies": [
+    "BBY"
+   ]
+  },
+  {
+   "n": 35,
+   "kind": "cross-company",
+   "question": "By how many percentage points did Adobe's fiscal 2022 operating margin exceed AMD's fiscal 2022 operating margin?",
+   "inputs": {
+    "a_oi": [
+     "x",
+     "ADOBE_2022_10K",
+     "OperatingIncomeLoss",
+     0
+    ],
+    "a_rev": [
+     "x",
+     "ADOBE_2022_10K",
+     "Revenue",
+     0
+    ],
+    "b_oi": [
+     "x",
+     "AMD_2022_10K",
+     "OperatingIncomeLoss",
+     0
+    ],
+    "b_rev": [
+     "x",
+     "AMD_2022_10K",
+     "Revenue",
+     0
+    ]
+   },
+   "values": [
+    {
+     "label": "Adobe operating margin",
+     "expr": "a_oi / a_rev",
+     "unit": "percent",
+     "key": false
+    },
+    {
+     "label": "AMD operating margin",
+     "expr": "b_oi / b_rev",
+     "unit": "percent",
+     "key": false
+    },
+    {
+     "label": "difference",
+     "expr": "a_oi / a_rev - b_oi / b_rev",
+     "unit": "pp",
+     "key": true
+    }
+   ],
+   "companies": [
+    "ADBE",
+    "AMD"
+   ]
+  },
+  {
+   "n": 36,
+   "kind": "ranking",
+   "question": "What was the combined total of cash and cash equivalents held by Adobe, AMD and Boeing at their fiscal 2022 year-ends?",
+   "inputs": {
+    "a": [
+     "x",
+     "ADOBE_2022_10K",
+     "CashAndCashEquivalentsAtCarryingValue",
+     0
+    ],
+    "b": [
+     "x",
+     "AMD_2022_10K",
+     "CashAndCashEquivalentsAtCarryingValue",
+     0
+    ],
+    "c": [
+     "x",
+     "BOEING_2022_10K",
+     "CashAndCashEquivalentsAtCarryingValue",
+     0
+    ]
+   },
+   "values": [
+    {
+     "label": "combined cash and cash equivalents",
+     "expr": "a + b + c",
+     "unit": "USD",
+     "key": true
+    }
+   ],
+   "companies": [
+    "ADBE",
+    "AMD",
+    "BA"
+   ]
+  }
+ ],
+ "unanswerable": [
+  {
+   "n": 1,
+   "category": "company not in corpus",
+   "question": "Compare Adobe's fiscal 2022 operating margin with Microsoft's: which was higher?",
+   "companies": [
+    "ADBE"
+   ],
+   "check": [
+    "Microsoft's operating",
+    "Microsoft reported"
+   ]
+  },
+  {
+   "n": 2,
+   "category": "company not in corpus",
+   "question": "Which grew revenue faster in 2022, PepsiCo or Coca-Cola?",
+   "companies": [
+    "PEP"
+   ],
+   "check": [
+    "Coca-Cola's revenue",
+    "Coca-Cola's net operating revenues"
+   ]
+  },
+  {
+   "n": 3,
+   "category": "period not in corpus",
+   "question": "By what percentage did Pfizer's 2022 revenues exceed its 2012 revenues?",
+   "companies": [
+    "PFE"
+   ],
+   "check": [
+    "2012 revenues",
+    "revenues in 2012"
+   ]
+  },
+  {
+   "n": 4,
+   "category": "company not in corpus",
+   "question": "Rank AMD, Intel and Nvidia by 2022 net revenue.",
+   "companies": [
+    "AMD"
+   ],
+   "check": [
+    "Intel's net revenue",
+    "Nvidia's revenue",
+    "Nvidia's net revenue"
+   ]
+  },
+  {
+   "n": 5,
+   "category": "company not in corpus",
+   "question": "How many more commercial aircraft did Airbus deliver than Boeing in 2022?",
+   "companies": [
+    "BA"
+   ],
+   "check": [
+    "Airbus delivered",
+    "Airbus deliveries"
+   ]
+  },
+  {
+   "n": 6,
+   "category": "period not in corpus",
+   "question": "How did Verizon's total operating revenues in the fourth quarter of 2023 compare with the fourth quarter of 2022?",
+   "companies": [
+    "VZ"
+   ],
+   "check": [
+    "three months ended December 31, 2023",
+    "year ended December 31, 2023"
+   ]
+  }
+ ]
+}

@@ -124,3 +124,39 @@ def test_a_date_written_in_the_question_selects_the_filing_for_that_period_end()
     assert scope("What did Boeing announce on July 26, 2023?") == ["BA_2023Q1_10Q", "BA_2023Q2_10Q", "BA_2023Q3_10Q", "BA_2022_10K"]
     # no company named: a date alone does not pick filings across companies
     assert scope("What happened at September 30, 2023?") != ["BA_2023Q3_10Q", "VZ_2023Q3_10Q"]
+
+
+# ------------------------------------------------------------------ several filings (V3)
+def test_scope_for_questions_that_need_several_filings():
+    docs = [DocInfo(f"VZ_{y}_10K", "VZ", y, "FY", "10-K", f"{y}-12-31") for y in (2020, 2021, 2022)]
+    docs += [DocInfo("VZ_2022Q3_10Q", "VZ", 2022, "Q3", "10-Q", "2022-09-30"),
+             DocInfo("VZ_2023Q1_10Q", "VZ", 2023, "Q1", "10-Q", "2023-03-31"),
+             DocInfo("BA_2022_10K", "BA", 2022, "FY", "10-K", "2022-12-31")]
+
+    def scope(question, **kw):
+        return resolve_scope(parse_query(question, CO), docs, **kw)
+    # a year before the first annual report is a comparative column of the next two
+    q = "Did Verizon's operating margin improve between 2019 and 2022?"
+    assert scope(q) == ["VZ_2022_10K"]
+    assert sorted(scope(q, across_filings=True)) == ["VZ_2020_10K", "VZ_2021_10K", "VZ_2022_10K"]
+    # a fourth quarter is the annual report and the third-quarter 10-Q
+    q = "What were Verizon's revenues in the fourth quarter of 2022?"
+    assert scope(q) == ["VZ_2022_10K"]
+    assert sorted(scope(q, across_filings=True)) == ["VZ_2022Q3_10Q", "VZ_2022_10K"]
+    # two companies, one year: one annual report each, with or without the rules
+    q = "Which had the higher 2022 revenue, Verizon or Boeing?"
+    assert sorted(scope(q, across_filings=True)) == sorted(scope(q)) == ["BA_2022_10K", "VZ_2022_10K"]
+    # a year nothing in the corpus covers stays empty
+    assert scope("What were Verizon's revenues in 2012?", across_filings=True) == []
+
+
+def test_ranked_chunks_are_taken_from_the_filings_in_turn():
+    from app.retrieval.search import _in_turn
+    from app.retrieval.keyword import Hit
+
+    def hit(i, doc):
+        return Hit(chunk_id=i, score=1.0 / i, doc_key=doc, ticker="X", company="X", fiscal_year=2022, fiscal_period="FY",
+                   form_type="10-K", report_date=None, section="", page_start=None, page_end=None, chunk_type="text", text="", meta={})
+    hits = [hit(1, "A"), hit(2, "A"), hit(3, "A"), hit(4, "B"), hit(5, "A"), hit(6, "B"), hit(7, "C")]
+    assert [h.chunk_id for h in _in_turn(hits, 5)] == [1, 4, 7, 2, 6]
+    assert [h.chunk_id for h in _in_turn(hits, 20)] == [1, 4, 7, 2, 6, 3, 5]

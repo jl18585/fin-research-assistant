@@ -117,7 +117,7 @@ def parse_query(question: str, companies: Iterable[Company] = ()) -> QueryFilter
     return f
 
 
-def resolve_scope(parsed: QueryFilters, docs: Iterable[DocInfo]) -> list[str] | None:
+def resolve_scope(parsed: QueryFilters, docs: Iterable[DocInfo], *, across_filings: bool = False) -> list[str] | None:
     """Which filings a question is about, as a list of doc keys.
 
     None: no restriction can be derived (no company, year or form named).
@@ -131,6 +131,12 @@ def resolve_scope(parsed: QueryFilters, docs: Iterable[DocInfo]) -> list[str] | 
     asks for 10-Q.  A year whose annual report is not filed yet (the current
     year) is covered by its quarterly filings plus the previous annual report,
     which is where the outlook for it was written.
+
+    across_filings (V3, questions that need several filings):
+    - a year before the earliest annual report in the corpus is still printed as a comparative
+      column in the reports of the following two years, so those are searched;
+    - a fourth quarter is not reported anywhere: it is the annual figure less the nine months of
+      the third-quarter 10-Q, so that 10-Q comes with the annual report.
     """
     pool = [d for d in docs if not parsed.tickers or d.ticker in parsed.tickers]
     forms, years, quarters = parsed.form_types, parsed.fiscal_years, parsed.fiscal_periods
@@ -156,6 +162,8 @@ def resolve_scope(parsed: QueryFilters, docs: Iterable[DocInfo]) -> list[str] | 
                 sel = [d for d in quarterly if d.fiscal_period in quarters]
                 if "Q4" in quarters or "10-K" in forms:
                     sel += annual
+                if across_filings and "Q4" in quarters:
+                    sel += [d for d in quarterly if d.fiscal_period == "Q3" and d not in sel]
             elif forms == ["10-Q"]:
                 sel = quarterly
             elif annual:
@@ -163,5 +171,7 @@ def resolve_scope(parsed: QueryFilters, docs: Iterable[DocInfo]) -> list[str] | 
             else:
                 previous = [d for d in own if d.fiscal_year == y - 1 and d.form_type == "10-K"]
                 sel = (quarterly + previous) if quarterly else []        # nothing filed for y: not in the corpus
+                if not sel and across_filings:
+                    sel = [d for d in own if d.form_type == "10-K" and d.fiscal_year in (y + 1, y + 2)]
             picked += [d.doc_key for d in sel]
     return list(dict.fromkeys(picked))
