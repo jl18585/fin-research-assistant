@@ -1,0 +1,98 @@
+{
+ "_meta": {
+  "run": "ci-results v1-holdout/20261124T154717Z_fbb31b3",
+  "config": "v1-hybridreportx-k30-haiku55",
+  "repeat": 2,
+  "graded_by": "Claude (project tech lead), reading each answer against the FinanceBench reference answer; not double-checked by a second person",
+  "date": "2026-11-24",
+  "rule": "graded against the reference answer as written; correct when every key point of the reference is present, 'partial' counts as not correct; notes for v1-fb-01858 and v1-fb-01902 were fixed before the run (eval/testset/v1_screening.json)."
+ },
+ "v1-fb-00288": {
+  "correct": true,
+  "note": "yes; $1,874 million to $1,093 million (the ~42% is not stated)"
+ },
+ "v1-fb-00302": {
+  "correct": true,
+  "note": "yes; 13,745 to 14,882"
+ },
+ "v1-fb-00669": {
+  "correct": true,
+  "note": "the four drivers of cost of products sold"
+ },
+ "v1-fb-00702": {
+  "correct": true,
+  "note": "gain on completion of the Consumer Healthcare JV transaction"
+ },
+ "v1-fb-00724": {
+  "correct": true,
+  "note": "Developed Rest of World, -74%"
+ },
+ "v1-fb-00735": {
+  "correct": true,
+  "note": "no material legal proceedings"
+ },
+ "v1-fb-00941": {
+  "correct": true,
+  "note": "the three notes with symbols"
+ },
+ "v1-fb-01091": {
+  "correct": true,
+  "note": "Lion Air and Ethiopian Airlines lawsuits (also names the Embraer arbitration)"
+ },
+ "v1-fb-01198": {
+  "correct": true,
+  "note": "EPYC / semi-custom / Xilinx (round 3: by segment, without product names)"
+ },
+ "v1-fb-01275": {
+  "correct": true,
+  "note": "operating activities, $1,824 million"
+ },
+ "v1-fb-01279": {
+  "correct": true,
+  "note": "operating activities, $3,565 million"
+ },
+ "v1-fb-01290": {
+  "correct": true,
+  "note": "commercial airlines and the U.S. government (40%)"
+ },
+ "v1-fb-01858": {
+  "correct": true,
+  "note": "yes; regular and rising dividends (rounds 1 and 2: 65th consecutive year; round 3: consecutive increases without the count)"
+ },
+ "v1-fb-04980": {
+  "correct": true,
+  "note": "$4,625 million; declines to convert to billions. Equal to the reference within rounding (plan: numeric answers within 1%)"
+ },
+ "v1-fb-01009": {
+  "correct": false,
+  "root_cause": "other",
+  "note": "names countries (United States, Mexico, Russia, Canada, China, United Kingdom, South Africa: 'our largest operations', quoted from the filing); the reference lists the regions of the divisions"
+ },
+ "v1-fb-01028": {
+  "correct": false,
+  "root_cause": "retrieval_miss",
+  "note": "names the largest concentrations outside the United States (UK, Japan, EU, Australia, Canada, Mexico), quoted from the filing; the reference is the segment geography United States / EMEA / APAC / LACC, whose table was not in the context"
+ },
+ "v1-fb-01902": {
+  "correct": false,
+  "root_cause": "model_reading",
+  "note": "answers Computing and Mobile Phones (largest revenue); the reference reads 'best by top line' as highest growth: Entertainment, +9.0%. Graded against the reference as fixed before the run."
+ },
+ "v1-fb-00720": {
+  "root_cause": "wrongly_abstained",
+  "note": "abstains: no gross margin line in the income statement and the excerpts do not say whether the metric is useful. The reference is that judgement ('performance is not measured through gross margin'); the income statement was in the context."
+ },
+ "v1-fb-00723": {
+  "root_cause": "wrongly_abstained",
+  "note": "abstains for the same reason, for operating margin; the income statement was in the context."
+ },
+ "v1-fb-01226": {
+  "correct": false,
+  "root_cause": "model_reading",
+  "note": "partial: gives the margin change (20.8% to 19.1%) and respirator demand / inflation / cost of sales and SG&A, but not the special items the reference names (Combat Arms Earplugs litigation, PFAS and Russia exit charges); the SG&A paragraph was in the context"
+ },
+ "v1-fb-01351": {
+  "correct": true,
+  "note": "24.6 percent to 21.6 percent"
+ }
+}
