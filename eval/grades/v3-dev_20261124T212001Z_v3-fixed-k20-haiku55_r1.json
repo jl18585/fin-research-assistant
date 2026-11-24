@@ -1,0 +1,82 @@
+{
+ "_meta": {
+  "run": "ci-results v3-dev/20261124T212001Z_b20225c",
+  "config": "v3-fixed-k20-haiku55",
+  "repeat": 1,
+  "graded_by": "Claude (project tech lead). Key values by eval.run_eval.numeric_answer_correct; every answer read for the order or direction the question asks for; not double-checked by a second person.",
+  "date": "2026-11-24",
+  "rule": "eval/testset/README.md, v3.jsonl: correct when every key value of the reference is stated (within 1% or equal after rounding) and the order or direction asked for is right."
+ },
+ "v3-m01": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m03": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m06": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m07": {
+  "correct": true,
+  "note": "ratios written as 1.12 and 0.6821 (reference 111.56% and 68.21%); the automatic check did not accept the plain-ratio form at the time of the run"
+ },
+ "v3-m09": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m12": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m14": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m19": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m20": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m23": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m25": {
+  "correct": true,
+  "note": "$7,740.5 million (reference $7,740 million)"
+ },
+ "v3-m27": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m28": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m30": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m32": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m33": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m35": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m36": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ }
+}

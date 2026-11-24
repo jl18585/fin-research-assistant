@@ -119,3 +119,37 @@ self-written ones. Every question in it has been run before; none is held-out.
 
 `v2_dev_check_small.jsonl`: ten of those questions, for the last check before acceptance (the
 answer step now sees the full context, and a stray number in the answer gets one rewrite request).
+
+## v3.jsonl - 42 questions (21 dev, 21 holdout), built by `scripts/build_testset_v3.py`
+
+Questions that need figures from two or more filings (`type: multidoc`), and questions the corpus
+cannot answer. Coverage was fixed before the questions were written:
+
+| kind | what it needs | dev | holdout |
+|---|---|---|---|
+| cross-company | the same metric from two companies' filings; a comparison, a difference or a sum | 8 | 7 |
+| ranking | three companies' filings; an order, a combined total or an average | 3 | 4 |
+| multi-year | one company, a figure older than the oldest annual report or balance sheet dates from two reports | 4 | 4 |
+| annual+quarterly | a 10-K with a 10-Q: a fourth quarter (annual less nine months), nine months against a full year | 3 | 3 |
+| unanswerable | the other company, or the period, is not in the corpus | 3 | 3 |
+
+Of the 36 answerable questions, 29 take all their inputs from XBRL facts and 7 need statement rows
+the XBRL facts in the database do not cover (cost lines, cash flow, tax); they use income
+statements, balance sheets and cash flow statements, 10-K and 10-Q.
+
+- **The holdout half is run once, at V3 acceptance.** The build script prints only the development
+  half's references, and the held-out references have not been looked at since they were computed.
+- Inputs are named by filing in `v3_multidoc.json` and read by the script, never typed. A figure
+  that another filing of the same company reports differently (a restatement) makes the build fail;
+  one question was replaced for that reason before the first build (3M's 2020 net income).
+- A reference has several values (`gold_values`). An answer is correct when every value marked
+  `key` is stated (within 1% or equal after rounding, `eval.run_eval.numeric_answer_correct`) and
+  the order (`gold_ranking`) or the direction (`gold_direction`) the question asks for is right.
+  The first is checked automatically; the second is read by a person.
+- For an unanswerable question the correct behaviour is to abstain and say what is missing. An
+  answer about the part that is available ("Adobe's margin is 34.64%; Microsoft is not in the
+  filings") counts as answered, and therefore wrong: the comparison that was asked cannot be made.
+- Limits: one person wrote and grades the questions (the project lead decided not to bring in a
+  second person for now). All questions are metrics on primary statements, named in plain terms;
+  none needs segment tables, notes or text. They test whether figures from several filings are
+  brought together correctly, not whether hard questions are understood.

@@ -73,6 +73,10 @@ def numeric_answer_correct(answer: str, gold_value: str | float | int, gold_unit
         if gold_unit in ("percent", "pp"):
             if n.scale == 1 and _numeric_match(n.mantissa, n.decimals, gold):
                 return True
+            # a share written as a plain ratio: "1.12" or "0.6821" for 111.56% and 68.21%
+            if (gold_unit == "percent" and n.scale == 1 and not n.is_percent and not n.has_currency and n.decimals >= 2
+                    and _numeric_match(n.mantissa, n.decimals, gold / 100)):
+                return True
         elif gold_unit == "ratio":
             if n.scale == 1 and not n.is_percent and not n.has_currency and _numeric_match(n.mantissa, n.decimals, gold):
                 return True

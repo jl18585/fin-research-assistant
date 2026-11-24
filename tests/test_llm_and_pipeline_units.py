@@ -413,3 +413,11 @@ def test_without_caching_the_request_is_unchanged():
     r = AnthropicClient(api_key="k", transport=transport).complete("SYSTEM", ["EXCERPTS", " tail"])
     assert sent[0]["system"] == "SYSTEM" and sent[0]["messages"][0]["content"] == "EXCERPTS tail"
     assert (r.tokens_in, r.cache_write_tokens, r.cache_read_tokens) == (10, 0, 0)
+
+
+def test_a_percentage_written_as_a_plain_ratio_is_the_same_number():
+    from eval.run_eval import numeric_answer_correct as ok
+    assert ok("Boeing's total liabilities to total assets was 1.12, against 0.6821 for 3M.", "111.56", "percent")
+    assert ok("Boeing's total liabilities to total assets was 1.12, against 0.6821 for 3M.", "68.21", "percent")
+    assert not ok("The ratio was 1.3.", "111.56", "percent") and not ok("It paid $1.12 per share.", "111.56", "percent")
+    assert not ok("Revenue was 1 times.", "111.56", "percent")
