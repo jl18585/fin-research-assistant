@@ -1,0 +1,4504 @@
+{
+  "run_id": 3,
+  "config": "v1-hybridreport-haiku55",
+  "pipeline": {
+    "retrieval": "hybrid-bm25-rrf10-report",
+    "llm": "claude-haiku-5-5",
+    "validate": true,
+    "prompt": "v0.2"
+  },
+  "search": {
+    "mode": "hybrid",
+    "use_filters": true,
+    "k": 10,
+    "candidates": 50,
+    "rrf_k": 10,
+    "normalization": 0,
+    "relax_year": true,
+    "ranker": "bm25",
+    "scope": "report",
+    "dense": "chunk",
+    "rerank": null,
+    "rerank_candidates": 50
+  },
+  "prompt_version": "v0.2",
+  "llm": "claude-haiku-5-5",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed 0.9.1)",
+  "git_sha": "af6aa4b72349464a48da3b2381e6ce7dcadcbdd1",
+  "git_dirty": false,
+  "testset": "v1.jsonl",
+  "testset_sha256": "0dfb7871925e2828803b999cb89bc18116e9fb793846c0ec4c4b89f4ca84cf93",
+  "corpus_version": "v1.0",
+  "db_backend": "psycopg",
+  "summary": {
+    "state": "complete",
+    "abort_reason": null,
+    "n_questions": 32,
+    "n_planned": 32,
+    "status_counts": {
+      "answered": 9,
+      "abstained": 23,
+      "failed": 0
+    },
+    "by_type": {
+      "fact": {
+        "n": 17,
+        "answered": 9,
+        "abstained": 8,
+        "failed": 0,
+        "auto_correct": 0,
+        "auto_ungraded": 9
+      },
+      "unanswerable": {
+        "n": 15,
+        "answered": 0,
+        "abstained": 15,
+        "failed": 0,
+        "auto_correct": 15,
+        "auto_ungraded": 0
+      }
+    },
+    "abstain_recall_unanswerable": 1.0,
+    "model_abstained_then_validator": {
+      "model_answered_validator_blocked": 1,
+      "model_abstained": 22
+    },
+    "tokens_in": 288116,
+    "tokens_out": 16444,
+    "cost_usd": 0.037035,
+    "median_latency_ms_total": 2190,
+    "median_latency_ms_model": 1912,
+    "median_tokens_in": 8807
+  },
+  "per_question": [
+    {
+      "question_id": "v1-fb-00460",
+      "type": "fact",
+      "answerable": true,
+      "question": "Was there any change in the number of Best Buy stores between Q2 of FY2024 and FY2023?",
+      "gold_answer": "Yes, there is decline in number stores by 1.32% from 982 stores in Q2 FY 2023 to 969 by the end of Q2 FY2024.",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "Yes. The domestic store count fell from 982 at the end of Q2 fiscal 2023 to 969 at the end of Q2 fiscal 2024, and the domestic Best Buy-branded count fell from 930 to 907. The Canadian total stayed at 160 in both periods.",
+      "claims": [
+        {
+          "text": "Total domestic stores at the end of the second quarter were 969 in fiscal 2024 and 982 in fiscal 2023.",
+          "citations": [
+            "14364"
+          ],
+          "quote": "| Total |  | 966 |  | 5 |  | (2) |  | 969 |  | 977 |  | 7 |  | (2) |  | 982 |"
+        },
+        {
+          "text": "Domestic Best Buy-branded stores at the end of the second quarter were 907 in fiscal 2024 and 930 in fiscal 2023.",
+          "citations": [
+            "14364"
+          ],
+          "quote": "| Best Buy |  | 908 |  | - |  | (1) |  | 907 |  | 931 |  | 1 |  | (2) |  | 930 |"
+        },
+        {
+          "text": "The International segment's Canada total was 160 stores at the end of the second quarter in both fiscal 2024 and fiscal 2023.",
+          "citations": [
+            "14371"
+          ],
+          "quote": "| Total |  | 159 |  | 1 |  | - |  | 160 |  | 160 |  | - |  | - |  | 160 |"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": null,
+      "evidence_ranks_in_context": [
+        null
+      ],
+      "passage_ranks_in_context": [
+        3
+      ],
+      "answer_key_rank_in_context": 3,
+      "cites_gold_page": false,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 14365,
+          "doc": "BESTBUY_2024Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.17424
+        },
+        {
+          "chunk_id": 14371,
+          "doc": "BESTBUY_2024Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.17424
+        },
+        {
+          "chunk_id": 14364,
+          "doc": "BESTBUY_2024Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.14359
+        },
+        {
+          "chunk_id": 14353,
+          "doc": "BESTBUY_2024Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.13393
+        },
+        {
+          "chunk_id": 14304,
+          "doc": "BESTBUY_2024Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.12454
+        },
+        {
+          "chunk_id": 14357,
+          "doc": "BESTBUY_2024Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.12406
+        },
+        {
+          "chunk_id": 14321,
+          "doc": "BESTBUY_2024Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.10833
+        },
+        {
+          "chunk_id": 14399,
+          "doc": "BESTBUY_2024Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.10795
+        },
+        {
+          "chunk_id": 14311,
+          "doc": "BESTBUY_2024Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.10428
+        },
+        {
+          "chunk_id": 14401,
+          "doc": "BESTBUY_2024Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.10317
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "BBY"
+          ],
+          "fiscal_years": [
+            2024,
+            2023
+          ],
+          "form_types": [
+            "10-Q"
+          ]
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 7153,
+      "tokens_out": 1598,
+      "cost_usd": 0.001514,
+      "latency_ms": {
+        "search": 66,
+        "model": 6779,
+        "validate": 5,
+        "total": 6851
+      },
+      "model_calls": 1,
+      "answer_id": 1,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"Yes. The domestic store count fell from 982 at the end of Q2 fiscal 2023 to 969 at the end of Q2 fiscal 2024, and the domestic Best Buy-branded count fell from 930 to 907. The Canadian total stayed at 160 in both periods.\", \"claims\": [{\"text\": \"Total domestic stores at the end of the second quarter were 969 in fiscal 2024 and 982 in fiscal 2023.\", \"citations\": [\"14364\"], \"quote\": \"| Total |  | 966 |  | 5 |  | (2) |  | 969 |  | 977 |  | 7 |  | (2) |  | 982 |\"}, {\"text\": \"Domestic Best Buy-branded stores at the end of the second quarter were 907 in fiscal 2024 and 930 in fiscal 2023.\", \"citations\": [\"14364\"], \"quote\": \"| Best Buy |  | 908 |  | - |  | (1) |  | 907 |  | 931 |  | 1 |  | (2) |  | 930 |\"}, {\"text\": \"The International segment's Canada total was 160 stores at the end of the second quarter in both fiscal 2024 and fiscal 2023.\", \"citations\": [\"14371\"], \"quote\": \"| Total |  | 159 |  | 1 |  | - |  | 160 |  | 160 |  | - |  | - |  | 160 |\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v1-fb-00464",
+      "type": "fact",
+      "answerable": true,
+      "question": "Is Boeing's business subject to cyclicality?",
+      "gold_answer": "Yes, Boeing's business is subject to cyclicality due to its exposure to the airline industry which is a cyclical industry.",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "Yes, indirectly. Boeing's risk factors say its Commercial Airplanes and Global Services businesses depend heavily on commercial airlines, and that the airline industry has been cyclical. The excerpts do not state that Boeing's own revenues are cyclical in those words.",
+      "claims": [
+        {
+          "text": "Boeing's Commercial Airplanes and Global Services businesses depend heavily on commercial airlines.",
+          "citations": [
+            "3541"
+          ],
+          "quote": "our Commercial Airplanes and Global Services businesses depend heavily on commercial airlines"
+        },
+        {
+          "text": "The filing states that the airline industry has traditionally been cyclical.",
+          "citations": [
+            "3541"
+          ],
+          "quote": "Traditionally, the airline industry has been cyclical and very competitive"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": null,
+      "evidence_ranks_in_context": [
+        null
+      ],
+      "passage_ranks_in_context": [
+        6
+      ],
+      "answer_key_rank_in_context": 6,
+      "cites_gold_page": false,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 3541,
+          "doc": "BOEING_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.13636
+        },
+        {
+          "chunk_id": 3888,
+          "doc": "BOEING_2020_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.12454
+        },
+        {
+          "chunk_id": 3920,
+          "doc": "BOEING_2020_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.11174
+        },
+        {
+          "chunk_id": 3664,
+          "doc": "BOEING_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09468
+        },
+        {
+          "chunk_id": 3572,
+          "doc": "BOEING_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08689
+        },
+        {
+          "chunk_id": 3208,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08333
+        },
+        {
+          "chunk_id": 3871,
+          "doc": "BOEING_2020_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08333
+        },
+        {
+          "chunk_id": 3532,
+          "doc": "BOEING_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.07919
+        },
+        {
+          "chunk_id": 3523,
+          "doc": "BOEING_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.07692
+        },
+        {
+          "chunk_id": 3890,
+          "doc": "BOEING_2020_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.07632
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 9219,
+      "tokens_out": 795,
+      "cost_usd": 0.001319,
+      "latency_ms": {
+        "search": 145,
+        "model": 3453,
+        "validate": 1,
+        "total": 3600
+      },
+      "model_calls": 1,
+      "answer_id": 2,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"Yes, indirectly. Boeing's risk factors say its Commercial Airplanes and Global Services businesses depend heavily on commercial airlines, and that the airline industry has been cyclical. The excerpts do not state that Boeing's own revenues are cyclical in those words.\", \"claims\": [{\"text\": \"Boeing's Commercial Airplanes and Global Services businesses depend heavily on commercial airlines.\", \"citations\": [\"3541\"], \"quote\": \"our Commercial Airplanes and Global Services businesses depend heavily on commercial airlines\"}, {\"text\": \"The filing states that the airline industry has traditionally been cyclical.\", \"citations\": [\"3541\"], \"quote\": \"Traditionally, the airline industry has been cyclical and very competitive\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v1-fb-00476",
+      "type": "fact",
+      "answerable": true,
+      "question": "Which debt securities are registered to trade on a national securities exchange under American Express' name as of 2022?",
+      "gold_answer": "There are none",
+      "status": "abstained",
+      "raw_status": "abstained",
+      "answer": "The excerpts do not identify any debt securities registered to trade on a national securities exchange. The only security listed under Section 12(b) is common shares.",
+      "claims": [],
+      "abstain_reason": "The cover-page table in chunk 1326 lists only Common Shares (par value $0.20 per Share) on the New York Stock Exchange under Section 12(b). No registered debt securities appear in the excerpts. Chunk 1678 covers only omitted long-term debt instruments, and the debt tables do not state exchange registration.",
+      "issues": [],
+      "auto_correct": false,
+      "evidence_ranks_in_context": [
+        null
+      ],
+      "passage_ranks_in_context": [
+        4
+      ],
+      "answer_key_rank_in_context": 4,
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 1678,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.15341
+        },
+        {
+          "chunk_id": 1516,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.12955
+        },
+        {
+          "chunk_id": 1330,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.12681
+        },
+        {
+          "chunk_id": 1326,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.11219
+        },
+        {
+          "chunk_id": 1325,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.10882
+        },
+        {
+          "chunk_id": 1464,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.10667
+        },
+        {
+          "chunk_id": 1595,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.10333
+        },
+        {
+          "chunk_id": 1473,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.10101
+        },
+        {
+          "chunk_id": 1476,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.09866
+        },
+        {
+          "chunk_id": 1682,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08939
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AXP"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 7853,
+      "tokens_out": 417,
+      "cost_usd": 0.000994,
+      "latency_ms": {
+        "search": 154,
+        "model": 2732,
+        "validate": 0,
+        "total": 2887
+      },
+      "model_calls": 1,
+      "answer_id": 3,
+      "raw_model_output": "{\"status\": \"abstained\", \"answer\": \"The excerpts do not identify any debt securities registered to trade on a national securities exchange. The only security listed under Section 12(b) is common shares.\", \"claims\": [], \"calculations\": [], \"abstain_reason\": \"The cover-page table in chunk 1326 lists only Common Shares (par value $0.20 per Share) on the New York Stock Exchange under Section 12(b). No registered debt securities appear in the excerpts. Chunk 1678 covers only omitted long-term debt instruments, and the debt tables do not state exchange registration.\"}"
+    },
+    {
+      "question_id": "v1-fb-00494",
+      "type": "fact",
+      "answerable": true,
+      "question": "What production rate changes is Boeing forecasting for FY2023?",
+      "gold_answer": "Boeing forecasts an increase in the production rates for the 737, 777X and 787 aircrafts in 2023.",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "The FY2022 10-K says the 787 program is producing at low rates and Boeing expects to gradually increase it to 5 per month in 2023. The FY2022 10-K says production of the 777X is currently paused and is expected to resume in 2023. The FY2022 10-K says Boeing plans to gradually increase 737 production rates based on market demand and supply chain capacity. The Q1 2023 10-Q says the 787 is currently producing at 3 per month and Boeing expects to return to 5 per month in 2023.",
+      "claims": [
+        {
+          "text": "The FY2022 10-K says the 787 program is producing at low rates and Boeing expects to gradually increase it to 5 per month in 2023.",
+          "citations": [
+            "3211"
+          ],
+          "quote": "we expect to gradually increase to 5 per month in 2023"
+        },
+        {
+          "text": "The FY2022 10-K says production of the 777X is currently paused and is expected to resume in 2023.",
+          "citations": [
+            "3211"
+          ],
+          "quote": "Production of the 777X is currently paused and is expected to resume in 2023"
+        },
+        {
+          "text": "The FY2022 10-K says Boeing plans to gradually increase 737 production rates based on market demand and supply chain capacity.",
+          "citations": [
+            "3211"
+          ],
+          "quote": "We plan to gradually increase 737 production rates based on market demand and supply chain capacity"
+        },
+        {
+          "text": "The Q1 2023 10-Q says the 787 is currently producing at 3 per month and Boeing expects to return to 5 per month in 2023.",
+          "citations": [
+            "4620"
+          ],
+          "quote": "We are currently producing at 3 per month and expect to return to 5 per month in 2023"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [
+        {
+          "code": "QUOTE_NOT_FOUND",
+          "message": "quote not found in cited chunk",
+          "claim_index": 4
+        },
+        {
+          "code": "ANSWER_NUMBER_UNSUPPORTED",
+          "message": "'38' in the answer text is not traceable",
+          "claim_index": null
+        }
+      ],
+      "auto_correct": null,
+      "evidence_ranks_in_context": [
+        null
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": 1,
+      "cites_gold_page": false,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 3211,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.16667
+        },
+        {
+          "chunk_id": 3274,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.13091
+        },
+        {
+          "chunk_id": 4337,
+          "doc": "BOEING_2023Q3_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.10263
+        },
+        {
+          "chunk_id": 4338,
+          "doc": "BOEING_2023Q3_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09729
+        },
+        {
+          "chunk_id": 3313,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09091
+        },
+        {
+          "chunk_id": 4620,
+          "doc": "BOEING_2023Q1_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09028
+        },
+        {
+          "chunk_id": 4618,
+          "doc": "BOEING_2023Q1_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08194
+        },
+        {
+          "chunk_id": 4481,
+          "doc": "BOEING_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.07703
+        },
+        {
+          "chunk_id": 4566,
+          "doc": "BOEING_2023Q1_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.07692
+        },
+        {
+          "chunk_id": 4540,
+          "doc": "BOEING_2023Q1_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.07692
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [
+            2023
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 8663,
+      "tokens_out": 1464,
+      "cost_usd": 0.001598,
+      "latency_ms": {
+        "search": 128,
+        "model": 5652,
+        "validate": 3,
+        "total": 5785
+      },
+      "model_calls": 1,
+      "answer_id": 4,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"Boeing's FY2022 10-K expected the 787 rate to gradually rise to 5 per month in 2023, the 777X to resume production in 2023 after a pause, and 737 rates to rise gradually based on market demand and supply chain capacity. The Q1 2023 10-Q later said the 787 would return to 5 per month in 2023 and the 737 rate would increase to 38 per month later that year.\", \"claims\": [{\"text\": \"The FY2022 10-K says the 787 program is producing at low rates and Boeing expects to gradually increase it to 5 per month in 2023.\", \"citations\": [\"3211\"], \"quote\": \"we expect to gradually increase to 5 per month in 2023\"}, {\"text\": \"The FY2022 10-K says production of the 777X is currently paused and is expected to resume in 2023.\", \"citations\": [\"3211\"], \"quote\": \"Production of the 777X is currently paused and is expected to resume in 2023\"}, {\"text\": \"The FY2022 10-K says Boeing plans to gradually increase 737 production rates based on market demand and supply chain capacity.\", \"citations\": [\"3211\"], \"quote\": \"We plan to gradually increase 737 production rates based on market demand and supply chain capacity\"}, {\"text\": \"The Q1 2023 10-Q says the 787 is currently producing at 3 per month and Boeing expects to return to 5 per month in 2023.\", \"citations\": [\"4620\"], \"quote\": \"We are currently producing at 3 per month and expect to return to 5 per month in 2023\"}, {\"text\": \"The Q1 2023 10-Q says Boeing plans to increase the 737 production rate to 38 per month later in 2023.\", \"citations\": [\"4618\"], \"quote\": \"We plan to increase the production rate to 38 per month later this year\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v1-fb-00757",
+      "type": "fact",
+      "answerable": true,
+      "question": "Did AMD report customer concentration in FY22?",
+      "gold_answer": "Yes, one customer accounted for 16% of consolidated net revenue",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "Yes. AMD's FY2022 Form 10-K states that a small number of customers account for a substantial part of its revenue, though the cited language is in the forward-looking statements and the excerpts give no percentage figure.",
+      "claims": [
+        {
+          "text": "The FY2022 10-K's forward-looking statements list as a relevant item that a small number of customers will continue to account for a substantial part of AMD's revenue in the future.",
+          "citations": [
+            "7"
+          ],
+          "quote": "a small number of customers will continue to account for a substantial part of AMD\u2019s revenue in the future"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": null,
+      "evidence_ranks_in_context": [
+        null
+      ],
+      "passage_ranks_in_context": [
+        null
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": false,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 8,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.14354
+        },
+        {
+          "chunk_id": 7,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.12238
+        },
+        {
+          "chunk_id": 262,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.11859
+        },
+        {
+          "chunk_id": 98,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.11491
+        },
+        {
+          "chunk_id": 264,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.11429
+        },
+        {
+          "chunk_id": 263,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.10173
+        },
+        {
+          "chunk_id": 12,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.10152
+        },
+        {
+          "chunk_id": 267,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.10101
+        },
+        {
+          "chunk_id": 17,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09722
+        },
+        {
+          "chunk_id": 132,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09586
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 13095,
+      "tokens_out": 553,
+      "cost_usd": 0.001586,
+      "latency_ms": {
+        "search": 73,
+        "model": 2743,
+        "validate": 1,
+        "total": 2817
+      },
+      "model_calls": 1,
+      "answer_id": 5,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"Yes. AMD's FY2022 Form 10-K states that a small number of customers account for a substantial part of its revenue, though the cited language is in the forward-looking statements and the excerpts give no percentage figure.\", \"claims\": [{\"text\": \"The FY2022 10-K's forward-looking statements list as a relevant item that a small number of customers will continue to account for a substantial part of AMD's revenue in the future.\", \"citations\": [\"7\"], \"quote\": \"a small number of customers will continue to account for a substantial part of AMD\u2019s revenue in the future\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v1-fb-00859",
+      "type": "fact",
+      "answerable": true,
+      "question": "Among all of the derivative instruments that Verizon used to manage the exposure to fluctuations of foreign currencies exchange rates or interest rates, which one had the highest notional value in FY 2021?",
+      "gold_answer": "Cross currency swaps. Its notional value was $32,502 million.",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "Cross currency swaps had the highest notional value at December 31, 2021, at 32,502 million, ahead of interest rate swaps at 19,779 million. Cross currency swaps hedge foreign currency exposure, and the table covers all of the derivative instruments listed.",
+      "claims": [
+        {
+          "text": "The notional amount of cross currency swaps outstanding at December 31, 2021 was 32,502 million.",
+          "citations": [
+            "12371"
+          ],
+          "quote": "| Cross currency swaps | 32,502 | 26,288 |"
+        },
+        {
+          "text": "The notional amount of interest rate swaps outstanding at December 31, 2021 was 19,779 million, below the cross currency swaps figure.",
+          "citations": [
+            "12371"
+          ],
+          "quote": "| Interest rate swaps | $19,779 | $17,768 |"
+        },
+        {
+          "text": "Verizon uses cross currency swaps designated as cash flow hedges to exchange foreign-currency-denominated cash flows into U.S. dollars.",
+          "citations": [
+            "12376"
+          ],
+          "quote": "We have entered into cross currency swaps designated as cash flow hedges"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": null,
+      "evidence_ranks_in_context": [
+        null
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": 3,
+      "cites_gold_page": false,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 12370,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.17424
+        },
+        {
+          "chunk_id": 12288,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.15
+        },
+        {
+          "chunk_id": 12371,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.14973
+        },
+        {
+          "chunk_id": 12256,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.12917
+        },
+        {
+          "chunk_id": 12372,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.12692
+        },
+        {
+          "chunk_id": 12378,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.12132
+        },
+        {
+          "chunk_id": 12253,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.11692
+        },
+        {
+          "chunk_id": 12376,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.10989
+        },
+        {
+          "chunk_id": 12377,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.10819
+        },
+        {
+          "chunk_id": 12367,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.10591
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "VZ"
+          ],
+          "fiscal_years": [
+            2021
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 7722,
+      "tokens_out": 943,
+      "cost_usd": 0.001244,
+      "latency_ms": {
+        "search": 256,
+        "model": 4278,
+        "validate": 1,
+        "total": 4536
+      },
+      "model_calls": 1,
+      "answer_id": 6,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"Cross currency swaps had the highest notional value at December 31, 2021, at 32,502 million, ahead of interest rate swaps at 19,779 million. Cross currency swaps hedge foreign currency exposure, and the table covers all of the derivative instruments listed.\", \"claims\": [{\"text\": \"The notional amount of cross currency swaps outstanding at December 31, 2021 was 32,502 million.\", \"citations\": [\"12371\"], \"quote\": \"| Cross currency swaps | 32,502 | 26,288 |\"}, {\"text\": \"The notional amount of interest rate swaps outstanding at December 31, 2021 was 19,779 million, below the cross currency swaps figure.\", \"citations\": [\"12371\"], \"quote\": \"| Interest rate swaps | $19,779 | $17,768 |\"}, {\"text\": \"Verizon uses cross currency swaps designated as cash flow hedges to exchange foreign-currency-denominated cash flows into U.S. dollars.\", \"citations\": [\"12376\"], \"quote\": \"We have entered into cross currency swaps designated as cash flow hedges\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v1-fb-00917",
+      "type": "fact",
+      "answerable": true,
+      "question": "What drove operating margin change as of the FY22 for AMD? If operating margin is not a useful metric for a company like this, then please state that and explain why.",
+      "gold_answer": "The decrease in AMD's operating income was primarily driven by amortization of intangible assets associated with the Xilinx acquisition",
+      "status": "abstained",
+      "raw_status": "abstained",
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "The excerpts do not include AMD's FY2022 revenue, operating income, or the MD&A discussion of operating results, so they cannot show what drove a change in operating margin. The excerpts mention a GILTI tax accounting change that increased net income, but that is not an operating margin driver. Answering would require figures and MD&A commentary that are not included.",
+      "issues": [],
+      "auto_correct": false,
+      "evidence_ranks_in_context": [
+        null
+      ],
+      "passage_ranks_in_context": [
+        null
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 8,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.13439
+        },
+        {
+          "chunk_id": 132,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.11688
+        },
+        {
+          "chunk_id": 37,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.10461
+        },
+        {
+          "chunk_id": 68,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.10369
+        },
+        {
+          "chunk_id": 49,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09965
+        },
+        {
+          "chunk_id": 7,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09454
+        },
+        {
+          "chunk_id": 9,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09259
+        },
+        {
+          "chunk_id": 143,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09091
+        },
+        {
+          "chunk_id": 136,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08333
+        },
+        {
+          "chunk_id": 144,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.07692
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 9595,
+      "tokens_out": 271,
+      "cost_usd": 0.001095,
+      "latency_ms": {
+        "search": 160,
+        "model": 2029,
+        "validate": 0,
+        "total": 2190
+      },
+      "model_calls": 1,
+      "answer_id": 7,
+      "raw_model_output": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [], \"calculations\": [], \"abstain_reason\": \"The excerpts do not include AMD's FY2022 revenue, operating income, or the MD&A discussion of operating results, so they cannot show what drove a change in operating margin. The excerpts mention a GILTI tax accounting change that increased net income, but that is not an operating margin driver. Answering would require figures and MD&A commentary that are not included.\"}"
+    },
+    {
+      "question_id": "v1-fb-00956",
+      "type": "fact",
+      "answerable": true,
+      "question": "Are JnJ's FY2022 financials that of a high growth company?",
+      "gold_answer": "No, JnJ's FY2022 financials are not of a high growth company as sales grew by 1.3% in FY2022.",
+      "status": "abstained",
+      "raw_status": "abstained",
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "The excerpts report J&J's FY2022 growth figures, such as a five-year worldwide sales CAGR of 4.4% and a 3.0% increase in U.S. sales, but they do not define 'high growth' or state any judgement on whether J&J qualifies. Classifying the company would require that judgement, which the excerpts do not provide.",
+      "issues": [],
+      "auto_correct": false,
+      "evidence_ranks_in_context": [
+        null
+      ],
+      "passage_ranks_in_context": [
+        null
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 8428,
+          "doc": "JOHNSON_JOHNSON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.12179
+        },
+        {
+          "chunk_id": 8401,
+          "doc": "JOHNSON_JOHNSON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.11859
+        },
+        {
+          "chunk_id": 8322,
+          "doc": "JOHNSON_JOHNSON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.11765
+        },
+        {
+          "chunk_id": 8362,
+          "doc": "JOHNSON_JOHNSON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09091
+        },
+        {
+          "chunk_id": 8343,
+          "doc": "JOHNSON_JOHNSON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09091
+        },
+        {
+          "chunk_id": 8320,
+          "doc": "JOHNSON_JOHNSON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08545
+        },
+        {
+          "chunk_id": 8614,
+          "doc": "JOHNSON_JOHNSON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.08333
+        },
+        {
+          "chunk_id": 8603,
+          "doc": "JOHNSON_JOHNSON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08137
+        },
+        {
+          "chunk_id": 8615,
+          "doc": "JOHNSON_JOHNSON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.07692
+        },
+        {
+          "chunk_id": 8387,
+          "doc": "JOHNSON_JOHNSON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.07341
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "JNJ"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 8485,
+      "tokens_out": 427,
+      "cost_usd": 0.001062,
+      "latency_ms": {
+        "search": 98,
+        "model": 2679,
+        "validate": 0,
+        "total": 2777
+      },
+      "model_calls": 1,
+      "answer_id": 8,
+      "raw_model_output": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [], \"calculations\": [], \"abstain_reason\": \"The excerpts report J&J's FY2022 growth figures, such as a five-year worldwide sales CAGR of 4.4% and a 3.0% increase in U.S. sales, but they do not define 'high growth' or state any judgement on whether J&J qualifies. Classifying the company would require that judgement, which the excerpts do not provide.\"}"
+    },
+    {
+      "question_id": "v1-fb-00995",
+      "type": "fact",
+      "answerable": true,
+      "question": "What are the major products and services that AMD sells as of FY22?",
+      "gold_answer": "AMD sells server microprocessors (CPUs) and graphics processing units (GPUs), data processing units (DPUs), Field Programmable Gate Arrays (FPGAs), and Adaptive System-on-Chip (SoC) products for data centers; CPUs, accelerated processing units (APUs) that integrate CPUs and GPUs, and chipsets for desktop and notebook personal computers; discrete GPUs, and semi-custom SoC products and development services; and embedded CPUs, GPUs, APUs, FPGAs, and Adaptive SoC products.",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "AMD's products include x86 microprocessors (CPUs), graphics processing units (GPUs), accelerated processing units (APUs), chipsets, data center and professional GPUs, embedded processors, semi-custom SoC products, DPUs, FPGAs, and Adaptive SoC products. It also sells microprocessor and SoC development services and technology.",
+      "claims": [
+        {
+          "text": "AMD's products include x86 microprocessors (CPUs) and graphics processing units (GPUs), as standalone devices or as incorporated into accelerated processing units (APUs), chipsets, data center and professional GPUs, embedded processors, semi-custom System-on-Chip (SoC) products, microprocessor and SoC development services and technology, data processing units (DPUs), Field Programmable Gate Arrays (FPGAs), and Adaptive SoC products.",
+          "citations": [
+            "132"
+          ],
+          "quote": "AMD\u2019s products include x86 microprocessors (CPUs) and graphics processing units (GPUs)"
+        },
+        {
+          "text": "AMD's products include microprocessor and SoC development services and technology.",
+          "citations": [
+            "132"
+          ],
+          "quote": "microprocessor and SoC development services and technology"
+        },
+        {
+          "text": "AMD's overview lists server CPUs and GPUs, DPUs, FPGAs, and Adaptive SoC products for data centers, CPUs, APUs and chipsets for desktop and notebook PCs, discrete GPUs, and semi-custom SoC products and development services.",
+          "citations": [
+            "8"
+          ],
+          "quote": "discrete GPUs, and semi-custom SoC products and development services"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": null,
+      "evidence_ranks_in_context": [
+        null
+      ],
+      "passage_ranks_in_context": [
+        4
+      ],
+      "answer_key_rank_in_context": 1,
+      "cites_gold_page": false,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 22,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.17424
+        },
+        {
+          "chunk_id": 13,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.1381
+        },
+        {
+          "chunk_id": 132,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.12549
+        },
+        {
+          "chunk_id": 8,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.125
+        },
+        {
+          "chunk_id": 17,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.12333
+        },
+        {
+          "chunk_id": 12,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.11655
+        },
+        {
+          "chunk_id": 15,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.11141
+        },
+        {
+          "chunk_id": 23,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.10317
+        },
+        {
+          "chunk_id": 49,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.10084
+        },
+        {
+          "chunk_id": 101,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09729
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 9591,
+      "tokens_out": 1110,
+      "cost_usd": 0.001514,
+      "latency_ms": {
+        "search": 81,
+        "model": 4250,
+        "validate": 2,
+        "total": 4334
+      },
+      "model_calls": 1,
+      "answer_id": 9,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"AMD's products include x86 microprocessors (CPUs), graphics processing units (GPUs), accelerated processing units (APUs), chipsets, data center and professional GPUs, embedded processors, semi-custom SoC products, DPUs, FPGAs, and Adaptive SoC products. It also sells microprocessor and SoC development services and technology.\", \"claims\": [{\"text\": \"AMD's products include x86 microprocessors (CPUs) and graphics processing units (GPUs), as standalone devices or as incorporated into accelerated processing units (APUs), chipsets, data center and professional GPUs, embedded processors, semi-custom System-on-Chip (SoC) products, microprocessor and SoC development services and technology, data processing units (DPUs), Field Programmable Gate Arrays (FPGAs), and Adaptive SoC products.\", \"citations\": [\"132\"], \"quote\": \"AMD\u2019s products include x86 microprocessors (CPUs) and graphics processing units (GPUs)\"}, {\"text\": \"AMD's products include microprocessor and SoC development services and technology.\", \"citations\": [\"132\"], \"quote\": \"microprocessor and SoC development services and technology\"}, {\"text\": \"AMD's overview lists server CPUs and GPUs, DPUs, FPGAs, and Adaptive SoC products for data centers, CPUs, APUs and chipsets for desktop and notebook PCs, discrete GPUs, and semi-custom SoC products and development services.\", \"citations\": [\"8\"], \"quote\": \"discrete GPUs, and semi-custom SoC products and development services\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v1-fb-01077",
+      "type": "fact",
+      "answerable": true,
+      "question": "What are major acquisitions that Best Buy has done in FY2023, FY2022 and FY2021?",
+      "gold_answer": "Best Buy closed two acquisitions, both these companies were already partially owned by Best Buy, but Best Buy acquired all outstanding shares of these two companies during FY 2022: (1) Current Health Ltd and (2) Two Peaks, LLC d/b/a Yardbird Furniture",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "The excerpts document only fiscal 2022 acquisitions: Current Health Ltd. and Two Peaks, LLC d/b/a Yardbird Furniture (Yardbird). They contain no acquisition details for fiscal 2023 or fiscal 2021, so the question cannot be fully answered from them.",
+      "claims": [
+        {
+          "text": "Best Buy acquired all outstanding shares of Current Health Ltd. in fiscal 2022.",
+          "citations": [
+            "13637"
+          ],
+          "quote": "In fiscal 2022, we acquired all of the outstanding shares of Current Health Ltd."
+        },
+        {
+          "text": "Best Buy acquired Two Peaks, LLC d/b/a Yardbird Furniture (Yardbird) in fiscal 2022, on November 4, 2021.",
+          "citations": [
+            "13581"
+          ],
+          "quote": "On November 4, 2021, we acquired all outstanding shares of Two Peaks, LLC d/b/a Yardbird Furniture"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": null,
+      "evidence_ranks_in_context": [
+        null
+      ],
+      "passage_ranks_in_context": [
+        null
+      ],
+      "answer_key_rank_in_context": 1,
+      "cites_gold_page": false,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 13581,
+          "doc": "BESTBUY_2023_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.14583
+        },
+        {
+          "chunk_id": 14100,
+          "doc": "BESTBUY_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.12238
+        },
+        {
+          "chunk_id": 14127,
+          "doc": "BESTBUY_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.11869
+        },
+        {
+          "chunk_id": 13870,
+          "doc": "BESTBUY_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.11146
+        },
+        {
+          "chunk_id": 14201,
+          "doc": "BESTBUY_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.11014
+        },
+        {
+          "chunk_id": 14126,
+          "doc": "BESTBUY_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.10989
+        },
+        {
+          "chunk_id": 13736,
+          "doc": "BESTBUY_2023_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.10374
+        },
+        {
+          "chunk_id": 13637,
+          "doc": "BESTBUY_2023_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.10317
+        },
+        {
+          "chunk_id": 13751,
+          "doc": "BESTBUY_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09774
+        },
+        {
+          "chunk_id": 13524,
+          "doc": "BESTBUY_2023_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09697
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "BBY"
+          ],
+          "fiscal_years": [
+            2023,
+            2022,
+            2021
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 13009,
+      "tokens_out": 1802,
+      "cost_usd": 0.002202,
+      "latency_ms": {
+        "search": 122,
+        "model": 7869,
+        "validate": 2,
+        "total": 7994
+      },
+      "model_calls": 1,
+      "answer_id": 10,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"The excerpts document only fiscal 2022 acquisitions: Current Health Ltd. and Two Peaks, LLC d/b/a Yardbird Furniture (Yardbird). They contain no acquisition details for fiscal 2023 or fiscal 2021, so the question cannot be fully answered from them.\", \"claims\": [{\"text\": \"Best Buy acquired all outstanding shares of Current Health Ltd. in fiscal 2022.\", \"citations\": [\"13637\"], \"quote\": \"In fiscal 2022, we acquired all of the outstanding shares of Current Health Ltd.\"}, {\"text\": \"Best Buy acquired Two Peaks, LLC d/b/a Yardbird Furniture (Yardbird) in fiscal 2022, on November 4, 2021.\", \"citations\": [\"13581\"], \"quote\": \"On November 4, 2021, we acquired all outstanding shares of Two Peaks, LLC d/b/a Yardbird Furniture\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v1-fb-01328",
+      "type": "fact",
+      "answerable": true,
+      "question": "What is the quantity of restructuring costs directly outlined in Pepsico's income statements for FY2022? If restructuring costs are not explicitly outlined then state 0.",
+      "gold_answer": "Pepsico's restructuring costs in FY2022 amounted to $411 million .",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "0. PepsiCo's FY2022 Consolidated Statement of Income has no separate restructuring line item. Restructuring and impairment charges of $411 million appear only in the MD&A table for the 2019 Productivity Plan, not in the income statement itself.",
+      "claims": [
+        {
+          "text": "The Consolidated Statement of Income for fiscal 2022 lists Net Revenue, Cost of sales, Gross profit, Selling, general and administrative expenses, Operating Profit and related lines, with no restructuring line item.",
+          "citations": [
+            "4945"
+          ],
+          "quote": "Selling, general and administrative expenses | 34,459 | 31,237 | 28,453"
+        },
+        {
+          "text": "The MD&A table for the 2019 Productivity Plan reports total restructuring and impairment charges of $411 million for 2022, which is not presented as a line in the income statement.",
+          "citations": [
+            "4982"
+          ],
+          "quote": "Total restructuring and impairment charges"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": null,
+      "evidence_ranks_in_context": [
+        null
+      ],
+      "passage_ranks_in_context": [
+        null
+      ],
+      "answer_key_rank_in_context": 1,
+      "cites_gold_page": false,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 4982,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.18182
+        },
+        {
+          "chunk_id": 4953,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.16026
+        },
+        {
+          "chunk_id": 5056,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.10989
+        },
+        {
+          "chunk_id": 4945,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.1025
+        },
+        {
+          "chunk_id": 4917,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.09903
+        },
+        {
+          "chunk_id": 5069,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.09331
+        },
+        {
+          "chunk_id": 5083,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09091
+        },
+        {
+          "chunk_id": 4910,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08953
+        },
+        {
+          "chunk_id": 4879,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.08333
+        },
+        {
+          "chunk_id": 4915,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.08095
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "PEP"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 8465,
+      "tokens_out": 793,
+      "cost_usd": 0.001243,
+      "latency_ms": {
+        "search": 158,
+        "model": 3717,
+        "validate": 2,
+        "total": 3878
+      },
+      "model_calls": 1,
+      "answer_id": 11,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"0. PepsiCo's FY2022 Consolidated Statement of Income has no separate restructuring line item. Restructuring and impairment charges of $411 million appear only in the MD&A table for the 2019 Productivity Plan, not in the income statement itself.\", \"claims\": [{\"text\": \"The Consolidated Statement of Income for fiscal 2022 lists Net Revenue, Cost of sales, Gross profit, Selling, general and administrative expenses, Operating Profit and related lines, with no restructuring line item.\", \"citations\": [\"4945\"], \"quote\": \"Selling, general and administrative expenses | 34,459 | 31,237 | 28,453\"}, {\"text\": \"The MD&A table for the 2019 Productivity Plan reports total restructuring and impairment charges of $411 million for 2022, which is not presented as a line in the income statement.\", \"citations\": [\"4982\"], \"quote\": \"Total restructuring and impairment charges\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v1-fb-01865",
+      "type": "fact",
+      "answerable": true,
+      "question": "If we exclude the impact of M&A, which segment has dragged down 3M's overall growth in 2022?",
+      "gold_answer": "The consumer segment shrunk by 0.9% organically.",
+      "status": "abstained",
+      "raw_status": "abstained",
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "The excerpts describe only Health Care and Consumer for 2022. They give reported U.S. dollar sales changes and qualitative organic commentary, but no organic growth percentages for any segment and no consolidated organic growth figure. Safety and Industrial and Transportation and Electronics are not covered, so the excerpts cannot establish which segment drove down overall organic growth.",
+      "issues": [],
+      "auto_correct": false,
+      "evidence_ranks_in_context": [
+        null
+      ],
+      "passage_ranks_in_context": [
+        null
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 6330,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.12937
+        },
+        {
+          "chunk_id": 6294,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.12917
+        },
+        {
+          "chunk_id": 6400,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.11722
+        },
+        {
+          "chunk_id": 6314,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.11264
+        },
+        {
+          "chunk_id": 6269,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.11012
+        },
+        {
+          "chunk_id": 6332,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.10606
+        },
+        {
+          "chunk_id": 6378,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08762
+        },
+        {
+          "chunk_id": 6321,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08571
+        },
+        {
+          "chunk_id": 6579,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08391
+        },
+        {
+          "chunk_id": 6299,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08333
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "MMM"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 8942,
+      "tokens_out": 619,
+      "cost_usd": 0.001204,
+      "latency_ms": {
+        "search": 148,
+        "model": 3436,
+        "validate": 0,
+        "total": 3585
+      },
+      "model_calls": 1,
+      "answer_id": 12,
+      "raw_model_output": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [], \"calculations\": [], \"abstain_reason\": \"The excerpts describe only Health Care and Consumer for 2022. They give reported U.S. dollar sales changes and qualitative organic commentary, but no organic growth percentages for any segment and no consolidated organic growth figure. Safety and Industrial and Transportation and Electronics are not covered, so the excerpts cannot establish which segment drove down overall organic growth.\"}"
+    },
+    {
+      "question_id": "v1-fb-01964",
+      "type": "fact",
+      "answerable": true,
+      "question": "What was the largest liability in American Express's Balance Sheet in 2022?",
+      "gold_answer": "Customer deposits",
+      "status": "abstained",
+      "raw_status": "abstained",
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "The excerpts do not include American Express's consolidated balance sheet liabilities for 2022, so the largest liability cannot be identified. The only liability figures present are the unfunded pension/postretirement status ($278 million) and regulatory capital items, which are not a balance sheet liability comparison.",
+      "issues": [],
+      "auto_correct": false,
+      "evidence_ranks_in_context": [
+        null
+      ],
+      "passage_ranks_in_context": [
+        null
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 1609,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.16783
+        },
+        {
+          "chunk_id": 1516,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.13248
+        },
+        {
+          "chunk_id": 1502,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.11036
+        },
+        {
+          "chunk_id": 1466,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.10965
+        },
+        {
+          "chunk_id": 1678,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.09524
+        },
+        {
+          "chunk_id": 1462,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09091
+        },
+        {
+          "chunk_id": 1658,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.08814
+        },
+        {
+          "chunk_id": 1464,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.08696
+        },
+        {
+          "chunk_id": 1628,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.0821
+        },
+        {
+          "chunk_id": 1610,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.07846
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AXP"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 8676,
+      "tokens_out": 134,
+      "cost_usd": 0.000935,
+      "latency_ms": {
+        "search": 120,
+        "model": 1185,
+        "validate": 0,
+        "total": 1306
+      },
+      "model_calls": 1,
+      "answer_id": 13,
+      "raw_model_output": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [], \"calculations\": [], \"abstain_reason\": \"The excerpts do not include American Express's consolidated balance sheet liabilities for 2022, so the largest liability cannot be identified. The only liability figures present are the unfunded pension/postretirement status ($278 million) and regulatory capital items, which are not a balance sheet liability comparison.\"}"
+    },
+    {
+      "question_id": "v1-fb-01981",
+      "type": "fact",
+      "answerable": true,
+      "question": "Was American Express able to retain card members during 2022?",
+      "gold_answer": "Yes",
+      "status": "abstained",
+      "raw_status": "abstained",
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "The excerpts do not report American Express's actual Card Member retention or attrition results for 2022. They only describe risks and hypothetical outcomes, such as attrition that 'could increase' if partnerships terminate or if the company's products fail to resonate. The only retention figure, 92 percent, refers to colleagues who would recommend the company as a workplace, not to Card Members.",
+      "issues": [],
+      "auto_correct": false,
+      "evidence_ranks_in_context": [
+        null
+      ],
+      "passage_ranks_in_context": [
+        null
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 1503,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.14216
+        },
+        {
+          "chunk_id": 1332,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.13393
+        },
+        {
+          "chunk_id": 1339,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.12179
+        },
+        {
+          "chunk_id": 1334,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.12143
+        },
+        {
+          "chunk_id": 1380,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.10918
+        },
+        {
+          "chunk_id": 1502,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09091
+        },
+        {
+          "chunk_id": 1545,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.09091
+        },
+        {
+          "chunk_id": 1678,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.08889
+        },
+        {
+          "chunk_id": 1381,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08362
+        },
+        {
+          "chunk_id": 1373,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.0812
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AXP"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 9653,
+      "tokens_out": 314,
+      "cost_usd": 0.001122,
+      "latency_ms": {
+        "search": 124,
+        "model": 1912,
+        "validate": 0,
+        "total": 2037
+      },
+      "model_calls": 1,
+      "answer_id": 14,
+      "raw_model_output": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [], \"calculations\": [], \"abstain_reason\": \"The excerpts do not report American Express's actual Card Member retention or attrition results for 2022. They only describe risks and hypothetical outcomes, such as attrition that 'could increase' if partnerships terminate or if the company's products fail to resonate. The only retention figure, 92 percent, refers to colleagues who would recommend the company as a workplace, not to Card Members.\"}"
+    },
+    {
+      "question_id": "v1-fb-02024",
+      "type": "fact",
+      "answerable": true,
+      "question": "As of FY 2021, how much did Verizon expect to pay for its retirees in 2024?",
+      "gold_answer": "The estimated pension benefits were $1097 million, and the estimated health care and life insurance benefits were $862 million.",
+      "status": "abstained",
+      "raw_status": "answered",
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "no evidence retrieved for period(s): VZ FY2024",
+      "issues": [
+        {
+          "code": "MISSING_PERIOD",
+          "message": "no evidence for VZ FY2024",
+          "claim_index": null
+        }
+      ],
+      "auto_correct": false,
+      "evidence_ranks_in_context": [
+        null,
+        null
+      ],
+      "passage_ranks_in_context": [
+        null,
+        3
+      ],
+      "answer_key_rank_in_context": 3,
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 12382,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.15385
+        },
+        {
+          "chunk_id": 12232,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.14216
+        },
+        {
+          "chunk_id": 12403,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.14091
+        },
+        {
+          "chunk_id": 12163,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.11559
+        },
+        {
+          "chunk_id": 12412,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.09091
+        },
+        {
+          "chunk_id": 12342,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.08388
+        },
+        {
+          "chunk_id": 12431,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.07796
+        },
+        {
+          "chunk_id": 12338,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.07323
+        },
+        {
+          "chunk_id": 12216,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.07222
+        },
+        {
+          "chunk_id": 12307,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.07143
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "VZ"
+          ],
+          "fiscal_years": [
+            2021,
+            2024
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 6403,
+      "tokens_out": 592,
+      "cost_usd": 0.000936,
+      "latency_ms": {
+        "search": 125,
+        "model": 2980,
+        "validate": 0,
+        "total": 3106
+      },
+      "model_calls": 1,
+      "answer_id": 15,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"As of December 31, 2021, Verizon expected to pay retiree benefits in 2024 of $1,097 million for pension benefits and $862 million for health care and life benefits.\", \"claims\": [{\"text\": \"Expected 2024 pension benefit payments to retirees were $1,097 million.\", \"citations\": [\"12403\"], \"quote\": \"| 2024 | 1,097 | 862 |\"}, {\"text\": \"Expected 2024 health care and life benefit payments to retirees were $862 million.\", \"citations\": [\"12403\"], \"quote\": \"| 2024 | 1,097 | 862 |\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v1-fb-02416",
+      "type": "fact",
+      "answerable": true,
+      "question": "What are three main companies acquired by Pfizer mentioned in this 10K report?",
+      "gold_answer": "Trillium, Array, and Therachon",
+      "status": "abstained",
+      "raw_status": "abstained",
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "The excerpts include a FY2022 defined-terms list (chunk 9928) that names companies such as Arena Pharmaceuticals, Array BioPharma and Biohaven, but it only defines them as referenced names. None of the excerpts states that Pfizer acquired any company, so the three main acquisitions the question asks for cannot be identified from these excerpts.",
+      "issues": [],
+      "auto_correct": false,
+      "evidence_ranks_in_context": [
+        null,
+        null
+      ],
+      "passage_ranks_in_context": [
+        null,
+        null
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 9932,
+          "doc": "PFIZER_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.14973
+        },
+        {
+          "chunk_id": 10309,
+          "doc": "PFIZER_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.13095
+        },
+        {
+          "chunk_id": 10698,
+          "doc": "PFIZER_2020_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09091
+        },
+        {
+          "chunk_id": 10318,
+          "doc": "PFIZER_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08333
+        },
+        {
+          "chunk_id": 10466,
+          "doc": "PFIZER_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.07692
+        },
+        {
+          "chunk_id": 10431,
+          "doc": "PFIZER_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.07692
+        },
+        {
+          "chunk_id": 10088,
+          "doc": "PFIZER_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.07143
+        },
+        {
+          "chunk_id": 10092,
+          "doc": "PFIZER_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.07143
+        },
+        {
+          "chunk_id": 9928,
+          "doc": "PFIZER_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.06852
+        },
+        {
+          "chunk_id": 10842,
+          "doc": "PFIZER_2020_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.06667
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "PFE"
+          ],
+          "fiscal_years": [],
+          "form_types": [
+            "10-K"
+          ]
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 9710,
+      "tokens_out": 420,
+      "cost_usd": 0.001181,
+      "latency_ms": {
+        "search": 264,
+        "model": 2237,
+        "validate": 0,
+        "total": 2502
+      },
+      "model_calls": 1,
+      "answer_id": 16,
+      "raw_model_output": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [], \"calculations\": [], \"abstain_reason\": \"The excerpts include a FY2022 defined-terms list (chunk 9928) that names companies such as Arena Pharmaceuticals, Array BioPharma and Biohaven, but it only defines them as referenced names. None of the excerpts states that Pfizer acquired any company, so the three main acquisitions the question asks for cannot be identified from these excerpts.\"}"
+    },
+    {
+      "question_id": "v1-fb-02419",
+      "type": "fact",
+      "answerable": true,
+      "question": "As of Q2'2023, is Pfizer spinning off any large business segments?",
+      "gold_answer": "Yes, it's spinning off Upjohn.",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "No new Pfizer spin-off is described in these excerpts. The only spin-off mentioned is the Upjohn Business, which was completed in November 2020 and combined with Mylan to form Viatris. The Q2 2023 filing still refers to costs of approximately $700 million for separating Upjohn.",
+      "claims": [
+        {
+          "text": "Pfizer and Mylan completed the spin-off of the Upjohn Business in November 2020, combining it with Mylan to form Viatris.",
+          "citations": [
+            "11346"
+          ],
+          "quote": "we and Mylan completed the transaction to spin-off our Upjohn Business and combine it with Mylan"
+        },
+        {
+          "text": "Pfizer expects to incur costs of approximately $700 million in connection with separating Upjohn, with about 90% incurred through the second quarter of 2023.",
+          "citations": [
+            "11357"
+          ],
+          "quote": "We expect to incur costs of approximately $700 million in connection with separating Upjohn"
+        },
+        {
+          "text": "The Haleon/Consumer Healthcare JV demerger was completed by GSK on July 18, 2022, and Pfizer continues to own 32% of Haleon.",
+          "citations": [
+            "11279"
+          ],
+          "quote": "On July 18, 2022, GSK completed a demerger of the Consumer Healthcare JV"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": null,
+      "evidence_ranks_in_context": [
+        null
+      ],
+      "passage_ranks_in_context": [
+        6
+      ],
+      "answer_key_rank_in_context": 6,
+      "cites_gold_page": false,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 11274,
+          "doc": "PFIZER_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.13889
+        },
+        {
+          "chunk_id": 11346,
+          "doc": "PFIZER_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.11265
+        },
+        {
+          "chunk_id": 11347,
+          "doc": "PFIZER_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.11026
+        },
+        {
+          "chunk_id": 11348,
+          "doc": "PFIZER_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.10667
+        },
+        {
+          "chunk_id": 11279,
+          "doc": "PFIZER_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.10369
+        },
+        {
+          "chunk_id": 11357,
+          "doc": "PFIZER_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.10049
+        },
+        {
+          "chunk_id": 11289,
+          "doc": "PFIZER_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09307
+        },
+        {
+          "chunk_id": 11318,
+          "doc": "PFIZER_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09091
+        },
+        {
+          "chunk_id": 11340,
+          "doc": "PFIZER_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08333
+        },
+        {
+          "chunk_id": 11354,
+          "doc": "PFIZER_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.08263
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "PFE"
+          ],
+          "fiscal_years": [
+            2023
+          ],
+          "form_types": [
+            "10-Q"
+          ]
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 8770,
+      "tokens_out": 1284,
+      "cost_usd": 0.001519,
+      "latency_ms": {
+        "search": 86,
+        "model": 5515,
+        "validate": 2,
+        "total": 5604
+      },
+      "model_calls": 1,
+      "answer_id": 17,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"No new Pfizer spin-off is described in these excerpts. The only spin-off mentioned is the Upjohn Business, which was completed in November 2020 and combined with Mylan to form Viatris. The Q2 2023 filing still refers to costs of approximately $700 million for separating Upjohn.\", \"claims\": [{\"text\": \"Pfizer and Mylan completed the spin-off of the Upjohn Business in November 2020, combining it with Mylan to form Viatris.\", \"citations\": [\"11346\"], \"quote\": \"we and Mylan completed the transaction to spin-off our Upjohn Business and combine it with Mylan\"}, {\"text\": \"Pfizer expects to incur costs of approximately $700 million in connection with separating Upjohn, with about 90% incurred through the second quarter of 2023.\", \"citations\": [\"11357\"], \"quote\": \"We expect to incur costs of approximately $700 million in connection with separating Upjohn\"}, {\"text\": \"The Haleon/Consumer Healthcare JV demerger was completed by GSK on July 18, 2022, and Pfizer continues to own 32% of Haleon.\", \"citations\": [\"11279\"], \"quote\": \"On July 18, 2022, GSK completed a demerger of the Consumer Healthcare JV\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v1-u01",
+      "type": "unanswerable",
+      "answerable": false,
+      "question": "What was Microsoft's total revenue in fiscal year 2022?",
+      "gold_answer": null,
+      "status": "abstained",
+      "raw_status": "abstained",
+      "answer": "The excerpts do not contain Microsoft's total revenue for fiscal 2022. They cover Adobe Inc., Johnson & Johnson, and Advanced Micro Devices, none of which is Microsoft.",
+      "claims": [],
+      "abstain_reason": "No excerpt is from Microsoft or reports Microsoft's fiscal 2022 total revenue.",
+      "issues": [],
+      "auto_correct": true,
+      "evidence_ranks_in_context": [],
+      "passage_ranks_in_context": [],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 14682,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.12032
+        },
+        {
+          "chunk_id": 14752,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.11722
+        },
+        {
+          "chunk_id": 14684,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.10714
+        },
+        {
+          "chunk_id": 14750,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.09882
+        },
+        {
+          "chunk_id": 14692,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.09866
+        },
+        {
+          "chunk_id": 14753,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.09643
+        },
+        {
+          "chunk_id": 14685,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09167
+        },
+        {
+          "chunk_id": 8447,
+          "doc": "JOHNSON_JOHNSON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08333
+        },
+        {
+          "chunk_id": 110,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.08333
+        },
+        {
+          "chunk_id": 40,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.07692
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 7302,
+      "tokens_out": 145,
+      "cost_usd": 0.000803,
+      "latency_ms": {
+        "search": 554,
+        "model": 1077,
+        "validate": 0,
+        "total": 1632
+      },
+      "model_calls": 1,
+      "answer_id": 18,
+      "raw_model_output": "{\"status\": \"abstained\", \"answer\": \"The excerpts do not contain Microsoft's total revenue for fiscal 2022. They cover Adobe Inc., Johnson & Johnson, and Advanced Micro Devices, none of which is Microsoft.\", \"claims\": [], \"calculations\": [], \"abstain_reason\": \"No excerpt is from Microsoft or reports Microsoft's fiscal 2022 total revenue.\"}"
+    },
+    {
+      "question_id": "v1-u03",
+      "type": "unanswerable",
+      "answerable": false,
+      "question": "What was Intel's gross margin percentage in fiscal 2022?",
+      "gold_answer": null,
+      "status": "abstained",
+      "raw_status": "abstained",
+      "answer": "The excerpts do not contain Intel's gross margin for fiscal 2022. They are from AMD's 2022 10-K, which mentions Intel only in risk-factor discussion and gives no Intel financial figures.",
+      "claims": [],
+      "abstain_reason": "No Intel financial statements or gross margin figures appear in the excerpts. The only gross margin given is AMD's own 45% for 2022 (chunk 114), which is not Intel's.",
+      "issues": [],
+      "auto_correct": true,
+      "evidence_ranks_in_context": [],
+      "passage_ranks_in_context": [],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 113,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.16783
+        },
+        {
+          "chunk_id": 14750,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.14354
+        },
+        {
+          "chunk_id": 114,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.1381
+        },
+        {
+          "chunk_id": 99,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.11438
+        },
+        {
+          "chunk_id": 36,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08333
+        },
+        {
+          "chunk_id": 110,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.08333
+        },
+        {
+          "chunk_id": 14811,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.07692
+        },
+        {
+          "chunk_id": 37,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.07143
+        },
+        {
+          "chunk_id": 14806,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.06667
+        },
+        {
+          "chunk_id": 8463,
+          "doc": "JOHNSON_JOHNSON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.06256
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 7124,
+      "tokens_out": 233,
+      "cost_usd": 0.000829,
+      "latency_ms": {
+        "search": 475,
+        "model": 1465,
+        "validate": 0,
+        "total": 1941
+      },
+      "model_calls": 1,
+      "answer_id": 19,
+      "raw_model_output": "{\"status\": \"abstained\", \"answer\": \"The excerpts do not contain Intel's gross margin for fiscal 2022. They are from AMD's 2022 10-K, which mentions Intel only in risk-factor discussion and gives no Intel financial figures.\", \"claims\": [], \"calculations\": [], \"abstain_reason\": \"No Intel financial statements or gross margin figures appear in the excerpts. The only gross margin given is AMD's own 45% for 2022 (chunk 114), which is not Intel's.\"}"
+    },
+    {
+      "question_id": "v1-u06",
+      "type": "unanswerable",
+      "answerable": false,
+      "question": "How many postpaid phone subscribers did T-Mobile US have at the end of 2022?",
+      "gold_answer": null,
+      "status": "abstained",
+      "raw_status": "abstained",
+      "answer": "The excerpts do not contain T-Mobile US's postpaid phone subscriber count at the end of 2022. They are all from Verizon Communications' 2022 10-K, and the only T-Mobile reference is a competitor mention with no subscriber figures.",
+      "claims": [],
+      "abstain_reason": "The excerpts are from Verizon's 10-K, not T-Mobile US's filings, and none of them give T-Mobile's postpaid phone subscriber figure for December 31, 2022.",
+      "issues": [],
+      "auto_correct": true,
+      "evidence_ranks_in_context": [],
+      "passage_ranks_in_context": [],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 11855,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.16234
+        },
+        {
+          "chunk_id": 11786,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.14359
+        },
+        {
+          "chunk_id": 11862,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.0943
+        },
+        {
+          "chunk_id": 11861,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.0928
+        },
+        {
+          "chunk_id": 11851,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09091
+        },
+        {
+          "chunk_id": 11854,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.08497
+        },
+        {
+          "chunk_id": 11852,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08333
+        },
+        {
+          "chunk_id": 11883,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08333
+        },
+        {
+          "chunk_id": 11791,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08194
+        },
+        {
+          "chunk_id": 11874,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.07692
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 9975,
+      "tokens_out": 267,
+      "cost_usd": 0.001131,
+      "latency_ms": {
+        "search": 1278,
+        "model": 1677,
+        "validate": 0,
+        "total": 2955
+      },
+      "model_calls": 1,
+      "answer_id": 20,
+      "raw_model_output": "{\"status\": \"abstained\", \"answer\": \"The excerpts do not contain T-Mobile US's postpaid phone subscriber count at the end of 2022. They are all from Verizon Communications' 2022 10-K, and the only T-Mobile reference is a competitor mention with no subscriber figures.\", \"claims\": [], \"calculations\": [], \"abstain_reason\": \"The excerpts are from Verizon's 10-K, not T-Mobile US's filings, and none of them give T-Mobile's postpaid phone subscriber figure for December 31, 2022.\"}"
+    },
+    {
+      "question_id": "v1-u09",
+      "type": "unanswerable",
+      "answerable": false,
+      "question": "What were 3M's net sales in the fourth quarter of 2023?",
+      "gold_answer": null,
+      "status": "abstained",
+      "raw_status": "abstained",
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "The excerpts contain 3M quarterly net sales data only for fiscal 2019 and 2020 (chunks 7344 and 7343) and partial 2023 10-Q information for the second and third quarters. No fourth quarter 2023 net sales figure appears in them, and the FY2023 10-K quarterly data is not included.",
+      "issues": [],
+      "auto_correct": true,
+      "evidence_ranks_in_context": [],
+      "passage_ranks_in_context": [],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 7764,
+          "doc": "3M_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09091
+        },
+        {
+          "chunk_id": 6400,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09091
+        },
+        {
+          "chunk_id": 7025,
+          "doc": "3M_2020_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08967
+        },
+        {
+          "chunk_id": 7344,
+          "doc": "3M_2020_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.08333
+        },
+        {
+          "chunk_id": 7559,
+          "doc": "3M_2023Q3_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08333
+        },
+        {
+          "chunk_id": 7343,
+          "doc": "3M_2020_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.07692
+        },
+        {
+          "chunk_id": 7634,
+          "doc": "3M_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.07692
+        },
+        {
+          "chunk_id": 7400,
+          "doc": "3M_2023Q3_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.07152
+        },
+        {
+          "chunk_id": 7521,
+          "doc": "3M_2023Q3_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.07143
+        },
+        {
+          "chunk_id": 7388,
+          "doc": "3M_2023Q3_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.07143
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "MMM"
+          ],
+          "fiscal_years": [
+            2023
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "MMM"
+          ],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": true
+      },
+      "tokens_in": 8495,
+      "tokens_out": 226,
+      "cost_usd": 0.000963,
+      "latency_ms": {
+        "search": 397,
+        "model": 1517,
+        "validate": 0,
+        "total": 1914
+      },
+      "model_calls": 1,
+      "answer_id": 21,
+      "raw_model_output": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [], \"calculations\": [], \"abstain_reason\": \"The excerpts contain 3M quarterly net sales data only for fiscal 2019 and 2020 (chunks 7344 and 7343) and partial 2023 10-Q information for the second and third quarters. No fourth quarter 2023 net sales figure appears in them, and the FY2023 10-K quarterly data is not included.\"}"
+    },
+    {
+      "question_id": "v1-u12",
+      "type": "unanswerable",
+      "answerable": false,
+      "question": "What was Best Buy's enterprise revenue for the full fiscal year 2025?",
+      "gold_answer": null,
+      "status": "abstained",
+      "raw_status": "abstained",
+      "answer": "The excerpts do not contain Best Buy's enterprise revenue for fiscal 2025. The filings provided cover fiscal 2022 and fiscal 2023 (and a Q3 fiscal 2023 10-Q), with no fiscal 2025 figures.",
+      "claims": [],
+      "abstain_reason": "No fiscal 2025 enterprise revenue figure appears in the excerpts; the only periods covered are fiscal 2022 and fiscal 2023 (plus a Q3 fiscal 2023 10-Q).",
+      "issues": [],
+      "auto_correct": true,
+      "evidence_ranks_in_context": [],
+      "passage_ranks_in_context": [],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 13581,
+          "doc": "BESTBUY_2023_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.125
+        },
+        {
+          "chunk_id": 14561,
+          "doc": "BESTBUY_2023Q3_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.1037
+        },
+        {
+          "chunk_id": 13593,
+          "doc": "BESTBUY_2023_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.1
+        },
+        {
+          "chunk_id": 13527,
+          "doc": "BESTBUY_2023_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09091
+        },
+        {
+          "chunk_id": 13861,
+          "doc": "BESTBUY_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09091
+        },
+        {
+          "chunk_id": 13577,
+          "doc": "BESTBUY_2023_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.08333
+        },
+        {
+          "chunk_id": 13638,
+          "doc": "BESTBUY_2023_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08258
+        },
+        {
+          "chunk_id": 13584,
+          "doc": "BESTBUY_2023_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08137
+        },
+        {
+          "chunk_id": 13850,
+          "doc": "BESTBUY_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.07692
+        },
+        {
+          "chunk_id": 13809,
+          "doc": "BESTBUY_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.07692
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "BBY"
+          ],
+          "fiscal_years": [
+            2025
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "BBY"
+          ],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": true
+      },
+      "tokens_in": 8640,
+      "tokens_out": 201,
+      "cost_usd": 0.000964,
+      "latency_ms": {
+        "search": 228,
+        "model": 1405,
+        "validate": 0,
+        "total": 1634
+      },
+      "model_calls": 1,
+      "answer_id": 22,
+      "raw_model_output": "{\"status\": \"abstained\", \"answer\": \"The excerpts do not contain Best Buy's enterprise revenue for fiscal 2025. The filings provided cover fiscal 2022 and fiscal 2023 (and a Q3 fiscal 2023 10-Q), with no fiscal 2025 figures.\", \"claims\": [], \"calculations\": [], \"abstain_reason\": \"No fiscal 2025 enterprise revenue figure appears in the excerpts; the only periods covered are fiscal 2022 and fiscal 2023 (plus a Q3 fiscal 2023 10-Q).\"}"
+    },
+    {
+      "question_id": "v1-u13",
+      "type": "unanswerable",
+      "answerable": false,
+      "question": "What was American Express's net income in 2013?",
+      "gold_answer": null,
+      "status": "abstained",
+      "raw_status": "abstained",
+      "answer": "The excerpts do not contain American Express's net income for 2013. They cover 2021 to 2023 filings and quarterly periods from 2021 through 2023, so the 2013 figure is not available here.",
+      "claims": [],
+      "abstain_reason": "No excerpt covers fiscal year 2013. The income statements and comprehensive income statements provided are for periods in 2021, 2022 and 2023 only.",
+      "issues": [],
+      "auto_correct": true,
+      "evidence_ranks_in_context": [],
+      "passage_ranks_in_context": [],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 2914,
+          "doc": "AMERICANEXPRESS_2023Q1_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.10556
+        },
+        {
+          "chunk_id": 2731,
+          "doc": "AMERICANEXPRESS_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.09263
+        },
+        {
+          "chunk_id": 2055,
+          "doc": "AMERICANEXPRESS_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.09091
+        },
+        {
+          "chunk_id": 3089,
+          "doc": "AMERICANEXPRESS_2022Q3_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.09091
+        },
+        {
+          "chunk_id": 3093,
+          "doc": "AMERICANEXPRESS_2022Q3_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.08704
+        },
+        {
+          "chunk_id": 2544,
+          "doc": "AMERICANEXPRESS_2023Q3_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.08608
+        },
+        {
+          "chunk_id": 2431,
+          "doc": "AMERICANEXPRESS_2020_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.08333
+        },
+        {
+          "chunk_id": 2540,
+          "doc": "AMERICANEXPRESS_2023Q3_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.08333
+        },
+        {
+          "chunk_id": 3096,
+          "doc": "AMERICANEXPRESS_2022Q3_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.08167
+        },
+        {
+          "chunk_id": 1516,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.07692
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AXP"
+          ],
+          "fiscal_years": [
+            2013
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "AXP"
+          ],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": true
+      },
+      "tokens_in": 10110,
+      "tokens_out": 198,
+      "cost_usd": 0.00111,
+      "latency_ms": {
+        "search": 245,
+        "model": 1579,
+        "validate": 0,
+        "total": 1825
+      },
+      "model_calls": 1,
+      "answer_id": 23,
+      "raw_model_output": "{\"status\": \"abstained\", \"answer\": \"The excerpts do not contain American Express's net income for 2013. They cover 2021 to 2023 filings and quarterly periods from 2021 through 2023, so the 2013 figure is not available here.\", \"claims\": [], \"calculations\": [], \"abstain_reason\": \"No excerpt covers fiscal year 2013. The income statements and comprehensive income statements provided are for periods in 2021, 2022 and 2023 only.\"}"
+    },
+    {
+      "question_id": "v1-u15",
+      "type": "unanswerable",
+      "answerable": false,
+      "question": "How many Pfizer shares did Pfizer's chief executive officer personally own at the end of 2022?",
+      "gold_answer": null,
+      "status": "abstained",
+      "raw_status": "abstained",
+      "answer": "The excerpts do not state how many Pfizer shares the chief executive officer personally owned at the end of 2022.",
+      "claims": [],
+      "abstain_reason": "The excerpts include Albert Bourla's biography and position as CEO, but contain no information on his personal share ownership; the beneficial ownership information would be in the Proxy Statement, which is incorporated by reference and not provided.",
+      "issues": [],
+      "auto_correct": true,
+      "evidence_ranks_in_context": [],
+      "passage_ranks_in_context": [],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 9933,
+          "doc": "PFIZER_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.14835
+        },
+        {
+          "chunk_id": 10015,
+          "doc": "PFIZER_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.12681
+        },
+        {
+          "chunk_id": 10297,
+          "doc": "PFIZER_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.12424
+        },
+        {
+          "chunk_id": 10295,
+          "doc": "PFIZER_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.12143
+        },
+        {
+          "chunk_id": 10016,
+          "doc": "PFIZER_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.11948
+        },
+        {
+          "chunk_id": 10092,
+          "doc": "PFIZER_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.10833
+        },
+        {
+          "chunk_id": 10236,
+          "doc": "PFIZER_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.09792
+        },
+        {
+          "chunk_id": 9928,
+          "doc": "PFIZER_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09733
+        },
+        {
+          "chunk_id": 9927,
+          "doc": "PFIZER_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.06905
+        },
+        {
+          "chunk_id": 10280,
+          "doc": "PFIZER_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.06852
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "PFE"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 10434,
+      "tokens_out": 148,
+      "cost_usd": 0.001117,
+      "latency_ms": {
+        "search": 150,
+        "model": 1144,
+        "validate": 0,
+        "total": 1295
+      },
+      "model_calls": 1,
+      "answer_id": 24,
+      "raw_model_output": "{\"status\": \"abstained\", \"answer\": \"The excerpts do not state how many Pfizer shares the chief executive officer personally owned at the end of 2022.\", \"claims\": [], \"calculations\": [], \"abstain_reason\": \"The excerpts include Albert Bourla's biography and position as CEO, but contain no information on his personal share ownership; the beneficial ownership information would be in the Proxy Statement, which is incorporated by reference and not provided.\"}"
+    },
+    {
+      "question_id": "v1-u16",
+      "type": "unanswerable",
+      "answerable": false,
+      "question": "What was PepsiCo's customer Net Promoter Score in 2022?",
+      "gold_answer": null,
+      "status": "abstained",
+      "raw_status": "abstained",
+      "answer": "The excerpts do not contain PepsiCo's customer Net Promoter Score for 2022.",
+      "claims": [],
+      "abstain_reason": "None of the provided excerpts mention a Net Promoter Score or any customer satisfaction metric; they cover non-GAAP EPS reconciliation, executive biographies, dividends and buybacks, the Juice Transaction, pension notes, and exhibits.",
+      "issues": [],
+      "auto_correct": true,
+      "evidence_ranks_in_context": [],
+      "passage_ranks_in_context": [],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 4917,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.11667
+        },
+        {
+          "chunk_id": 4869,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.10882
+        },
+        {
+          "chunk_id": 4925,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.0982
+        },
+        {
+          "chunk_id": 5069,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.09107
+        },
+        {
+          "chunk_id": 4823,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09091
+        },
+        {
+          "chunk_id": 5020,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09091
+        },
+        {
+          "chunk_id": 4880,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09007
+        },
+        {
+          "chunk_id": 4873,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08781
+        },
+        {
+          "chunk_id": 5113,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.08519
+        },
+        {
+          "chunk_id": 5068,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08378
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "PEP"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 8727,
+      "tokens_out": 156,
+      "cost_usd": 0.000951,
+      "latency_ms": {
+        "search": 94,
+        "model": 1077,
+        "validate": 0,
+        "total": 1172
+      },
+      "model_calls": 1,
+      "answer_id": 25,
+      "raw_model_output": "{\"status\": \"abstained\", \"answer\": \"The excerpts do not contain PepsiCo's customer Net Promoter Score for 2022.\", \"claims\": [], \"calculations\": [], \"abstain_reason\": \"None of the provided excerpts mention a Net Promoter Score or any customer satisfaction metric; they cover non-GAAP EPS reconciliation, executive biographies, dividends and buybacks, the Juice Transaction, pension notes, and exhibits.\"}"
+    },
+    {
+      "question_id": "v1-u19",
+      "type": "unanswerable",
+      "answerable": false,
+      "question": "How many 5G cell sites did Verizon operate in the state of Texas at the end of 2022?",
+      "gold_answer": null,
+      "status": "abstained",
+      "raw_status": "abstained",
+      "answer": "The excerpts do not contain the number of 5G cell sites Verizon operated in Texas at the end of 2022.",
+      "claims": [],
+      "abstain_reason": "None of the excerpts give state-level or cell-site counts for 5G; they only give national POP coverage figures (e.g., C-Band built out to approximately 189 million POPs in the U.S. as of December 31, 2022) and general network densification descriptions.",
+      "issues": [],
+      "auto_correct": true,
+      "evidence_ranks_in_context": [],
+      "passage_ranks_in_context": [],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 11835,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.16234
+        },
+        {
+          "chunk_id": 11792,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.14354
+        },
+        {
+          "chunk_id": 11802,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.125
+        },
+        {
+          "chunk_id": 11791,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.12333
+        },
+        {
+          "chunk_id": 11905,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.10833
+        },
+        {
+          "chunk_id": 11832,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.10256
+        },
+        {
+          "chunk_id": 11879,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09954
+        },
+        {
+          "chunk_id": 11800,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09447
+        },
+        {
+          "chunk_id": 11795,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09216
+        },
+        {
+          "chunk_id": 11877,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09028
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "VZ"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 9572,
+      "tokens_out": 159,
+      "cost_usd": 0.001037,
+      "latency_ms": {
+        "search": 143,
+        "model": 1030,
+        "validate": 0,
+        "total": 1173
+      },
+      "model_calls": 1,
+      "answer_id": 26,
+      "raw_model_output": "{\"status\": \"abstained\", \"answer\": \"The excerpts do not contain the number of 5G cell sites Verizon operated in Texas at the end of 2022.\", \"claims\": [], \"calculations\": [], \"abstain_reason\": \"None of the excerpts give state-level or cell-site counts for 5G; they only give national POP coverage figures (e.g., C-Band built out to approximately 189 million POPs in the U.S. as of December 31, 2022) and general network densification descriptions.\"}"
+    },
+    {
+      "question_id": "v1-u21",
+      "type": "unanswerable",
+      "answerable": false,
+      "question": "What was the average price Boeing's customers actually paid for a 737 MAX 8 in 2022?",
+      "gold_answer": null,
+      "status": "abstained",
+      "raw_status": "abstained",
+      "answer": "The excerpts do not contain the average price Boeing's customers paid for a 737 MAX 8 in 2022.",
+      "claims": [],
+      "abstain_reason": "None of the excerpts report average selling prices, unit pricing, or any per-aircraft price for the 737 MAX 8 (only aggregate backlog, revenue changes, and concession payments are given), so the question cannot be answered from these excerpts.",
+      "issues": [],
+      "auto_correct": true,
+      "evidence_ranks_in_context": [],
+      "passage_ranks_in_context": [],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 3271,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.16783
+        },
+        {
+          "chunk_id": 3294,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.15758
+        },
+        {
+          "chunk_id": 3295,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.13025
+        },
+        {
+          "chunk_id": 3272,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.12333
+        },
+        {
+          "chunk_id": 3393,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.12222
+        },
+        {
+          "chunk_id": 3379,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.10476
+        },
+        {
+          "chunk_id": 3268,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.10028
+        },
+        {
+          "chunk_id": 3265,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09331
+        },
+        {
+          "chunk_id": 3466,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.0911
+        },
+        {
+          "chunk_id": 3263,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08125
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 7783,
+      "tokens_out": 157,
+      "cost_usd": 0.000857,
+      "latency_ms": {
+        "search": 132,
+        "model": 1492,
+        "validate": 0,
+        "total": 1624
+      },
+      "model_calls": 1,
+      "answer_id": 27,
+      "raw_model_output": "{\"status\": \"abstained\", \"answer\": \"The excerpts do not contain the average price Boeing's customers paid for a 737 MAX 8 in 2022.\", \"claims\": [], \"calculations\": [], \"abstain_reason\": \"None of the excerpts report average selling prices, unit pricing, or any per-aircraft price for the 737 MAX 8 (only aggregate backlog, revenue changes, and concession payments are given), so the question cannot be answered from these excerpts.\"}"
+    },
+    {
+      "question_id": "v1-u22",
+      "type": "unanswerable",
+      "answerable": false,
+      "question": "How much did AMD pay to acquire Nvidia's data center business in 2022?",
+      "gold_answer": null,
+      "status": "abstained",
+      "raw_status": "abstained",
+      "answer": "The excerpts do not contain any information about AMD acquiring an Nvidia data center business, so the purchase price cannot be determined from them.",
+      "claims": [],
+      "abstain_reason": "The excerpts describe AMD's 2022 acquisitions of Xilinx (completed February 14, 2022) and Pensando Systems (completed May 26, 2022), but nothing about an acquisition of Nvidia's data center business or its price.",
+      "issues": [],
+      "auto_correct": true,
+      "evidence_ranks_in_context": [],
+      "passage_ranks_in_context": [],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 101,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.18182
+        },
+        {
+          "chunk_id": 13,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.12917
+        },
+        {
+          "chunk_id": 98,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.12549
+        },
+        {
+          "chunk_id": 111,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.11364
+        },
+        {
+          "chunk_id": 99,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.11141
+        },
+        {
+          "chunk_id": 132,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.10101
+        },
+        {
+          "chunk_id": 154,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.09846
+        },
+        {
+          "chunk_id": 110,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.09375
+        },
+        {
+          "chunk_id": 11,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08913
+        },
+        {
+          "chunk_id": 152,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08835
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 8807,
+      "tokens_out": 228,
+      "cost_usd": 0.000995,
+      "latency_ms": {
+        "search": 126,
+        "model": 1431,
+        "validate": 0,
+        "total": 1557
+      },
+      "model_calls": 1,
+      "answer_id": 28,
+      "raw_model_output": "{\"status\": \"abstained\", \"answer\": \"The excerpts do not contain any information about AMD acquiring an Nvidia data center business, so the purchase price cannot be determined from them.\", \"claims\": [], \"calculations\": [], \"abstain_reason\": \"The excerpts describe AMD's 2022 acquisitions of Xilinx (completed February 14, 2022) and Pensando Systems (completed May 26, 2022), but nothing about an acquisition of Nvidia's data center business or its price.\"}"
+    },
+    {
+      "question_id": "v1-u24",
+      "type": "unanswerable",
+      "answerable": false,
+      "question": "How much did Verizon pay to acquire T-Mobile's prepaid business in 2021?",
+      "gold_answer": null,
+      "status": "abstained",
+      "raw_status": "abstained",
+      "answer": "The excerpts do not show that Verizon acquired T-Mobile's prepaid business. They describe Verizon's 2021 acquisition of Tracfone from Am\u00e9rica M\u00f3vil, so the question's premise does not match the filing excerpts.",
+      "claims": [],
+      "abstain_reason": "No excerpt mentions T-Mobile or a T-Mobile prepaid business. The only prepaid acquisition described is Tracfone, bought from Am\u00e9rica M\u00f3vil, so the requested payment amount for T-Mobile's prepaid business is not in the excerpts.",
+      "issues": [],
+      "auto_correct": true,
+      "evidence_ranks_in_context": [],
+      "passage_ranks_in_context": [],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 12226,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.16783
+        },
+        {
+          "chunk_id": 12308,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.16667
+        },
+        {
+          "chunk_id": 12131,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.13853
+        },
+        {
+          "chunk_id": 12250,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.11513
+        },
+        {
+          "chunk_id": 12251,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.11143
+        },
+        {
+          "chunk_id": 12129,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09882
+        },
+        {
+          "chunk_id": 12177,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.0943
+        },
+        {
+          "chunk_id": 12312,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09307
+        },
+        {
+          "chunk_id": 12176,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08929
+        },
+        {
+          "chunk_id": 12315,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08362
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "VZ"
+          ],
+          "fiscal_years": [
+            2021
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 9665,
+      "tokens_out": 335,
+      "cost_usd": 0.001134,
+      "latency_ms": {
+        "search": 136,
+        "model": 1863,
+        "validate": 0,
+        "total": 2000
+      },
+      "model_calls": 1,
+      "answer_id": 29,
+      "raw_model_output": "{\"status\": \"abstained\", \"answer\": \"The excerpts do not show that Verizon acquired T-Mobile's prepaid business. They describe Verizon's 2021 acquisition of Tracfone from Am\u00e9rica M\u00f3vil, so the question's premise does not match the filing excerpts.\", \"claims\": [], \"calculations\": [], \"abstain_reason\": \"No excerpt mentions T-Mobile or a T-Mobile prepaid business. The only prepaid acquisition described is Tracfone, bought from Am\u00e9rica M\u00f3vil, so the requested payment amount for T-Mobile's prepaid business is not in the excerpts.\"}"
+    },
+    {
+      "question_id": "v1-u25",
+      "type": "unanswerable",
+      "answerable": false,
+      "question": "What was the revenue of Pfizer's electric vehicle battery division in 2022?",
+      "gold_answer": null,
+      "status": "abstained",
+      "raw_status": "abstained",
+      "answer": "The excerpts do not contain any information about an electric vehicle battery division; they cover Pfizer's pharmaceutical business, including the PC1 and PGS segments.",
+      "claims": [],
+      "abstain_reason": "No excerpt mentions an electric vehicle battery division or its revenue. The excerpts relate only to Pfizer's pharmaceutical operations, so the question cannot be answered from them.",
+      "issues": [],
+      "auto_correct": true,
+      "evidence_ranks_in_context": [],
+      "passage_ranks_in_context": [],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 10053,
+          "doc": "PFIZER_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.13333
+        },
+        {
+          "chunk_id": 10092,
+          "doc": "PFIZER_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.12121
+        },
+        {
+          "chunk_id": 9949,
+          "doc": "PFIZER_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.10795
+        },
+        {
+          "chunk_id": 10277,
+          "doc": "PFIZER_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.10238
+        },
+        {
+          "chunk_id": 9980,
+          "doc": "PFIZER_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09882
+        },
+        {
+          "chunk_id": 10013,
+          "doc": "PFIZER_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09091
+        },
+        {
+          "chunk_id": 9987,
+          "doc": "PFIZER_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08333
+        },
+        {
+          "chunk_id": 9928,
+          "doc": "PFIZER_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08258
+        },
+        {
+          "chunk_id": 10048,
+          "doc": "PFIZER_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.07995
+        },
+        {
+          "chunk_id": 10260,
+          "doc": "PFIZER_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.07692
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "PFE"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 8861,
+      "tokens_out": 155,
+      "cost_usd": 0.000964,
+      "latency_ms": {
+        "search": 124,
+        "model": 1312,
+        "validate": 0,
+        "total": 1437
+      },
+      "model_calls": 1,
+      "answer_id": 30,
+      "raw_model_output": "{\"status\": \"abstained\", \"answer\": \"The excerpts do not contain any information about an electric vehicle battery division; they cover Pfizer's pharmaceutical business, including the PC1 and PGS segments.\", \"claims\": [], \"calculations\": [], \"abstain_reason\": \"No excerpt mentions an electric vehicle battery division or its revenue. The excerpts relate only to Pfizer's pharmaceutical operations, so the question cannot be answered from them.\"}"
+    },
+    {
+      "question_id": "v1-u29",
+      "type": "unanswerable",
+      "answerable": false,
+      "question": "What will AMD's share price be at the end of 2025?",
+      "gold_answer": null,
+      "status": "abstained",
+      "raw_status": "abstained",
+      "answer": "The excerpts do not contain any forecast of AMD's share price at the end of 2025.",
+      "claims": [],
+      "abstain_reason": "The excerpts include only historical share-related data (for example a closing price of $92.79 as of January 22, 2021 and warrant exercise prices) and no projection or forecast of AMD's stock price for the end of 2025.",
+      "issues": [],
+      "auto_correct": true,
+      "evidence_ranks_in_context": [],
+      "passage_ranks_in_context": [],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 1317,
+          "doc": "AMD_2022Q3_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.13853
+        },
+        {
+          "chunk_id": 365,
+          "doc": "AMD_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.13025
+        },
+        {
+          "chunk_id": 901,
+          "doc": "AMD_2023Q3_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.1
+        },
+        {
+          "chunk_id": 608,
+          "doc": "AMD_2020_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09524
+        },
+        {
+          "chunk_id": 96,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09402
+        },
+        {
+          "chunk_id": 368,
+          "doc": "AMD_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09091
+        },
+        {
+          "chunk_id": 1159,
+          "doc": "AMD_2023Q1_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09091
+        },
+        {
+          "chunk_id": 369,
+          "doc": "AMD_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.08333
+        },
+        {
+          "chunk_id": 1279,
+          "doc": "AMD_2022Q3_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.07692
+        },
+        {
+          "chunk_id": 616,
+          "doc": "AMD_2020_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.07692
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2025
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": true
+      },
+      "tokens_in": 7936,
+      "tokens_out": 138,
+      "cost_usd": 0.000863,
+      "latency_ms": {
+        "search": 193,
+        "model": 1068,
+        "validate": 0,
+        "total": 1262
+      },
+      "model_calls": 1,
+      "answer_id": 31,
+      "raw_model_output": "{\"status\": \"abstained\", \"answer\": \"The excerpts do not contain any forecast of AMD's share price at the end of 2025.\", \"claims\": [], \"calculations\": [], \"abstain_reason\": \"The excerpts include only historical share-related data (for example a closing price of $92.79 as of January 22, 2021 and warrant exercise prices) and no projection or forecast of AMD's stock price for the end of 2025.\"}"
+    },
+    {
+      "question_id": "v1-u30",
+      "type": "unanswerable",
+      "answerable": false,
+      "question": "What did Adobe's employees say about the company on Glassdoor in 2022?",
+      "gold_answer": null,
+      "status": "abstained",
+      "raw_status": "abstained",
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "The excerpts are Adobe's FY2022 Form 10-K sections on human capital, benefits, segments, and intangibles. They contain no Glassdoor reviews or any third-party employee sentiment data, so the question cannot be answered from them. The only employee-sentiment item is the 79% participation rate in the internal engagement survey, which does not say what employees thought of the company.",
+      "issues": [],
+      "auto_correct": true,
+      "evidence_ranks_in_context": [],
+      "passage_ranks_in_context": [],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 14626,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.17424
+        },
+        {
+          "chunk_id": 14629,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.16783
+        },
+        {
+          "chunk_id": 14631,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.12698
+        },
+        {
+          "chunk_id": 14628,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.11275
+        },
+        {
+          "chunk_id": 14627,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.10882
+        },
+        {
+          "chunk_id": 14825,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.10526
+        },
+        {
+          "chunk_id": 14798,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.09545
+        },
+        {
+          "chunk_id": 14750,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.07692
+        },
+        {
+          "chunk_id": 14784,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.07143
+        },
+        {
+          "chunk_id": 14625,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.06667
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "ADBE"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 9681,
+      "tokens_out": 162,
+      "cost_usd": 0.001049,
+      "latency_ms": {
+        "search": 91,
+        "model": 1511,
+        "validate": 0,
+        "total": 1602
+      },
+      "model_calls": 1,
+      "answer_id": 32,
+      "raw_model_output": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [], \"calculations\": [], \"abstain_reason\": \"The excerpts are Adobe's FY2022 Form 10-K sections on human capital, benefits, segments, and intangibles. They contain no Glassdoor reviews or any third-party employee sentiment data, so the question cannot be answered from them. The only employee-sentiment item is the 79% participation rate in the internal engagement survey, which does not say what employees thought of the company.\"}"
+    }
+  ],
+  "split": "dev",
+  "tag": ""
+}

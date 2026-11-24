@@ -1,0 +1,179 @@
+code=af6aa4b72349464a48da3b2381e6ce7dcadcbdd1 dirty_files=0 out=/home/runner/work/_temp/data/results/20261124T090145Z_af6aa4b corpus=v1.json testset=v1.jsonl split=dev embedder=fastembed pipelines=[v1-hybridreport-haiku55 v1-hybridreport-k30-haiku55]
+ok (corpus-raw) ADOBE_2020_10K.html  3,594,723 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q3_10Q.html  1,816,782 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q2_10Q.html  1,902,277 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q1_10Q.html  1,597,163 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2022Q3_10Q.html  2,334,687 bytes  sha256 matches manifest
+ingested           ADOBE_2020_10K               chunks=  302    1.8s
+ingested           ADOBE_2023Q3_10Q             chunks=  148    1.1s
+ingested           ADOBE_2023Q2_10Q             chunks=  146    0.9s
+ingested           ADOBE_2023Q1_10Q             chunks=  144    0.9s
+ingested           ADOBE_2022Q3_10Q             chunks=  153    1.0s
+totals: {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+totals: {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+repeat ingest: no new rows {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+{"files": 81, "values_read": 16045, "values_outside_corpus": 14503, "facts_loaded": 1542, "documents_with_facts": 70, "documents_in_corpus": 70, "by_concept": {"Assets": 154, "CashAndCashEquivalentsAtCarryingValue": 138, "EarningsPerShareDiluted": 267, "Liabilities": 98, "NetIncomeLoss": 270, "Opera
+{"facts": 1542, "found_in_tables": 1535, "found_only_in_prose": 0, "not_found": 7, "by_concept": {"Assets": {"facts": 154, "in_tables": 147, "only_in_prose": 0}, "CashAndCashEquivalentsAtCarryingValue": {"facts": 138, "in_tables": 138, "only_in_prose": 0}, "EarningsPerShareDiluted": {"facts": 267, "in_tables": 267, "only_in_prose": 0}, "Liabilities": {"facts": 98, "in_tables": 98, "only_in_prose": 0}, "NetIncomeLoss": {"facts": 270, "in_tables": 270, "only_in_prose": 0}, "OperatingIncomeLoss": {"facts": 177, "in_tables": 177, "only_in_prose": 0}, "RevenueFromContractWithCustomerExcludingAssessedTax": {"facts": 104, "in_tables": 104, "only_in_prose": 0}, "Revenues": {"facts": 167, "in_tables": 167, "only_in_prose": 0}, "StockholdersEquity": {"facts": 167, "in_tables": 167, "only_in_prose": 0}}}
+[0;93m2026-11-24 09:03:50.316470444 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 5 files:  80%|████████  | 4/5 [00:00<00:00, 25.29it/s]Fetching 5 files: 100%|██████████| 5/5 [00:04<00:00,  1.19it/s]
+embedding cache: 16006 reused, 0 computed
+embedded 16006 chunks with BAAI/bge-small-en-v1.5 (fastembed 0.9.1) in 33.5s; table now: {'n': 16006, 'with_embedding': 16006}
+[0;93m2026-11-24 09:04:29.792661720 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+keyword-bm25-report        run_id=1 n_answerable=17 passage={'recall@5': 0.3529, 'recall@10': 0.5294, 'recall@20': 0.6471, 'recall@50': 0.7059} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    fact     passage {'n': 17, 'recall@5': 0.3529, 'recall@10': 0.5294, 'recall@20': 0.6471, 'recall@50': 0.7059}
+    fact     answer keys {'n': 17, 'recall@5': 0.4706, 'recall@10': 0.6471, 'recall@20': 0.6471, 'recall@50': 0.7059}
+    unanswerable with zero hits: 0/15  median latency 96.3 ms
+hybrid-bm25-rrf10-report   run_id=2 n_answerable=17 passage={'recall@5': 0.3529, 'recall@10': 0.4706, 'recall@20': 0.5294, 'recall@50': 0.7647} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    fact     passage {'n': 17, 'recall@5': 0.3529, 'recall@10': 0.4706, 'recall@20': 0.5294, 'recall@50': 0.7647}
+    fact     answer keys {'n': 17, 'recall@5': 0.4706, 'recall@10': 0.5882, 'recall@20': 0.6471, 'recall@50': 0.7647}
+    unanswerable with zero hits: 0/15  median latency 142.0 ms
+[0;93m2026-11-24 09:04:42.125879022 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+v1-fb-00460 answered  auto=None  in=  7153 out= 1598   6851ms  'Yes. The domestic store count fell from 982 at the end of Q2 fiscal 2023 to 969 at the end'
+v1-fb-00464 answered  auto=None  in=  9219 out=  795   3600ms  "Yes, indirectly. Boeing's risk factors say its Commercial Airplanes and Global Services bu"
+v1-fb-00476 abstained auto=False in=  7853 out=  417   2887ms  'The excerpts do not identify any debt securities registered to trade on a national securit'
+v1-fb-00494 answered  auto=None  in=  8663 out= 1464   5785ms  'The FY2022 10-K says the 787 program is producing at low rates and Boeing expects to gradu'
+v1-fb-00757 answered  auto=None  in= 13095 out=  553   2817ms  "Yes. AMD's FY2022 Form 10-K states that a small number of customers account for a substant"
+v1-fb-00859 answered  auto=None  in=  7722 out=  943   4536ms  'Cross currency swaps had the highest notional value at December 31, 2021, at 32,502 millio'
+v1-fb-00917 abstained auto=False in=  9595 out=  271   2190ms  ''
+v1-fb-00956 abstained auto=False in=  8485 out=  427   2777ms  ''
+v1-fb-00995 answered  auto=None  in=  9591 out= 1110   4334ms  "AMD's products include x86 microprocessors (CPUs), graphics processing units (GPUs), accel"
+v1-fb-01077 answered  auto=None  in= 13009 out= 1802   7994ms  'The excerpts document only fiscal 2022 acquisitions: Current Health Ltd. and Two Peaks, LL'
+v1-fb-01328 answered  auto=None  in=  8465 out=  793   3878ms  "0. PepsiCo's FY2022 Consolidated Statement of Income has no separate restructuring line it"
+v1-fb-01865 abstained auto=False in=  8942 out=  619   3585ms  ''
+v1-fb-01964 abstained auto=False in=  8676 out=  134   1306ms  ''
+v1-fb-01981 abstained auto=False in=  9653 out=  314   2037ms  ''
+v1-fb-02024 abstained auto=False in=  6403 out=  592   3106ms  ''
+v1-fb-02416 abstained auto=False in=  9710 out=  420   2502ms  ''
+v1-fb-02419 answered  auto=None  in=  8770 out= 1284   5604ms  'No new Pfizer spin-off is described in these excerpts. The only spin-off mentioned is the '
+v1-u01   abstained auto=True  in=  7302 out=  145   1632ms  "The excerpts do not contain Microsoft's total revenue for fiscal 2022. They cover Adobe In"
+v1-u03   abstained auto=True  in=  7124 out=  233   1941ms  "The excerpts do not contain Intel's gross margin for fiscal 2022. They are from AMD's 2022"
+v1-u06   abstained auto=True  in=  9975 out=  267   2955ms  "The excerpts do not contain T-Mobile US's postpaid phone subscriber count at the end of 20"
+v1-u09   abstained auto=True  in=  8495 out=  226   1914ms  ''
+v1-u12   abstained auto=True  in=  8640 out=  201   1634ms  "The excerpts do not contain Best Buy's enterprise revenue for fiscal 2025. The filings pro"
+v1-u13   abstained auto=True  in= 10110 out=  198   1825ms  "The excerpts do not contain American Express's net income for 2013. They cover 2021 to 202"
+v1-u15   abstained auto=True  in= 10434 out=  148   1295ms  'The excerpts do not state how many Pfizer shares the chief executive officer personally ow'
+v1-u16   abstained auto=True  in=  8727 out=  156   1172ms  "The excerpts do not contain PepsiCo's customer Net Promoter Score for 2022."
+v1-u19   abstained auto=True  in=  9572 out=  159   1173ms  'The excerpts do not contain the number of 5G cell sites Verizon operated in Texas at the e'
+v1-u21   abstained auto=True  in=  7783 out=  157   1624ms  "The excerpts do not contain the average price Boeing's customers paid for a 737 MAX 8 in 2"
+v1-u22   abstained auto=True  in=  8807 out=  228   1557ms  'The excerpts do not contain any information about AMD acquiring an Nvidia data center busi'
+v1-u24   abstained auto=True  in=  9665 out=  335   2000ms  "The excerpts do not show that Verizon acquired T-Mobile's prepaid business. They describe "
+v1-u25   abstained auto=True  in=  8861 out=  155   1437ms  'The excerpts do not contain any information about an electric vehicle battery division; th'
+v1-u29   abstained auto=True  in=  7936 out=  138   1262ms  "The excerpts do not contain any forecast of AMD's share price at the end of 2025."
+v1-u30   abstained auto=True  in=  9681 out=  162   1602ms  ''
+{
+  "state": "complete",
+  "abort_reason": null,
+  "n_questions": 32,
+  "n_planned": 32,
+  "status_counts": {
+    "answered": 9,
+    "abstained": 23,
+    "failed": 0
+  },
+  "by_type": {
+    "fact": {
+      "n": 17,
+      "answered": 9,
+      "abstained": 8,
+      "failed": 0,
+      "auto_correct": 0,
+      "auto_ungraded": 9
+    },
+    "unanswerable": {
+      "n": 15,
+      "answered": 0,
+      "abstained": 15,
+      "failed": 0,
+      "auto_correct": 15,
+      "auto_ungraded": 0
+    }
+  },
+  "abstain_recall_unanswerable": 1.0,
+  "model_abstained_then_validator": {
+    "model_answered_validator_blocked": 1,
+    "model_abstained": 22
+  },
+  "tokens_in": 288116,
+  "tokens_out": 16444,
+  "cost_usd": 0.037035,
+  "median_latency_ms_total": 2190,
+  "median_latency_ms_model": 1912,
+  "median_tokens_in": 8807
+}
+[0;93m2026-11-24 09:06:13.994998988 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+v1-fb-00460 answered  auto=None  in= 21035 out= 1072   4879ms  "Yes. The Domestic segment's total store count fell from 982 at the end of Q2 fiscal 2023 t"
+v1-fb-00464 answered  auto=None  in= 25681 out=  981   4505ms  "Yes, indirectly. Boeing's risk factors say the airline industry has been cyclical, and tha"
+v1-fb-00476 answered  auto=None  in= 23986 out=  727   3732ms  'No debt securities are listed. The only class registered under Section 12(b) is common sha'
+v1-fb-00494 answered  auto=None  in= 24448 out= 1436   6100ms  "Boeing's 2023 filings forecast a 787 rate increase from low rates to 5 per month in 2023, "
+v1-fb-00757 answered  auto=None  in= 30423 out=  597   2612ms  'Yes. AMD reported customer concentration for FY2022: one customer accounted for 16% of con'
+v1-fb-00859 answered  auto=None  in= 21145 out= 1067   5226ms  "Cross currency swaps had the highest notional value among Verizon's FX and interest rate d"
+v1-fb-00917 abstained auto=False in= 26731 out=  340   2071ms  "The excerpts do not contain AMD's FY2022 operating income, revenue, or the MD&A results-of"
+v1-fb-00956 abstained auto=False in= 23119 out=  380   2619ms  ''
+v1-fb-00995 answered  auto=None  in= 28465 out= 1336   5278ms  "AMD's FY2022 products include server, PC and discrete graphics CPUs and GPUs, APUs, chipse"
+v1-fb-01077 answered  auto=None  in= 34929 out= 1819   6764ms  'The excerpts show two acquisitions in fiscal 2022: Current Health Ltd. and Two Peaks, LLC '
+v1-fb-01328 answered  auto=None  in= 23129 out=  939   4329ms  "0. PepsiCo's FY2022 Consolidated Statement of Income has no restructuring line; the only r"
+v1-fb-01865 answered  auto=None  in= 23934 out= 1667   7858ms  'The excerpts point to Safety and Industrial as the main organic drag, though they do not s'
+v1-fb-01964 answered  auto=None  in= 26545 out=  673   3139ms  "Customer deposits were the largest liability on American Express's consolidated balance sh"
+v1-fb-01981 abstained auto=False in= 24132 out=  325   2075ms  ''
+v1-fb-02024 abstained auto=False in= 21074 out=  795   3812ms  ''
+v1-fb-02416 answered  auto=None  in= 29403 out=  846   3999ms  'The FY2022 10-K names Biohaven, Arena and GBT as acquisitions Pfizer paid for in 2022, tot'
+v1-fb-02419 answered  auto=None  in= 25272 out= 1181   5579ms  'No pending spin-off of a large business or segment appears in these excerpts. The only spi'
+v1-u01   abstained auto=True  in= 18973 out=  160   1685ms  "The excerpts do not contain Microsoft's total revenue for fiscal 2022. They cover Adobe, J"
+v1-u03   abstained auto=True  in= 19341 out=  138   1704ms  ''
+v1-u06   abstained auto=True  in= 23959 out=  185   2074ms  'The excerpts contain no information about T-Mobile US; they cover Verizon Communications, '
+v1-u09   abstained auto=True  in= 20459 out=  175   1663ms  "The excerpts do not contain 3M's net sales for the fourth quarter of 2023."
+v1-u12   abstained auto=True  in= 24783 out=  157   1452ms  "The excerpts do not contain Best Buy's enterprise revenue for fiscal 2025. They cover fisc"
+v1-u13   abstained auto=True  in= 30554 out=  153   1576ms  "The excerpts do not contain American Express's net income for 2013. They cover fiscal year"
+v1-u15   abstained auto=True  in= 26648 out=  156   1338ms  'The excerpts do not state how many Pfizer shares the chief executive officer personally ow'
+v1-u16   abstained auto=True  in= 25156 out=  150   1316ms  "The excerpts do not contain PepsiCo's customer Net Promoter Score for 2022."
+v1-u19   abstained auto=True  in= 25644 out=  147   1348ms  'The excerpts do not contain the number of 5G cell sites Verizon operated in Texas at the e'
+v1-u21   abstained auto=True  in= 21330 out=  197   1928ms  'The excerpts do not contain the average price customers actually paid for a 737 MAX 8 in 2'
+v1-u22   abstained auto=True  in= 22915 out=  165   1477ms  "The excerpts do not contain any information about AMD acquiring Nvidia's data center busin"
+v1-u24   abstained auto=True  in= 24952 out=  352   2352ms  "The excerpts do not support an answer. They describe Verizon's 2021 acquisition of Tracfon"
+v1-u25   abstained auto=True  in= 24650 out=  165   1301ms  'The excerpts do not mention an electric vehicle battery division of Pfizer, so its 2022 re'
+v1-u29   abstained auto=True  in= 27717 out=  166   1340ms  "The excerpts do not contain a forecast of AMD's share price at the end of 2025, and the qu"
+v1-u30   abstained auto=True  in= 28181 out=  113   1123ms  ''
+{
+  "state": "complete",
+  "abort_reason": null,
+  "n_questions": 32,
+  "n_planned": 32,
+  "status_counts": {
+    "answered": 13,
+    "abstained": 19,
+    "failed": 0
+  },
+  "by_type": {
+    "fact": {
+      "n": 17,
+      "answered": 13,
+      "abstained": 4,
+      "failed": 0,
+      "auto_correct": 0,
+      "auto_ungraded": 13
+    },
+    "unanswerable": {
+      "n": 15,
+      "answered": 0,
+      "abstained": 15,
+      "failed": 0,
+      "auto_correct": 15,
+      "auto_ungraded": 0
+    }
+  },
+  "abstain_recall_unanswerable": 1.0,
+  "model_abstained_then_validator": {
+    "model_answered_validator_blocked": 1,
+    "model_abstained": 18
+  },
+  "tokens_in": 798713,
+  "tokens_out": 18760,
+  "cost_usd": 0.08925,
+  "median_latency_ms_total": 2352,
+  "median_latency_ms_model": 2216,
+  "median_tokens_in": 24783
+}
+generation: ran: v1-hybridreport-haiku55 v1-hybridreport-k30-haiku55
+{'code_sha': 'af6aa4b72349464a48da3b2381e6ce7dcadcbdd1', 'dirty_files': 0, 'python': '3.11.18', 'packages': {'pdfplumber': '0.11.11', 'psycopg': '3.3.9', 'fastembed': '0.9.1', 'onnxruntime': '1.32.0', 'pydantic': '2.14.4', 'numpy': '2.4.6'}, 'psql': 'psql (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg26.04+2)', 'corpus': 'v1.0', 'db_backend': 'psycopg', 'embedder': 'fastembed', 'generation': 'ran: v1-hybridreport-haiku55 v1-hybridreport-k30-haiku55', 'testset': 'v1.jsonl', 'split': 'dev'}
+done: /home/runner/work/_temp/data/results/20261124T090145Z_af6aa4b
