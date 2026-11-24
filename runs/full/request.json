@@ -1,5 +1,5 @@
 {
-  "note": "first V1 run: 70 EDGAR filings, embeddings for ~17,000 chunks (slow the first time, cached afterwards), retrieval comparison on the development half of the V1 test set. No generation yet.",
+  "note": "second V1 run: HTML parser v5 (tables carry their titles, page furniture removed), BM25 keyword ranker next to ts_rank, test set labelled fact / calculation. Embeddings reuse the cache for unchanged chunks. Retrieval comparison on the development half only. No generation.",
   "label": "v1",
   "corpus": "corpus/v1.json",
   "testset": "eval/testset/v1.jsonl",

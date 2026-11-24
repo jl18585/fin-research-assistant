@@ -22,6 +22,11 @@ RETRIEVAL: dict[str, SearchConfig] = {
     # first in a single list; these two weight the top of each list more
     "hybrid-rrf10": SearchConfig("hybrid", rrf_k=10),
     "hybrid-c20": SearchConfig("hybrid", candidates=20),
+    # V1: BM25 instead of ts_rank for the keyword side (ts_rank has no IDF and collapses on 70 filings)
+    "keyword-bm25": SearchConfig("keyword", ranker="bm25"),
+    "keyword-bm25-nofilter": SearchConfig("keyword", ranker="bm25", use_filters=False),
+    "hybrid-bm25": SearchConfig("hybrid", ranker="bm25"),
+    "hybrid-bm25-rrf10": SearchConfig("hybrid", ranker="bm25", rrf_k=10),
     "vector-nofilter": SearchConfig("vector", use_filters=False),
     "hybrid-nofilter": SearchConfig("hybrid", use_filters=False),
 }

@@ -50,6 +50,99 @@ def test_layout_tables_become_prose_and_furniture_is_dropped(parsed):
     assert para.endswith("lower Client segment revenue.") and "a decrease of 9%." in para
 
 
+CAPTIONS = """<html><body>
+<div>PART I</div><div>Item 1. Financial Statements</div>
+<div>ACME CORP</div><div>CONSOLIDATED BALANCE SHEETS</div><div>(In millions)</div>
+<table><tr><td></td><td>2022</td><td>2021</td></tr>
+<tr><td>Cash</td><td>5,510</td><td>1,292</td></tr><tr><td>Total assets</td><td>228,354</td><td>188,548</td></tr></table>
+<div>See Notes to Consolidated Financial Statements.</div>
+<div>ACME CORP 2022 Form 10-K 53</div>
+<div>CONSOLIDATED STATEMENTS OF CASH FLOWS</div>
+<table><tr><td></td><td>2022</td><td>2021</td></tr>
+<tr><td>Net income</td><td>7,514</td><td>8,060</td></tr><tr><td>Capital expenditures</td><td>(1,855)</td><td>(1,550)</td></tr></table>
+<div>(a) Includes restricted cash.</div>
+<div>Lease cost was higher than in the prior year because of the new distribution centres opened in the second half.</div>
+<div>The components of lease cost\u200b were as follows:</div>
+<table><tr><td></td><td>2022</td><td>2021</td></tr>
+<tr><td>Operating lease cost</td><td>120</td><td>110</td></tr><tr><td>Variable lease cost</td><td>30</td><td>25</td></tr></table>
+<div>Item 2. Management's Discussion and Analysis</div>
+<table><tr><td></td><td>2022</td><td>2021</td></tr>
+<tr><td>Revenue</td><td>900</td><td>800</td></tr><tr><td>Costs</td><td>700</td><td>650</td></tr></table>
+</body></html>"""
+
+
+@pytest.fixture
+def captions(tmp_path):
+    f = tmp_path / "captions.html"
+    f.write_text(CAPTIONS, encoding="utf-8")
+    return parse_html(f)
+
+
+def test_table_takes_the_title_lines_above_it(captions):
+    tables = [b for b in captions.blocks if b.type == "table"]
+    assert tables[0].text.startswith("ACME CORP\nCONSOLIDATED BALANCE SHEETS\n(In millions)\n|")
+    assert tables[0].meta["caption"] == "ACME CORP / CONSOLIDATED BALANCE SHEETS / (In millions)"
+    assert tables[0].meta["unit"] == "millions"
+    # the footer of the previous table and the page footer are not part of the next table's title
+    assert tables[1].meta["caption"] == "CONSOLIDATED STATEMENTS OF CASH FLOWS"
+    assert tables[1].text.startswith("CONSOLIDATED STATEMENTS OF CASH FLOWS\n[unit caption stated earlier")
+    # a footnote and an ordinary sentence stay in the text; the lead-in sentence goes with the table
+    assert tables[2].text.startswith("The components of lease cost were as follows:\n|")      # zero-width mark removed
+    assert captions.stats["n_tables_with_caption"] == 3
+
+
+def test_title_lines_leave_the_text_flow_but_other_lines_stay(captions):
+    texts = [b.text for b in captions.blocks if b.type == "text"]
+    assert "CONSOLIDATED BALANCE SHEETS" not in texts and "CONSOLIDATED STATEMENTS OF CASH FLOWS" not in texts
+    assert "See Notes to Consolidated Financial Statements." in texts
+    assert "(a) Includes restricted cash." in texts
+    assert any(t.startswith("Lease cost was higher") for t in texts)
+
+
+def test_item_heading_is_never_taken_as_a_table_title(captions):
+    tables = [b for b in captions.blocks if b.type == "table"]
+    assert tables[3].meta["caption"] == "" and tables[3].text.startswith("|")
+    assert tables[3].section.startswith("Part I, Item 2.")
+    assert any(b.type == "text" and b.text.startswith("Item 2.") for b in captions.blocks)
+
+
+def _doc(tmp_path, body):
+    f = tmp_path / "doc.html"
+    f.write_text("<html><body>" + body + "</body></html>", encoding="utf-8")
+    return parse_html(f)
+
+
+def test_recurring_running_headers_and_page_footers_are_dropped(tmp_path):
+    page = ("<div>Notes to Consolidated Financial Statements</div><div>Acme Inc. and Subsidiary Companies</div>"
+            "<div>Paragraph {i} of the notes, long enough to be ordinary prose about leases and pensions.</div>"
+            "<div>Acme Inc. 2022 Form 10-K {i}</div>")
+    doc = _doc(tmp_path, "".join(page.replace("{i}", str(i)) for i in range(1, 7)))
+    texts = [b.text for b in doc.blocks]
+    assert len(texts) == 6 and all(t.startswith("Paragraph") for t in texts)
+    assert doc.stats["running_headers"] == ["acme inc. and subsidiary companies",
+                                            "notes to consolidated financial statements"]
+
+
+def test_a_heading_that_occurs_once_is_not_a_running_header(tmp_path):
+    doc = _doc(tmp_path, "<div>Notes to Consolidated Financial Statements</div>"
+                         "<div>Note 1. The company makes anvils and sells them to coyotes.</div>")
+    assert [b.text for b in doc.blocks][0] == "Notes to Consolidated Financial Statements"
+    assert doc.stats["running_headers"] == []
+
+
+def test_table_after_a_long_paragraph_gets_a_copy_of_its_lead_in_sentence(tmp_path):
+    para = ("Level 3 inputs are significant unobservable inputs that cannot be corroborated by observable market data "
+            "and reflect the use of significant management judgment, generally determined using pricing models. "
+            "Financial assets accounted for at fair value were as follows ($ in millions):")
+    doc = _doc(tmp_path, f"<div>{para}</div><table><tr><td></td><td>2023</td><td>2022</td></tr>"
+                         "<tr><td>Money market funds</td><td>$1,280</td><td>$1,548</td></tr>"
+                         "<tr><td>Time deposits</td><td>203</td><td>278</td></tr></table>")
+    table = [b for b in doc.blocks if b.type == "table"][0]
+    assert table.text.startswith("Financial assets accounted for at fair value were as follows ($ in millions):\n|")
+    assert table.meta["unit"] == "millions" and table.meta["unit_source"] == "caption"
+    assert [b.text for b in doc.blocks if b.type == "text"] == [para]          # the paragraph keeps the sentence
+
+
 # ----------------------------------------------------------------------- EDGAR
 
 SUBMISSIONS = {"filings": {"recent": {

@@ -152,6 +152,25 @@ def test_keyword_search_ranks_and_filters(db, migrated):
     assert keyword_search(db, "O'Brien's \"quoted\" | & ! (text)", k=5) == []
 
 
+def test_bm25_weighs_rare_words_and_keeps_the_same_filters(db, migrated):
+    # same edge cases as ts_rank
+    assert keyword_search(db, "the of and", k=5, ranker="bm25") == []
+    assert keyword_search(db, "O'Brien's \"quoted\" | & ! (text)", k=5, ranker="bm25") == []
+    assert keyword_search(db, "revenue", k=5, ranker="bm25",
+                          filters=QueryFilters(tickers=["ACME"], fiscal_years=[2019])) == []
+    only_acme = keyword_search(db, "employees revenue anvils", k=5, ranker="bm25", filters=QueryFilters(tickers=["ACME"]))
+    assert only_acme and {h.ticker for h in only_acme} == {"ACME"}
+    scores = [h.score for h in only_acme]
+    assert scores == sorted(scores, reverse=True) and all(x > 0 for x in scores)
+    # "anvils" is in one chunk, "2022" only in the table: each word finds its own chunk first
+    assert "anvils" in keyword_search(db, "anvils", k=1, ranker="bm25")[0].text
+    assert keyword_search(db, "revenue 2021", k=1, ranker="bm25")[0].chunk_type == "table"
+    with pytest.raises(ValueError):
+        keyword_search(db, "revenue", ranker="tfidf")
+    res = search(db, "What was Acme's revenue?", SearchConfig("keyword", ranker="bm25"), load_companies(db))
+    assert res.hits and res.hits[0].ticker == "ACME"
+
+
 # ------------------------------------------------------------ fixed pipeline
 
 def _reply(db, **overrides):

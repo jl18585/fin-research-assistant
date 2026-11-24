@@ -71,13 +71,14 @@ if [ "$HAS_PDF" = "1" ]; then      # checks that need page numbers and page imag
 fi
 "$PY" "$ROOT/scripts/dump_document.py" --format html --tables 3 --text 3 > "$OUT/html_documents_dump.md"
 
-RETRIEVAL=(--config keyword-nofilter --config keyword-filtered --config keyword)
+RETRIEVAL=(--config keyword-nofilter --config keyword-filtered --config keyword
+           --config keyword-bm25-nofilter --config keyword-bm25)
 if [ "$EMBEDDER" != "none" ]; then
   CACHE_ARGS=()
   if [ -n "${EMBED_CACHE:-}" ]; then CACHE_ARGS=(--cache "$EMBED_CACHE"); fi
   "$PY" "$ROOT/scripts/embed_corpus.py" --embedder "$EMBEDDER" "${CACHE_ARGS[@]}"
   RETRIEVAL+=(--config vector --config hybrid --config vector-nofilter --config hybrid-nofilter
-              --config hybrid-rrf10 --config hybrid-c20)
+              --config hybrid-rrf10 --config hybrid-c20 --config hybrid-bm25 --config hybrid-bm25-rrf10)
 fi
 "$PY" "$ROOT/eval/run_retrieval_eval.py" --testset "$TESTSET" --corpus-manifest "$CORPUS" --embedder "$EMBEDDER" \
     "${SPLIT_ARGS[@]}" "${RETRIEVAL[@]}" --out-dir "$OUT"

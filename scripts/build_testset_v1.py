@@ -20,7 +20,7 @@ import random
 from pathlib import Path
 
 
-def build(fb_rows: list[dict], corpus: dict, seed: int) -> list[dict]:
+def build(fb_rows: list[dict], corpus: dict, seed: int, calc: set[str] | None = None) -> list[dict]:
     by_upper = {d["doc_key"].upper(): d for d in corpus["documents"]}
     picked = [q for q in fb_rows if q["doc_name"].upper() in by_upper]
     by_company: dict[str, list[dict]] = collections.defaultdict(list)
@@ -34,11 +34,13 @@ def build(fb_rows: list[dict], corpus: dict, seed: int) -> list[dict]:
         rng.shuffle(qs)
         for q in qs:
             doc = by_upper[q["doc_name"].upper()]
+            qid = "v1-fb-" + q["financebench_id"].split("_")[-1]
             out.append({
-                "id": "v1-fb-" + q["financebench_id"].split("_")[-1],
-                "type": "financebench",
+                "id": qid,
+                # V1 measures fact questions; questions that need arithmetic are V2's (docs/version-plan.md)
+                "type": ("calculation" if qid in calc else "fact") if calc is not None else "financebench",
                 "fb_question_type": q["question_type"], "fb_reasoning": q["question_reasoning"],
-                "needs_calculation": None,          # labelled by hand before answers are graded
+                "needs_calculation": (qid in calc) if calc is not None else None,
                 "question": q["question"], "companies": [ticker], "answerable": True,
                 "gold_answer": q["answer"], "gold_justification": q.get("justification"),
                 "gold_evidence": [{"doc": doc["doc_key"], "evidence_text": e["evidence_text"]} for e in q["evidence"]],
@@ -56,12 +58,19 @@ def main() -> None:
     ap.add_argument("--corpus", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--seed", type=int, default=20261123)
+    ap.add_argument("--calc-labels", default=str(Path(__file__).resolve().parents[1] / "eval/testset/v1_calc_labels.json"),
+                    help="hand labels: which questions need arithmetic (see the rule inside the file)")
     args = ap.parse_args()
     fb = [json.loads(l) for l in Path(args.financebench_jsonl).read_text(encoding="utf-8").splitlines() if l.strip()]
-    rows = build(fb, json.loads(Path(args.corpus).read_text(encoding="utf-8")), args.seed)
+    calc = set(json.loads(Path(args.calc_labels).read_text(encoding="utf-8"))["calculation"])
+    rows = build(fb, json.loads(Path(args.corpus).read_text(encoding="utf-8")), args.seed, calc)
+    unknown = calc - {r["id"] for r in rows}
+    if unknown:
+        raise SystemExit(f"labels for questions that are not in the set: {sorted(unknown)}")
     Path(args.out).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
     counts = collections.Counter((r["split"], r["companies"][0]) for r in rows)
-    print(len(rows), "questions;", dict(collections.Counter(r["split"] for r in rows)))
+    print(len(rows), "questions;", dict(collections.Counter(r["split"] for r in rows)),
+          dict(collections.Counter((r["split"], r["type"]) for r in rows)))
     for t in sorted({c for _, c in counts}):
         print(f"  {t:5s} dev={counts[('dev', t)]} holdout={counts[('holdout', t)]}")
 

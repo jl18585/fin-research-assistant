@@ -1,0 +1,31 @@
+{
+  "rule": "needs_calculation is true when the reference answer cannot be given without arithmetic on two or more reported figures (a ratio, a share, a growth rate, a sum or difference that the filing does not print). It is false when the answer is stated in the filing: a sentence, a line item, a printed percentage, or a comparison of printed values (which is larger, did it go up).",
+  "labelled": "2026-11-23, one person, from the question, the reference answer and FinanceBench's justification only; before any retrieval or generation run on the held-out half.",
+  "calculation": {
+    "v1-fb-00215": "capital intensity ratio = total assets / revenue",
+    "v1-fb-00216": "quick ratio from balance-sheet lines",
+    "v1-fb-00222": "quick ratio from balance-sheet lines",
+    "v1-fb-00283": "remaining share of a stated total cost",
+    "v1-fb-00438": "operating margin = operating income / revenue, two years",
+    "v1-fb-00499": "capex / revenue, fixed assets / total assets, return on assets",
+    "v1-fb-00517": "each category's share of total revenue",
+    "v1-fb-00563": "growth rate per segment",
+    "v1-fb-00566": "total debt = short-term + long-term, two years",
+    "v1-fb-00585": "effective tax rate = tax / pre-tax income, two years",
+    "v1-fb-00591": "free-cash-flow conversion, two years",
+    "v1-fb-00678": "gross margin = gross profit / revenue, two years",
+    "v1-fb-00685": "gross margin = gross profit / revenue, several years",
+    "v1-fb-00711": "inventory turnover = cost of sales / average inventory",
+    "v1-fb-00807": "quick ratio from balance-sheet lines",
+    "v1-fb-03620": "operating income + D&A - capex",
+    "v1-fb-04481": "(operating income + D&A) / revenue"
+  },
+  "not_calculation_notes": {
+    "v1-fb-00288": "yes/no on two printed balances; the percentage in the reference answer is extra (same treatment as v1-fb-00460 and v1-fb-00302)",
+    "v1-fb-01275": "which of three printed cash-flow totals is largest",
+    "v1-fb-01279": "which of three printed cash-flow totals is largest",
+    "v1-fb-01351": "both effective tax rates are printed; the reference answer quotes them without subtracting",
+    "v1-fb-00720": "judgement that the metric does not apply; no arithmetic",
+    "v1-fb-00723": "judgement that the metric does not apply; no arithmetic"
+  }
+}

@@ -32,6 +32,7 @@ class SearchConfig:
     rrf_k: int = 60
     normalization: int = 0          # ts_rank length normalisation flag
     relax_year: bool = True
+    ranker: str = "ts_rank"         # keyword ranker: "ts_rank" | "bm25"
 
 
 @dataclass
@@ -46,12 +47,14 @@ class SearchResult:
 def _run(db: Database, question: str, cfg: SearchConfig, filters: QueryFilters | None,
          embedder: Embedder | None, qvec: list[float] | None) -> tuple[list[Hit], dict[str, list[int]]]:
     if cfg.mode == "keyword":
-        return keyword_search(db, question, k=cfg.k, filters=filters, normalization=cfg.normalization), {}
+        return keyword_search(db, question, k=cfg.k, filters=filters, normalization=cfg.normalization,
+                              ranker=cfg.ranker), {}
     if qvec is None:
         raise ValueError(f"retrieval mode {cfg.mode!r} needs an embedder")
     if cfg.mode == "vector":
         return vector_search(db, qvec, k=cfg.k, filters=filters), {}
-    kw = keyword_search(db, question, k=cfg.candidates, filters=filters, normalization=cfg.normalization)
+    kw = keyword_search(db, question, k=cfg.candidates, filters=filters, normalization=cfg.normalization,
+                        ranker=cfg.ranker)
     vec = vector_search(db, qvec, k=cfg.candidates, filters=filters)
     by_id = {h.chunk_id: h for h in vec}
     by_id.update({h.chunk_id: h for h in kw})
