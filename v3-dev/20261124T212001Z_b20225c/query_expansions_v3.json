@@ -1,0 +1,118 @@
+{
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "prompt_version": "x1",
+    "calls": 21,
+    "unusable_replies": 0,
+    "tokens_in": 7117,
+    "tokens_out": 2621,
+    "cost_usd": 0.002022
+  },
+  "queries": {
+    "Which company had the higher net profit margin in fiscal 2022, Adobe or AMD, and what were the two margins?": [
+      "net income total revenue net profit margin consolidated statements of operations net income as a percentage of revenue",
+      "consolidated statements of operations total revenue net income provision for income taxes net income per share",
+      "Net income for fiscal 2022 was $X million, or X% of total revenue, compared to net income for fiscal 2021"
+    ],
+    "Which had more total assets at its fiscal 2022 year-end, Pfizer or Johnson & Johnson, and what was the difference?": [
+      "total assets consolidated balance sheets total liabilities and shareholders equity December 31 2022",
+      "consolidated balance sheets total assets current assets property plant and equipment goodwill intangible assets",
+      "Total assets were $X billion at December 31, 2022, compared with $X billion at December 31, 2021"
+    ],
+    "Which company reported higher diluted earnings per share for fiscal 2022, Adobe or 3M?": [
+      "diluted earnings per share net income per share basic and diluted weighted average shares outstanding",
+      "consolidated statements of income net income per share diluted earnings per share fiscal 2022",
+      "Diluted earnings per share for fiscal 2022 was $X compared with $X in fiscal 2021"
+    ],
+    "At the end of 2022, was the ratio of total liabilities to total assets higher at Boeing or at 3M? Give both ratios.": [
+      "total liabilities total assets balance sheet consolidated statements of financial position total equity",
+      "consolidated balance sheets total liabilities total assets total shareholders equity accumulated other comprehensive loss",
+      "Total liabilities and equity total assets were $X billion total liabilities were $X billion at December 31, 2022"
+    ],
+    "How many times larger was Verizon's 2022 revenue than AMD's 2022 net revenue?": [
+      "total operating revenues wireless service revenue consolidated statements of income 2022 annual",
+      "consolidated statements of income net revenue cost of sales gross margin operating income 2022 semiconductor",
+      "Verizon total operating revenues for 2022 were $X billion compared to net revenue of AMD of $X billion"
+    ],
+    "Which generated more free cash flow in 2022, AMD or Boeing? Use operating cash flow less purchases of property, plant and equipment.": [
+      "free cash flow operating cash flow less purchases of property plant and equipment capital expenditures",
+      "consolidated statements of cash flows net cash provided by operating activities purchases of property plant and equipment",
+      "Net cash provided by operating activities was $X billion and purchases of property, plant and equipment were $X million, resulting in free cash flow of $X billion for 2022"
+    ],
+    "Which spent a larger share of 2022 revenue on research and development, Pfizer or AMD? Give both percentages.": [
+      "research and development expense as percentage of revenues research and development costs net income",
+      "consolidated statements of operations research and development expense total revenues cost of sales",
+      "Research and development expense was $X million, or X% of total revenues, for the year ended December 31, 2022"
+    ],
+    "Which of Pfizer, PepsiCo and Verizon had the highest net margin in 2022? Give the three margins (net income attributable to the company over revenue).": [
+      "net income attributable to common shareholders total revenues net margin consolidated statements of income Pfizer PepsiCo Verizon",
+      "consolidated statements of income revenues net income attributable to company common stock 2022 selected financial data",
+      "Net income attributable to Pfizer Inc. common shareholders was $X billion, or X% of total revenues, for 2022"
+    ],
+    "What was the average diluted earnings per share of Adobe (fiscal 2022), 3M (2022) and PepsiCo (2022)?": [
+      "diluted earnings per share net income per share attributable to common stockholders diluted weighted-average shares outstanding consolidated statements of income",
+      "consolidated statements of income net income per share diluted basic weighted-average common shares outstanding fiscal 2022",
+      "Diluted earnings per share were $X for fiscal 2022 compared with $X in fiscal 2021"
+    ],
+    "What were Adobe's cash and cash equivalents at the ends of fiscal 2020, 2021 and 2022, and how much did the balance change from the first to the last of those dates?": [
+      "cash and cash equivalents end of period net increase decrease in cash consolidated balance sheets",
+      "consolidated statements of cash flows cash and cash equivalents beginning of period end of period net change in cash",
+      "Cash and cash equivalents were $X billion, $X billion and $X billion as of fiscal 2022, 2021 and 2020, respectively."
+    ],
+    "What was PepsiCo's average annual net income attributable to PepsiCo over the four years 2019 to 2022?": [
+      "net income attributable to PepsiCo consolidated statements of income net revenue operating profit",
+      "consolidated statements of income net income attributable to PepsiCo per common share diluted selected financial data five-year",
+      "net income attributable to PepsiCo was $X billion in 2022, $X billion in 2021, $X billion in 2020 and $X billion in 2019"
+    ],
+    "By what percentage did Boeing's total revenues in 2022 differ from 2019?": [
+      "total revenues consolidated results of operations commercial airplanes defense space security revenue year over year change",
+      "consolidated statements of operations total revenues commercial airplanes defense space and security global services eliminations",
+      "Total revenues for 2022 were $66.6 billion compared with $76.6 billion in 2019, a decrease of X%"
+    ],
+    "How did Best Buy's total shareholders' equity change from the end of fiscal 2021 to the end of fiscal 2023, in dollars and in percent?": [
+      "total shareholders' equity balance sheet common stock retained earnings accumulated other comprehensive loss",
+      "consolidated statements of changes in shareholders' equity balances beginning and end of fiscal year retained earnings dividends share repurchases",
+      "Total shareholders' equity was $X billion at the end of fiscal 2023, compared with $X billion at the end of fiscal 2021, an increase of $X million or X%"
+    ],
+    "What was AMD's net revenue in the fourth quarter of fiscal 2022?": [
+      "net revenue quarterly results three months ended December 31 2022 Computing and Graphics Enterprise Embedded segment",
+      "consolidated statements of operations net revenue cost of sales gross profit quarterly financial data unaudited",
+      "Net revenue for the fourth quarter of 2022 was $X billion, compared to $X billion in the third quarter"
+    ],
+    "Adobe's revenue for the first nine months of fiscal 2023 was what percentage of its revenue for all of fiscal 2022?": [
+      "total revenue nine months ended fiscal 2023 compared to fiscal 2022 percentage of total revenue",
+      "consolidated statements of income total revenue subscription product services and other revenue line items nine months",
+      "Total revenue for the nine months ended September 1, 2023 was $X billion, representing X% of total revenue for fiscal 2022"
+    ],
+    "What were Johnson & Johnson's net earnings in the fourth quarter of fiscal 2022?": [
+      "net earnings fourth quarter three months ended January 1 2023 net earnings per share diluted",
+      "consolidated statements of earnings net earnings provision for taxes on income quarterly results unaudited fourth quarter",
+      "Johnson & Johnson net earnings for the fourth quarter of 2022 were $X billion compared to $X billion in the prior year quarter"
+    ],
+    "By how many percentage points did Adobe's fiscal 2022 operating margin exceed AMD's fiscal 2022 operating margin?": [
+      "operating margin operating income as percentage of total revenue fiscal 2022 selected financial data",
+      "consolidated statements of operations total revenue operating income loss total operating expenses income from operations",
+      "Operating margin was X% in fiscal 2022 compared to Y% in fiscal 2021, an increase of X percentage points"
+    ],
+    "What was the combined total of cash and cash equivalents held by Adobe, AMD and Boeing at their fiscal 2022 year-ends?": [
+      "cash and cash equivalents total balance sheet fiscal 2022 year-end consolidated balance sheets",
+      "consolidated balance sheets cash and cash equivalents short-term investments total current assets",
+      "As of fiscal year-end 2022, cash and cash equivalents totaled $X million"
+    ],
+    "Which grew revenue faster in 2022, PepsiCo or Coca-Cola?": [
+      "net revenue growth percentage change compared to prior year beverages snacks concentrate",
+      "consolidated statements of income net revenue cost of sales gross profit operating income PepsiCo Coca-Cola",
+      "Net revenue increased X% to $X billion in 2022 compared with $X billion in 2021, driven by pricing and volume growth"
+    ],
+    "By what percentage did Pfizer's 2022 revenues exceed its 2012 revenues?": [
+      "total revenues net product revenues Comirnaty Paxlovid year over year change percent",
+      "consolidated statements of income revenues total revenues cost of sales selected financial data five-year",
+      "Total revenues in 2022 were $X billion, an increase of X% compared with 2012 revenues of $X billion"
+    ],
+    "How did Verizon's total operating revenues in the fourth quarter of 2023 compare with the fourth quarter of 2022?": [
+      "total operating revenues quarterly results fourth quarter wireless service consumer business segment",
+      "consolidated statements of income operating revenues wireless service equipment revenues quarterly financial data unaudited three months ended December 31",
+      "Total operating revenues for the three months ended December 31, 2023 were $X billion, compared with $X billion for the three months ended December 31, 2022, an increase of X%"
+    ]
+  }
+}

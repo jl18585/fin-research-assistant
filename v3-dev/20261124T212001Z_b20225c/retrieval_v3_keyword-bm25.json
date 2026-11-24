@@ -1,0 +1,2702 @@
+{
+  "run_id": 1,
+  "config": "keyword-bm25",
+  "settings": {
+    "mode": "keyword",
+    "use_filters": true,
+    "k": 50,
+    "candidates": 50,
+    "rrf_k": 60,
+    "normalization": 0,
+    "relax_year": true,
+    "ranker": "bm25",
+    "scope": "fields",
+    "dense": "chunk",
+    "expand": false,
+    "rerank": null,
+    "rerank_candidates": 50,
+    "statements": false,
+    "statement_docs": 2,
+    "across_filings": false,
+    "per_doc": false
+  },
+  "embedding_model": null,
+  "git_sha": "b20225cc6b8e775ad98a0b916bc7916ae1cb0048",
+  "git_dirty": false,
+  "testset": "v3.jsonl",
+  "testset_sha256": "993dbffccfdcb48f037c7fcd538fef092a83c52052b19e554d0ccfcf3c76bf31",
+  "corpus_version": "v1.0",
+  "db_backend": "psycopg",
+  "summary": {
+    "n_questions": 21,
+    "n_answerable": 18,
+    "passage": {
+      "recall@5": 0.2778,
+      "recall@10": 0.5,
+      "recall@20": 0.6667,
+      "recall@50": 0.9444
+    },
+    "any": {
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "recall@20": 0.0,
+      "recall@50": 0.0
+    },
+    "all": {
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "recall@20": 0.0,
+      "recall@50": 0.0
+    },
+    "by_type_passage": {
+      "multidoc": {
+        "n": 18,
+        "recall@5": 0.2778,
+        "recall@10": 0.5,
+        "recall@20": 0.6667,
+        "recall@50": 0.9444
+      }
+    },
+    "by_type_any": {
+      "multidoc": {
+        "n": 18,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "recall@20": 0.0,
+        "recall@50": 0.0
+      }
+    },
+    "answer_keys": {
+      "n": 0,
+      "recall@5": null,
+      "recall@10": null,
+      "recall@20": null,
+      "recall@50": null
+    },
+    "by_type_answer_keys": {},
+    "answer_keys_without_screened": {
+      "n": 0,
+      "recall@5": null,
+      "recall@10": null,
+      "recall@20": null,
+      "recall@50": null
+    },
+    "passage_without_screened": {
+      "n": 18,
+      "recall@5": 0.2778,
+      "recall@10": 0.5,
+      "recall@20": 0.6667,
+      "recall@50": 0.9444
+    },
+    "unanswerable_with_zero_hits": 0,
+    "n_unanswerable": 3,
+    "median_latency_ms": 242.9
+  },
+  "per_question": [
+    {
+      "question_id": "v3-m01",
+      "type": "multidoc",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "passage_ranks": [
+        null,
+        3,
+        null,
+        6
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 3,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [
+          "ADBE",
+          "AMD"
+        ],
+        "fiscal_years": [
+          2022
+        ],
+        "form_types": [],
+        "doc_keys": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 243.6,
+      "top": [
+        {
+          "chunk_id": 1241,
+          "doc": "AMD_2022Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 13.15639
+        },
+        {
+          "chunk_id": 49,
+          "doc": "AMD_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 12.3642
+        },
+        {
+          "chunk_id": 14750,
+          "doc": "ADOBE_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 11.42832
+        },
+        {
+          "chunk_id": 236,
+          "doc": "AMD_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 11.31984
+        },
+        {
+          "chunk_id": 99,
+          "doc": "AMD_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 10.94826
+        }
+      ],
+      "top_ids": [
+        1241,
+        49,
+        14750,
+        236,
+        99,
+        113,
+        1236,
+        14709,
+        15926,
+        114,
+        262,
+        14626,
+        1279,
+        266,
+        132,
+        1237,
+        1251,
+        111,
+        14627,
+        1181,
+        14685,
+        120,
+        14682,
+        15922,
+        267,
+        249,
+        1249,
+        8,
+        1252,
+        29,
+        14825,
+        119,
+        14809,
+        1248,
+        1240,
+        9,
+        264,
+        180,
+        265,
+        238,
+        263,
+        1246,
+        36,
+        1266,
+        14711,
+        109,
+        14600,
+        237,
+        30,
+        14678
+      ],
+      "extra_queries": []
+    },
+    {
+      "question_id": "v3-m03",
+      "type": "multidoc",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null,
+        null
+      ],
+      "passage_ranks": [
+        null,
+        null
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": null,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [
+          "PFE",
+          "JNJ"
+        ],
+        "fiscal_years": [
+          2022
+        ],
+        "form_types": [],
+        "doc_keys": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 307.9,
+      "top": [
+        {
+          "chunk_id": 9928,
+          "doc": "PFIZER_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 17.21709
+        },
+        {
+          "chunk_id": 8504,
+          "doc": "JOHNSON_JOHNSON_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 16.38268
+        },
+        {
+          "chunk_id": 8518,
+          "doc": "JOHNSON_JOHNSON_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 13.54843
+        },
+        {
+          "chunk_id": 10102,
+          "doc": "PFIZER_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 12.92084
+        },
+        {
+          "chunk_id": 8546,
+          "doc": "JOHNSON_JOHNSON_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 12.58789
+        }
+      ],
+      "top_ids": [
+        9928,
+        8504,
+        8518,
+        10102,
+        8546,
+        8525,
+        8605,
+        8505,
+        10134,
+        10042,
+        10084,
+        8462,
+        8635,
+        8613,
+        8453,
+        8601,
+        8530,
+        8550,
+        8493,
+        9771,
+        8417,
+        8452,
+        8478,
+        10211,
+        9778,
+        9856,
+        9867,
+        10220,
+        8463,
+        10127,
+        8548,
+        8447,
+        8407,
+        8401,
+        8636,
+        8428,
+        9913,
+        10219,
+        8634,
+        8466,
+        8403,
+        11600,
+        8604,
+        10076,
+        9891,
+        10212,
+        8544,
+        8468,
+        11624,
+        10085
+      ],
+      "extra_queries": []
+    },
+    {
+      "question_id": "v3-m06",
+      "type": "multidoc",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null,
+        null
+      ],
+      "passage_ranks": [
+        13,
+        4
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 4,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [
+          "ADBE",
+          "MMM"
+        ],
+        "fiscal_years": [
+          2022
+        ],
+        "form_types": [],
+        "doc_keys": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 325.5,
+      "top": [
+        {
+          "chunk_id": 6301,
+          "doc": "3M_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 23.29567
+        },
+        {
+          "chunk_id": 8089,
+          "doc": "3M_2022Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 22.07448
+        },
+        {
+          "chunk_id": 6389,
+          "doc": "3M_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 21.771
+        },
+        {
+          "chunk_id": 6390,
+          "doc": "3M_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 21.13779
+        },
+        {
+          "chunk_id": 6300,
+          "doc": "3M_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 21.07858
+        }
+      ],
+      "top_ids": [
+        6301,
+        8089,
+        6389,
+        6390,
+        6300,
+        6296,
+        8090,
+        14810,
+        6298,
+        8223,
+        6576,
+        8233,
+        14811,
+        8231,
+        14809,
+        6371,
+        8083,
+        15911,
+        6443,
+        8236,
+        14719,
+        15959,
+        15909,
+        6578,
+        8238,
+        8239,
+        14746,
+        15904,
+        8280,
+        6339,
+        14731,
+        15862,
+        8232,
+        6315,
+        6297,
+        8267,
+        14594,
+        14825,
+        8225,
+        14709,
+        8246,
+        6303,
+        14629,
+        6299,
+        6406,
+        15910,
+        14682,
+        6429,
+        8235,
+        8281
+      ],
+      "extra_queries": []
+    },
+    {
+      "question_id": "v3-m07",
+      "type": "multidoc",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "passage_ranks": [
+        null,
+        42,
+        22,
+        22
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 22,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [
+          "BA",
+          "MMM"
+        ],
+        "fiscal_years": [
+          2022
+        ],
+        "form_types": [],
+        "doc_keys": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 301.8,
+      "top": [
+        {
+          "chunk_id": 8269,
+          "doc": "3M_2022Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 13.82655
+        },
+        {
+          "chunk_id": 6454,
+          "doc": "3M_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 13.40665
+        },
+        {
+          "chunk_id": 3291,
+          "doc": "BOEING_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 13.26658
+        },
+        {
+          "chunk_id": 4783,
+          "doc": "BOEING_2022Q3_10Q",
+          "page": null,
+          "type": "table",
+          "score": 13.24772
+        },
+        {
+          "chunk_id": 6379,
+          "doc": "3M_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 11.8871
+        }
+      ],
+      "top_ids": [
+        8269,
+        6454,
+        3291,
+        4783,
+        6379,
+        3294,
+        3379,
+        4766,
+        3388,
+        4700,
+        6315,
+        8149,
+        8145,
+        8204,
+        6429,
+        4701,
+        3323,
+        3287,
+        4786,
+        6299,
+        3404,
+        6374,
+        8086,
+        3481,
+        6503,
+        3397,
+        6494,
+        8142,
+        3409,
+        4695,
+        8270,
+        3340,
+        6396,
+        4757,
+        3360,
+        3255,
+        3399,
+        4697,
+        3403,
+        4748,
+        3311,
+        3477,
+        4736,
+        6497,
+        3251,
+        4780,
+        3200,
+        6552,
+        6338,
+        8132
+      ],
+      "extra_queries": []
+    },
+    {
+      "question_id": "v3-m09",
+      "type": "multidoc",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null,
+        null
+      ],
+      "passage_ranks": [
+        28,
+        null
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 28,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [
+          "VZ",
+          "AMD"
+        ],
+        "fiscal_years": [
+          2022
+        ],
+        "form_types": [],
+        "doc_keys": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 208.1,
+      "top": [
+        {
+          "chunk_id": 76,
+          "doc": "AMD_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 10.1056
+        },
+        {
+          "chunk_id": 1307,
+          "doc": "AMD_2022Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 10.1056
+        },
+        {
+          "chunk_id": 13456,
+          "doc": "VERIZON_2022Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 9.65521
+        },
+        {
+          "chunk_id": 11855,
+          "doc": "VERIZON_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 9.32903
+        },
+        {
+          "chunk_id": 1241,
+          "doc": "AMD_2022Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 9.20952
+        }
+      ],
+      "top_ids": [
+        76,
+        1307,
+        13456,
+        11855,
+        1241,
+        11931,
+        16,
+        11873,
+        101,
+        11800,
+        11802,
+        1284,
+        29,
+        132,
+        11795,
+        8,
+        13426,
+        68,
+        11930,
+        7,
+        1239,
+        1242,
+        11949,
+        13350,
+        12,
+        1299,
+        12094,
+        11919,
+        11884,
+        11953,
+        13341,
+        1181,
+        153,
+        11838,
+        11798,
+        11906,
+        13446,
+        11964,
+        119,
+        13361,
+        11796,
+        13437,
+        13365,
+        111,
+        11875,
+        262,
+        69,
+        1300,
+        11959,
+        102
+      ],
+      "extra_queries": []
+    },
+    {
+      "question_id": "v3-m12",
+      "type": "multidoc",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "passage_ranks": [
+        18,
+        16,
+        8,
+        8
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 8,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [
+          "AMD",
+          "BA"
+        ],
+        "fiscal_years": [
+          2022
+        ],
+        "form_types": [],
+        "doc_keys": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 362.1,
+      "top": [
+        {
+          "chunk_id": 3460,
+          "doc": "BOEING_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 20.74803
+        },
+        {
+          "chunk_id": 4720,
+          "doc": "BOEING_2022Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 20.74803
+        },
+        {
+          "chunk_id": 3384,
+          "doc": "BOEING_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 20.44901
+        },
+        {
+          "chunk_id": 3335,
+          "doc": "BOEING_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 19.22336
+        },
+        {
+          "chunk_id": 3383,
+          "doc": "BOEING_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 19.10374
+        }
+      ],
+      "top_ids": [
+        3460,
+        4720,
+        3384,
+        3335,
+        3383,
+        4666,
+        1179,
+        3320,
+        131,
+        3402,
+        1311,
+        1178,
+        3336,
+        81,
+        1258,
+        120,
+        101,
+        130,
+        3200,
+        138,
+        3301,
+        137,
+        4787,
+        1239,
+        1183,
+        7,
+        1317,
+        1244,
+        140,
+        167,
+        1201,
+        228,
+        92,
+        22,
+        49,
+        3315,
+        1276,
+        3329,
+        162,
+        1196,
+        82,
+        1312,
+        46,
+        4786,
+        107,
+        3430,
+        3386,
+        4670,
+        3451,
+        1279
+      ],
+      "extra_queries": []
+    },
+    {
+      "question_id": "v3-m14",
+      "type": "multidoc",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "passage_ranks": [
+        9,
+        9,
+        17,
+        17
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 9,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [
+          "PFE",
+          "AMD"
+        ],
+        "fiscal_years": [
+          2022
+        ],
+        "form_types": [],
+        "doc_keys": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 312.7,
+      "top": [
+        {
+          "chunk_id": 1267,
+          "doc": "AMD_2022Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 14.6499
+        },
+        {
+          "chunk_id": 37,
+          "doc": "AMD_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 14.17915
+        },
+        {
+          "chunk_id": 10082,
+          "doc": "PFIZER_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 12.68133
+        },
+        {
+          "chunk_id": 11603,
+          "doc": "PFIZER_2022Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 12.55378
+        },
+        {
+          "chunk_id": 9931,
+          "doc": "PFIZER_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 12.50244
+        }
+      ],
+      "top_ids": [
+        1267,
+        37,
+        10082,
+        11603,
+        9931,
+        9948,
+        9974,
+        1284,
+        10092,
+        9929,
+        10146,
+        18,
+        11606,
+        10055,
+        9949,
+        10056,
+        113,
+        11727,
+        11601,
+        11619,
+        114,
+        10143,
+        10224,
+        10141,
+        10124,
+        115,
+        10149,
+        10265,
+        9947,
+        9946,
+        10016,
+        10112,
+        10142,
+        10272,
+        82,
+        1312,
+        9954,
+        1251,
+        9973,
+        9942,
+        10076,
+        10148,
+        10117,
+        9986,
+        10024,
+        9981,
+        10273,
+        1317,
+        96,
+        101
+      ],
+      "extra_queries": []
+    },
+    {
+      "question_id": "v3-m19",
+      "type": "multidoc",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "passage_ranks": [
+        10,
+        10,
+        6,
+        13,
+        7,
+        7
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 6,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [
+          "PFE",
+          "PEP",
+          "VZ"
+        ],
+        "fiscal_years": [
+          2022
+        ],
+        "form_types": [],
+        "doc_keys": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 561.1,
+      "top": [
+        {
+          "chunk_id": 10069,
+          "doc": "PFIZER_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 19.03154
+        },
+        {
+          "chunk_id": 11742,
+          "doc": "PFIZER_2022Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 18.92661
+        },
+        {
+          "chunk_id": 13341,
+          "doc": "VERIZON_2022Q3_10Q",
+          "page": null,
+          "type": "table",
+          "score": 15.31781
+        },
+        {
+          "chunk_id": 11670,
+          "doc": "PFIZER_2022Q3_10Q",
+          "page": null,
+          "type": "table",
+          "score": 15.2566
+        },
+        {
+          "chunk_id": 11606,
+          "doc": "PFIZER_2022Q3_10Q",
+          "page": null,
+          "type": "table",
+          "score": 15.1997
+        }
+      ],
+      "top_ids": [
+        10069,
+        11742,
+        13341,
+        11670,
+        11606,
+        5056,
+        11919,
+        6171,
+        6128,
+        10092,
+        11873,
+        4962,
+        4945,
+        4897,
+        11853,
+        13462,
+        6218,
+        10236,
+        13343,
+        6196,
+        6172,
+        5088,
+        4917,
+        4910,
+        6113,
+        4896,
+        10027,
+        5069,
+        6180,
+        11600,
+        4947,
+        9974,
+        13459,
+        4912,
+        13365,
+        9973,
+        11748,
+        13456,
+        11921,
+        11877,
+        5083,
+        6215,
+        11746,
+        13449,
+        13446,
+        11917,
+        11914,
+        11608,
+        6216,
+        4879
+      ],
+      "extra_queries": []
+    },
+    {
+      "question_id": "v3-m20",
+      "type": "multidoc",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null,
+        null,
+        null
+      ],
+      "passage_ranks": [
+        19,
+        3,
+        14
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 3,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [
+          "ADBE",
+          "MMM",
+          "PEP"
+        ],
+        "fiscal_years": [
+          2022
+        ],
+        "form_types": [],
+        "doc_keys": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 376.6,
+      "top": [
+        {
+          "chunk_id": 8089,
+          "doc": "3M_2022Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 25.2589
+        },
+        {
+          "chunk_id": 6389,
+          "doc": "3M_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 24.23618
+        },
+        {
+          "chunk_id": 6390,
+          "doc": "3M_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 23.62411
+        },
+        {
+          "chunk_id": 8090,
+          "doc": "3M_2022Q3_10Q",
+          "page": null,
+          "type": "table",
+          "score": 22.91922
+        },
+        {
+          "chunk_id": 14810,
+          "doc": "ADOBE_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 22.82399
+        }
+      ],
+      "top_ids": [
+        8089,
+        6389,
+        6390,
+        8090,
+        14810,
+        8223,
+        6576,
+        6173,
+        5057,
+        6296,
+        6371,
+        6298,
+        8083,
+        5056,
+        6171,
+        4945,
+        15909,
+        14719,
+        14811,
+        6301,
+        15959,
+        8233,
+        14809,
+        6172,
+        8231,
+        4917,
+        6218,
+        6300,
+        15911,
+        4897,
+        6578,
+        6113,
+        15910,
+        6225,
+        14803,
+        6443,
+        8238,
+        15904,
+        14804,
+        8239,
+        6152,
+        14731,
+        6216,
+        15862,
+        8232,
+        4880,
+        5010,
+        6215,
+        4911,
+        8236
+      ],
+      "extra_queries": []
+    },
+    {
+      "question_id": "v3-m23",
+      "type": "multidoc",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null,
+        null,
+        null
+      ],
+      "passage_ranks": [
+        48,
+        null,
+        null
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 48,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [
+          "ADBE"
+        ],
+        "fiscal_years": [
+          2020,
+          2021,
+          2022
+        ],
+        "form_types": [],
+        "doc_keys": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 392.5,
+      "top": [
+        {
+          "chunk_id": 14715,
+          "doc": "ADOBE_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 16.20997
+        },
+        {
+          "chunk_id": 15956,
+          "doc": "ADOBE_2022Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 16.16056
+        },
+        {
+          "chunk_id": 15256,
+          "doc": "ADOBE_2020_10K",
+          "page": null,
+          "type": "text",
+          "score": 15.95092
+        },
+        {
+          "chunk_id": 15926,
+          "doc": "ADOBE_2022Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 15.48802
+        },
+        {
+          "chunk_id": 15246,
+          "doc": "ADOBE_2020_10K",
+          "page": null,
+          "type": "text",
+          "score": 15.4081
+        }
+      ],
+      "top_ids": [
+        14715,
+        15956,
+        15256,
+        15926,
+        15246,
+        14798,
+        15879,
+        15308,
+        14716,
+        14853,
+        15955,
+        14978,
+        15910,
+        14724,
+        15117,
+        15904,
+        15958,
+        15870,
+        15906,
+        14695,
+        14971,
+        15959,
+        14743,
+        14774,
+        15935,
+        15883,
+        14817,
+        15004,
+        14594,
+        15357,
+        14758,
+        14957,
+        14796,
+        15062,
+        14685,
+        14747,
+        14804,
+        15869,
+        14810,
+        14762,
+        15390,
+        14977,
+        15915,
+        14773,
+        15317,
+        14825,
+        15068,
+        14734,
+        14718,
+        15024
+      ],
+      "extra_queries": []
+    },
+    {
+      "question_id": "v3-m25",
+      "type": "multidoc",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "passage_ranks": [
+        4,
+        null,
+        null,
+        null
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 4,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [
+          "PEP"
+        ],
+        "fiscal_years": [
+          2019,
+          2022
+        ],
+        "form_types": [],
+        "doc_keys": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 145.3,
+      "top": [
+        {
+          "chunk_id": 6218,
+          "doc": "PEPSICO_2022Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 16.28371
+        },
+        {
+          "chunk_id": 6216,
+          "doc": "PEPSICO_2022Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 14.91494
+        },
+        {
+          "chunk_id": 4911,
+          "doc": "PEPSICO_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 13.93232
+        },
+        {
+          "chunk_id": 4897,
+          "doc": "PEPSICO_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 13.69449
+        },
+        {
+          "chunk_id": 5113,
+          "doc": "PEPSICO_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 13.67243
+        }
+      ],
+      "top_ids": [
+        6218,
+        6216,
+        4911,
+        4897,
+        5113,
+        4945,
+        4930,
+        5112,
+        4947,
+        5056,
+        4982,
+        6171,
+        5069,
+        4912,
+        6113,
+        5000,
+        6150,
+        4917,
+        6172,
+        6145,
+        5058,
+        6180,
+        6140,
+        4952,
+        6215,
+        4992,
+        6115,
+        4910,
+        6155,
+        6146,
+        4873,
+        6174,
+        4939,
+        4999,
+        4991,
+        5025,
+        4937,
+        4914,
+        4898,
+        6225,
+        6248,
+        5007,
+        4870,
+        5083,
+        5074,
+        4966,
+        4915,
+        5005,
+        4879,
+        6138
+      ],
+      "extra_queries": []
+    },
+    {
+      "question_id": "v3-m27",
+      "type": "multidoc",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null,
+        null
+      ],
+      "passage_ranks": [
+        16,
+        null
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 16,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [
+          "BA"
+        ],
+        "fiscal_years": [
+          2022,
+          2019
+        ],
+        "form_types": [],
+        "doc_keys": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 108.1,
+      "top": [
+        {
+          "chunk_id": 3257,
+          "doc": "BOEING_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 9.47055
+        },
+        {
+          "chunk_id": 4757,
+          "doc": "BOEING_2022Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 9.01577
+        },
+        {
+          "chunk_id": 3497,
+          "doc": "BOEING_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 8.65751
+        },
+        {
+          "chunk_id": 3498,
+          "doc": "BOEING_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 8.31155
+        },
+        {
+          "chunk_id": 4671,
+          "doc": "BOEING_2022Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 8.15128
+        }
+      ],
+      "top_ids": [
+        3257,
+        4757,
+        3497,
+        3498,
+        4671,
+        3509,
+        3263,
+        3496,
+        3325,
+        3427,
+        3387,
+        3323,
+        3448,
+        4755,
+        4788,
+        3246,
+        3255,
+        4747,
+        3239,
+        4682,
+        3308,
+        3375,
+        4685,
+        4733,
+        3218,
+        3299,
+        3330,
+        3466,
+        3474,
+        3288,
+        3287,
+        3228,
+        3322,
+        4727,
+        3307,
+        4732,
+        3473,
+        4669,
+        4805,
+        3379,
+        3470,
+        4729,
+        3271,
+        3510,
+        3226,
+        4781,
+        3329,
+        3243,
+        3327,
+        4730
+      ],
+      "extra_queries": []
+    },
+    {
+      "question_id": "v3-m28",
+      "type": "multidoc",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null,
+        null
+      ],
+      "passage_ranks": [
+        18,
+        25
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 18,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [
+          "BBY"
+        ],
+        "fiscal_years": [
+          2021,
+          2023
+        ],
+        "form_types": [],
+        "doc_keys": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 170.8,
+      "top": [
+        {
+          "chunk_id": 13596,
+          "doc": "BESTBUY_2023_10K",
+          "page": null,
+          "type": "table",
+          "score": 14.64083
+        },
+        {
+          "chunk_id": 14034,
+          "doc": "BESTBUY_2021_10K",
+          "page": null,
+          "type": "text",
+          "score": 14.10516
+        },
+        {
+          "chunk_id": 13983,
+          "doc": "BESTBUY_2021_10K",
+          "page": null,
+          "type": "text",
+          "score": 13.59938
+        },
+        {
+          "chunk_id": 14588,
+          "doc": "BESTBUY_2023Q3_10Q",
+          "page": null,
+          "type": "table",
+          "score": 13.59189
+        },
+        {
+          "chunk_id": 13686,
+          "doc": "BESTBUY_2023_10K",
+          "page": null,
+          "type": "text",
+          "score": 13.53621
+        }
+      ],
+      "top_ids": [
+        13596,
+        14034,
+        13983,
+        14588,
+        13686,
+        13624,
+        14059,
+        14087,
+        13576,
+        14505,
+        14152,
+        13590,
+        14565,
+        14583,
+        13692,
+        13617,
+        13527,
+        13631,
+        14052,
+        13644,
+        13736,
+        13577,
+        13655,
+        14202,
+        14094,
+        14558,
+        14109,
+        13620,
+        13574,
+        14576,
+        14561,
+        14085,
+        13581,
+        14579,
+        14515,
+        14046,
+        13622,
+        14040,
+        14035,
+        14121,
+        13575,
+        13593,
+        13638,
+        13580,
+        14091,
+        14153,
+        14546,
+        14081,
+        13519,
+        13985
+      ],
+      "extra_queries": []
+    },
+    {
+      "question_id": "v3-m30",
+      "type": "multidoc",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null,
+        null
+      ],
+      "passage_ranks": [
+        49,
+        null
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 49,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [
+          "AMD"
+        ],
+        "fiscal_years": [
+          2022
+        ],
+        "form_types": [],
+        "doc_keys": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 74.5,
+      "top": [
+        {
+          "chunk_id": 119,
+          "doc": "AMD_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 14.12636
+        },
+        {
+          "chunk_id": 267,
+          "doc": "AMD_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 12.10998
+        },
+        {
+          "chunk_id": 265,
+          "doc": "AMD_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 11.96996
+        },
+        {
+          "chunk_id": 266,
+          "doc": "AMD_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 11.84808
+        },
+        {
+          "chunk_id": 262,
+          "doc": "AMD_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 11.44345
+        }
+      ],
+      "top_ids": [
+        119,
+        267,
+        265,
+        266,
+        262,
+        263,
+        249,
+        264,
+        109,
+        1246,
+        261,
+        1241,
+        132,
+        152,
+        1192,
+        180,
+        1242,
+        29,
+        8,
+        1240,
+        115,
+        1208,
+        178,
+        1212,
+        223,
+        93,
+        1275,
+        9,
+        111,
+        30,
+        1299,
+        1249,
+        68,
+        45,
+        145,
+        1248,
+        99,
+        136,
+        1257,
+        1167,
+        198,
+        4,
+        1181,
+        98,
+        7,
+        1239,
+        171,
+        1182,
+        110,
+        1205
+      ],
+      "extra_queries": []
+    },
+    {
+      "question_id": "v3-m32",
+      "type": "multidoc",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null,
+        null
+      ],
+      "passage_ranks": [
+        3,
+        45
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 3,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [
+          "ADBE"
+        ],
+        "fiscal_years": [
+          2023,
+          2022
+        ],
+        "form_types": [],
+        "doc_keys": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 205.1,
+      "top": [
+        {
+          "chunk_id": 15926,
+          "doc": "ADOBE_2022Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 15.07171
+        },
+        {
+          "chunk_id": 15771,
+          "doc": "ADOBE_2023Q1_10Q",
+          "page": null,
+          "type": "text",
+          "score": 14.16647
+        },
+        {
+          "chunk_id": 15434,
+          "doc": "ADOBE_2023Q3_10Q",
+          "page": null,
+          "type": "table",
+          "score": 14.1308
+        },
+        {
+          "chunk_id": 15772,
+          "doc": "ADOBE_2023Q1_10Q",
+          "page": null,
+          "type": "text",
+          "score": 13.62877
+        },
+        {
+          "chunk_id": 15517,
+          "doc": "ADOBE_2023Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 13.62223
+        }
+      ],
+      "top_ids": [
+        15926,
+        15771,
+        15434,
+        15772,
+        15517,
+        15493,
+        15484,
+        15497,
+        15505,
+        15461,
+        15453,
+        15463,
+        15507,
+        15770,
+        15467,
+        15959,
+        15491,
+        15488,
+        15481,
+        15936,
+        15909,
+        15940,
+        15873,
+        15508,
+        15948,
+        15906,
+        15784,
+        15582,
+        15492,
+        15775,
+        15950,
+        15927,
+        15506,
+        15870,
+        15788,
+        15934,
+        15931,
+        15641,
+        15455,
+        15490,
+        15632,
+        15664,
+        15951,
+        15645,
+        14750,
+        15796,
+        15609,
+        15904,
+        15752,
+        15653
+      ],
+      "extra_queries": []
+    },
+    {
+      "question_id": "v3-m33",
+      "type": "multidoc",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null,
+        null
+      ],
+      "passage_ranks": [
+        null,
+        17
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 17,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [
+          "JNJ"
+        ],
+        "fiscal_years": [
+          2022
+        ],
+        "form_types": [],
+        "doc_keys": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 94.8,
+      "top": [
+        {
+          "chunk_id": 9893,
+          "doc": "JOHNSON_JOHNSON_2022Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 14.72335
+        },
+        {
+          "chunk_id": 8447,
+          "doc": "JOHNSON_JOHNSON_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 12.28984
+        },
+        {
+          "chunk_id": 9869,
+          "doc": "JOHNSON_JOHNSON_2022Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 12.07358
+        },
+        {
+          "chunk_id": 8468,
+          "doc": "JOHNSON_JOHNSON_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 11.74057
+        },
+        {
+          "chunk_id": 8603,
+          "doc": "JOHNSON_JOHNSON_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 11.62356
+        }
+      ],
+      "top_ids": [
+        9893,
+        8447,
+        9869,
+        8468,
+        8603,
+        8382,
+        9774,
+        9808,
+        9903,
+        9807,
+        9897,
+        8546,
+        8380,
+        9776,
+        8407,
+        8550,
+        9764,
+        8406,
+        9766,
+        9891,
+        9752,
+        8490,
+        9892,
+        9874,
+        9762,
+        9768,
+        8523,
+        8522,
+        9804,
+        8636,
+        9817,
+        9820,
+        8334,
+        9921,
+        9882,
+        9888,
+        8453,
+        8634,
+        9896,
+        8524,
+        9877,
+        8429,
+        8605,
+        8462,
+        9778,
+        9767,
+        9816,
+        8599,
+        8469,
+        9763
+      ],
+      "extra_queries": []
+    },
+    {
+      "question_id": "v3-m35",
+      "type": "multidoc",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "passage_ranks": [
+        null,
+        9,
+        null,
+        11
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 9,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [
+          "ADBE",
+          "AMD"
+        ],
+        "fiscal_years": [
+          2022
+        ],
+        "form_types": [],
+        "doc_keys": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 238.9,
+      "top": [
+        {
+          "chunk_id": 14711,
+          "doc": "ADOBE_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 11.90265
+        },
+        {
+          "chunk_id": 15951,
+          "doc": "ADOBE_2022Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 11.72319
+        },
+        {
+          "chunk_id": 14627,
+          "doc": "ADOBE_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 10.42796
+        },
+        {
+          "chunk_id": 14612,
+          "doc": "ADOBE_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 10.30109
+        },
+        {
+          "chunk_id": 15979,
+          "doc": "ADOBE_2022Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 10.22355
+        }
+      ],
+      "top_ids": [
+        14711,
+        15951,
+        14627,
+        14612,
+        15979,
+        1291,
+        14604,
+        60,
+        14750,
+        1241,
+        113,
+        14609,
+        14613,
+        99,
+        267,
+        14,
+        114,
+        14743,
+        264,
+        36,
+        1266,
+        265,
+        16,
+        266,
+        263,
+        1251,
+        262,
+        1279,
+        1220,
+        136,
+        49,
+        121,
+        14725,
+        98,
+        8,
+        14682,
+        15922,
+        14700,
+        15965,
+        1181,
+        14709,
+        186,
+        14708,
+        134,
+        102,
+        15940,
+        14749,
+        15916,
+        14754,
+        9
+      ],
+      "extra_queries": []
+    },
+    {
+      "question_id": "v3-m36",
+      "type": "multidoc",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null,
+        null,
+        null
+      ],
+      "passage_ranks": [
+        50,
+        null,
+        null
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 50,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [
+          "ADBE",
+          "AMD",
+          "BA"
+        ],
+        "fiscal_years": [
+          2022
+        ],
+        "form_types": [],
+        "doc_keys": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 434.2,
+      "top": [
+        {
+          "chunk_id": 253,
+          "doc": "AMD_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 15.8223
+        },
+        {
+          "chunk_id": 14682,
+          "doc": "ADOBE_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 14.7296
+        },
+        {
+          "chunk_id": 15922,
+          "doc": "ADOBE_2022Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 14.49548
+        },
+        {
+          "chunk_id": 116,
+          "doc": "AMD_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 14.13857
+        },
+        {
+          "chunk_id": 15921,
+          "doc": "ADOBE_2022Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 14.12388
+        }
+      ],
+      "top_ids": [
+        253,
+        14682,
+        15922,
+        116,
+        15921,
+        14681,
+        1255,
+        264,
+        1181,
+        14683,
+        263,
+        174,
+        15923,
+        1242,
+        1208,
+        132,
+        14709,
+        9,
+        8,
+        1240,
+        14764,
+        15885,
+        3448,
+        267,
+        266,
+        262,
+        3293,
+        138,
+        14825,
+        7,
+        1239,
+        4785,
+        1245,
+        4737,
+        15879,
+        1183,
+        265,
+        1184,
+        15926,
+        14716,
+        15870,
+        14798,
+        98,
+        18,
+        14758,
+        14736,
+        14715,
+        15956,
+        14724,
+        14734
+      ],
+      "extra_queries": []
+    },
+    {
+      "question_id": "v3-u02",
+      "type": "unanswerable",
+      "answerable": false,
+      "n_hits": 50,
+      "evidence_ranks": [],
+      "passage_ranks": [],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": null,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [
+          "PEP"
+        ],
+        "fiscal_years": [
+          2022
+        ],
+        "form_types": [],
+        "doc_keys": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 83.4,
+      "top": [
+        {
+          "chunk_id": 4824,
+          "doc": "PEPSICO_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 21.19819
+        },
+        {
+          "chunk_id": 4837,
+          "doc": "PEPSICO_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 12.48892
+        },
+        {
+          "chunk_id": 4825,
+          "doc": "PEPSICO_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 10.86461
+        },
+        {
+          "chunk_id": 6213,
+          "doc": "PEPSICO_2022Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 9.61478
+        },
+        {
+          "chunk_id": 6214,
+          "doc": "PEPSICO_2022Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 8.99767
+        }
+      ],
+      "top_ids": [
+        4824,
+        4837,
+        4825,
+        6213,
+        6214,
+        4908,
+        6208,
+        4905,
+        4906,
+        4896,
+        6191,
+        6210,
+        6209,
+        4885,
+        6211,
+        4869,
+        4880,
+        5046,
+        4961,
+        5111,
+        4815,
+        6196,
+        5112,
+        6126,
+        4911,
+        4962,
+        6128,
+        4945,
+        4960,
+        4895,
+        6219,
+        4892,
+        4912,
+        4883,
+        5113,
+        6189,
+        4976,
+        5110,
+        6244,
+        4959,
+        4899,
+        5079,
+        5086,
+        4973,
+        6122,
+        5020,
+        4879,
+        6197,
+        6125,
+        6248
+      ],
+      "extra_queries": []
+    },
+    {
+      "question_id": "v3-u03",
+      "type": "unanswerable",
+      "answerable": false,
+      "n_hits": 50,
+      "evidence_ranks": [],
+      "passage_ranks": [],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": null,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [
+          "PFE"
+        ],
+        "fiscal_years": [
+          2022,
+          2012
+        ],
+        "form_types": [],
+        "doc_keys": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 98.7,
+      "top": [
+        {
+          "chunk_id": 9949,
+          "doc": "PFIZER_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 13.43779
+        },
+        {
+          "chunk_id": 11728,
+          "doc": "PFIZER_2022Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 13.08274
+        },
+        {
+          "chunk_id": 10272,
+          "doc": "PFIZER_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 12.4702
+        },
+        {
+          "chunk_id": 10174,
+          "doc": "PFIZER_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 9.11138
+        },
+        {
+          "chunk_id": 10269,
+          "doc": "PFIZER_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 8.72581
+        }
+      ],
+      "top_ids": [
+        9949,
+        11728,
+        10272,
+        10174,
+        10269,
+        11696,
+        10273,
+        10294,
+        10112,
+        9948,
+        9954,
+        10264,
+        10016,
+        11619,
+        10108,
+        10104,
+        10124,
+        10055,
+        10056,
+        10103,
+        11727,
+        9932,
+        10277,
+        11716,
+        9980,
+        11600,
+        11702,
+        9928,
+        9929,
+        10053,
+        10222,
+        10054,
+        11726,
+        10047,
+        10024,
+        10265,
+        10278,
+        11603,
+        11703,
+        9930,
+        9942,
+        11725,
+        11701,
+        10110,
+        11706,
+        10211,
+        10149,
+        11601,
+        10274,
+        11699
+      ],
+      "extra_queries": []
+    },
+    {
+      "question_id": "v3-u06",
+      "type": "unanswerable",
+      "answerable": false,
+      "n_hits": 50,
+      "evidence_ranks": [],
+      "passage_ranks": [],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": null,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [
+          "VZ"
+        ],
+        "fiscal_years": [
+          2023,
+          2022
+        ],
+        "form_types": [],
+        "doc_keys": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 242.9,
+      "top": [
+        {
+          "chunk_id": 11855,
+          "doc": "VERIZON_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 16.22573
+        },
+        {
+          "chunk_id": 13464,
+          "doc": "VERIZON_2022Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 15.89826
+        },
+        {
+          "chunk_id": 11862,
+          "doc": "VERIZON_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 13.84699
+        },
+        {
+          "chunk_id": 13133,
+          "doc": "VERIZON_2023Q2_10Q",
+          "page": null,
+          "type": "text",
+          "score": 13.28969
+        },
+        {
+          "chunk_id": 13131,
+          "doc": "VERIZON_2023Q2_10Q",
+          "page": null,
+          "type": "text",
+          "score": 12.83037
+        }
+      ],
+      "top_ids": [
+        11855,
+        13464,
+        11862,
+        13133,
+        13131,
+        12925,
+        12957,
+        13296,
+        11838,
+        11897,
+        12953,
+        13129,
+        13293,
+        12951,
+        13446,
+        12926,
+        13474,
+        13288,
+        11863,
+        13418,
+        12900,
+        13077,
+        13247,
+        11968,
+        12955,
+        12033,
+        12946,
+        13122,
+        11937,
+        13295,
+        12947,
+        12956,
+        13123,
+        13099,
+        12922,
+        13271,
+        11877,
+        13104,
+        12928,
+        13266,
+        12962,
+        13138,
+        13300,
+        13441,
+        11893,
+        12094,
+        13114,
+        12931,
+        11788,
+        11916
+      ],
+      "extra_queries": []
+    }
+  ],
+  "split": "dev"
+}

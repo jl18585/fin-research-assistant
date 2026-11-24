@@ -1,0 +1,175 @@
+code=b20225cc6b8e775ad98a0b916bc7916ae1cb0048 dirty_files=0 out=/home/runner/work/_temp/data/results/20261124T212001Z_b20225c corpus=v1.json testset=v3.jsonl split=dev embedder=fastembed pipelines=[v3-fixed-k20-haiku55 v3-agent-haiku55]
+ok (corpus-raw) ADOBE_2020_10K.html  3,594,723 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q3_10Q.html  1,816,782 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q2_10Q.html  1,902,277 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q1_10Q.html  1,597,163 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2022Q3_10Q.html  2,334,687 bytes  sha256 matches manifest
+ingested           ADOBE_2020_10K               chunks=  302    1.7s
+ingested           ADOBE_2023Q3_10Q             chunks=  148    1.0s
+ingested           ADOBE_2023Q2_10Q             chunks=  146    1.0s
+ingested           ADOBE_2023Q1_10Q             chunks=  144    0.9s
+ingested           ADOBE_2022Q3_10Q             chunks=  153    1.0s
+totals: {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+totals: {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+repeat ingest: no new rows {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+{"files": 81, "values_read": 16045, "values_outside_corpus": 14503, "facts_loaded": 1542, "documents_with_facts": 70, "documents_in_corpus": 70, "by_concept": {"Assets": 154, "CashAndCashEquivalentsAtCarryingValue": 138, "EarningsPerShareDiluted": 267, "Liabilities": 98, "NetIncomeLoss": 270, "Opera
+{"facts": 1542, "found_in_tables": 1535, "found_only_in_prose": 0, "not_found": 7, "by_concept": {"Assets": {"facts": 154, "in_tables": 147, "only_in_prose": 0}, "CashAndCashEquivalentsAtCarryingValue": {"facts": 138, "in_tables": 138, "only_in_prose": 0}, "EarningsPerShareDiluted": {"facts": 267, "in_tables": 267, "only_in_prose": 0}, "Liabilities": {"facts": 98, "in_tables": 98, "only_in_prose": 0}, "NetIncomeLoss": {"facts": 270, "in_tables": 270, "only_in_prose": 0}, "OperatingIncomeLoss": {"facts": 177, "in_tables": 177, "only_in_prose": 0}, "RevenueFromContractWithCustomerExcludingAssessedTax": {"facts": 104, "in_tables": 104, "only_in_prose": 0}, "Revenues": {"facts": 167, "in_tables": 167, "only_in_prose": 0}, "StockholdersEquity": {"facts": 167, "in_tables": 167, "only_in_prose": 0}}}
+[0;93m2026-11-24 21:22:02.412159564 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00,  7.52it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00,  7.51it/s]
+embedding cache: 16006 reused, 0 computed
+embedded 16006 chunks with BAAI/bge-small-en-v1.5 (fastembed 0.9.1) in 34.2s; table now: {'n': 16006, 'with_embedding': 16006}
+[0;93m2026-11-24 21:22:38.720054428 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+keyword-bm25               run_id=1 n_answerable=18 passage={'recall@5': 0.2778, 'recall@10': 0.5, 'recall@20': 0.6667, 'recall@50': 0.9444} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    multidoc passage {'n': 18, 'recall@5': 0.2778, 'recall@10': 0.5, 'recall@20': 0.6667, 'recall@50': 0.9444}
+    unanswerable with zero hits: 0/3  median latency 242.9 ms
+keyword-bm25-report        run_id=2 n_answerable=18 passage={'recall@5': 0.4444, 'recall@10': 0.5, 'recall@20': 0.7222, 'recall@50': 0.9444} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    multidoc passage {'n': 18, 'recall@5': 0.4444, 'recall@10': 0.5, 'recall@20': 0.7222, 'recall@50': 0.9444}
+    unanswerable with zero hits: 0/3  median latency 152.6 ms
+vector-report              run_id=3 n_answerable=18 passage={'recall@5': 0.7778, 'recall@10': 0.8333, 'recall@20': 0.8333, 'recall@50': 0.9444} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    multidoc passage {'n': 18, 'recall@5': 0.7778, 'recall@10': 0.8333, 'recall@20': 0.8333, 'recall@50': 0.9444}
+    unanswerable with zero hits: 0/3  median latency 31.1 ms
+hybrid-bm25-rrf10-report   run_id=4 n_answerable=18 passage={'recall@5': 0.7222, 'recall@10': 0.7778, 'recall@20': 0.8333, 'recall@50': 0.9444} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    multidoc passage {'n': 18, 'recall@5': 0.7222, 'recall@10': 0.7778, 'recall@20': 0.8333, 'recall@50': 0.9444}
+    unanswerable with zero hits: 0/3  median latency 253.7 ms
+hybrid-bm25-rrf10-report-x run_id=5 n_answerable=18 passage={'recall@5': 0.9444, 'recall@10': 1.0, 'recall@20': 1.0, 'recall@50': 1.0} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    multidoc passage {'n': 18, 'recall@5': 0.9444, 'recall@10': 1.0, 'recall@20': 1.0, 'recall@50': 1.0}
+    unanswerable with zero hits: 0/3  median latency 1800.3 ms
+hybrid-bm25-rrf10-report-x-st run_id=6 n_answerable=18 passage={'recall@5': 0.9444, 'recall@10': 1.0, 'recall@20': 1.0, 'recall@50': 1.0} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    multidoc passage {'n': 18, 'recall@5': 0.9444, 'recall@10': 1.0, 'recall@20': 1.0, 'recall@50': 1.0}
+    unanswerable with zero hits: 0/3  median latency 868.0 ms
+hybrid-bm25-rrf10-report-x-st-multi run_id=7 n_answerable=18 passage={'recall@5': 1.0, 'recall@10': 1.0, 'recall@20': 1.0, 'recall@50': 1.0} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    multidoc passage {'n': 18, 'recall@5': 1.0, 'recall@10': 1.0, 'recall@20': 1.0, 'recall@50': 1.0}
+    unanswerable with zero hits: 0/3  median latency 977.4 ms
+query expansion: {"model": "claude-haiku-5-5", "prompt_version": "x1", "calls": 21, "unusable_replies": 0, "tokens_in": 7117, "tokens_out": 2621, "cost_usd": 0.002022}
+[0;93m2026-11-24 21:24:13.698282079 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+v3-m01   answered  auto=True  in= 40034 out= 1506   7431ms  'Adobe had the higher net profit margin in fiscal 2022: about 27.01% versus about 5.59% for'
+v3-m03   answered  auto=True  in= 46020 out= 1149   6463ms  'Pfizer had more total assets at fiscal 2022 year-end: $197,205 million versus Johnson & Jo'
+v3-m06   answered  auto=True  in= 22310 out=  639   4149ms  "3M reported higher diluted earnings per share for fiscal 2022: $10.18 against Adobe's $10."
+v3-m07   answered  auto=False in= 43236 out= 2107  10081ms  "Boeing's ratio was higher. At December 31, 2022, Boeing's total liabilities to total asset"
+v3-m09   answered  auto=True  in= 44951 out=  985   5703ms  "Verizon's 2022 total operating revenues were about 5.8 times AMD's 2022 net revenue: $136,"
+v3-m12   answered  auto=True  in= 42038 out= 2318  11379ms  "AMD generated more free cash flow in 2022: $3,115 million versus Boeing's $2,290 million, "
+v3-m14   answered  auto=True  in= 45663 out= 1467   7714ms  'AMD spent a larger share of 2022 revenue on research and development: 21.21% for AMD versu'
+v3-m19   answered  auto=True  in= 54661 out= 2481  11325ms  "Pfizer had the highest 2022 net margin, at 31.27%. Verizon's was 15.53% and PepsiCo's was "
+v3-m20   answered  auto=True  in= 49791 out= 2372  10935ms  "The simple average of the three diluted EPS figures is 8.9 USD per share: Adobe's fiscal 2"
+v3-m23   answered  auto=True  in= 49075 out= 1890   9522ms  "Adobe's cash and cash equivalents were $4,478 million at the end of fiscal 2020, $3,844 mi"
+v3-m25   answered  auto=True  in= 47459 out= 2931  13071ms  "PepsiCo's average annual net income attributable to PepsiCo over 2019 to 2022 was $7,740.5"
+v3-m27   answered  auto=True  in= 47540 out= 1388   7784ms  "Boeing's total revenues in 2022 were 13% lower than in 2019, at $66,608 million versus $76"
+v3-m28   answered  auto=True  in= 39609 out= 1707   7981ms  "Best Buy's total equity fell from $4,587 million at the end of fiscal 2021 to $2,795 milli"
+v3-m30   answered  auto=True  in= 47019 out= 1471   7360ms  "AMD's fourth-quarter 2022 net revenue was $5,599 million, derived as full-year 2022 net re"
+v3-m32   answered  auto=True  in= 49969 out=  744   4988ms  "Adobe's revenue for the first nine months of fiscal 2023 was about 81.57% of its fiscal 20"
+v3-m33   answered  auto=True  in= 43709 out= 1875   9761ms  "Johnson & Johnson's fourth-quarter fiscal 2022 net earnings were $3,520 million, derived b"
+v3-m35   answered  auto=True  in= 43566 out= 2668  11454ms  "Adobe's fiscal 2022 operating margin exceeded AMD's by 29.28 percentage points. Adobe's ma"
+v3-m36   answered  auto=True  in= 44060 out= 1432   7147ms  'The combined fiscal 2022 year-end cash and cash equivalents of AMD, Adobe and Boeing is $2'
+v3-u02   abstained auto=True  in= 20651 out=  220   2678ms  ''
+v3-u03   abstained auto=True  in= 23723 out=  278   3001ms  ''
+v3-u06   abstained auto=True  in= 27595 out=  434   3956ms  ''
+{
+  "state": "complete",
+  "abort_reason": null,
+  "n_questions": 21,
+  "n_planned": 21,
+  "status_counts": {
+    "answered": 18,
+    "abstained": 3,
+    "failed": 0
+  },
+  "by_type": {
+    "multidoc": {
+      "n": 18,
+      "answered": 18,
+      "abstained": 0,
+      "failed": 0,
+      "auto_correct": 17,
+      "auto_ungraded": 0
+    },
+    "unanswerable": {
+      "n": 3,
+      "answered": 0,
+      "abstained": 3,
+      "failed": 0,
+      "auto_correct": 3,
+      "auto_ungraded": 0
+    }
+  },
+  "abstain_recall_unanswerable": 1.0,
+  "model_abstained_then_validator": {
+    "model_answered_validator_blocked": 0,
+    "model_abstained": 3
+  },
+  "tokens_in": 872679,
+  "tokens_out": 32062,
+  "cache_read_tokens": 433184,
+  "cache_write_tokens": 420535,
+  "cost_usd": 0.074824,
+  "median_latency_ms_total": 7714,
+  "median_latency_ms_model": 5736,
+  "median_tokens_in": 44060
+}
+[0;93m2026-11-24 21:26:58.583025898 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+v3-m01   answered  auto=True  in= 48379 out= 1181   6056ms  'Adobe had the higher net profit margin in fiscal 2022: about 27.01% for Adobe versus about'
+v3-m03   answered  auto=True  in= 49375 out=  869   4544ms  'Pfizer had more total assets at fiscal 2022 year-end: $197,205 million versus Johnson & Jo'
+v3-m06   answered  auto=True  in= 22668 out=  654   3411ms  "3M reported higher diluted earnings per share for fiscal 2022: $10.18 against Adobe's $10."
+v3-m07   answered  auto=True  in= 49508 out= 1549   6649ms  "Boeing's ratio was higher. At December 31, 2022, Boeing's total liabilities to total asset"
+v3-m09   answered  auto=True  in= 52553 out=  884   4758ms  "Verizon's 2022 total operating revenues were about 5.8 times AMD's 2022 net revenue: $136,"
+v3-m12   answered  auto=True  in= 50675 out= 2136   8640ms  'AMD generated more free cash flow in 2022: $3,115 million, compared with $2,290 million fo'
+v3-m14   answered  auto=True  in= 53213 out= 1318   5880ms  'AMD spent a larger share of 2022 revenue on research and development: 21.21% for AMD versu'
+v3-m19   answered  auto=True  in= 72228 out= 2403   9864ms  'Pfizer had the highest 2022 net margin, at 31.27%, ahead of Verizon at 15.53% and PepsiCo '
+v3-m20   answered  auto=True  in= 63504 out= 1662   7423ms  'The simple average of the three fiscal 2022 diluted EPS figures is 8.9 USD per share: Adob'
+v3-m23   answered  auto=True  in= 58938 out= 2004   8888ms  "Adobe's cash and cash equivalents were $4,478 million at the end of fiscal 2020, $3,844 mi"
+v3-m25   answered  auto=True  in= 53969 out= 1706   7431ms  "PepsiCo's average annual net income attributable to PepsiCo over 2019 to 2022 was $7,740.5"
+v3-m27   answered  auto=True  in= 45376 out= 1149   5909ms  "Boeing's total revenues in 2022 were about 13% below 2019: $66,608 million in 2022 against"
+v3-m28   answered  auto=True  in= 85521 out= 3659  15365ms  "Best Buy's total equity fell by $1,792 million, or 39.07%, from $4,587 million at the end "
+v3-m30   answered  auto=True  in= 48844 out= 1070   5287ms  "AMD's net revenue in the fourth quarter of fiscal 2022 was $5,599 million, derived as full"
+v3-m32   answered  auto=True  in= 45592 out= 1132   5768ms  "Adobe's revenue for the first nine months of fiscal 2023 was about 81.57% of its fiscal 20"
+v3-m33   answered  auto=True  in= 51186 out= 1239   5958ms  "Johnson & Johnson's net earnings in the fourth quarter of fiscal 2022 were $3,520 million,"
+v3-m35   answered  auto=True  in= 73038 out= 2789  12509ms  "Adobe's fiscal 2022 operating margin exceeded AMD's by 29.28 percentage points: Adobe at 3"
+v3-m36   answered  auto=True  in= 69333 out= 1397   6303ms  'The combined cash and cash equivalents at fiscal 2022 year-ends for Adobe, AMD and Boeing '
+v3-u02   abstained auto=True  in=  3828 out=  332   1989ms  ''
+v3-u03   abstained auto=True  in= 26205 out= 1042   6426ms  ''
+v3-u06   abstained auto=True  in= 29726 out= 1529   8073ms  ''
+{
+  "state": "complete",
+  "abort_reason": null,
+  "n_questions": 21,
+  "n_planned": 21,
+  "status_counts": {
+    "answered": 18,
+    "abstained": 3,
+    "failed": 0
+  },
+  "by_type": {
+    "multidoc": {
+      "n": 18,
+      "answered": 18,
+      "abstained": 0,
+      "failed": 0,
+      "auto_correct": 18,
+      "auto_ungraded": 0
+    },
+    "unanswerable": {
+      "n": 3,
+      "answered": 0,
+      "abstained": 3,
+      "failed": 0,
+      "auto_correct": 3,
+      "auto_ungraded": 0
+    }
+  },
+  "abstain_recall_unanswerable": 1.0,
+  "model_abstained_then_validator": {
+    "model_answered_validator_blocked": 0,
+    "model_abstained": 3
+  },
+  "tokens_in": 1053659,
+  "tokens_out": 31704,
+  "cache_read_tokens": 238297,
+  "cache_write_tokens": 376407,
+  "cost_usd": 0.109181,
+  "median_latency_ms_total": 6303,
+  "median_latency_ms_model": 0,
+  "median_tokens_in": 50675
+}
+generation: ran: v3-fixed-k20-haiku55 v3-agent-haiku55
+{'code_sha': 'b20225cc6b8e775ad98a0b916bc7916ae1cb0048', 'dirty_files': 0, 'python': '3.11.18', 'packages': {'pdfplumber': '0.11.11', 'psycopg': '3.3.9', 'fastembed': '0.9.1', 'onnxruntime': '1.32.0', 'pydantic': '2.14.4', 'numpy': '2.4.6'}, 'psql': 'psql (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg26.04+2)', 'corpus': 'v1.0', 'db_backend': 'psycopg', 'embedder': 'fastembed', 'generation': 'ran: v3-fixed-k20-haiku55 v3-agent-haiku55', 'testset': 'v3.jsonl', 'split': 'dev'}
+done: /home/runner/work/_temp/data/results/20261124T212001Z_b20225c

@@ -1,0 +1,19 @@
+{
+  "files": 81,
+  "values_read": 16045,
+  "values_outside_corpus": 14503,
+  "facts_loaded": 1542,
+  "documents_with_facts": 70,
+  "documents_in_corpus": 70,
+  "by_concept": {
+    "Assets": 154,
+    "CashAndCashEquivalentsAtCarryingValue": 138,
+    "EarningsPerShareDiluted": 267,
+    "Liabilities": 98,
+    "NetIncomeLoss": 270,
+    "OperatingIncomeLoss": 177,
+    "RevenueFromContractWithCustomerExcludingAssessedTax": 104,
+    "Revenues": 167,
+    "StockholdersEquity": 167
+  }
+}
