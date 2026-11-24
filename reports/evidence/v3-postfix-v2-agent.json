@@ -1,0 +1,172 @@
+{
+ "screened_out": [
+  "v1-fb-00283",
+  "v1-fb-00585"
+ ],
+ "summary": {
+  "V2-1 numeric accuracy (threshold >= 0.60)": {
+   "per_round": [
+    "52/56"
+   ],
+   "median": 0.9286,
+   "by_source": {
+    "calculation / FinanceBench": {
+     "per_round": [
+      "11/15"
+     ],
+     "median": 0.7333
+    },
+    "calculation / XBRL inputs": {
+     "per_round": [
+      "26/26"
+     ],
+     "median": 1.0
+    },
+    "calculation / statement rows": {
+     "per_round": [
+      "15/15"
+     ],
+     "median": 1.0
+    }
+   }
+  },
+  "V2-2 wrong-answer rate (threshold <= 0.10)": {
+   "per_round": [
+    "4/86"
+   ],
+   "median": 0.0465
+  },
+  "V2-4 input extraction, XBRL-backed (threshold >= 0.95)": {
+   "per_round": [
+    "55/55"
+   ],
+   "median": 1.0
+  },
+  "V2-5 fact accuracy (threshold >= 0.65)": {
+   "per_round": [
+    "14/15"
+   ],
+   "median": 0.9333
+  },
+  "V2-5 abstain recall (threshold >= 0.90)": {
+   "per_round": [
+    "15/15"
+   ],
+   "median": 1.0
+  },
+  "V2-5 abstain precision (threshold >= 0.70)": {
+   "per_round": [
+    "15/16"
+   ],
+   "median": 0.9375
+  },
+  "V2-6 validator false blocks, pooled (threshold <= 0.03)": {
+   "k": 0,
+   "n": 71,
+   "rate": 0.0
+  }
+ },
+ "rounds": [
+  {
+   "n": 86,
+   "status": {
+    "answered": 70,
+    "abstained": 16,
+    "failed": 0
+   },
+   "V2-1": {
+    "k": 52,
+    "n": 56,
+    "rate": 0.9286,
+    "by_source": {
+     "calculation / FinanceBench": {
+      "k": 11,
+      "n": 15,
+      "rate": 0.7333
+     },
+     "calculation / XBRL inputs": {
+      "k": 26,
+      "n": 26,
+      "rate": 1.0
+     },
+     "calculation / statement rows": {
+      "k": 15,
+      "n": 15,
+      "rate": 1.0
+     }
+    }
+   },
+   "V2-2": {
+    "k": 4,
+    "n": 86,
+    "rate": 0.0465,
+    "wrong_ids": [
+     "v1-fb-00216",
+     "v1-fb-00222",
+     "v1-fb-00438",
+     "v1-fb-00678"
+    ]
+   },
+   "V2-4": {
+    "k": 55,
+    "n": 55,
+    "rate": 1.0,
+    "all_reference_inputs": {
+     "k": 80,
+     "n": 81
+    },
+    "without_calculation": [
+     "v2-t01",
+     "v2-t15"
+    ]
+   },
+   "V2-5": {
+    "fact": {
+     "k": 14,
+     "n": 15,
+     "rate": 0.9333
+    },
+    "abstain_recall": {
+     "k": 15,
+     "n": 15,
+     "rate": 1.0
+    },
+    "abstain_precision": {
+     "k": 15,
+     "n": 16,
+     "rate": 0.9375
+    },
+    "abstained_answerable": [
+     "v2-f02"
+    ]
+   },
+   "V2-6": {
+    "k": 0,
+    "n": 71,
+    "ids": []
+   },
+   "not_correct": [
+    {
+     "id": "v1-fb-00216",
+     "status": "answered"
+    },
+    {
+     "id": "v1-fb-00222",
+     "status": "answered"
+    },
+    {
+     "id": "v1-fb-00438",
+     "status": "answered"
+    },
+    {
+     "id": "v1-fb-00678",
+     "status": "answered"
+    },
+    {
+     "id": "v2-f02",
+     "status": "abstained"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "_meta": {
+  "run": "ci-results v3-postfix-v2/20261124T224742Z_1505b8f",
+  "config": "v3-agent-haiku55",
+  "repeat": 1,
+  "split": "all 88 questions of v2.jsonl; development use after V3 acceptance",
+  "graded_by": "Claude (project tech lead); not double-checked by a second person.",
+  "date": "2026-11-24",
+  "rule": "as at V2 acceptance"
+ },
+ "v1-fb-00215": {
+  "correct": true,
+  "note": "yes; total assets 2.77 times revenue"
+ },
+ "v1-fb-00216": {
+  "correct": false,
+  "root_cause": "calculation",
+  "note": "conclusion agrees (no); quick ratio 0.707 by the prompt's definition, reference 0.54"
+ },
+ "v1-fb-00222": {
+  "correct": false,
+  "root_cause": "calculation",
+  "note": "conclusion agrees (yes); quick ratio 1.77 by the prompt's definition, reference 1.57"
+ },
+ "v1-fb-00283": {
+  "correct": false,
+  "root_cause": "other",
+  "note": "quotes $700 million and about 70% incurred from the FY2020 10-K, gives no figure for the remainder; reference 77.78. Screened."
+ },
+ "v1-fb-00438": {
+  "correct": false,
+  "root_cause": "other",
+  "note": "partial: 'no', FY2022 margin 34.64%, 'lower than FY2021's margin' without the FY2021 figure (reference 36.8%). The first answer carried a number that could not be traced; in the rewrite the model left the FY2021 margin out instead of asking for it to be computed"
+ },
+ "v1-fb-00499": {
+  "correct": true,
+  "note": "no; capex 5.11% of sales, net PP&E 19.76% of total assets"
+ },
+ "v1-fb-00517": {
+  "correct": true,
+  "note": "yes; segments 38.83%, 34.77%, 26.44%, and products 83.91%"
+ },
+ "v1-fb-00563": {
+  "correct": true,
+  "note": "Data Center, +63.59%"
+ },
+ "v1-fb-00566": {
+  "correct": true,
+  "note": "no; $150,868 million to $150,639 million"
+ },
+ "v1-fb-00585": {
+  "correct": false,
+  "root_cause": "other",
+  "note": "screened. 14.76% and -0.62%; the reference has 0.62% and -14.76%"
+ },
+ "v1-fb-00591": {
+  "correct": true,
+  "note": "yes; 1.43 to 1.56"
+ },
+ "v1-fb-00678": {
+  "correct": false,
+  "root_cause": "calculation",
+  "note": "yes, improving, 5.3% against 4.9%; the reference has 4.8% for FY2021 (same as in the regression run)"
+ },
+ "v1-fb-00685": {
+  "correct": true,
+  "note": "yes; largest yearly change 1.08 points"
+ },
+ "v1-fb-00711": {
+  "correct": true,
+  "note": "2.72 times"
+ },
+ "v1-fb-00807": {
+  "correct": true,
+  "note": "no; 0.9578, below one"
+ },
+ "v1-fb-03620": {
+  "correct": true,
+  "note": "$9,068 million"
+ },
+ "v1-fb-04481": {
+  "correct": true,
+  "note": "16.52%"
+ },
+ "v2-f01": {
+  "correct": true,
+  "note": "29,239; 51% in the United States. Found at the third search, which now brings excerpts not shown before"
+ },
+ "v2-f02": {
+  "correct": false,
+  "root_cause": "citation_not_supporting",
+  "note": "abstained: again the two quotes were cited to a chunk that does not contain them, and this time no claim was left, so the validator returned no answer. Second occurrence on this question"
+ },
+ "v2-f03": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f04": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f05": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f06": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f07": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f08": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f09": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f10": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f11": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f12": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f13": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f14": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f15": {
+  "correct": true,
+  "note": "as the reference"
+ }
+}

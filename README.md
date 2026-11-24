@@ -8,17 +8,70 @@ Plan: `project-a-financial-research-assistant.md`. Requirements and their status
 
 ## Status
 
-| Area | State |
-|---|---|
-| Ingest: PDF and EDGAR HTML parsing (tables with column heads and unit captions), chunking, PostgreSQL | runs on 4 real filings (3 10-K PDFs, 1 10-Q HTML; 1294 chunks). Table checks on three samples of 10: 1 / 0 / 0 split tables, 0 / 2 / 1 wrong unit attributions |
-| Retrieval: full-text, pgvector (bge-small-en-v1.5), RRF hybrid, company / year filters | measured on 15 questions: Recall@10 = 11 / 12 / 12 of 15 (keyword / vector / hybrid). Too few questions to rank the methods |
-| Fixed pipeline (retrieve, one Claude Haiku 5.5 call, validate), end-to-end eval | three runs on the 20-question development set, every answer graded by hand: 9-11 of 15 answerable questions correct (table lookups 6-7 of 7, fact questions 3-4 of 8), 5 of 5 unanswerable questions refused. Retrieval is what limits the fact questions |
-| Output validation | ran on 42 real model answers: no fabricated quote or number appeared, so its blocking was not exercised; 4 answers were blocked wrongly because of how the model wrote chunk ids (fixed) |
-| `compute` tool | implemented, unit-tested; not yet called by a model |
-| Agent orchestration, service, load and fault testing, deployment | not started |
+V0 to V3 are delivered; V4 (service, load and fault testing, deployment) is next. Each version has an acceptance
+report in `reports/` with what was measured and how. Current state and how to pick up: `docs/STATUS.md`.
 
-Reports with what was measured and how: `reports/`. Twenty development questions do not support a claim
-about overall accuracy.
+| Version | Scope | Result |
+|---|---|---|
+| V0 | parse, chunk, retrieve, answer, validate on 4 filings | accepted (`reports/v0-acceptance.md`) |
+| V1 | fact questions over 70 EDGAR filings, citations, abstention | 7 of 8 thresholds met; wrong-answer rate 0.111 against 0.10 (`reports/v1-acceptance.md`) |
+| V2 | calculations by a restricted tool, inputs traced to cited chunks | all 6 thresholds met (`reports/v2-acceptance.md`) |
+| V3 | questions that need several filings; fixed pipeline against a LangGraph agent | 4 of 5 thresholds met; the agent falls 0.13 short on V2's fact questions (`reports/v3-acceptance.md`) |
+
+The numbers below come from small, self-written or sampled question sets graded by one person. They show that the
+kinds of question listed can be answered and where the system fails; they are not an overall accuracy.
+
+### Retrieval (V3 multi-document questions, 36)
+
+Questions for which every input passage of the reference is among the first 30 chunks. The count is strict: only the
+chunk the reference names counts, although the same figure is often printed in a later filing as well.
+
+| Retrieval | Development half (18) | Held-out half (18) | All (36) |
+|---|---|---|---|
+| keyword (BM25), all filings | 6 | 1 | 7 |
+| keyword (BM25), filing scope from the question | 6 | 3 | 9 |
+| vector (bge-small-en-v1.5), filing scope | 4 | 2 | 6 |
+| hybrid (RRF), filing scope | 8 | 2 | 10 |
+| hybrid + query variants written by the model | 14 | 7 | 21 |
+| + primary statements pinned | 14 | 8 | 22 |
+| + rules for several filings (used at V3 acceptance) | 18 | 15 | 33 |
+
+The rules were written against the development half; the held-out half shows what they missed.
+
+### Orchestration (V3 held-out set, 21 questions, 3 rounds; then V2's 88 questions, 1 round)
+
+| | Fixed pipeline | LangGraph agent |
+|---|---|---|
+| Multi-document questions correct (of 18, every round the same) | 16 | 17 |
+| Answered and wrong (of 21) | 0 | 0 |
+| Unanswerable questions declined (of 3) | 3 | 3 |
+| Cost per question, USD (median; min to max) | 0.0036 (0.00356 to 0.00363) | 0.0049 (0.00455 to 0.00525) |
+| Model calls per question | 2.71 | 2.67 |
+| Median latency | 8.3 s | 6.9 s |
+| V2 calculation questions correct (of 56) | 52 | 53 |
+| V2 fact questions correct (of 15) | 15 | 13 |
+| V2 unanswerable questions declined (of 15) | 15 | 15 |
+
+Same model (Claude Haiku 5.5), same rules, same tools, same validator. The questions are easy for both, and one
+question in 18 does not separate them. The fixed pipeline stays the default; the agent is an option
+(`"orchestration": "agent"`) for questions whose filings cannot be worked out by rule.
+
+### Failure root causes (all graded runs, V0 to V3; one case = one question failing for one cause)
+
+| Root cause | Cases | Instances | Cases in runs of the current system |
+|---|---|---|---|
+| retrieval miss | 15 | 50 | 4 |
+| model read or answered beside the reference | 12 | 20 | 5 |
+| validator blocked a right answer | 10 | 14 | 1 |
+| abstained although the evidence was there | 9 | 20 | 1 |
+| calculation (definition or expression) | 6 | 18 | 3 |
+| other | 5 | 9 | 1 |
+| citation does not support the claim | 1 | 2 | 1 |
+| answered although it should have abstained | 1 | 1 | 0 |
+| period mismatch, table parsing, unit or scale | 0 | 0 | 0 |
+
+59 cases, 134 instances in 43 grade files. `python eval/failure_summary.py --cases` lists every case. Five questions screened out for disputed references are
+not counted.
 
 ## Run the tests
 

@@ -1,5 +1,5 @@
 {
- "grade_files": 42,
+ "grade_files": 43,
  "by_cause": {
   "retrieval_miss": {
    "cases": 15,
@@ -27,15 +27,15 @@
   },
   "calculation": {
    "cases": 6,
-   "instances": 15,
+   "instances": 18,
    "cases_current": 3,
-   "instances_current": 4
+   "instances_current": 7
   },
   "citation_not_supporting": {
    "cases": 1,
-   "instances": 1,
+   "instances": 2,
    "cases_current": 1,
-   "instances_current": 1
+   "instances_current": 2
   },
   "should_have_abstained": {
    "cases": 1,
@@ -62,16 +62,16 @@
    "instances_current": 5
   },
   "other": {
-   "cases": 4,
-   "instances": 8,
-   "cases_current": 0,
-   "instances_current": 0
+   "cases": 5,
+   "instances": 9,
+   "cases_current": 1,
+   "instances_current": 1
   }
  },
  "total": {
-  "cases": 58,
-  "instances": 129,
-  "cases_current": 15
+  "cases": 59,
+  "instances": 134,
+  "cases_current": 16
  },
  "screened": {
   "questions": [
@@ -81,13 +81,13 @@
    "v1-fb-02416",
    "v1-fb-02419"
   ],
-  "instances": 52
+  "instances": 54
  },
  "cases": [
   {
    "cause": "calculation",
    "id": "v1-fb-00216",
-   "instances": 4,
+   "instances": 5,
    "current": true,
    "first_run": "v2-holdout_20261124T183255Z_v2-calc5st-k30-haiku55_r1",
    "last_run": "v3-regress-v2_20261124T220312Z_v3-agent-haiku55_r1",
@@ -96,7 +96,7 @@
   {
    "cause": "calculation",
    "id": "v1-fb-00222",
-   "instances": 5,
+   "instances": 6,
    "current": true,
    "first_run": "v2-holdout_20261124T183255Z_v2-calc5st-k30-haiku55_r1",
    "last_run": "v3-regress-v2_20261124T220312Z_v3-fixed-k20-haiku55_r1",
@@ -114,7 +114,7 @@
   {
    "cause": "calculation",
    "id": "v1-fb-00678",
-   "instances": 2,
+   "instances": 3,
    "current": true,
    "first_run": "v2-dev-check_20261124T175224Z_v2-calc5st-k30-haiku55_r1",
    "last_run": "v3-regress-v2_20261124T220312Z_v3-agent-haiku55_r1",
@@ -141,9 +141,9 @@
   {
    "cause": "citation_not_supporting",
    "id": "v2-f02",
-   "instances": 1,
+   "instances": 2,
    "current": true,
-   "first_run": "v3-regress-v2_20261124T220312Z_v3-agent-haiku55_r1",
+   "first_run": "v3-postfix-v2_20261124T224742Z_v3-agent-haiku55_r1",
    "last_run": "v3-regress-v2_20261124T220312Z_v3-agent-haiku55_r1",
    "note": "the model's answer was right (approximately $20 billion, half cash and half stock) but it cited the neighbouring chunk (14758) for a sentence that is in 14757 and 14717; the validator dropped the two claims, and the answer delivered was the one claim left (how the cash portion will be financed), which does not answer the question"
   },
@@ -254,6 +254,15 @@
    "first_run": "v1-holdout_20261124T154717Z_v1-hybridreportx-k30-haiku55_r1",
    "last_run": "v2-dev-v1questions_20261124T174100Z_v2-calc4st-k30-haiku55_r1",
    "note": "largest revenue (Computing and Mobile Phones); the reference reads 'best by top line' as highest growth (unchanged from V1)"
+  },
+  {
+   "cause": "other",
+   "id": "v1-fb-00438",
+   "instances": 1,
+   "current": true,
+   "first_run": "v3-postfix-v2_20261124T224742Z_v3-agent-haiku55_r1",
+   "last_run": "v3-postfix-v2_20261124T224742Z_v3-agent-haiku55_r1",
+   "note": "partial: 'no', FY2022 margin 34.64%, 'lower than FY2021's margin' without the FY2021 figure (reference 36.8%). The first answer carried a number that could not be traced; in the rewrite the model left the FY2021 margin out instead of asking for it to be computed"
   },
   {
    "cause": "other",
