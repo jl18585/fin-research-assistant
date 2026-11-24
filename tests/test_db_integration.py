@@ -320,6 +320,15 @@ def test_an_untraceable_benchmark_costs_its_sentence_not_the_conclusion(db, migr
     assert "ANSWER_NUMBER_UNSUPPORTED" in {i["code"] for i in res.issues}
 
 
+def test_a_reply_cut_off_mid_object_is_asked_again_not_mistaken_for_an_answer(db, migrated):
+    import json as _json
+    plan, table = _plan(db)
+    cut = _json.dumps(plan)[:-40]                       # ends inside the calculations: only inner objects are complete
+    res, llm = _ask(db, [cut, plan, _final(table)], question=GROWTH_Q, prompt_version="v0.4")
+    assert res.status == "answered" and "7.76%" in res.answer and res.model_calls == 3, res.issues
+    assert "not a single valid JSON object" in llm.calls[1][1]
+
+
 def test_older_prompts_do_not_enter_the_calculation_step(db, migrated):
     plan, _ = _plan(db)
     res, llm = _ask(db, [plan], question=GROWTH_Q, prompt_version="v0.2")

@@ -36,7 +36,7 @@ class Computed:
     def as_schema(self) -> dict[str, Any]:
         """The shape `app.validation.schema.Calculation` accepts, with the program's result."""
         return {"expression": self.expression, "inputs": self.inputs, "params": {},
-                "result": str(self.value), "unit": self.unit or None}
+                "result": str(self.value), "unit": self.unit or None, "label": self.label, "display": self.display}
 
     def as_record(self) -> dict[str, Any]:
         return {"id": self.id, "label": self.label, "expression": self.expression, "inputs": self.inputs,

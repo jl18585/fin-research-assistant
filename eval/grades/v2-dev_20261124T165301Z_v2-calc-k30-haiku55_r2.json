@@ -1,0 +1,58 @@
+{
+ "_meta": {
+  "run": "ci-results v2-dev/20261124T165301Z_0600a69",
+  "config": "v2-calc-k30-haiku55",
+  "repeat": 2,
+  "graded_by": "Claude (project tech lead), reading each answer against the FinanceBench reference answer; not double-checked by a second person",
+  "date": "2026-11-24",
+  "rule": "graded against the reference answer as written; correct when every key point of the reference is present, 'partial' counts as not correct; a number within 1% of the reference or equal after rounding counts as that number (docs/version-plan.md, V2). v1-fb-00283 is screened (eval/testset/v2_screening.json) and reported outside the denominators once the screening file is applied; it is graded here all the same."
+ },
+ "v1-fb-00283": {
+  "correct": false,
+  "root_cause": "unit_scale",
+  "note": "same expression; the model saw that $694.05 million did not fit and gave no figure"
+ },
+ "v1-fb-00438": {
+  "correct": true,
+  "note": "no; 36.76% to 34.64%"
+ },
+ "v1-fb-00499": {
+  "correct": true,
+  "note": "not strongly capital-intensive; net PP&E 19.76% of total assets"
+ },
+ "v1-fb-00517": {
+  "root_cause": "wrongly_abstained",
+  "note": "wrote 100 * a / b with a percent result; got 8,391%, noticed the factor of 100 and abstained"
+ },
+ "v1-fb-00563": {
+  "correct": true,
+  "note": "Data Center, +64%"
+ },
+ "v1-fb-00566": {
+  "correct": true,
+  "note": "no; $150,868 million to $150,639 million"
+ },
+ "v1-fb-00678": {
+  "correct": false,
+  "root_cause": "model_reading",
+  "note": "partial: 'slightly', through cost of sales at 95.2% to 94.7% of revenues (the complement of the reference's 4.8% to 5.3%); gross margin itself not given, and it stresses the worse operating margin"
+ },
+ "v1-fb-00685": {
+  "correct": false,
+  "root_cause": "calculation",
+  "note": "the model's answer was right (yes; 21.41% to 23.23%) but carried a spread it had subtracted itself (1.8 points); the validator rebuilt the answer from the claims and the conclusion was lost"
+ },
+ "v1-fb-00807": {
+  "correct": false,
+  "root_cause": "calculation",
+  "note": "0.8468 by the narrower definition; the answer also wrote the benchmark 'below 1.0', so the validator rebuilt it from the claims"
+ },
+ "v1-fb-03620": {
+  "correct": true,
+  "note": "$9,068 million"
+ },
+ "v1-fb-04481": {
+  "correct": true,
+  "note": "16.52%"
+ }
+}

@@ -369,15 +369,22 @@ def answer_question(db: Database, llm: LLMClient, question: str, cfg: PipelineCo
     usage = {"tokens_in": x_in, "tokens_out": x_out, "calls": x_calls, "cost": x_cost, "cost_known": True}
     t1 = time.perf_counter()
 
+    # a calculation plan lists every input of every calculation and is much longer than an answer
+    output_limit = cfg.max_output_tokens * (2 if cfg.prompt_version in CALC_PROMPTS else 1)
+
     def ask(prompt_text: str) -> tuple[dict[str, Any] | None, str | None]:
         """One exchange with the model; one repair attempt if the reply is not JSON."""
         text: str | None = None
         obj: dict[str, Any] | None = None
+        cut_off = False
         for attempt in range(2):
             prompt = prompt_text if attempt == 0 else (
-                prompt_text + "\n\nYour previous reply was not a single valid JSON object. Reply again with only "
-                              "the JSON object described in the instructions.")
-            resp = llm.complete(system, prompt, max_tokens=cfg.max_output_tokens)
+                prompt_text + ("\n\nYour previous reply was cut off at the length limit. Reply again more briefly: "
+                               "each figure in one claim only, short labels, no repeated claims."
+                               if cut_off else
+                               "\n\nYour previous reply was not a single valid JSON object. Reply again with only "
+                               "the JSON object described in the instructions."))
+            resp = llm.complete(system, prompt, max_tokens=output_limit)
             usage["calls"] += 1
             usage["tokens_in"] += resp.tokens_in
             usage["tokens_out"] += resp.tokens_out
@@ -387,6 +394,9 @@ def answer_question(db: Database, llm: LLMClient, question: str, cfg: PipelineCo
                 usage["cost"] += resp.cost_usd
             text = resp.text
             obj = parse_model_json(resp.text)
+            cut_off = getattr(resp, "stop_reason", None) == "max_tokens"
+            if obj is not None and ("status" not in obj or cut_off):
+                obj = None            # a fragment: an inner object of a reply that was cut off, not the answer
             if obj is not None:
                 break
         return obj, text

@@ -296,3 +296,21 @@ def test_primary_statements_are_recognised_by_caption():
     assert kind("Note 14 — Supplemental Financial Information\nBalance Sheet" + row) is None
     assert kind("Cost of Revenue" + row) is None
     assert kind("| Consolidated Balance Sheets | 2022 |\n|---|---|\n| Cash | 1 |") is None      # a cell, not a caption
+
+
+def test_input_check_matches_reference_inputs_by_base_value():
+    from eval.check_inputs import check
+    questions = {"q1": {"gold_inputs": [{"name": "net_income", "value": "4756000000"}, {"name": "revenue", "value": "17606000000"}]},
+                 "q2": {"gold_inputs": [{"name": "cash", "value": "3844000000"}]},
+                 "q3": {"gold_inputs": [{"name": "eps", "value": "6.29"}]}}
+    def calc(*pairs):
+        return [{"inputs": [{"name": f"x{i}", "value": v, "unit": u, "chunk_id": "1"} for i, (v, u) in enumerate(pairs)]}]
+    answers = {"per_question": [
+        {"question_id": "q1", "status": "answered", "calculations": calc(("4,756", "USD millions"), ("17.606", "USD billions"))},
+        {"question_id": "q2", "status": "answered", "calculations": calc(("3,844", "USD thousands"))},      # wrong scale
+        {"question_id": "q3", "status": "abstained", "calculations": []},
+        {"question_id": "other", "status": "answered", "calculations": calc(("1", "USD"))}]}
+    res = check(answers, questions)
+    assert (res["matched"], res["total"], res["questions"], res["questions_all_inputs_right"]) == (2, 3, 2, 1)
+    assert res["without_calculation"] == [{"question_id": "q3", "status": "abstained"}]
+    assert res["per_question"][1]["missing"] == ["cash"]

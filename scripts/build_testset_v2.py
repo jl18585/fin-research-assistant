@@ -10,6 +10,9 @@ Parts:
   named filing reports (financial_facts), so the reference answer is computed from the company's own
   tagged values.  The script also checks that every input is printed in a table of that filing, and
   draws the split with a fixed seed, alternating within each company;
+* self-written calculation questions on statement rows that have no XBRL fact in the database
+  (v2_calc_tablebased.json): cost lines, cash flow items, tax, current assets and liabilities.  The
+  script reads each input from the parsed statement by row label and column;
 * self-written fact questions and questions the corpus cannot answer (v2_fact_selfwritten.json,
   v2_unanswerable.json), held-out only: the V1 held-out questions have been run, so the V2 held-out
   set is made of questions no pipeline has seen.  The V1 questions serve as development material.
@@ -34,6 +37,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from app.db.client import connect                              # noqa: E402
 from check_xbrl_against_tables import found, printed_forms     # noqa: E402
+from app.retrieval.statements import statement_kind            # noqa: E402
 
 getcontext().prec = 40
 TESTSET = ROOT / "eval/testset"
@@ -131,6 +135,77 @@ def calculation_rows(db, spec: dict, seed: int) -> list[dict]:
     return sorted(rows, key=lambda r: r["id"])
 
 
+_CELL_NUMBER = re.compile(r"^\(?\$?\s*([\d,]+(?:\.\d+)?)\s*\)?%?$")
+
+
+def _row_values(db, doc_key: str, kind: str, label: str, occurrence: int) -> tuple[list[Decimal], int, str]:
+    """Numeric cells of a row of one of the filing's primary statements, in USD (the table must be in
+    millions), with the chunk id and the row as printed."""
+    seen = 0
+    for r in db.query("SELECT c.id, c.text, c.meta FROM chunks c JOIN documents d ON d.id = c.document_id "
+                      "WHERE d.doc_key = %(k)s::text AND c.chunk_type = 'table' ORDER BY c.id", {"k": doc_key}):
+        if statement_kind(r["text"]) != kind:
+            continue
+        for line in r["text"].splitlines():
+            cells = [c.strip() for c in line.split("|")[1:-1]] if line.startswith("|") else []
+            if not cells or cells[0].casefold() != label.casefold():
+                continue
+            if seen < occurrence:
+                seen += 1
+                continue
+            if (r["meta"] or {}).get("unit") != "millions":
+                raise SystemExit(f"{doc_key} chunk {r['id']}: unit is {(r['meta'] or {}).get('unit')!r}, expected millions")
+            values = []
+            for cell in cells[1:]:
+                m = _CELL_NUMBER.match(cell)
+                if m:
+                    v = Decimal(m.group(1).replace(",", "")) * Decimal(10) ** 6
+                    values.append(-v if cell.startswith("(") else v)
+            return values, int(r["id"]), line.strip()
+    raise SystemExit(f"{doc_key}: no {kind} row labelled {label!r} (occurrence {occurrence})")
+
+
+def table_rows(db, spec: dict, seed: int) -> list[dict]:
+    """Calculation questions whose inputs are statement rows without an XBRL fact in the database."""
+    rows: list[dict] = []
+    for q in spec["questions"]:
+        inputs, values, keys = [], {}, []
+        for name, (kind, label, col, occurrence) in q["rows"].items():
+            cells, chunk_id, printed_row = _row_values(db, q["doc"], kind, label, occurrence)
+            if col >= len(cells):
+                raise SystemExit(f"table question {q['n']}, {name}: row has {len(cells)} numeric cells, column {col} asked")
+            value = cells[col]
+            printed = f"{abs(value) / Decimal(10) ** 6:,.0f}"
+            values[name] = value
+            keys.append(printed)
+            inputs.append({"name": name, "statement": kind, "row": label, "column": col, "value": str(value), "unit": "USD",
+                           "printed": printed, "printed_row": printed_row, "chunk_id_when_built": chunk_id})
+        expression = q["expression"].replace("abs(", "ABS(")
+        value = eval(re.sub(r"(?<![A-Za-z_])(\d+(?:\.\d+)?)", r"Decimal('\1')", expression),          # noqa: S307 - own spec
+                     {"__builtins__": {}, "Decimal": Decimal, "ABS": abs}, dict(values))
+        gold, unit, text = shown(Decimal(value), q["unit"])
+        rows.append({
+            "id": f"v2-t{q['n']:02d}", "type": "calculation", "needs_calculation": True, "question": q["question"],
+            "companies": [q["ticker"]], "answerable": True,
+            "gold_answer": f"{text} ({q['expression']}; " + ", ".join(f"{i['name']} = {i['printed']}" for i in inputs) + ")",
+            "gold_value": str(gold), "gold_unit": unit, "gold_formula": q["expression"], "gold_inputs": inputs,
+            "gold_evidence": [{"doc": q["doc"], "contains": [i["row"], i["printed"]]} for i in inputs],
+            "answer_keys": [keys], "source": "self", "source_id": None, "reference_checked_against": "filing table",
+        })
+    rng = random.Random(seed + 3)
+    by_company: dict[str, list[dict]] = collections.defaultdict(list)
+    for r in rows:
+        by_company[r["companies"][0]].append(r)
+    flip = True                                    # start with the held-out half: the XBRL set started with dev
+    for ticker in sorted(by_company):
+        qs = sorted(by_company[ticker], key=lambda r: r["id"])
+        rng.shuffle(qs)
+        for r in qs:
+            r["split"] = "holdout" if flip else "dev"
+            flip = not flip
+    return sorted(rows, key=lambda r: r["id"])
+
+
 def _fold(text: str) -> str:
     return " ".join(text.replace("|", " ").split()).casefold()
 
@@ -184,6 +259,8 @@ def main() -> int:
             r["split"], r["moved_to_dev"] = "dev", moved[r["id"]]
         if r["id"] in screened:         # disputed reference or missing condition: reported separately
             r["screened"] = {"rule": screened[r["id"]]["rule"], "reason": screened[r["id"]]["reason"]}
+    tables = table_rows(db, json.loads((TESTSET / "v2_calc_tablebased.json").read_text(encoding="utf-8")), args.seed)
+    calc = calc + tables
     rows = pool + calc + holdout_rows(db, TESTSET / "v2_fact_selfwritten.json", "v2-f", "fact") \
         + holdout_rows(db, TESTSET / "v2_unanswerable.json", "v2-u", "unanswerable")
     ids = [r["id"] for r in rows]

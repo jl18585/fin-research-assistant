@@ -1,0 +1,61 @@
+{
+ "_meta": {
+  "run": "ci-results v2-dev/20261124T171240Z_e3bc08b",
+  "config": "v2-calc4-k30-haiku55",
+  "repeat": 1,
+  "graded_by": "Claude (project tech lead), reading each FinanceBench answer against its reference; the 13 self-written questions are graded by eval.run_eval.numeric_answer_correct (within 1% of the XBRL-computed reference or equal after rounding) and each was read to confirm the direction; not double-checked by a second person",
+  "date": "2026-11-24",
+  "rule": "graded against the reference answer as written; correct when every key point of the reference is present, 'partial' counts as not correct. v1-fb-00283 is screened (eval/testset/v2_screening.json): graded here, reported outside the denominators."
+ },
+ "v1-fb-00215": {
+  "correct": false,
+  "root_cause": "retrieval_miss",
+  "note": "the income statement was not in the context: gives net PP&E / total assets (28.3%) and says total assets / revenue cannot be formed; reference: yes, 2.77"
+ },
+ "v1-fb-00283": {
+  "correct": false,
+  "root_cause": "other",
+  "note": "$105 million (700 x 15%, from the FY2022 10-K); reference 77.78 from the Q2 2023 10-Q with a doubtful division. Screened."
+ },
+ "v1-fb-00438": {
+  "correct": true,
+  "note": "no; 36.76% to 34.64%, -2.12 points"
+ },
+ "v1-fb-00499": {
+  "root_cause": "wrongly_abstained",
+  "note": "abstains: no revenue in the excerpts (the income statement was not retrieved), so the main measure cannot be formed"
+ },
+ "v1-fb-00517": {
+  "correct": false,
+  "root_cause": "model_reading",
+  "note": "only the products / services lines (83.91% and 16.09%); the reference lists the three segments. The segment table was in the context (rank 1)"
+ },
+ "v1-fb-00563": {
+  "correct": true,
+  "note": "Data Center, +63.59%"
+ },
+ "v1-fb-00566": {
+  "correct": true,
+  "note": "no; $150.9 billion to $150.6 billion"
+ },
+ "v1-fb-00678": {
+  "correct": true,
+  "note": "yes; gross margin 4.84% to 5.26% (reference 4.8% to 5.3%), computed from revenue and cost of sales"
+ },
+ "v1-fb-00685": {
+  "correct": true,
+  "note": "yes; largest yearly move 1.08 points"
+ },
+ "v1-fb-00807": {
+  "correct": true,
+  "note": "no; quick ratio 0.9578 (reference 0.96), below one"
+ },
+ "v1-fb-03620": {
+  "correct": true,
+  "note": "$9,068 million"
+ },
+ "v1-fb-04481": {
+  "correct": true,
+  "note": "16.52%"
+ }
+}

@@ -61,16 +61,17 @@ The FinanceBench questions on the same corpus that need arithmetic (ratios, grow
 sums). Same split as above. They are V2's material and are not part of V1's thresholds;
 retrieval on the dev half is reported for information.
 
-## v2.jsonl - 73 questions (25 dev, 48 holdout), built by `scripts/build_testset_v2.py`
+## v2.jsonl - 88 questions (32 dev, 56 holdout), built by `scripts/build_testset_v2.py`
 
 | part | dev | holdout | source |
 |---|---|---|---|
 | calculation, FinanceBench | 12 | 5 | `v2_calculation_pool.jsonl`; split as drawn in V1, except one question moved to dev (below) |
-| calculation, self-written | 13 | 13 | `v2_calc_selfwritten.json` |
+| calculation, self-written, XBRL inputs | 13 | 13 | `v2_calc_selfwritten.json` |
+| calculation, self-written, statement rows | 7 | 8 | `v2_calc_tablebased.json` |
 | fact, self-written | 0 | 15 | `v2_fact_selfwritten.json` |
 | unanswerable, self-written | 0 | 15 | `v2_unanswerable.json` |
 
-- **The holdout half is run once, at V2 acceptance.** All 48 held-out questions are new to every
+- **The holdout half is run once, at V2 acceptance.** All 56 held-out questions are new to every
   pipeline: the five FinanceBench calculation questions were set aside in V1 and never run, and the
   rest were written on 2026-11-24 before the first V2 run.
 - `v2_moved_to_dev.json`: v1-fb-00215 was a held-out question; its reference answer was printed by
@@ -85,6 +86,13 @@ retrieval on the dev half is reported for information.
   alternating within each company. `gold_value` / `gold_unit` hold the reference number
   (percent and percentage points as written, e.g. 27.01; ratios to three decimals; amounts in USD
   millions); `gold_inputs` the inputs.
+- Statement-row questions were added after the first development run showed all 13 XBRL-input
+  questions answered correctly: they ask for gross margins from cost lines, free cash flow, an
+  effective tax rate, a current ratio and quarter columns, which the nine XBRL concepts cannot
+  express. The build script reads each input from the parsed statement by row label and column
+  (the table must be in millions), so no figure is typed by hand; rows and columns were read
+  against the filings' column headers when the questions were written. Their held-out half was
+  drawn by the same seeded procedure and has not been run.
 - Numeric grading (`eval.run_eval.numeric_answer_correct`): the answer states a number within 1%
   of the reference, or equal to it after rounding to the precision the answer uses. Only the
   magnitude is checked automatically; the direction ("fell", "rose") and the FinanceBench
@@ -96,7 +104,7 @@ retrieval on the dev half is reported for information.
 - Unanswerable questions: company not in the corpus (3), period not in the corpus (3), not
   disclosed (4), false premise (3), outside what filings contain (2); the `check` phrases are
   searched in the company's filings (or the whole corpus when the company is not ours).
-- Limits: one person wrote the questions; nine XBRL concepts (revenue, operating income, net
-  income, diluted EPS, assets, liabilities, equity, cash) bound what the self-written calculation
-  questions can ask, so they do not cover segment figures, cash-flow items or margins that need
-  cost lines. The FinanceBench calculation questions do.
+- Limits: one person wrote the questions. The self-written calculation questions are one-step
+  metrics on primary statements, named in plain terms; they are easier than the FinanceBench
+  calculation questions, which ask for a judgement on top of the number, and results are reported
+  for the two sources separately. No self-written question uses segment tables or notes.

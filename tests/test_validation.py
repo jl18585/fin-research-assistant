@@ -334,3 +334,30 @@ def test_the_day_of_a_date_is_not_a_quantity():
     assert "2021" in got and "2024" in got
     got = [n.raw for n in num.answer_numbers("Sales rose in March 15 percent and in May 3 million units shipped.")]
     assert any("15" in g for g in got) and any("3" in g for g in got)          # "March 15 percent" is a quantity
+
+
+# ------------------------------------------- what happens to the summary when a claim is dropped (V2)
+def test_a_miscopied_quote_on_a_restated_figure_does_not_cost_the_conclusion(lookup):
+    answer = "Revenue grew 7.76% year over year, from $11.6 billion to $12.5 billion, a solid year."
+    raw = {"answer": answer,
+           "claims": [claim("Revenue grew 7.76% year over year, from $11.6 billion to $12.5 billion.", ["c1"], TABLE_QUOTE),
+                      # same chunk, same figures, but the quote has a digit wrong
+                      claim("Fiscal 2022 revenue was 12,500 (in millions).", ["c1"], "Revenue | 12,500 | 11,800 | 10,000")],
+           "calculations": [YOY_CALC]}
+    res = validate_answer(raw, lookup, question=Q_REV)
+    assert res.status == "answered" and "QUOTE_NOT_FOUND" in res.issue_codes
+    assert res.dropped_claims == [1] and len(res.claims) == 1          # the claim itself is still dropped
+    assert res.answer == answer and not res.answer_rewritten           # the summary rests on what was verified
+
+
+def test_a_dropped_claim_that_cannot_be_checked_still_rebuilds_the_answer(lookup):
+    raw = {"answer": "Revenue grew 7.76% and management expects faster growth next year.",
+           "claims": [claim("Revenue grew 7.76% year over year, from $11.6 billion to $12.5 billion.", ["c1"], TABLE_QUOTE),
+                      claim("Management expects faster growth next year.", ["c1"], "management expects faster growth")],
+           "calculations": [YOY_CALC | {"label": "Revenue growth, fiscal 2022", "display": "7.76%"}]}
+    res = validate_answer(raw, lookup, question=Q_REV)
+    assert res.answer_rewritten and "faster growth" not in res.answer
+    assert res.answer.endswith("Computed: Revenue growth, fiscal 2022: 7.76%.")       # the computed result is kept
+    # a display the program did not compute is not appended
+    raw["calculations"] = [YOY_CALC | {"label": "Revenue growth, fiscal 2022", "display": "9.9%"}]
+    assert "9.9" not in validate_answer(raw, lookup, question=Q_REV).answer

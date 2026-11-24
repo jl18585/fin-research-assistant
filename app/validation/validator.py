@@ -270,16 +270,38 @@ def validate_answer(
                                       question_numbers, ignore_terms)
     for code, raw_num in bad_answer:
         issues.append(Issue("ANSWER_" + code, f"{raw_num!r} in the answer text is not traceable"))
-    if bad_answer and not dropped:
-        # every claim stands; only the summary has a number nobody can trace.  Take out the
+    # A dropped claim normally means the summary may lean on something unverified, so the answer is
+    # rebuilt from the claims that stand.  One case is harmless: a claim that only restates figures
+    # (its quote was miscopied, say) which are written in a chunk another verified claim quotes.
+    verified_ids = {c.chunk_id for c in all_chunks}
+
+    def restates_verified_figures(i: int) -> bool:
+        claim = ans.claims[i]
+        if not claim.citations or not set(claim.citations) <= verified_ids:
+            return False
+        if not num.answer_numbers(claim.text, ignore_terms):
+            return False                               # words only: nothing to check it by
+        return not _unsupported_numbers(claim.text, [c for c in all_chunks if c.chunk_id in claim.citations],
+                                        verified_calcs, question_numbers, ignore_terms)
+
+    unverified_drops = [i for i in dropped if not restates_verified_figures(i)]
+    if bad_answer and not unverified_drops:
+        # the claims stand; only the summary has a number nobody can trace.  Take out the
         # sentences that carry it and keep the rest, so the conclusion is not lost.
         answer_text = _without_sentences(ans.answer, [raw for _, raw in bad_answer])
         rewritten = True
         if answer_text and _unsupported_numbers(answer_text, all_chunks, verified_calcs,
                                                 question_numbers, ignore_terms):
             answer_text = ""
-    if dropped or not answer_text.strip():
+    if unverified_drops or not answer_text.strip():
         answer_text = " ".join(ans.claims[i].text.strip() for i in surviving)
+        # a rebuilt answer keeps the results the program computed and the validator re-ran
+        computed = [f"{c['label'].strip().rstrip('.:')}: {c['display'].strip()}." for c, vc in zip(kept_calcs, verified_calcs)
+                    if c.get("label") and c.get("display")
+                    and all(vc.supports(n) for n in num.answer_numbers(c["display"], ignore_terms))
+                    and not _unsupported_numbers(c["label"], all_chunks, verified_calcs, question_numbers, ignore_terms)]
+        if computed:
+            answer_text = (answer_text + " Computed: " + " ".join(computed)).strip()
         rewritten = True
 
     if on_failure == "fail" and issues:

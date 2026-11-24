@@ -33,6 +33,8 @@ class Calculation(BaseModel):
     params: dict[str, float | int | str] = Field(default_factory=dict)
     result: float | int | str
     unit: str | None = None
+    label: str | None = None        # what was computed, in the model's words (V2)
+    display: str | None = None      # the result as the program printed it: "34.64%", "$9,068 million"
 
 
 class Answer(BaseModel):

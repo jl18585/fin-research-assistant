@@ -1,0 +1,66 @@
+{
+ "_meta": {
+  "run": "ci-results v2-dev/20261124T171240Z_e3bc08b",
+  "config": "v2-calc4st-k30-haiku55",
+  "repeat": 1,
+  "graded_by": "Claude (project tech lead), reading each FinanceBench answer against its reference; the 13 self-written questions are graded by eval.run_eval.numeric_answer_correct (within 1% of the XBRL-computed reference or equal after rounding) and each was read to confirm the direction; not double-checked by a second person",
+  "date": "2026-11-24",
+  "rule": "graded against the reference answer as written; correct when every key point of the reference is present, 'partial' counts as not correct. v1-fb-00283 is screened (eval/testset/v2_screening.json): graded here, reported outside the denominators."
+ },
+ "v1-fb-00215": {
+  "correct": true,
+  "note": "yes; total assets 2.77 times revenue (reference 2.77)"
+ },
+ "v1-fb-00283": {
+  "correct": false,
+  "root_cause": "other",
+  "note": "$105 million; see the other configuration. Screened."
+ },
+ "v1-fb-00438": {
+  "correct": false,
+  "root_cause": "validator_false_block",
+  "note": "the model's answer was right (no; 36.76% to 34.64%). One claim's quote had a digit miscopied (15,787 for 15,785); the validator dropped that claim, correctly, and then rebuilt the whole answer from the remaining claims, which lost the conclusion and the computed margins"
+ },
+ "v1-fb-00499": {
+  "correct": true,
+  "note": "moderate rather than heavy: capex 5.11% of revenue, net PP&E 19.76% of total assets (reference 5.1% and 20%), total assets 1.36 times revenue; return on assets not given. Opens with a remark that there is no peer benchmark"
+ },
+ "v1-fb-00517": {
+  "correct": true,
+  "note": "yes; segments 38.83%, 34.77%, 26.44%, and products 83.91%"
+ },
+ "v1-fb-00563": {
+  "correct": true,
+  "note": "Data Center, +63.59%"
+ },
+ "v1-fb-00566": {
+  "correct": true,
+  "note": "no; $150,868 million to $150,639 million"
+ },
+ "v1-fb-00678": {
+  "correct": true,
+  "note": "yes; 4.84% to 5.26%, +0.41 points"
+ },
+ "v1-fb-00685": {
+  "correct": false,
+  "root_cause": "other",
+  "note": "failed: the calculation plan (ten claims, a dozen calculations) was cut off at the 4,000-token output limit; the JSON reader took the first complete inner object for the reply, and the schema check rejected it"
+ },
+ "v1-fb-00807": {
+  "correct": true,
+  "note": "not healthy on this measure; 0.9578, below one"
+ },
+ "v1-fb-03620": {
+  "correct": true,
+  "note": "$9,068 million"
+ },
+ "v1-fb-04481": {
+  "correct": true,
+  "note": "16.52%"
+ },
+ "v2-c17": {
+  "correct": false,
+  "root_cause": "validator_false_block",
+  "note": "computed 22.26% (the reference); one claim's quote was not verbatim, the validator dropped it and rebuilt the answer from the other claims, without the result"
+ }
+}

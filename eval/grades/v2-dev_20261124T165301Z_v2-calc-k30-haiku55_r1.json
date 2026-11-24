@@ -1,0 +1,57 @@
+{
+ "_meta": {
+  "run": "ci-results v2-dev/20261124T165301Z_0600a69",
+  "config": "v2-calc-k30-haiku55",
+  "repeat": 1,
+  "graded_by": "Claude (project tech lead), reading each answer against the FinanceBench reference answer; not double-checked by a second person",
+  "date": "2026-11-24",
+  "rule": "graded against the reference answer as written; correct when every key point of the reference is present, 'partial' counts as not correct; a number within 1% of the reference or equal after rounding counts as that number (docs/version-plan.md, V2). v1-fb-00283 is screened (eval/testset/v2_screening.json) and reported outside the denominators once the screening file is applied; it is graded here all the same."
+ },
+ "v1-fb-00283": {
+  "correct": false,
+  "root_cause": "unit_scale",
+  "note": "$694.05 million: wrote total * (100 - pct) / 100 with pct given as 85 percent, which the program takes as 0.85"
+ },
+ "v1-fb-00438": {
+  "correct": true,
+  "note": "no; 36.76% to 34.64% (reference 36.8% to 34.6%)"
+ },
+ "v1-fb-00499": {
+  "correct": true,
+  "note": "not capital-intensive; net PP&E 19.76% of total assets (reference: fixed assets / total assets 20%); capex / revenue and ROA not given"
+ },
+ "v1-fb-00517": {
+  "correct": true,
+  "note": "gives both readings; segments 38.83%, 34.77%, 26.44% (reference 39%, 35%, 26%)"
+ },
+ "v1-fb-00563": {
+  "correct": true,
+  "note": "Data Center, +64%"
+ },
+ "v1-fb-00566": {
+  "correct": true,
+  "note": "no; $150.9 billion to $150.6 billion"
+ },
+ "v1-fb-00678": {
+  "correct": false,
+  "root_cause": "model_reading",
+  "note": "says the excerpts report no gross margin line and show no clear improvement; reference: improving, 4.8% to 5.3%. Revenue and cost of sales were in the context; prompt v0.3's 'a metric that cannot be formed' invited this"
+ },
+ "v1-fb-00685": {
+  "correct": true,
+  "note": "percentage-point reading first: yes, at most 1.1 points (the reference's reading); adds the relative-change reading"
+ },
+ "v1-fb-00807": {
+  "correct": false,
+  "root_cause": "calculation",
+  "note": "quick ratio 0.8468 from cash + securities + receivables; reference 0.96 from current assets less inventories. Conclusion hedged"
+ },
+ "v1-fb-03620": {
+  "correct": true,
+  "note": "$9,068 million"
+ },
+ "v1-fb-04481": {
+  "correct": true,
+  "note": "16.52% (reference 16.5%)"
+ }
+}
