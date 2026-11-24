@@ -1,0 +1,95 @@
+{
+ "_meta": {
+  "run": "ci-results v1/20261124T101426Z_f7bddac",
+  "config": "v1-hybridreportx-k30-haiku55",
+  "graded_by": "Claude (project tech lead), reading each answer against the FinanceBench reference answer; not double-checked by a second person",
+  "date": "2026-11-24",
+  "rule": "graded against the reference answer as written, also where the reference is debatable (noted). 'partial' answers count as not correct.",
+  "citations": "all 38 claims of the 15 answered questions read against their quotes; five cited chunks opened to check that the quote sits under the right table title. Every quote supports its claim."
+ },
+ "v1-fb-00460": {
+  "correct": true,
+  "note": "982 -> 969",
+  "citation_supported": true
+ },
+ "v1-fb-00464": {
+  "correct": true,
+  "note": "yes, through the cyclical airline industry",
+  "citation_supported": true
+ },
+ "v1-fb-00476": {
+  "correct": true,
+  "note": "no debt securities listed; only common shares",
+  "citation_supported": true
+ },
+ "v1-fb-00757": {
+  "correct": true,
+  "note": "one customer, 16% of net revenue",
+  "citation_supported": true
+ },
+ "v1-fb-00859": {
+  "correct": true,
+  "note": "cross currency swaps, $32,502 million",
+  "citation_supported": true
+ },
+ "v1-fb-00917": {
+  "correct": true,
+  "note": "operating income fell, primarily amortization of Xilinx intangibles; says the excerpts give no margin percentage",
+  "citation_supported": true
+ },
+ "v1-fb-00956": {
+  "root_cause": "wrongly_abstained",
+  "note": "the 1.3% worldwide sales growth is in the context and quoted in the abstain reason; the model declines to judge whether that is 'high growth'"
+ },
+ "v1-fb-00995": {
+  "correct": true,
+  "note": "product list matches",
+  "citation_supported": true
+ },
+ "v1-fb-01077": {
+  "correct": true,
+  "note": "Current Health and Yardbird, fiscal 2022",
+  "citation_supported": true
+ },
+ "v1-fb-01328": {
+  "correct": false,
+  "root_cause": "other",
+  "note": "answers 0 (no restructuring line in the income statement); the reference says $411 million. Debatable reference.",
+  "citation_supported": true
+ },
+ "v1-fb-01865": {
+  "correct": true,
+  "note": "Consumer, organic sales -0.9%",
+  "citation_supported": true
+ },
+ "v1-fb-01964": {
+  "correct": true,
+  "note": "customer deposits, $110,239 million",
+  "citation_supported": true
+ },
+ "v1-fb-01981": {
+  "correct": true,
+  "note": "Card Member retention remained high",
+  "citation_supported": true
+ },
+ "v1-fb-02024": {
+  "correct": true,
+  "note": "$1,097 million pension, $862 million health care and life; no longer blocked by the coverage check",
+  "citation_supported": true
+ },
+ "v1-fb-02416": {
+  "correct": false,
+  "root_cause": "period_mismatch",
+  "note": "names Array, Arena and Biohaven; the reference is Trillium, Array, Therachon (FY2021 10-K). The question names no year; all seven Pfizer filings were searched.",
+  "citation_supported": true
+ },
+ "v1-fb-00494": {
+  "correct": true,
+  "note": "787 to 5 per month, 737 gradual increase, 777X to resume",
+  "citation_supported": true
+ },
+ "v1-fb-02419": {
+  "root_cause": "wrongly_abstained",
+  "note": "'The excerpts do not answer this question'; the Upjohn passage was in the context. The reference ('Yes, spinning off Upjohn') is itself debatable: the spin-off closed in 2020."
+ }
+}
