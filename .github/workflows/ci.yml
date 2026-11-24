@@ -29,7 +29,7 @@ jobs:
       - run: pip install pydantic numpy pytest mypy "psycopg[binary]>=3.1" pdfplumber beautifulsoup4 lxml "langgraph>=0.2" "fastapi>=0.110" "uvicorn>=0.29" "python-multipart>=0.0.9" "httpx>=0.27"
       - run: python -m mypy app eval --ignore-missing-imports
       - name: unit + integration tests (psycopg backend)
-        run: python -m pytest -q -rs
+        run: python -m pytest -o addopts="" -rs
         env:
           FRA_DB_BACKEND: psycopg
       - name: integration tests again through the psql backend

@@ -1,0 +1,55 @@
+name: service-run
+# Load tests (and, later, fault injection) of the compose stack.  Starts when
+# runs/service/request.json changes on dev, or manually.  Results are committed to the
+# ci-results branch under <label>/<timestamp>_<sha>/.  No model is called: the service runs
+# with the stub model, so a run costs nothing.
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev]
+    paths: ["runs/service/request.json"]
+permissions:
+  contents: write
+concurrency:
+  group: service-run
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: filings (corpus-raw branch)
+        run: |
+          git clone --quiet --depth 1 --branch corpus-raw "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/corpus-raw"
+          ls "$RUNNER_TEMP/corpus-raw/edgar" | wc -l
+      - name: run
+        run: |
+          LABEL=$(python -c "import json; print(json.load(open('runs/service/request.json')).get('label', 'v4-service'))")
+          OUT="$RUNNER_TEMP/out/$(date -u +%Y%m%dT%H%M%SZ)_${GITHUB_SHA::7}"
+          echo "LABEL=$LABEL" >> "$GITHUB_ENV"; echo "OUT=$OUT" >> "$GITHUB_ENV"
+          nproc; free -m | head -2
+          python loadtest/drive.py --request runs/service/request.json --raw "$RUNNER_TEMP/corpus-raw" --out "$OUT" 2>&1 | tee "$RUNNER_TEMP/run.log"
+      - name: publish results to the ci-results branch
+        if: always()
+        run: |
+          set -e
+          [ -d "${OUT:-/nonexistent}" ] || { echo "no results directory"; exit 0; }
+          cp "$RUNNER_TEMP/run.log" "$OUT/run.log" || true
+          cp runs/service/request.json "$OUT/request.json"
+          REMOTE="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          cd "$RUNNER_TEMP"
+          git clone --quiet --depth 1 --branch ci-results "$REMOTE" res
+          mkdir -p "res/$LABEL" && cp -r "$OUT" "res/$LABEL/$(basename "$OUT")"
+          cd res
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit --quiet -m "$LABEL run $(basename "$OUT") (code ${GITHUB_SHA::7}, run ${GITHUB_RUN_ID})"
+          git push --quiet origin ci-results
+          echo "published $LABEL/$(basename "$OUT")"
+      - name: logs
+        if: failure()
+        run: docker compose logs --no-color | tail -n 200

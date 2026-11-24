@@ -108,8 +108,15 @@ def check_meta(meta: dict[str, Any]) -> dict[str, Any]:
     source_url = str(meta.get("source_url") or "").strip() or None
     if source_url and (len(source_url) > 500 or not source_url.startswith(("http://", "https://"))):
         raise UploadRejected("invalid_source_url", "source_url must be an http(s) address of at most 500 characters")
+    raw_aliases = meta.get("aliases") or ()
+    if isinstance(raw_aliases, str):
+        raw_aliases = raw_aliases.split(",")
+    aliases = [a.strip() for a in raw_aliases if str(a).strip()]
+    if len(aliases) > 8 or any(len(a) > 80 or len(a) < 2 for a in aliases):
+        raise UploadRejected("invalid_aliases", "aliases: at most 8 names of 2 to 80 characters, separated by commas")
     return {"doc_key": doc_key, "company": text("company", 200), "ticker": ticker, "form_type": form,
-            "fiscal_year": year, "fiscal_period": period, "report_date": report_date, "source_url": source_url}
+            "fiscal_year": year, "fiscal_period": period, "report_date": report_date, "source_url": source_url,
+            "aliases": aliases}
 
 
 def _store(upload_dir: Path, sha: str, source_format: str, content: bytes) -> Path:

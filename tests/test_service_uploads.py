@@ -57,6 +57,9 @@ def test_meta_checks(change, code):
 
 def test_meta_defaults():
     assert uploads.check_meta(META)["doc_key"] == "ACME_2022_10K" and uploads.check_meta(META)["fiscal_period"] == "FY"
+    assert uploads.check_meta({**META, "aliases": "Acme, Acme Corporation"})["aliases"] == ["Acme", "Acme Corporation"]
+    with pytest.raises(UploadRejected):
+        uploads.check_meta({**META, "aliases": ",".join(f"name{i}" for i in range(9))})
     q = uploads.check_meta({**META, "form_type": "10-q", "fiscal_period": "q3", "fiscal_year": "2023"})
     assert q["doc_key"] == "ACME_2023Q3_10Q" and q["fiscal_year"] == 2023
 

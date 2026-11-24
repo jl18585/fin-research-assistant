@@ -37,6 +37,7 @@ from app.retrieval.keyword import Hit, load_documents
 from app.retrieval.search import search
 from app.validation.abstain import Requested
 from app.validation.validator import ValidationResult, validate_answer
+from app.trace import span
 
 MAX_STEPS = 6
 MAX_SEARCHES_PER_STEP = 3
@@ -109,8 +110,9 @@ class _Run:
         for attempt in range(2):
             send = parts if attempt == 0 else parts + [
                 "\n\nYour previous reply was not a single valid JSON object with a \"status\". Reply again with only that object."]
-            resp = self.llm.complete(SYSTEM, send if self.cfg.cache_context else "".join(send),
-                                     max_tokens=self.cfg.max_output_tokens * 2)
+            with span("model"):
+                resp = self.llm.complete(SYSTEM, send if self.cfg.cache_context else "".join(send),
+                                         max_tokens=self.cfg.max_output_tokens * 2)
             u = self.usage
             u["calls"] += 1
             u["tokens_in"] += resp.tokens_in
@@ -146,8 +148,9 @@ class _Run:
             # A search that follows others looks further down the ranking, so that it brings up to SEARCH_K
             # excerpts not shown yet; rewording a query moves the top of the ranking very little.
             depth = min(SEARCH_K + len(self.shown), SEARCH_DEPTH_MAX)
-            found = search(self.db, f"{label}: {query}", dataclasses.replace(self.search_cfg, k=depth),
-                           self.companies, self.embedder)
+            with span("retrieve"):
+                found = search(self.db, f"{label}: {query}", dataclasses.replace(self.search_cfg, k=depth),
+                               self.companies, self.embedder)
             docs = found.applied.doc_keys or []
             pinned = set(found.rankings.get("statements", []))           # the filing's statements come besides
             fresh = [h for h in found.hits if str(h.chunk_id) not in self.shown]
@@ -175,7 +178,8 @@ class _Run:
         return "\n\n".join(out), entry
 
     def do_calculate(self, calculations: Any) -> tuple[str, dict[str, Any]]:
-        done, errors = run_plan(calculations)
+        with span("tool"):
+            done, errors = run_plan(calculations)
         for c in done:
             self.computed[c.id] = c
         lines = []
@@ -314,9 +318,10 @@ def run_agent(db: Database, llm: LLMClient, question: str, cfg: PipelineConfig, 
     records = {cid: to_record(h) for cid, h in run.shown.items()}
 
     def check(obj: dict[str, Any]) -> ValidationResult:
-        return validate_answer(obj, records.get, question=question,
-                               requested=Requested.from_parsed(parsed),
-                               retrieved=list(records.values()))
+        with span("validate"):
+            return validate_answer(obj, records.get, question=question,
+                                   requested=Requested.from_parsed(parsed),
+                                   retrieved=list(records.values()))
 
     final = assemble(reply)
     if not cfg.validate:

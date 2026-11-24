@@ -37,6 +37,7 @@ from app.retrieval.keyword import Hit, keyword_search, load_documents
 from app.retrieval.rerank import Reranker, get_reranker
 from app.retrieval.statements import STATEMENT_DOCS_MAX, statement_hits
 from app.retrieval.vector import vector_search
+from app.trace import span
 
 Mode = Literal["keyword", "vector", "hybrid"]
 
@@ -120,7 +121,8 @@ def _run_many(db: Database, queries: list[str], cfg: SearchConfig, filters: Quer
 
 def _first_stage(db: Database, question: str, cfg: SearchConfig, companies: list[Company],
                  embedder: Embedder | None, extra: list[str] | None = None) -> SearchResult:
-    parsed = parse_query(question, companies)
+    with span("parse"):
+        parsed = parse_query(question, companies)
     qvec = embedder.embed_query(question) if (embedder is not None and cfg.mode != "keyword") else None
     if not cfg.use_filters:
         hits, rankings = _run(db, question, cfg, None, embedder, qvec, extra)
@@ -192,7 +194,8 @@ def _search(db: Database, question: str, cfg: SearchConfig, companies: list[Comp
     if cfg.expand:
         if expander is None:
             raise ValueError("this configuration expands the query and needs an expander (a model client)")
-        extra = expander(question)
+        with span("model"):
+            extra = expander(question)
     if cfg.rerank is None:
         found = _first_stage(db, question, cfg, companies, embedder, extra)
         found.queries = extra
@@ -202,7 +205,8 @@ def _search(db: Database, question: str, cfg: SearchConfig, companies: list[Comp
     found.queries = extra
     model = reranker or get_reranker(cfg.rerank)
     head, tail = found.hits[:cfg.rerank_candidates], found.hits[cfg.rerank_candidates:]
-    scores = model.scores(question, [h.text for h in head])
+    with span("rerank"):
+        scores = model.scores(question, [h.text for h in head])
     order = sorted(range(len(head)), key=lambda i: (-scores[i], i))
     found.rankings["first_stage"] = [h.chunk_id for h in found.hits]
     found.hits = ([replace(head[i], score=scores[i]) for i in order] + tail)[:cfg.k]

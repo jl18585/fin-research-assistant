@@ -48,7 +48,9 @@ def run_job(db: Database, job: Job, worker: str, *, embedder: Embedder | None = 
                 if not os.path.exists(up["stored_path"]):
                     status = jobs.fail(db, job.id, worker, "the uploaded file is no longer on disk", retryable=False)
                 else:
-                    res = ingest_document(db, up["stored_path"], DocMeta(source_format=up["source_format"], **up["meta"]))
+                    fields = dict(up["meta"])
+                    fields["aliases"] = tuple(fields.get("aliases") or ())
+                    res = ingest_document(db, up["stored_path"], DocMeta(source_format=up["source_format"], **fields))
                     if res.status == "failed":
                         # the file was read and could not be parsed: trying again cannot change that
                         status = jobs.fail(db, job.id, worker, res.error or "the file could not be parsed", retryable=False)

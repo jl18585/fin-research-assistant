@@ -1,7 +1,7 @@
 """The six endpoints of plan A6.
 
     POST /v1/documents     multipart: file + company, ticker, form_type, fiscal_year[, fiscal_period,
-                           report_date, doc_key, source_url]; optional Idempotency-Key header -> 202 + job
+                           report_date, doc_key, source_url, aliases]; optional Idempotency-Key header -> 202 + job
     GET  /v1/jobs/{id}     ingest job status and error
     POST /v1/questions     {"question": ..., "orchestration": "fixed" | "agent"} -> answer, claims with
                            citations, calculations, status
@@ -162,12 +162,14 @@ def create_app(settings: Settings | None = None, *, runtimes: dict[str, Runtime]
         file: UploadFile = File(...), company: str = Form(...), ticker: str = Form(...), form_type: str = Form(...),
         fiscal_year: str = Form(...), fiscal_period: str | None = Form(default=None),
         report_date: str | None = Form(default=None), doc_key: str | None = Form(default=None),
-        source_url: str | None = Form(default=None), idempotency_key: str | None = Header(default=None),
+        source_url: str | None = Form(default=None), aliases: str | None = Form(default=None),
+        idempotency_key: str | None = Header(default=None),
         who: str = Depends(user), conn: Database = Depends(db),
     ) -> JSONResponse:
         content = file.file.read(MAX_UPLOAD_BYTES + 1)          # never more than the limit plus one byte in memory
         meta = {"company": company, "ticker": ticker, "form_type": form_type, "fiscal_year": fiscal_year,
-                "fiscal_period": fiscal_period, "report_date": report_date, "doc_key": doc_key, "source_url": source_url}
+                "fiscal_period": fiscal_period, "report_date": report_date, "doc_key": doc_key, "source_url": source_url,
+                "aliases": aliases}
         with bind(user=who):
             sub = guarded(lambda: uploads.submit(
                 conn, content=content, filename=file.filename or "upload", meta=meta, upload_dir=settings.upload_dir,

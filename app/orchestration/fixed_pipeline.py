@@ -28,6 +28,7 @@ from app.retrieval.search import SearchConfig, SearchResult, search
 from app.validation.abstain import Requested
 from app.validation.schema import ChunkRecord, ValidationResult
 from app.validation.validator import validate_answer
+from app.trace import span
 
 DEFAULT_PROMPT_VERSION = "v0.1"
 PROMPT_VERSION = DEFAULT_PROMPT_VERSION        # kept for callers that import the name
@@ -387,7 +388,8 @@ def answer_question(db: Database, llm: LLMClient, question: str, cfg: PipelineCo
     if cfg.search.expand and expander is None:
         expander = QueryExpander(llm)
     before = (expander.calls, expander.tokens_in, expander.tokens_out, expander.cost_usd) if expander else (0, 0, 0, 0.0)
-    found: SearchResult = search(db, question, cfg.search, companies, embedder, expander=expander)
+    with span("retrieve"):
+        found: SearchResult = search(db, question, cfg.search, companies, embedder, expander=expander)
     # what the query-writing call cost for this question (nothing when it was already cached)
     x_calls, x_in, x_out, x_cost = ((expander.calls - before[0], expander.tokens_in - before[1],
                                      expander.tokens_out - before[2], expander.cost_usd - before[3])
@@ -441,7 +443,8 @@ def answer_question(db: Database, llm: LLMClient, question: str, cfg: PipelineCo
             parts: str | list[str] = prompt
             if cfg.cache_context and prompt.startswith(head):
                 parts = [head, prompt[len(head):]]
-            resp = llm.complete(system, parts, max_tokens=output_limit)
+            with span("model"):
+                resp = llm.complete(system, parts, max_tokens=output_limit)
             usage["calls"] += 1
             usage["cache_read"] += int(getattr(resp, "cache_read_tokens", 0) or 0)
             usage["cache_write"] += int(getattr(resp, "cache_write_tokens", 0) or 0)
@@ -503,7 +506,8 @@ def answer_question(db: Database, llm: LLMClient, question: str, cfg: PipelineCo
             rounds += 1
             raw_plan = raw_text
             plan = _normalise(parsed)
-            computed, errors = run_plan(parsed.get("calculations"))
+            with span("tool"):
+                computed, errors = run_plan(parsed.get("calculations"))
             if errors:                                # one chance to correct a rejected calculation
                 parsed_again, again_text = ask(
                     message + "\n\nYour calculations were rejected by the program:\n"
@@ -513,7 +517,8 @@ def answer_question(db: Database, llm: LLMClient, question: str, cfg: PipelineCo
                 if parsed_again is not None and str(parsed_again.get("status")) == "calculate":
                     raw_plan = again_text
                     plan = _normalise(parsed_again)
-                    computed, errors = run_plan(parsed_again.get("calculations"))
+                    with span("tool"):
+                        computed, errors = run_plan(parsed_again.get("calculations"))
                 elif parsed_again is not None:        # it answered or abstained instead: that is its final word
                     parsed, raw_text, computed = parsed_again, again_text, []
                     break
@@ -546,9 +551,10 @@ def answer_question(db: Database, llm: LLMClient, question: str, cfg: PipelineCo
 
     def run_validation(obj: dict[str, Any]) -> ValidationResult:
         records = {str(h.chunk_id): to_record(h) for h in hits}      # only what the model was shown
-        return validate_answer(obj, records.get, question=question,
-                               requested=Requested.from_parsed(found.parsed),
-                               retrieved=list(records.values()))
+        with span("validate"):
+            return validate_answer(obj, records.get, question=question,
+                                   requested=Requested.from_parsed(found.parsed),
+                                   retrieved=list(records.values()))
 
     def stray_numbers(v: ValidationResult) -> list[str]:
         return [i.message.split(" in the answer text")[0] for i in v.issues

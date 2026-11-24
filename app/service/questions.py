@@ -24,6 +24,7 @@ from app.llm.client import LLMClient
 from app.orchestration.fixed_pipeline import PipelineConfig, PipelineResult, answer_question
 from app.retrieval.embedder import Embedder
 from app.retrieval.keyword import load_companies
+from app import trace
 from app.service.log import current, log
 
 MAX_QUESTION_CHARS = 1000
@@ -157,12 +158,14 @@ def ask(db: Database, rt: Runtime, question: Any) -> Served:
             return Served(answer_id, hit[0]["status"], _body(answer_id, q, hit[0]["status"], payload, cached=True),
                           cached=True, timing=timing)
 
-    companies = load_companies(db)
-    if rt.orchestration == "agent":
-        from app.orchestration.agent import run_agent
-        res = run_agent(db, rt.llm, q, rt.config, companies, rt.embedder)
-    else:
-        res = answer_question(db, rt.llm, q, rt.config, companies, rt.embedder, rt.expander)
+    with trace.collect() as spans:
+        companies = load_companies(db)
+        if rt.orchestration == "agent":
+            from app.orchestration.agent import run_agent
+            res = run_agent(db, rt.llm, q, rt.config, companies, rt.embedder)
+        else:
+            res = answer_question(db, rt.llm, q, rt.config, companies, rt.embedder, rt.expander)
+    segments = trace.rounded(spans)
 
     http = 200
     if res.status == "failed":
@@ -172,7 +175,10 @@ def ask(db: Database, rt: Runtime, question: Any) -> Served:
         stored = {"answer": res.answer, "claims": res.claims, "calculations": res.calculations,
                    "abstain_reason": res.abstain_reason, "issues": res.issues, "sources": _sources(res),
                    "raw_status": res.raw_status, "validated": res.validated, "filters": res.filters}
-    timing = {**{k: int(v) for k, v in res.latency_ms.items()}, "total": int((time.perf_counter() - t0) * 1000)}
+    # the six segments of plan A7, exclusive of one another, and the request total (which also has the
+    # cache lookup, loading the company table and storing the answer)
+    timing = {**{k: int(round(v)) for k, v in segments["ms"].items()}, "total": int((time.perf_counter() - t0) * 1000)}
+    stored["timing"] = {**segments, "total_ms": timing["total"]}
     answer_id = int(db.query(
         "INSERT INTO answers (question, answer_json, status, model_config_id, latency_ms, tokens_in, tokens_out, cost, "
         "request_id, cache_key, error, corpus_version) VALUES (%(q)s::text, %(a)s::jsonb, %(s)s::text, %(c)s::bigint, "
