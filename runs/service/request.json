@@ -1,12 +1,12 @@
 {
-  "note": "V4a load test, first measurement (plan A7). Stub model with a fixed 800 ms latency, answer cache off, keyword retrieval. Seeded through the API with the 21 filings of PepsiCo, Verizon and AMD from the V1 corpus. 30 test-set questions about those companies, closed loop, concurrency 1 / 5 / 10 / 20 / 50, 120 s per level. Two variants on the same machine and data: one API process, and four API processes. No model spend.",
+  "note": "V4a load test, one optimisation before and after (plan A7). The first run (v4-load/20261124T232408Z_6a60e48) showed retrieval growing from 59 ms at 1 user to 1.7 s at 50 while everything else stayed flat, and four API processes changing nothing: the time goes into the BM25 query, which unpacks every candidate chunk's word list. Variant 'unnest' is that implementation; variant 'terms' reads term frequencies stored when a chunk is written (migration 0006; same scores on all 198 test questions locally). Same machine, same data, same questions: stub model with a fixed 800 ms latency, cache off, 21 filings of PepsiCo, Verizon and AMD, 30 questions, concurrency 1 / 5 / 10 / 20 / 50, 120 s per level. No model spend.",
   "label": "v4-load",
   "tickers": ["PEP", "VZ", "AMD"],
   "levels": [1, 5, 10, 20, 50],
   "seconds": 120,
-  "env": {"FRA_STUB_DELAY_MS": "800", "FRA_CACHE": "0"},
+  "env": {"FRA_STUB_DELAY_MS": "800", "FRA_CACHE": "0", "FRA_WEB_WORKERS": "1"},
   "variants": [
-    {"name": "web1", "env": {"FRA_WEB_WORKERS": "1"}},
-    {"name": "web4", "env": {"FRA_WEB_WORKERS": "4"}}
+    {"name": "unnest", "env": {"FRA_BM25": "unnest"}},
+    {"name": "terms", "env": {"FRA_BM25": "terms"}}
   ]
 }

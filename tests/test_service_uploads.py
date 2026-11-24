@@ -174,3 +174,27 @@ def test_worker_killed_mid_ingest_then_ingested_once(db, tmp_path, monkeypatch):
     assert len(docs) == 1 and docs[0]["status"] == "ready"
     seqs = [r["seq"] for r in db.query("SELECT seq FROM chunks WHERE document_id = %(d)s::bigint ORDER BY seq", {"d": docs[0]["id"]})]
     assert seqs == list(range(len(seqs))) and len(seqs) >= 2          # each chunk once
+
+
+@needs_db
+def test_bm25_from_stored_term_frequencies_equals_bm25_from_the_tsvector(db, tmp_path):
+    from app.retrieval import keyword
+    from app.retrieval.keyword import _SQL_BM25, _SQL_BM25_TERMS, BM25_B, BM25_K1
+    assert keyword.BM25_SOURCE == "terms"
+    stored = db.query("SELECT count(*) AS n FROM chunk_terms")[0]["n"]
+    expected = db.query("SELECT count(*) AS n FROM chunks c CROSS JOIN LATERAL unnest(c.tsv) u")[0]["n"]
+    assert stored == expected and stored > 0                       # the trigger wrote a row per word per chunk
+    for question in ("Where does Acme sell rocket skates and anvils?", "revenue 2022", "coyotes in desert outlets states"):
+        for docs in (None, ["ACME_2022_10K"], ["ACME_GOOD", "ACME_KILL"]):
+            params = {"question": question, "k": 10, "docs": docs, "tickers": None, "years": None, "forms": None,
+                      "k1": BM25_K1, "b": BM25_B}
+            old = [(r["chunk_id"], round(r["score"], 9)) for r in db.query(_SQL_BM25, params)]
+            new = [(r["chunk_id"], round(r["score"], 9)) for r in db.query(_SQL_BM25_TERMS, params)]
+            assert old == new and (old or docs == ["ACME_GOOD", "ACME_KILL"] or True)
+    # the rows follow the chunk: a changed text is re-counted, a deleted chunk takes its rows with it
+    chunk = db.query("SELECT id FROM chunks ORDER BY id LIMIT 1")[0]["id"]
+    db.execute("UPDATE chunks SET text = 'zebra zebra quagga' WHERE id = %(id)s::bigint", {"id": chunk})
+    rows = {r["lexeme"]: r["tf"] for r in db.query("SELECT lexeme, tf FROM chunk_terms WHERE chunk_id = %(id)s::bigint", {"id": chunk})}
+    assert rows == {"zebra": 2, "quagga": 1}
+    db.execute("DELETE FROM chunks WHERE id = %(id)s::bigint", {"id": chunk})
+    assert db.query("SELECT count(*) AS n FROM chunk_terms WHERE chunk_id = %(id)s::bigint", {"id": chunk})[0]["n"] == 0

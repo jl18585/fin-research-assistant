@@ -16,6 +16,8 @@ The question's lexemes are OR-ed: a natural-language question never matches a
 
 from __future__ import annotations
 
+import os
+
 from dataclasses import dataclass
 from typing import Any
 
@@ -107,6 +109,22 @@ FROM scored JOIN chunks c ON c.id = scored.id JOIN documents d ON d.id = c.docum
 ORDER BY scored.score DESC, c.id
 """
 
+# The same ranking from the stored term frequencies (migration 0006) instead of unpacking each
+# candidate's tsvector.  Same inputs, same formula, same scores; FRA_BM25=unnest selects the first
+# implementation, which is kept for comparison.
+_SQL_BM25_TERMS = _SQL_BM25.replace(
+    """    SELECT c.id, c.tsv, c.n_tokens
+    FROM chunks c""", """    SELECT c.id, c.n_tokens
+    FROM chunks c""").replace(
+    """    SELECT s.id, s.n_tokens, u.lexeme, cardinality(u.positions)::float8 AS tf
+    FROM scope s CROSS JOIN q CROSS JOIN LATERAL unnest(s.tsv) AS u
+    WHERE s.tsv @@ q.query AND u.lexeme IN (SELECT lexeme FROM ql)""",
+    """    SELECT s.id, s.n_tokens, t.lexeme, t.tf::float8 AS tf
+    FROM scope s JOIN chunk_terms t ON t.chunk_id = s.id
+    WHERE t.lexeme IN (SELECT lexeme FROM ql)""")
+assert "chunk_terms" in _SQL_BM25_TERMS and "unnest(s.tsv)" not in _SQL_BM25_TERMS
+BM25_SOURCE = os.environ.get("FRA_BM25", "terms")          # terms | unnest
+
 
 def load_documents(db: Database) -> list[DocInfo]:
     """The filings that can be searched, for `filters.resolve_scope`."""
@@ -136,7 +154,7 @@ def keyword_search(
     params = {"question": question, "k": k, "docs": f.doc_keys or None,
               "tickers": f.tickers or None, "years": f.fiscal_years or None, "forms": f.form_types or None}
     if ranker == "bm25":
-        rows = db.query(_SQL_BM25, {**params, "k1": BM25_K1, "b": BM25_B})
+        rows = db.query(_SQL_BM25 if BM25_SOURCE == "unnest" else _SQL_BM25_TERMS, {**params, "k1": BM25_K1, "b": BM25_B})
     elif ranker == "ts_rank":
         rows = db.query(_SQL, {**params, "norm": normalization})
     else:
