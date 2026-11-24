@@ -20,6 +20,9 @@ from app.tools.compute import ComputeError, ComputeResult, compute, parse_unit
 MAX_CALCULATIONS = 12
 MAX_ROUNDS = 2                            # the model may ask for calculations once more after seeing results
 _POINTS = ("pp", "percentage point", "percentage points", "points")
+_DURATION_UNITS = frozenset({"year", "years", "period", "periods", "quarter", "quarters", "month", "months",
+                             "week", "weeks", "day", "days", "count", "number", "n"})
+_PLAIN_COUNT = re.compile(r"^\d{1,3}(?:\.\d+)?$")
 _HUNDRED = re.compile(r"(?<![\w.])100(?:\.0+)?(?![\w.])")
 
 
@@ -29,17 +32,19 @@ class Computed:
     label: str
     expression: str
     inputs: list[dict[str, Any]]          # as the model gave them: name, value, unit, chunk_id
+    params: dict[str, str]                # unsourced constants (a number of years)
     unit: str                             # unit of the result: "percent", "ratio", "USD", ...
     value: Decimal                        # base units; a percentage as a fraction
     display: str                          # what the model is shown and may write
 
     def as_schema(self) -> dict[str, Any]:
         """The shape `app.validation.schema.Calculation` accepts, with the program's result."""
-        return {"expression": self.expression, "inputs": self.inputs, "params": {},
+        return {"expression": self.expression, "inputs": self.inputs, "params": self.params,
                 "result": str(self.value), "unit": self.unit or None, "label": self.label, "display": self.display}
 
     def as_record(self) -> dict[str, Any]:
         return {"id": self.id, "label": self.label, "expression": self.expression, "inputs": self.inputs,
+                "params": self.params,
                 "unit": self.unit, "value": str(self.value), "display": self.display}
 
 
@@ -90,6 +95,16 @@ def run_plan(calculations: Any) -> tuple[list[Computed], list[str]]:
         inputs = [{"name": i.get("name"), "value": i.get("value"), "unit": i.get("unit"),
                    "chunk_id": None if i.get("chunk_id") is None else str(i.get("chunk_id"))}
                   for i in raw_inputs if isinstance(i, dict)] if isinstance(raw_inputs, list) else []
+        # A number of years or periods is not a figure from the filing.  Given as an input it has no
+        # chunk to be found in and the validator voids the calculation (twice at V2 acceptance, on a
+        # compound growth rate); it becomes an unsourced constant instead, like a literal in the expression.
+        given = calc.get("params")
+        params: dict[str, Any] = dict(given) if isinstance(given, dict) else {}
+        constants = [i for i in inputs if str(i.get("unit") or "").strip().lower() in _DURATION_UNITS
+                     and _PLAIN_COUNT.match(str(i.get("value") or "").strip())]
+        for i in constants:
+            params[str(i["name"])] = str(i["value"]).strip()
+        inputs = [i for i in inputs if i not in constants]
         expression, formula = calc.get("expression"), calc.get("formula")
         unit = str(calc.get("unit") or "").strip()
         points = unit.lower() in _POINTS
@@ -105,7 +120,7 @@ def run_plan(calculations: Any) -> tuple[list[Computed], list[str]]:
         try:
             result = compute(formula=formula if not expression else None,
                              expression=str(expression) if expression else None, inputs=inputs,
-                             params=calc.get("params") if isinstance(calc.get("params"), dict) else None,
+                             params=params or None,
                              result_unit=("percent" if points else unit or None) if expression else None)
         except ComputeError as exc:
             errors.append(f"{cid}: {exc}")
@@ -114,7 +129,8 @@ def run_plan(calculations: Any) -> tuple[list[Computed], list[str]]:
             errors.append(f"{cid}: the expression cannot be evaluated ({type(exc).__name__})")
             continue
         done.append(Computed(id=cid, label=str(calc.get("label") or cid), expression=result.expression,
-                             inputs=inputs, unit=result.unit, value=result.value,
+                             inputs=inputs, params={k: str(v) for k, v in params.items()},
+                             unit=result.unit, value=result.value,
                              display=display(result, points=points)))
     return done, errors
 

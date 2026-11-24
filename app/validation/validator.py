@@ -136,10 +136,18 @@ def _unsupported_numbers(
     calcs: list[_VerifiedCalc],
     question_numbers: list[ParsedNumber],
     ignore_terms: Iterable[str],
+    claim_texts: list[str] | None = None,
 ) -> list[tuple[str, str]]:
-    """[(code, raw number)] for every number in `text` that cannot be traced."""
+    """[(code, raw number)] for every number in `text` that cannot be traced.
+
+    claim_texts: given when `text` is the answer summary.  The summary is checked against every
+    cited chunk at once, a much larger pool than a claim's own chunk, so a coarse rescaled number
+    ("$12 billion") must be stated in a verified claim or be a computed result; it may not be
+    matched to just any table cell."""
     source_numbers = [s for c in chunks
                       for s in num.source_numbers(c.text, is_table=c.chunk_type == "table")]
+    strict = claim_texts is not None
+    claim_numbers = [s for t in (claim_texts or []) for s in num.source_numbers(t, is_table=False)]
     meta_years = {c.fiscal_year for c in chunks if c.fiscal_year} | {
         int(c.report_date[:4]) for c in chunks if c.report_date and c.report_date[:4].isdigit()
     }
@@ -152,7 +160,10 @@ def _unsupported_numbers(
                 continue
             out.append(("YEAR_UNSUPPORTED", n.raw))
             continue
-        if num.supported_by_numbers(n, source_numbers) or any(c.supports(n) for c in calcs):
+        if (num.supported_by_numbers(n, source_numbers, allow_coarse_rescale=not strict)
+                or any(c.supports(n) for c in calcs)
+                or (strict and num.supported_by_numbers(n, source_numbers)
+                    and num.supported_by_numbers(n, claim_numbers))):
             continue
         out.append(("NUMBER_UNSUPPORTED", n.raw))
     return out
@@ -266,8 +277,9 @@ def validate_answer(
     # ---- check 2c: numbers in the free-text answer
     all_chunks = list({c.chunk_id: c for i in surviving for c in claim_chunks[i]}.values())
     answer_text, rewritten = ans.answer, False
+    surviving_texts = [ans.claims[i].text for i in surviving]
     bad_answer = _unsupported_numbers(ans.answer, all_chunks, verified_calcs,
-                                      question_numbers, ignore_terms)
+                                      question_numbers, ignore_terms, claim_texts=surviving_texts)
     for code, raw_num in bad_answer:
         issues.append(Issue("ANSWER_" + code, f"{raw_num!r} in the answer text is not traceable"))
     # A dropped claim normally means the summary may lean on something unverified, so the answer is
@@ -291,7 +303,7 @@ def validate_answer(
         answer_text = _without_sentences(ans.answer, [raw for _, raw in bad_answer])
         rewritten = True
         if answer_text and _unsupported_numbers(answer_text, all_chunks, verified_calcs,
-                                                question_numbers, ignore_terms):
+                                                question_numbers, ignore_terms, claim_texts=surviving_texts):
             answer_text = ""
     if unverified_drops or not answer_text.strip():
         answer_text = " ".join(ans.claims[i].text.strip() for i in surviving)

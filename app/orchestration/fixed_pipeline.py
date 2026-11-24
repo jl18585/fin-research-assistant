@@ -334,14 +334,20 @@ def _chunk_id(value: Any) -> str:
     return m.group(1) if m else text
 
 
+_ANSWER_KEYS = frozenset({"status", "answer", "claims", "calculations", "abstain_reason"})
+_CLAIM_KEYS = frozenset({"text", "citations", "quote"})
+
+
 def _normalise(obj: dict[str, Any]) -> dict[str, Any]:
     """Coerce harmless shape differences (ids as numbers, null lists) before
     schema validation; anything else is left for the validator to reject."""
-    out = dict(obj)
+    # keys the answer format does not have ("claims_note", "notes", ...) are dropped: one stray key
+    # failed a whole question at V2 acceptance although the answer itself was sound
+    out = {k: v for k, v in obj.items() if k in _ANSWER_KEYS}
     claims = []
     for c in out.get("claims") or []:
         if isinstance(c, dict):
-            c = dict(c)
+            c = {k: v for k, v in c.items() if k in _CLAIM_KEYS}
             cites = c.get("citations")
             if isinstance(cites, (str, int)):
                 cites = [cites]

@@ -361,3 +361,16 @@ def test_a_dropped_claim_that_cannot_be_checked_still_rebuilds_the_answer(lookup
     # a display the program did not compute is not appended
     raw["calculations"] = [YOY_CALC | {"label": "Revenue growth, fiscal 2022", "display": "9.9%"}]
     assert "9.9" not in validate_answer(raw, lookup, question=Q_REV).answer
+
+
+def test_an_estimated_amount_in_the_summary_is_caught_unless_a_claim_states_it(lookup):
+    # the table has revenue 12,500 and 11,600 (in millions); "$12 billion" is nobody's figure but is
+    # within rounding of both.  This is the shape of the number that got through at V2 acceptance.
+    claims = [claim("Fiscal 2020 revenue was $10,000 million.", ["c1"], TABLE_QUOTE)]
+    res = validate_answer({"answer": "Fiscal 2020 revenue was $10,000 million. A tenth of the market is about $12 billion.",
+                           "claims": claims}, lookup, question=Q_REV)
+    assert "ANSWER_NUMBER_UNSUPPORTED" in res.issue_codes and "$12 billion" not in res.answer
+    # stated in a verified claim, the same rounding is a restatement
+    claims = [claim("Fiscal 2022 revenue was $12,500 million, about $12 billion.", ["c1"], TABLE_QUOTE)]
+    res = validate_answer({"answer": "Revenue was about $12 billion.", "claims": claims}, lookup, question=Q_REV)
+    assert res.status == "answered" and not res.issues and res.answer == "Revenue was about $12 billion."

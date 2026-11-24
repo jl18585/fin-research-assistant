@@ -325,3 +325,44 @@ def test_prompt_v05_is_v04_with_four_amendments():
     import pytest
     with pytest.raises(ValueError):
         _amended(v4, [("text that is not in the prompt", "x")])
+
+
+# ---------------------------------------------------------------- defects found at V2 acceptance
+def test_a_number_of_years_given_as_an_input_becomes_a_constant():
+    from app.orchestration.calc_stage import run_plan
+    done, errors = run_plan([{"id": "c1", "label": "CAGR", "expression": "(end / begin) ** (1 / years) - 1", "unit": "percent",
+                              "inputs": [{"name": "end", "value": "86,392", "unit": "USD millions", "chunk_id": "4945"},
+                                         {"name": "begin", "value": "70,372", "unit": "USD millions", "chunk_id": "4945"},
+                                         {"name": "years", "value": "2", "unit": "years", "chunk_id": "4945"}]}])
+    assert not errors and done[0].display == "10.8%"
+    assert [i["name"] for i in done[0].inputs] == ["end", "begin"] and done[0].params == {"years": "2"}
+    assert done[0].as_schema()["params"] == {"years": "2"}
+    # a figure that happens to be small stays an input: only durations and counts are constants
+    done, errors = run_plan([{"id": "c1", "expression": "a / b", "unit": "ratio",
+                              "inputs": [{"name": "a", "value": "6.29", "unit": "USD", "chunk_id": "1"},
+                                         {"name": "b", "value": "2", "unit": "USD", "chunk_id": "1"}]}])
+    assert not errors and len(done[0].inputs) == 2 and done[0].params == {}
+
+
+def test_keys_outside_the_answer_format_are_dropped():
+    from app.orchestration.fixed_pipeline import _normalise
+    out = _normalise({"status": "answered", "answer": "x", "claims_note": "see above", "confidence": 0.9,
+                      "claims": [{"text": "t", "citations": 812, "quote": "q", "source": "10-K"}], "abstain_reason": None})
+    assert set(out) == {"status", "answer", "claims", "calculations", "abstain_reason"}
+    assert out["claims"] == [{"text": "t", "citations": ["812"], "quote": "q"}]
+
+
+def test_a_coarse_rescaled_number_needs_a_claim_not_just_any_table_cell():
+    from app.tools.numparse import extract_numbers
+    from app.validation import numbers as num
+
+    def n(text):
+        return extract_numbers(text)[0]
+    assert [num.significant_digits(n(t)) for t in ("$12 billion", "$120 billion", "$4.6 billion", "$37.8 billion", "$0.9 billion")] == [2, 2, 2, 3, 1]
+    cell = num.source_numbers("(in millions)\n| Operating Profit | 11,512 | 11,162 |", is_table=True)
+    assert num.supported_by_numbers(n("$12 billion"), cell)                                      # as a claim about that row
+    assert not num.supported_by_numbers(n("$12 billion"), cell, allow_coarse_rescale=False)      # in the summary
+    assert num.supported_by_numbers(n("$11.5 billion"), cell, allow_coarse_rescale=False)        # three digits
+    assert num.supported_by_numbers(n("$11,512 million"), cell, allow_coarse_rescale=False)      # same scale
+    prose = num.source_numbers("Adobe agreed to pay approximately $20 billion.", is_table=False)
+    assert num.supported_by_numbers(n("$20 billion"), prose, allow_coarse_rescale=False)         # not rescaled

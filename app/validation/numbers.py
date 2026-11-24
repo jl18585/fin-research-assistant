@@ -97,11 +97,27 @@ def source_numbers(chunk_text: str, *, is_table: bool = False) -> list[SourceNum
     return [SourceNumber(n, declared, is_table) for n in extract_numbers(chunk_text)]
 
 
-def supported_by_source(n: ParsedNumber, src: SourceNumber) -> bool:
+def significant_digits(n: ParsedNumber) -> int:
+    """Digits that carry information: "12" and "120" have two, "4.6" two, "37.8" three."""
+    digits = str(abs(n.mantissa).normalize() if n.decimals == 0 else abs(n.mantissa)).replace(".", "").lstrip("0")
+    if n.decimals == 0:
+        digits = digits.split("E")[0]              # 1.2E+2 for 120
+    return len(digits)
+
+
+COARSE_DIGITS = 3      # below this, a rescaled number matches too many unrelated table cells
+
+
+def supported_by_source(n: ParsedNumber, src: SourceNumber, *, allow_coarse_rescale: bool = True) -> bool:
     """Is answer number `n` a faithful rendering of source number `src`?
 
     Scale is part of the claim: "$12.5 million" is not supported by
     "$12.5 billion", nor by a cell "12,500" in a table declared "in millions".
+
+    allow_coarse_rescale=False: a number that restates a table cell in another scale with fewer
+    than three significant digits ("$12 billion" for a cell 11,512 in millions) is not accepted.
+    Its rounding tolerance spans hundreds of millions, so some cell of a long statement nearly
+    always fits; the V2 acceptance run let an amount the model had estimated through this way.
     """
     c = src.number
     if n.is_percent:
@@ -109,17 +125,22 @@ def supported_by_source(n: ParsedNumber, src: SourceNumber) -> bool:
     if n.has_scale:
         if c.is_percent:
             return False
+        rescaled = False
         if c.has_scale:
             true_values = [c.value]
         elif src.declared is not None:
             # a cell in a table with declared units; per-share cells are unscaled
             true_values = [c.mantissa * src.declared, c.mantissa]
+            rescaled = n.scale != src.declared
         elif src.in_table:
             # table cell whose unit caption is not in the chunk: any power of 1000
             true_values = [c.mantissa * k for k in _UNKNOWN_UNIT_SCALES]
+            rescaled = True
         else:
             # bare number in prose ("December 31", "4,200 employees") is what it says
             true_values = [c.mantissa]
+        if rescaled and not allow_coarse_rescale and significant_digits(n) < COARSE_DIGITS:
+            return False
         return any(_close(n, v / n.scale) for v in true_values)
     # the answer wrote a bare number
     if c.has_scale:
@@ -130,8 +151,9 @@ def supported_by_source(n: ParsedNumber, src: SourceNumber) -> bool:
     return any(_close(n, v) for v in candidates)
 
 
-def supported_by_numbers(n: ParsedNumber, sources: Iterable[SourceNumber]) -> bool:
-    return any(supported_by_source(n, s) for s in sources)
+def supported_by_numbers(n: ParsedNumber, sources: Iterable[SourceNumber], *,
+                         allow_coarse_rescale: bool = True) -> bool:
+    return any(supported_by_source(n, s, allow_coarse_rescale=allow_coarse_rescale) for s in sources)
 
 
 def supported_by_exact(n: ParsedNumber, base_value: Decimal, *, is_ratio: bool,
