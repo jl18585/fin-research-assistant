@@ -67,7 +67,12 @@ jobs:
           PY
           )"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then export PIPELINES="${{ inputs.pipelines }}"; fi
-          if [ -n "$PIPELINES" ]; then python scripts/check_model_access.py; fi
+          # check the key with one tiny call first; if it is rejected, still run everything
+          # that needs no model, and fail the job at the end so the problem stays visible
+          if [ -n "$PIPELINES" ] && ! python scripts/check_model_access.py; then
+            echo "MODEL_ACCESS=failed" >> "$GITHUB_ENV"
+            export PIPELINES=""
+          fi
           set +e
           bash scripts/run_v0.sh "$RUNNER_TEMP/data" 2>&1 | tee "$RUNNER_TEMP/run.log"
           rc=${PIPESTATUS[0]}
@@ -99,3 +104,8 @@ jobs:
         with:
           name: v0-results
           path: ${{ runner.temp }}/data/results/
+      - name: fail if the requested generation could not run
+        if: env.MODEL_ACCESS == 'failed'
+        run: |
+          echo "::error::Generation was requested but the model rejected the API key (see the 'run' step). Everything else ran and was published."
+          exit 1

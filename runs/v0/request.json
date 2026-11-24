@@ -1,5 +1,5 @@
 {
-  "note": "fourth run: generation with Claude Haiku 5.5 on the 20-question dev set after the API key was replaced; also the two exploratory RRF configs and HTML parser v2",
+  "note": "fifth run: same request as the fourth. The key was still rejected (401), so the workflow now runs everything that needs no model (RRF variants, HTML parser v2) and fails only at the end.",
   "pipelines": [
     "fixed-hybrid-haiku55"
   ],
