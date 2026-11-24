@@ -1,0 +1,20 @@
+{
+  "note": "fourth V1 run: sentence-window embeddings (about 56,000 windows of the text chunks, computed once and cached) next to the chunk embeddings; XBRL facts loaded and checked against the parsed tables. Development half only. No generation.",
+  "label": "v1",
+  "corpus": "corpus/v1.json",
+  "testset": "eval/testset/v1.jsonl",
+  "split": "dev",
+  "pipelines": [],
+  "embedder": "fastembed",
+  "budget_usd": 1.0,
+  "repeats": 1,
+  "windows": true,
+  "retrieval_configs": [
+    "keyword-bm25-report",
+    "vector-report",
+    "vector-report-win",
+    "hybrid-bm25-rrf10-report",
+    "hybrid-bm25-rrf10-report-win",
+    "hybrid-bm25-report-win"
+  ]
+}

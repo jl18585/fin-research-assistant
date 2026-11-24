@@ -1,0 +1,78 @@
+code=30149e5f44fe6293e0af71749a3ec1eaaa77e0ed dirty_files=0 out=/home/runner/work/_temp/data/results/20261124T081251Z_30149e5 corpus=v1.json testset=v1.jsonl split=dev embedder=fastembed pipelines=[]
+ok (corpus-raw) ADOBE_2020_10K.html  3,594,723 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q3_10Q.html  1,816,782 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q2_10Q.html  1,902,277 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q1_10Q.html  1,597,163 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2022Q3_10Q.html  2,334,687 bytes  sha256 matches manifest
+ingested           ADOBE_2020_10K               chunks=  302    1.0s
+ingested           ADOBE_2023Q3_10Q             chunks=  148    0.9s
+ingested           ADOBE_2023Q2_10Q             chunks=  146    0.5s
+ingested           ADOBE_2023Q1_10Q             chunks=  144    0.6s
+ingested           ADOBE_2022Q3_10Q             chunks=  153    0.6s
+totals: {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+totals: {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+repeat ingest: no new rows {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+{"files": 81, "values_read": 16045, "values_outside_corpus": 14503, "facts_loaded": 1542, "documents_with_facts": 70, "documents_in_corpus": 70, "by_concept": {"Assets": 154, "CashAndCashEquivalentsAtCarryingValue": 138, "EarningsPerShareDiluted": 267, "Liabilities": 98, "NetIncomeLoss": 270, "Opera
+{"facts": 1542, "found_in_tables": 1535, "found_only_in_prose": 0, "not_found": 7, "by_concept": {"Assets": {"facts": 154, "in_tables": 147, "only_in_prose": 0}, "CashAndCashEquivalentsAtCarryingValue": {"facts": 138, "in_tables": 138, "only_in_prose": 0}, "EarningsPerShareDiluted": {"facts": 267, "in_tables": 267, "only_in_prose": 0}, "Liabilities": {"facts": 98, "in_tables": 98, "only_in_prose": 0}, "NetIncomeLoss": {"facts": 270, "in_tables": 270, "only_in_prose": 0}, "OperatingIncomeLoss": {"facts": 177, "in_tables": 177, "only_in_prose": 0}, "RevenueFromContractWithCustomerExcludingAssessedTax": {"facts": 104, "in_tables": 104, "only_in_prose": 0}, "Revenues": {"facts": 167, "in_tables": 167, "only_in_prose": 0}, "StockholdersEquity": {"facts": 167, "in_tables": 167, "only_in_prose": 0}}}
+[0;93m2026-11-24 08:14:08.417058375 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 5 files:  40%|████      | 2/5 [00:00<00:00, 18.70it/s]Fetching 5 files: 100%|██████████| 5/5 [00:01<00:00,  2.65it/s]Fetching 5 files: 100%|██████████| 5/5 [00:01<00:00,  2.95it/s]
+embedding cache: 16006 reused, 0 computed
+  windows: 400 / 10860 text chunks, 2107 windows (2107 computed)
+  windows: 800 / 10860 text chunks, 4159 windows (3592 computed)
+  windows: 1200 / 10860 text chunks, 6282 windows (5115 computed)
+  windows: 1600 / 10860 text chunks, 8404 windows (6904 computed)
+  windows: 2000 / 10860 text chunks, 10265 windows (8265 computed)
+  windows: 2400 / 10860 text chunks, 12106 windows (9728 computed)
+  windows: 2800 / 10860 text chunks, 14261 windows (11569 computed)
+  windows: 3200 / 10860 text chunks, 15953 windows (12991 computed)
+  windows: 3600 / 10860 text chunks, 17902 windows (14890 computed)
+  windows: 4000 / 10860 text chunks, 19757 windows (16355 computed)
+  windows: 4400 / 10860 text chunks, 21719 windows (18070 computed)
+  windows: 4800 / 10860 text chunks, 23851 windows (19803 computed)
+  windows: 5200 / 10860 text chunks, 25806 windows (21350 computed)
+  windows: 5600 / 10860 text chunks, 27817 windows (22537 computed)
+  windows: 6000 / 10860 text chunks, 30082 windows (24779 computed)
+  windows: 6400 / 10860 text chunks, 32391 windows (26674 computed)
+  windows: 6800 / 10860 text chunks, 34803 windows (28499 computed)
+  windows: 7200 / 10860 text chunks, 37128 windows (30715 computed)
+  windows: 7600 / 10860 text chunks, 39409 windows (32501 computed)
+  windows: 8000 / 10860 text chunks, 41585 windows (34003 computed)
+  windows: 8400 / 10860 text chunks, 43853 windows (36225 computed)
+  windows: 8800 / 10860 text chunks, 45919 windows (37800 computed)
+  windows: 9200 / 10860 text chunks, 47958 windows (39323 computed)
+  windows: 9600 / 10860 text chunks, 50124 windows (41375 computed)
+  windows: 10000 / 10860 text chunks, 51835 windows (42892 computed)
+  windows: 10400 / 10860 text chunks, 54058 windows (44815 computed)
+  windows: 10800 / 10860 text chunks, 56065 windows (46189 computed)
+  windows: 10860 / 10860 text chunks, 56372 windows (46343 computed)
+sentence windows: {'chunks': 10860, 'windows': 56372, 'computed': 46343, 'reused': 10029} in 2763.6s; table now: {'n': 56372, 'chunks': 9091}
+embedded 16006 chunks with BAAI/bge-small-en-v1.5 (fastembed 0.9.1) in 2786.7s; table now: {'n': 16006, 'with_embedding': 16006}
+[0;93m2026-11-24 09:00:38.100408830 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+keyword-bm25-report        run_id=1 n_answerable=17 passage={'recall@5': 0.3529, 'recall@10': 0.5294, 'recall@20': 0.6471, 'recall@50': 0.7059} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    fact     passage {'n': 17, 'recall@5': 0.3529, 'recall@10': 0.5294, 'recall@20': 0.6471, 'recall@50': 0.7059}
+    fact     answer keys {'n': 17, 'recall@5': 0.4706, 'recall@10': 0.6471, 'recall@20': 0.6471, 'recall@50': 0.7059}
+    unanswerable with zero hits: 0/15  median latency 51.7 ms
+vector-report              run_id=2 n_answerable=17 passage={'recall@5': 0.1765, 'recall@10': 0.3529, 'recall@20': 0.4118, 'recall@50': 0.5882} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    fact     passage {'n': 17, 'recall@5': 0.1765, 'recall@10': 0.3529, 'recall@20': 0.4118, 'recall@50': 0.5882}
+    fact     answer keys {'n': 17, 'recall@5': 0.2941, 'recall@10': 0.4706, 'recall@20': 0.5294, 'recall@50': 0.7059}
+    unanswerable with zero hits: 0/15  median latency 16.1 ms
+vector-report-win          run_id=3 n_answerable=17 passage={'recall@5': 0.3529, 'recall@10': 0.3529, 'recall@20': 0.4706, 'recall@50': 0.7059} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    fact     passage {'n': 17, 'recall@5': 0.3529, 'recall@10': 0.3529, 'recall@20': 0.4706, 'recall@50': 0.7059}
+    fact     answer keys {'n': 17, 'recall@5': 0.4706, 'recall@10': 0.5294, 'recall@20': 0.5882, 'recall@50': 0.8235}
+    unanswerable with zero hits: 0/15  median latency 17.8 ms
+hybrid-bm25-rrf10-report   run_id=4 n_answerable=17 passage={'recall@5': 0.3529, 'recall@10': 0.4706, 'recall@20': 0.5294, 'recall@50': 0.7647} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    fact     passage {'n': 17, 'recall@5': 0.3529, 'recall@10': 0.4706, 'recall@20': 0.5294, 'recall@50': 0.7647}
+    fact     answer keys {'n': 17, 'recall@5': 0.4706, 'recall@10': 0.5882, 'recall@20': 0.6471, 'recall@50': 0.7647}
+    unanswerable with zero hits: 0/15  median latency 66.0 ms
+hybrid-bm25-rrf10-report-win run_id=5 n_answerable=17 passage={'recall@5': 0.4118, 'recall@10': 0.4706, 'recall@20': 0.5882, 'recall@50': 0.8235} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    fact     passage {'n': 17, 'recall@5': 0.4118, 'recall@10': 0.4706, 'recall@20': 0.5882, 'recall@50': 0.8235}
+    fact     answer keys {'n': 17, 'recall@5': 0.5882, 'recall@10': 0.5882, 'recall@20': 0.7059, 'recall@50': 0.8235}
+    unanswerable with zero hits: 0/15  median latency 73.5 ms
+hybrid-bm25-report-win     run_id=6 n_answerable=17 passage={'recall@5': 0.3529, 'recall@10': 0.4706, 'recall@20': 0.5882, 'recall@50': 0.8235} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    fact     passage {'n': 17, 'recall@5': 0.3529, 'recall@10': 0.4706, 'recall@20': 0.5882, 'recall@50': 0.8235}
+    fact     answer keys {'n': 17, 'recall@5': 0.5294, 'recall@10': 0.5294, 'recall@20': 0.7059, 'recall@50': 0.8235}
+    unanswerable with zero hits: 0/15  median latency 66.9 ms
+generation: skipped: no pipeline requested
+{'code_sha': '30149e5f44fe6293e0af71749a3ec1eaaa77e0ed', 'dirty_files': 0, 'python': '3.11.18', 'packages': {'pdfplumber': '0.11.11', 'psycopg': '3.3.9', 'fastembed': '0.9.1', 'onnxruntime': '1.32.0', 'pydantic': '2.14.4', 'numpy': '2.4.6'}, 'psql': 'psql (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg26.04+2)', 'corpus': 'v1.0', 'db_backend': 'psycopg', 'embedder': 'fastembed', 'generation': 'skipped: no pipeline requested', 'testset': 'v1.jsonl', 'split': 'dev'}
+done: /home/runner/work/_temp/data/results/20261124T081251Z_30149e5
