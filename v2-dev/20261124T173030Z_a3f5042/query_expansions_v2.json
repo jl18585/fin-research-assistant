@@ -1,0 +1,173 @@
+{
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "prompt_version": "x1",
+    "calls": 32,
+    "unusable_replies": 0,
+    "tokens_in": 10898,
+    "tokens_out": 4559,
+    "cost_usd": 0.003369
+  },
+  "queries": {
+    "Is Verizon a capital intensive business based on FY 2022 data?": [
+      "capital expenditures property plant and equipment net revenues capital intensity telecommunications wireless network investment",
+      "consolidated statements of cash flows capital expenditures net cash provided by operating activities total operating revenues depreciation and amortization",
+      "Capital expenditures were $X billion in 2022, representing approximately X% of total operating revenues, reflecting investment in wireless and wireline networks"
+    ],
+    "How much does Pfizer expect to pay to spin off Upjohn in the future in USD million?": [
+      "Upjohn Business separation costs expected future payments Viatris combination",
+      "consolidated statements of operations separation-related costs Upjohn Business discontinued operations note",
+      "Pfizer expects to incur approximately $X million of separation costs related to the Upjohn Business in future periods"
+    ],
+    "Does Adobe have an improving operating margin profile as of FY2022? If operating margin is not a useful metric for a company like this, then state that and explain why.": [
+      "operating income operating margin percentage of total revenue selected financial data gross margin research and development sales and marketing",
+      "consolidated statements of income total revenue cost of revenue gross profit operating expenses research and development sales and marketing general and administrative income from operations",
+      "Operating margin was X% in fiscal 2022 compared to X% in fiscal 2021, reflecting higher revenue and lower operating expenses as a percentage of revenue"
+    ],
+    "Is 3M a capital-intensive business based on FY2022 data?": [
+      "capital expenditures property plant and equipment depreciation and amortization net cash provided by operating activities",
+      "consolidated statements of cash flows purchases of property plant and equipment capital expenditures depreciation total assets net property plant and equipment",
+      "Capital expenditures were $X billion in 2022, representing X percent of net sales, and depreciation and amortization was $X billion."
+    ],
+    "Are there any product categories / service categories that represent more than 20% of Boeing's revenue for FY2022?": [
+      "revenue by product and service category commercial airplanes defense space security global services percentage of total revenues",
+      "consolidated statements of operations segment revenues commercial airplanes global services defense space and security disaggregation of revenue",
+      "Commercial Airplanes Global Services Defense Space & Security revenues were $X billion, or X% of total consolidated revenues for 2022"
+    ],
+    "From FY21 to FY22, excluding Embedded, in which AMD reporting segment did sales proportionally increase the most?": [
+      "segment net revenue Data Center Client Gaming Embedded year-over-year change percentage",
+      "segment information net revenue by reportable segment table Data Center Client Gaming Embedded operating income",
+      "Data Center segment net revenue increased X% to $X billion in 2022 compared to $X billion in 2021, while Client, Gaming and Embedded segment net revenue changed by X%"
+    ],
+    "Has Verizon increased its debt on balance sheet between 2022 and the 2021 fiscal period?": [
+      "total debt long-term debt debt maturing within one year short-term borrowings balance sheet",
+      "consolidated balance sheets long-term debt debt maturing within one year total liabilities",
+      "Total debt increased to $X billion as of December 31, 2022 compared to $X billion as of December 31, 2021"
+    ],
+    "Does Boeing have an improving gross margin profile as of FY2022? If gross margin is not a useful metric for a company like this, then state that and explain why.": [
+      "gross margin cost of sales product costs service costs total revenues operating margin",
+      "consolidated statements of operations revenues product sales service revenues cost of products cost of services gross profit",
+      "Total revenues increased to $X billion in 2022 while cost of sales as a percentage of revenues was X%, resulting in gross margin of X%"
+    ],
+    "Are Best Buy's gross margins historically consistent (not fluctuating more than roughly 2% each year)? If gross margins are not a relevant metric for a company like this, then please state that and explain why.": [
+      "gross profit as a percentage of revenue gross margin rate comparable sales cost of sales",
+      "consolidated statements of earnings revenue cost of sales gross profit selling general and administrative expenses",
+      "gross profit rate increased decreased basis points compared to prior year due to product mix services margin"
+    ],
+    "Does 3M have a reasonably healthy liquidity profile based on its quick ratio for Q2 of FY2023? If the quick ratio is not relevant to measure liquidity, please state that and explain why.": [
+      "quick ratio liquidity cash and cash equivalents marketable securities accounts receivable current liabilities",
+      "condensed consolidated balance sheet current assets cash and cash equivalents marketable securities accounts receivable net total current assets total current liabilities June 30 2023",
+      "As of June 30, 2023, the company had cash and cash equivalents of $X million and total current liabilities of $X million, resulting in a current ratio of X"
+    ],
+    "What is the FY2022 unadjusted EBITDA less capex for PepsiCo? Define unadjusted EBITDA as unadjusted operating income + depreciation and amortization [from cash flow statement]. Answer in USD millions. Respond to the question by assuming the perspective of an investment analyst who can only use the details shown within the statement of cash flows and the income statement.": [
+      "PepsiCo operating profit depreciation and amortization capital expenditures statement of cash flows 2022",
+      "consolidated statements of cash flows depreciation and amortization capital spending purchases of property plant and equipment net cash used for investing activities",
+      "Operating profit of $X million included depreciation and amortization of $X million and capital expenditures of $X million in 2022"
+    ],
+    "What is the FY2022 unadjusted EBITDA % margin for PepsiCo? Calculate unadjusted EBITDA using unadjusted operating income and D&A (from cash flow statement). Give a response to the question by relying on the details shown in the statement of cash flows and the P&L statement.": [
+      "PepsiCo depreciation and amortization operating profit net revenue reconciliation non-GAAP EBITDA margin",
+      "consolidated statement of cash flows depreciation and amortization consolidated statement of income operating profit net revenue",
+      "fiscal 2022 operating profit depreciation and amortization total net revenue PepsiCo EBITDA calculation X million"
+    ],
+    "What was Adobe's net profit margin in fiscal 2022?": [
+      "net income revenue net margin percentage of total revenue fiscal 2022 selected financial data",
+      "consolidated statements of income total revenue net income provision for income taxes operating income",
+      "Net income as a percentage of total revenue was X% for fiscal 2022"
+    ],
+    "At the end of fiscal 2021, what share of Adobe's total assets was held as cash and cash equivalents?": [
+      "cash and cash equivalents total assets balance sheet short-term investments total current assets",
+      "consolidated balance sheets cash and cash equivalents short-term investments accounts receivable net total assets stockholders equity",
+      "As of December 3, 2021, cash and cash equivalents were $X million, representing X% of total assets of $X million"
+    ],
+    "By how much did AMD's operating income fall from fiscal 2021 to fiscal 2022, in percentage terms?": [
+      "operating income decreased percentage change compared to prior year gross margin operating expenses",
+      "consolidated statements of operations net revenue cost of sales research and development marketing general and administrative operating income (loss)",
+      "Operating income decreased by X% to $X million in 2022 from $X million in 2021"
+    ],
+    "What was American Express's ratio of total liabilities to total shareholders' equity at December 31, 2022?": [
+      "total liabilities total shareholders' equity balance sheet consolidated statements of financial position American Express",
+      "consolidated balance sheets total liabilities total shareholders' equity total liabilities and shareholders' equity December 31 2022",
+      "Total liabilities were $X billion and total shareholders' equity was $X billion at December 31, 2022"
+    ],
+    "How much higher was American Express's net income in the second quarter of 2023 than in the second quarter of 2022, in percent?": [
+      "net income quarterly results three months ended June 30 2023 2022 percent change total revenues net of interest expense",
+      "consolidated statements of income net income attributable to common shareholders three months ended June 30 provision for credit losses",
+      "Net income for the second quarter of 2023 was $X billion, an increase of X percent from $X billion in the second quarter of 2022"
+    ],
+    "By how much did Boeing's cash and cash equivalents decline between December 31, 2022 and September 30, 2023?": [
+      "cash and cash equivalents balance sheet total current assets decrease in cash and cash equivalents",
+      "consolidated statements of cash flows net decrease in cash cash equivalents and restricted cash beginning of period end of period",
+      "Cash and cash equivalents decreased by $X million from December 31, 2022 to September 30, 2023"
+    ],
+    "How much did Best Buy's diluted earnings per share fall from fiscal 2022 to fiscal 2023, as a percentage?": [
+      "diluted earnings per share net earnings per share from continuing operations fiscal 2023 fiscal 2022 percentage decrease",
+      "consolidated statements of earnings diluted earnings per share net earnings income from continuing operations per share selected financial data",
+      "Diluted earnings per share were $X for fiscal 2023 compared with $X for fiscal 2022, a decrease of X%"
+    ],
+    "What was Best Buy's revenue per dollar of total assets in fiscal 2022, using total assets at the fiscal year-end?": [
+      "total assets asset turnover revenue total assets fiscal year end selected financial data",
+      "consolidated balance sheets total assets total current assets property and equipment net; consolidated statements of earnings revenue net sales",
+      "Total assets at January 28, 2023 were $X billion and revenue for fiscal 2022 was $X billion"
+    ],
+    "What was Johnson & Johnson's net earnings as a percentage of sales to customers in fiscal 2021?": [
+      "net earnings as percentage of sales to customers net profit margin consolidated statements of earnings",
+      "consolidated statements of earnings sales to customers cost of products sold net earnings",
+      "Net earnings as a percentage of sales to customers were X% in 2021"
+    ],
+    "What was 3M's return on assets for 2022, taking net income attributable to 3M over the average of total assets at the start and end of the year?": [
+      "return on assets net income attributable to company average total assets selected financial data",
+      "consolidated statements of income net income attributable to 3M total assets consolidated balance sheets",
+      "Net income attributable to 3M was $X billion and total assets were $X billion at year-end 2022, resulting in a return on assets of X percent"
+    ],
+    "What was PepsiCo's operating margin for the 12 weeks ended June 17, 2023?": [
+      "operating profit operating margin net revenue selling general and administrative expenses 12 weeks",
+      "condensed consolidated statement of income net revenue cost of sales selling general and administrative expenses operating profit",
+      "For the 12 weeks ended June 17, 2023, operating profit was $X million, or X% of net revenue, compared to the prior year period."
+    ],
+    "What share of Pfizer's total assets did total Pfizer Inc. shareholders' equity represent at December 31, 2022?": [
+      "total Pfizer Inc. shareholders' equity total assets balance sheet December 31 2022",
+      "consolidated balance sheets total assets total liabilities and equity total Pfizer Inc. shareholders' equity noncontrolling interests",
+      "Total Pfizer Inc. shareholders' equity was $X billion and total assets were $X billion at December 31, 2022"
+    ],
+    "By how much did Verizon's total operating revenues increase from 2020 to 2022, in dollars?": [
+      "total operating revenues wireless service consumer business segment increase year over year",
+      "consolidated statements of income total operating revenues cost of services and sales operating income",
+      "Total operating revenues were $X million in 2022 compared to $X million in 2020, an increase of $X million"
+    ],
+    "What share of Adobe's total revenue came from subscriptions in the second quarter of fiscal 2023?": [
+      "subscription revenue percentage of total revenue product subscription services professional services",
+      "consolidated statements of income subscription revenue product revenue services revenue three months ended quarterly results",
+      "Subscription revenue was $X million, representing X% of total revenue for the three months ended June 2, 2023"
+    ],
+    "By what percentage did AMD's research and development expense increase in the third quarter of 2023 compared with the third quarter of 2022?": [
+      "research and development expense increased percentage three months ended September 30, 2023 compared to 2022 higher employee compensation",
+      "condensed consolidated statements of operations research and development marketing general and administrative net revenue operating expenses 10-Q",
+      "Research and development expenses increased by X% for the three months ended September 30, 2023 compared to the three months ended September 30, 2022 primarily due to higher employee-related costs"
+    ],
+    "What was Boeing's research and development expense as a percentage of total revenues in the second quarter of 2023?": [
+      "research and development expenses percentage of revenues quarterly results three months ended June 30 2023",
+      "consolidated statements of operations research and development selling general administrative cost of sales three months ended june 30",
+      "Research and development expense for the three months ended June 30, 2023 was $X million, or X% of total revenues"
+    ],
+    "What was Best Buy's gross profit as a percentage of revenue in the first quarter of fiscal 2024?": [
+      "gross profit as percentage of revenue gross margin rate comparable sales net sales cost of sales",
+      "condensed consolidated statements of earnings net sales cost of sales gross profit selling general administrative expenses quarter",
+      "Gross profit as a percentage of revenue was X% for the first quarter of fiscal 2024 compared with X% in the prior year period"
+    ],
+    "What was Johnson & Johnson's free cash flow in fiscal 2022?": [
+      "free cash flow operating cash flow less capital expenditures additions to property plant and equipment liquidity",
+      "consolidated statements of cash flows net cash from operating activities additions to property and equipment purchases of investments",
+      "Free cash flow was $X billion in 2022, calculated as net cash from operating activities less additions to property and equipment"
+    ],
+    "What was PepsiCo's effective tax rate in 2022?": [
+      "effective tax rate income tax provision statutory federal rate reconciliation",
+      "consolidated statements of income provision for income taxes effective tax rate reconciliation note income taxes",
+      "our effective tax rate was X% in 2022 compared with X% in 2021"
+    ],
+    "What share of Pfizer's 2022 revenues went to research and development expenses, excluding acquired in-process research and development?": [
+      "research and development expenses excluding acquired in-process research and development percentage of revenues",
+      "consolidated statements of operations revenues research and development expenses acquired in-process research and development costs selling informational and administrative expenses",
+      "Research and development expenses, excluding acquired in-process research and development, were X% of revenues in 2022."
+    ]
+  }
+}
