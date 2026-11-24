@@ -151,14 +151,17 @@ def parse_model_json(text: str) -> dict[str, Any] | None:
 
 
 _ID_WRAPPED = re.compile(r"^\s*(?:chunk|id|#|\[)?[\s\-_:#=\"']*(\d+)[\s\]\"']*$", re.IGNORECASE)
+_ID_ATTR = re.compile(r"<chunk\b[^>]*?\bid\s*=\s*[\"']?(\d+)", re.IGNORECASE)
 
 
 def _chunk_id(value: Any) -> str:
-    """Models write a chunk id as 35, "35", "chunk 35", "chunk-35" or "[35]".
-    All mean the same chunk; the bare number is what the validator looks up.
-    Anything else is passed through unchanged and will fail the lookup."""
+    """The chunk number a citation refers to.  Real model output writes it as
+    35, "35", "chunk 35", "chunk-35", "[35]", '<chunk id="35"' or the whole
+    opening tag copied from the prompt.  All mean the same chunk; the bare
+    number is what the validator looks up.  Anything else is passed through
+    unchanged and fails the lookup rather than being guessed at."""
     text = str(value)
-    m = _ID_WRAPPED.match(text)
+    m = _ID_WRAPPED.match(text) or _ID_ATTR.match(text.strip())
     return m.group(1) if m else text
 
 

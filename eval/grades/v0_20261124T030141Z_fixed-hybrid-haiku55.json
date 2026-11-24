@@ -37,7 +37,7 @@
  },
  "v0-f07": {
   "root_cause": "validator_false_block",
-  "note": "model cited \"chunk-800\" instead of \"800\"; chunk exists and contains both quotes; the blocked answer agreed with gold"
+  "note": "model cited \"chunk-800\" instead of \"800\"; chunk exists and contains both quotes. The blocked answer gave the right evidence but would not say yes (\"do not directly state that Boeing's business as a whole is cyclical\")"
  },
  "v0-f08": {
   "correct": true,

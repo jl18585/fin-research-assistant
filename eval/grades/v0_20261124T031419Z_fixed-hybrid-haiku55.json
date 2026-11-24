@@ -1,0 +1,75 @@
+{
+ "_meta": {
+  "run": "ci-results v0/20261124T031419Z_29db334",
+  "config": "fixed-hybrid-haiku55",
+  "graded_by": "Claude (project tech lead), reading each answer against the gold answer and the cited chunks; not double-checked by a second person",
+  "date": "2026-11-23"
+ },
+ "v0-f01": {
+  "correct": true,
+  "citation_supported": true
+ },
+ "v0-f02": {
+  "correct": false,
+  "citation_supported": true,
+  "root_cause": "retrieval_miss",
+  "note": "gold: EPYC server sales, semi-custom sales, Xilinx. The context held chunk 94 of the gold page (the Item 7 heading paragraph) but not chunks 95/96 with the revenue discussion, so the page counts as retrieved while the passage was not. Answer covers only the Client-segment decline from a risk factor"
+ },
+ "v0-f03": {
+  "correct": false,
+  "citation_supported": true,
+  "root_cause": "retrieval_miss",
+  "note": "same as the first run: evidence not retrieved, model reports what the excerpts do contain with status answered"
+ },
+ "v0-f04": {
+  "correct": true,
+  "citation_supported": true
+ },
+ "v0-f05": {
+  "correct": false,
+  "citation_supported": true,
+  "root_cause": "retrieval_miss",
+  "note": "same as the first run"
+ },
+ "v0-f06": {
+  "root_cause": "retrieval_miss",
+  "note": "legal proceedings chunk not in context; model abstained"
+ },
+ "v0-f07": {
+  "correct": true,
+  "citation_supported": true,
+  "note": "'Yes, in part': airline industry cyclical, Boeing depends heavily on airlines"
+ },
+ "v0-f08": {
+  "correct": true,
+  "citation_supported": true
+ },
+ "v0-t01": {
+  "correct": true,
+  "citation_supported": true
+ },
+ "v0-t02": {
+  "correct": true,
+  "citation_supported": true
+ },
+ "v0-t03": {
+  "correct": true,
+  "citation_supported": true
+ },
+ "v0-t04": {
+  "correct": true,
+  "citation_supported": true
+ },
+ "v0-t05": {
+  "correct": true,
+  "citation_supported": true
+ },
+ "v0-t06": {
+  "correct": true,
+  "citation_supported": true
+ },
+ "v0-t07": {
+  "correct": true,
+  "citation_supported": true
+ }
+}

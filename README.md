@@ -12,8 +12,9 @@ Plan: `project-a-financial-research-assistant.md`. Requirements and their status
 |---|---|
 | Ingest: PDF and EDGAR HTML parsing (tables with column heads and unit captions), chunking, PostgreSQL | runs on 4 real filings (3 10-K PDFs, 1 10-Q HTML; 1294 chunks). Table checks on three samples of 10: 1 / 0 / 0 split tables, 0 / 2 / 1 wrong unit attributions |
 | Retrieval: full-text, pgvector (bge-small-en-v1.5), RRF hybrid, company / year filters | measured on 15 questions: Recall@10 = 11 / 12 / 12 of 15 (keyword / vector / hybrid). Too few questions to rank the methods |
-| Fixed pipeline (retrieve, one Claude Haiku 5.5 call, validate), end-to-end eval script | implemented and tested with a scripted model; **no real model run yet** (the API key configured for CI is rejected) |
-| `compute` tool, output validation | implemented, unit-tested on synthetic data; not yet run on model output |
+| Fixed pipeline (retrieve, one Claude Haiku 5.5 call, validate), end-to-end eval | three runs on the 20-question development set, every answer graded by hand: 9-11 of 15 answerable questions correct (table lookups 6-7 of 7, fact questions 3-4 of 8), 5 of 5 unanswerable questions refused. Retrieval is what limits the fact questions |
+| Output validation | ran on 42 real model answers: no fabricated quote or number appeared, so its blocking was not exercised; 4 answers were blocked wrongly because of how the model wrote chunk ids (fixed) |
+| `compute` tool | implemented, unit-tested; not yet called by a model |
 | Agent orchestration, service, load and fault testing, deployment | not started |
 
 Reports with what was measured and how: `reports/`. Twenty development questions do not support a claim
@@ -56,7 +57,8 @@ app/retrieval/    search.py (entry point), keyword.py, vector.py, embedder.py, f
 app/llm/          client.py (Anthropic Messages API, retries)
 app/orchestration/ fixed_pipeline.py
 corpus/           v0.json (documents, sources, sha256)
-eval/             configs.py, run_retrieval_eval.py, run_eval.py, metrics.py, testset/v0.jsonl
+eval/             configs.py, run_retrieval_eval.py, run_eval.py, apply_grades.py, replay_validation.py,
+                  metrics.py, testset/v0.jsonl, grades/
 scripts/          run_v0.sh, fetch_corpus.py, ingest_corpus.py, embed_corpus.py, check_page_alignment.py,
                   sample_tables.py, dump_document.py, dev_db.sh, colab_bootstrap.sh (never run)
 runs/v0/          request.json (pushing a change starts the v0-run workflow)

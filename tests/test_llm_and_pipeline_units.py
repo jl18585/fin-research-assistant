@@ -151,6 +151,9 @@ def test_key_is_cleaned_of_pasted_whitespace_and_quotes():
 @pytest.mark.parametrize("written,expected", [
     (35, "35"), ("35", "35"), ("chunk 35", "35"), ("chunk-800", "800"), ("Chunk_12", "12"), ("[7]", "7"),
     ("#7", "7"), ("id=42", "42"), (' "9" ', "9"),
+    ('<chunk id="282"', "282"),
+    ('<chunk id="949" company="The Boeing Company" ticker="BA" fiscal_year="2022" pages="78" type="table">', "949"),
+    ('<chunk company="X" fiscal_year="2022">', '<chunk company="X" fiscal_year="2022">'),     # no id: not guessed from the year
     # not a wrapped number: left alone, so the lookup fails instead of guessing
     ("35 and 36", "35 and 36"), ("AMD_2022_10K p56", "AMD_2022_10K p56"), ("chunk", "chunk"), ("3.5", "3.5"),
 ])
