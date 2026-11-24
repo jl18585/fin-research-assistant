@@ -181,3 +181,32 @@ def test_embedding_cache_round_trip(tmp_path):
     assert again.get("m", "hello") == [0.5, -0.25, 1.0]
     assert again.get("other-model", "hello") is None and again.get("m", "hello ") is None
     assert (again.hits, again.misses) == (1, 2)
+
+
+def test_coverage_accepts_a_later_year_when_the_question_names_the_report_year_too():
+    from app.validation.abstain import Requested, check_coverage
+    from app.validation.schema import ChunkRecord
+
+    table = ChunkRecord(chunk_id="t", chunk_type="table", ticker="VZ", fiscal_year=2021,
+                        text="Expected benefit payments\n| 2023 | 1,300 | 900 |\n| 2024 | 1,097 | 862 |")
+    # "as of FY2021, how much did it expect to pay in 2024?": the FY2021 table is the evidence
+    assert check_coverage(Requested(("VZ",), (2021, 2024)), [table]).ok
+    # the same table is no evidence for a question that only asks about 2024
+    assert check_coverage(Requested(("VZ",), (2024,)), [table]).missing_periods == [("VZ", 2024)]
+    # and an anchor year does not make an unmentioned year covered
+    assert check_coverage(Requested(("VZ",), (2021, 2027)), [table]).missing_periods == [("VZ", 2027)]
+
+
+def test_query_expander_parses_caches_and_survives_bad_replies():
+    from app.llm.client import LLMError, ScriptedClient
+    from app.retrieval.expand import QueryExpander, parse_queries
+
+    assert parse_queries('Here you go: {"queries": ["a  b", "", 7, "c", "d", "e"]}') == ["a b", "c", "d"]
+    assert parse_queries("no json") == [] and parse_queries('{"queries": "x"}') == [] and parse_queries("{broken") == []
+    llm = ScriptedClient(['{"queries": ["retention attrition", "selected statistics table", "Retention was X%."]}',
+                          "not json", LLMError("server", "boom")])
+    x = QueryExpander(llm)
+    assert x("Did it keep its customers?") == ["retention attrition", "selected statistics table", "Retention was X%."]
+    assert x("Did it keep its customers?") and x.calls == 1 and x.failures == 0          # cached
+    assert x("second question") == [] and x("third question") == [] and x.failures == 2
+    assert "Do not answer" in llm.calls[0][0] and llm.calls[0][1] == "Did it keep its customers?"

@@ -22,6 +22,7 @@ from app.llm.client import LLMClient, LLMError
 from app.retrieval.embedder import Embedder
 from app.retrieval.filters import Company
 from app.retrieval.keyword import Hit
+from app.retrieval.expand import QueryExpander
 from app.retrieval.search import SearchConfig, SearchResult, search
 from app.validation.abstain import Requested
 from app.validation.schema import ChunkRecord, ValidationResult
@@ -229,9 +230,17 @@ def _fit_context(hits: list[Hit], budget_tokens: int) -> list[Hit]:
 
 
 def answer_question(db: Database, llm: LLMClient, question: str, cfg: PipelineConfig,
-                    companies: list[Company], embedder: Embedder | None = None) -> PipelineResult:
+                    companies: list[Company], embedder: Embedder | None = None,
+                    expander: QueryExpander | None = None) -> PipelineResult:
     t0 = time.perf_counter()
-    found: SearchResult = search(db, question, cfg.search, companies, embedder)
+    if cfg.search.expand and expander is None:
+        expander = QueryExpander(llm)
+    before = (expander.calls, expander.tokens_in, expander.tokens_out, expander.cost_usd) if expander else (0, 0, 0, 0.0)
+    found: SearchResult = search(db, question, cfg.search, companies, embedder, expander=expander)
+    # what the query-writing call cost for this question (nothing when it was already cached)
+    x_calls, x_in, x_out, x_cost = ((expander.calls - before[0], expander.tokens_in - before[1],
+                                     expander.tokens_out - before[2], expander.cost_usd - before[3])
+                                    if expander else (0, 0, 0, 0.0))
     t_search = int((time.perf_counter() - t0) * 1000)
     hits = _fit_context(found.hits, cfg.max_context_tokens)
     retrieved = [{"chunk_id": h.chunk_id, "doc": h.doc_key, "page_start": h.page_start,
@@ -239,8 +248,8 @@ def answer_question(db: Database, llm: LLMClient, question: str, cfg: PipelineCo
     filters = {"parsed": {"tickers": found.parsed.tickers, "fiscal_years": found.parsed.fiscal_years,
                           "form_types": found.parsed.form_types},
                "applied": {"tickers": found.applied.tickers, "fiscal_years": found.applied.fiscal_years,
-                           "form_types": found.applied.form_types},
-               "year_relaxed": found.year_relaxed}
+                           "form_types": found.applied.form_types, "doc_keys": found.applied.doc_keys},
+               "year_relaxed": found.year_relaxed, "extra_queries": found.queries}
 
     def result(status: str, **kw: Any) -> PipelineResult:
         base: dict[str, Any] = dict(
@@ -258,8 +267,8 @@ def answer_question(db: Database, llm: LLMClient, question: str, cfg: PipelineCo
         raise ValueError(f"unknown prompt version {cfg.prompt_version!r}")
     system = PROMPTS[cfg.prompt_version]
     user = build_user_message(question, hits, cfg.prompt_version)
-    tokens_in = tokens_out = calls = 0
-    cost = 0.0
+    tokens_in, tokens_out, calls = x_in, x_out, x_calls
+    cost = x_cost
     cost_known = True
     t1 = time.perf_counter()
     raw_text: str | None = None

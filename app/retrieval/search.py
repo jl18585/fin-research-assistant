@@ -14,6 +14,10 @@ Fallback for both: if the company + period leaves nothing, the period is
 dropped and the search repeated over the company's filings.  Whether the
 evidence really covers the period asked about is the validator's job.
 
+Optional extra queries (`SearchConfig.expand`): the model writes three more
+search queries for the question (`app.retrieval.expand`); every query is run
+through the same rankers and all rankings are fused with RRF.
+
 Optional second stage (`SearchConfig.rerank`): the first `rerank_candidates`
 results are re-scored by a cross-encoder (`app.retrieval.rerank`).
 """
@@ -21,7 +25,7 @@ results are re-scored by a cross-encoder (`app.retrieval.rerank`).
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
-from typing import Literal
+from typing import Callable, Literal
 
 from app.db.client import Database
 from app.retrieval.embedder import Embedder
@@ -46,6 +50,7 @@ class SearchConfig:
     ranker: str = "ts_rank"         # keyword ranker: "ts_rank" | "bm25"
     scope: str = "fields"           # "fields" | "report" (see module docstring)
     dense: str = "chunk"            # "chunk": one vector per chunk | "window": also its sentence windows
+    expand: bool = False            # also search with queries the model writes for the question
     rerank: str | None = None       # alias in app.retrieval.rerank.RERANKERS
     rerank_candidates: int = 50     # how many first-stage results the cross-encoder reads
 
@@ -57,10 +62,14 @@ class SearchResult:
     applied: QueryFilters                     # what was actually used as WHERE conditions
     year_relaxed: bool = False
     rankings: dict[str, list[int]] = field(default_factory=dict)   # chunk ids per ranker (hybrid)
+    queries: list[str] = field(default_factory=list)               # extra queries used (expand)
 
 
 def _run(db: Database, question: str, cfg: SearchConfig, filters: QueryFilters | None,
-         embedder: Embedder | None, qvec: list[float] | None) -> tuple[list[Hit], dict[str, list[int]]]:
+         embedder: Embedder | None, qvec: list[float] | None,
+         extra: list[str] | None = None) -> tuple[list[Hit], dict[str, list[int]]]:
+    if extra:
+        return _run_many(db, [question] + extra, cfg, filters, embedder, qvec)
     if cfg.mode == "keyword":
         return keyword_search(db, question, k=cfg.k, filters=filters, normalization=cfg.normalization,
                               ranker=cfg.ranker), {}
@@ -78,46 +87,79 @@ def _run(db: Database, question: str, cfg: SearchConfig, filters: QueryFilters |
     return hits, {"keyword": [h.chunk_id for h in kw], "vector": [h.chunk_id for h in vec]}
 
 
+def _run_many(db: Database, queries: list[str], cfg: SearchConfig, filters: QueryFilters | None,
+              embedder: Embedder | None, qvec: list[float] | None) -> tuple[list[Hit], dict[str, list[int]]]:
+    """Every query through every ranker of the mode, all rankings fused.  queries[0] is the question."""
+    if cfg.mode != "keyword" and (embedder is None or qvec is None):
+        raise ValueError(f"retrieval mode {cfg.mode!r} needs an embedder")
+    by_id: dict[int, Hit] = {}
+    rankings: dict[str, list[int]] = {}
+    for i, q in enumerate(queries):
+        if cfg.mode in ("keyword", "hybrid"):
+            kw = keyword_search(db, q, k=cfg.candidates, filters=filters, normalization=cfg.normalization,
+                                ranker=cfg.ranker)
+            rankings[f"keyword:{i}"] = [h.chunk_id for h in kw]
+            by_id.update({h.chunk_id: h for h in kw})
+        if cfg.mode in ("vector", "hybrid"):
+            assert embedder is not None and qvec is not None
+            v = qvec if i == 0 else embedder.embed_query(q)
+            vec = vector_search(db, v, k=cfg.candidates, filters=filters, windows=cfg.dense == "window")
+            rankings[f"vector:{i}"] = [h.chunk_id for h in vec]
+            for h in vec:
+                by_id.setdefault(h.chunk_id, h)
+    fused = rrf_fuse(list(rankings.values()), k=cfg.rrf_k, top_n=cfg.k)
+    return [replace(by_id[cid], score=score) for cid, score in fused], rankings
+
+
 def _first_stage(db: Database, question: str, cfg: SearchConfig, companies: list[Company],
-                 embedder: Embedder | None) -> SearchResult:
+                 embedder: Embedder | None, extra: list[str] | None = None) -> SearchResult:
     parsed = parse_query(question, companies)
     qvec = embedder.embed_query(question) if (embedder is not None and cfg.mode != "keyword") else None
     if not cfg.use_filters:
-        hits, rankings = _run(db, question, cfg, None, embedder, qvec)
+        hits, rankings = _run(db, question, cfg, None, embedder, qvec, extra)
         return SearchResult(hits, parsed, QueryFilters(), rankings=rankings)
     company_only = QueryFilters(tickers=parsed.tickers)
     if cfg.scope == "report":
         docs = resolve_scope(parsed, load_documents(db))
         if docs is None:
-            hits, rankings = _run(db, question, cfg, None, embedder, qvec)
+            hits, rankings = _run(db, question, cfg, None, embedder, qvec, extra)
             return SearchResult(hits, parsed, QueryFilters(), rankings=rankings)
         if docs:
             applied = QueryFilters(doc_keys=docs)
-            hits, rankings = _run(db, question, cfg, applied, embedder, qvec)
+            hits, rankings = _run(db, question, cfg, applied, embedder, qvec, extra)
             if hits:
                 return SearchResult(hits, parsed, applied, rankings=rankings)
         # company not in the corpus: nothing, as before; period not in the corpus: the company's filings
         if not parsed.tickers or not cfg.relax_year:
             return SearchResult([], parsed, QueryFilters(doc_keys=docs))
-        hits, rankings = _run(db, question, cfg, company_only, embedder, qvec)
+        hits, rankings = _run(db, question, cfg, company_only, embedder, qvec, extra)
         return SearchResult(hits, parsed, company_only, year_relaxed=bool(parsed.fiscal_years), rankings=rankings)
     if cfg.scope != "fields":
         raise ValueError(f"unknown scope {cfg.scope!r}")
-    hits, rankings = _run(db, question, cfg, parsed, embedder, qvec)
+    hits, rankings = _run(db, question, cfg, parsed, embedder, qvec, extra)
     if hits or not (cfg.relax_year and parsed.fiscal_years):
         return SearchResult(hits, parsed, parsed, rankings=rankings)
     relaxed = QueryFilters(tickers=parsed.tickers, fiscal_years=[], fiscal_periods=parsed.fiscal_periods,
                            form_types=parsed.form_types)
-    hits, rankings = _run(db, question, cfg, relaxed, embedder, qvec)
+    hits, rankings = _run(db, question, cfg, relaxed, embedder, qvec, extra)
     return SearchResult(hits, parsed, relaxed, year_relaxed=True, rankings=rankings)
 
 
 def search(db: Database, question: str, cfg: SearchConfig, companies: list[Company],
-           embedder: Embedder | None = None, reranker: Reranker | None = None) -> SearchResult:
+           embedder: Embedder | None = None, reranker: Reranker | None = None,
+           expander: Callable[[str], list[str]] | None = None) -> SearchResult:
+    extra: list[str] = []
+    if cfg.expand:
+        if expander is None:
+            raise ValueError("this configuration expands the query and needs an expander (a model client)")
+        extra = expander(question)
     if cfg.rerank is None:
-        return _first_stage(db, question, cfg, companies, embedder)
+        found = _first_stage(db, question, cfg, companies, embedder, extra)
+        found.queries = extra
+        return found
     depth = max(cfg.k, cfg.rerank_candidates)
-    found = _first_stage(db, question, replace(cfg, k=depth), companies, embedder)
+    found = _first_stage(db, question, replace(cfg, k=depth), companies, embedder, extra)
+    found.queries = extra
     model = reranker or get_reranker(cfg.rerank)
     head, tail = found.hits[:cfg.rerank_candidates], found.hits[cfg.rerank_candidates:]
     scores = model.scores(question, [h.text for h in head])

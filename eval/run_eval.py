@@ -18,6 +18,7 @@ The run is written to `eval_runs` / `eval_results`, the answers to `answers` /
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import json
 import sys
 from dataclasses import asdict
@@ -36,7 +37,7 @@ from app.retrieval.keyword import load_companies                              # 
 from app.tools.numparse import extract_numbers                                # noqa: E402
 from eval.common import (answer_key_rank, corpus_version, covers, evidence_ranks, load_testset,   # noqa: E402
                          make_embedder, passage_ranks, start_run)
-from eval.configs import PIPELINES, needs_embedder, pipeline_config, search_settings   # noqa: E402
+from eval.configs import PIPELINES, needs_embedder, pipeline_config   # noqa: E402
 
 _SCALES = {"thousand": Decimal(1000), "million": Decimal(10) ** 6, "billion": Decimal(10) ** 9}
 
@@ -83,7 +84,7 @@ def run(db: Database, llm: LLMClient, testset_path: Path, config_name: str, corp
     emb_name = embedder.name if (embedder is not None and needs_embedder(spec["retrieval"])) else None
     cfg_id, run_id, sha, dirty = start_run(
         db, config_name=config_name, retrieval_mode=cfg.search.mode, k=cfg.search.k,
-        params={"search": search_settings(spec["retrieval"]), "validate": cfg.validate,
+        params={"search": dataclasses.asdict(cfg.search), "validate": cfg.validate,
                 "max_context_tokens": cfg.max_context_tokens}, llm=spec["llm"], embedding_model=emb_name,
         prompt_version=cfg.prompt_version, orchestration="fixed", testset_name=testset_path.name,
         testset_sha=testset_sha, corpus=corpus, summary={"state": "running"})
@@ -173,7 +174,7 @@ def run(db: Database, llm: LLMClient, testset_path: Path, config_name: str, corp
     db.execute("UPDATE eval_runs SET summary = %(s)s::jsonb WHERE id = %(id)s::bigint", {"s": summary, "id": run_id})
     db.copy_rows("eval_results", ["run_id", "question_id", "metrics"],
                  ([run_id, r["question_id"], {k: v for k, v in r.items() if k != "raw_model_output"}] for r in rows))
-    return {"run_id": run_id, "config": config_name, "pipeline": spec, "search": search_settings(spec["retrieval"]),
+    return {"run_id": run_id, "config": config_name, "pipeline": spec, "search": dataclasses.asdict(cfg.search),
             "prompt_version": cfg.prompt_version, "llm": getattr(llm, "model", None), "embedding_model": emb_name,
             "git_sha": sha, "git_dirty": dirty, "testset": testset_path.name, "testset_sha256": testset_sha,
             "corpus_version": corpus, "db_backend": db.backend, "summary": summary, "per_question": rows}

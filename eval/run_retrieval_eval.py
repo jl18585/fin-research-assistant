@@ -31,6 +31,7 @@ sys.path.insert(0, str(ROOT))
 
 from app.db.client import Database, connect                      # noqa: E402
 from app.retrieval.embedder import Embedder                       # noqa: E402
+from app.retrieval.expand import EXPAND_PROMPT_VERSION, QueryExpander   # noqa: E402
 from app.retrieval.keyword import load_companies                  # noqa: E402
 from app.retrieval.search import search                           # noqa: E402
 from eval.common import (answer_key_rank, corpus_version, evidence_ranks, load_testset, make_embedder,   # noqa: E402
@@ -41,14 +42,15 @@ KS = (5, 10, 20, 50)
 
 
 def run(db: Database, testset_path: Path, config_name: str, corpus: str,
-        embedder: Embedder | None, split: str | None = None) -> dict[str, Any]:
+        embedder: Embedder | None, split: str | None = None,
+        expander: QueryExpander | None = None) -> dict[str, Any]:
     cfg = replace(RETRIEVAL[config_name], k=max(KS))
     questions, testset_sha = load_testset(testset_path, split)
     companies = load_companies(db)
     per_question: list[dict[str, Any]] = []
     for q in questions:
         t0 = time.perf_counter()
-        found = search(db, q["question"], cfg, companies, embedder)
+        found = search(db, q["question"], cfg, companies, embedder, expander=expander)
         ms = (time.perf_counter() - t0) * 1000
         hits = found.hits
         gold = q.get("gold_evidence", [])
@@ -71,6 +73,7 @@ def run(db: Database, testset_path: Path, config_name: str, corpus: str,
             "top": [{"chunk_id": h.chunk_id, "doc": h.doc_key, "page": h.page_start, "type": h.chunk_type,
                      "score": round(h.score, 5)} for h in hits[:5]],
             "top_ids": [h.chunk_id for h in hits],
+            "extra_queries": found.queries,
         })
 
     def recall(rows: list[dict[str, Any]], key: str) -> dict[str, float | None]:
@@ -101,7 +104,7 @@ def run(db: Database, testset_path: Path, config_name: str, corpus: str,
         "n_unanswerable": sum(1 for r in per_question if not r["answerable"]),
         "median_latency_ms": sorted(r["latency_ms"] for r in per_question)[len(per_question) // 2],
     }
-    settings = search_settings(config_name)
+    settings = {**search_settings(config_name), "k": cfg.k}
     emb_name = embedder.name if (embedder is not None and needs_embedder(config_name)) else None
     _, run_id, sha, dirty = start_run(
         db, config_name=config_name, retrieval_mode=cfg.mode, k=max(KS), params=settings, llm=None,
@@ -128,9 +131,16 @@ def main() -> int:
     db = connect()
     embedder = make_embedder(args.embedder)
     failed: list[str] = []
+    expander: QueryExpander | None = None
+    if any(RETRIEVAL[name].expand for name in args.config):
+        try:        # the query-writing model; without a key those configurations fail one by one below
+            from app.llm.client import AnthropicClient
+            expander = QueryExpander(AnthropicClient("claude-haiku-5-5"))
+        except Exception as exc:
+            print(f"no model client for query expansion: {type(exc).__name__}: {exc}")
     for name in args.config:
         try:
-            result = run(db, Path(args.testset), name, corpus, embedder, args.split)
+            result = run(db, Path(args.testset), name, corpus, embedder, args.split, expander)
         except Exception as exc:        # one broken configuration (a model that cannot be loaded) must not lose the others
             failed.append(name)
             print(f"{name:26s} FAILED: {type(exc).__name__}: {str(exc)[:600]}")
@@ -158,6 +168,14 @@ def main() -> int:
             out.mkdir(parents=True, exist_ok=True)
             (out / f"retrieval_{Path(args.testset).stem}_{name}.json").write_text(
                 json.dumps(result, indent=2), encoding="utf-8")
+    if expander is not None:
+        usage = {"model": "claude-haiku-5-5", "prompt_version": EXPAND_PROMPT_VERSION, "calls": expander.calls,
+                 "unusable_replies": expander.failures, "tokens_in": expander.tokens_in,
+                 "tokens_out": expander.tokens_out, "cost_usd": round(expander.cost_usd, 6)}
+        print("query expansion:", json.dumps(usage))
+        if args.out_dir:
+            (Path(args.out_dir) / f"query_expansions_{Path(args.testset).stem}.json").write_text(
+                json.dumps({"usage": usage, "queries": expander.cache}, indent=2, ensure_ascii=False), encoding="utf-8")
     db.close()
     if failed:
         print("configurations that failed:", ", ".join(failed))

@@ -1,0 +1,81 @@
+{
+ "_meta": {
+  "run": "ci-results v1/20261124T090145Z_af6aa4b",
+  "config": "v1-hybridreport-k30-haiku55",
+  "graded_by": "Claude (project tech lead), reading each answer against the FinanceBench reference answer; not double-checked by a second person",
+  "date": "2026-11-24",
+  "rule": "graded against the reference answer as written, also where the reference is debatable (noted). 'partial' answers count as not correct."
+ },
+ "v1-fb-00460": {
+  "correct": true,
+  "note": "982 -> 969"
+ },
+ "v1-fb-00464": {
+  "correct": true,
+  "note": "yes, through the cyclical airline industry"
+ },
+ "v1-fb-00476": {
+  "correct": true,
+  "note": "no debt securities listed; only common shares"
+ },
+ "v1-fb-00494": {
+  "correct": true,
+  "note": "787, 737 and 777X plans"
+ },
+ "v1-fb-00757": {
+  "correct": true,
+  "note": "one customer, 16% of net revenue (chunk at rank 30)"
+ },
+ "v1-fb-00859": {
+  "correct": true,
+  "note": "cross currency swaps, 32,502"
+ },
+ "v1-fb-00917": {
+  "root_cause": "retrieval_miss",
+  "note": "abstained; the MD&A paragraph was not in the context"
+ },
+ "v1-fb-00956": {
+  "root_cause": "retrieval_miss",
+  "note": "abstained; lists other growth figures, declines to judge"
+ },
+ "v1-fb-00995": {
+  "correct": true,
+  "note": "product list matches"
+ },
+ "v1-fb-01077": {
+  "correct": true,
+  "note": "Current Health and Yardbird, fiscal 2022"
+ },
+ "v1-fb-01328": {
+  "correct": false,
+  "root_cause": "other",
+  "note": "same as the 10-chunk run: answers 0 and reports the $411 million; debatable reference"
+ },
+ "v1-fb-01865": {
+  "correct": false,
+  "root_cause": "retrieval_miss",
+  "note": "names Safety and Industrial; the reference is Consumer (-0.9% organic). The segment table was not in the context; the model inferred from prose. It should have abstained."
+ },
+ "v1-fb-01964": {
+  "correct": true,
+  "note": "customer deposits, $110,239 million (balance sheet at rank 30)"
+ },
+ "v1-fb-01981": {
+  "root_cause": "retrieval_miss",
+  "note": "abstained; the retention sentence was not in the context"
+ },
+ "v1-fb-02024": {
+  "root_cause": "validator_false_block",
+  "note": "same as the 10-chunk run: correct answer blocked by the coverage check"
+ },
+ "v1-fb-02416": {
+  "correct": false,
+  "root_cause": "period_mismatch",
+  "note": "names Biohaven, Arena and GBT from the FY2022 10-K; the reference (Trillium, Array, Therachon) is from the FY2021 10-K. The question names no year; nothing tells the system which 10-K 'this' is."
+ },
+ "v1-fb-02419": {
+  "correct": false,
+  "root_cause": "other",
+  "note": "same as the 10-chunk run: says the Upjohn spin-off was completed in 2020; debatable reference"
+ }
+}

@@ -45,18 +45,24 @@ COMPARATIVE_YEARS = 2   # a 10-K presents the two prior fiscal years alongside t
 FORWARD_YEARS = 1       # ... and discusses plans and guidance for the year after it
 
 
-def _covers_year(chunk: ChunkRecord, year: int) -> bool:
+def _covers_year(chunk: ChunkRecord, year: int, anchors: frozenset[int] = frozenset()) -> bool:
     """A chunk covers a fiscal year if it comes from that year's report, or the
-    year is written in it and the report is close enough to speak about it:
-    at most COMPARATIVE_YEARS later (prior-year comparative columns) or
-    FORWARD_YEARS earlier (outlook: the FY2022 report on "production rates in
-    2023").  A bare mention is not enough: "notes due 2029" in a FY2022
-    report says nothing about FY2029."""
+    year is written in it and the report may speak about it:
+    - at most COMPARATIVE_YEARS later (prior-year comparative columns);
+    - at most FORWARD_YEARS earlier (outlook: the FY2022 report on "production
+      rates in 2023");
+    - any number of years earlier when the question itself names the report's
+      year as well ("as of FY2021, how much did it expect to pay in 2024?": the
+      FY2021 report's table of expected payments is the evidence).
+    A bare mention is not enough otherwise: "notes due 2029" in a FY2022 report
+    says nothing about FY2029 to a question that only asks about 2029."""
     if chunk.fiscal_year == year:
         return True
     mentioned = re.search(rf"(?<!\d){year}(?!\d)", chunk.text) is not None
     if chunk.fiscal_year is None:
         return mentioned
+    if mentioned and chunk.fiscal_year in anchors and chunk.fiscal_year < year:
+        return True
     return mentioned and -FORWARD_YEARS <= chunk.fiscal_year - year <= COMPARATIVE_YEARS
 
 
@@ -73,7 +79,8 @@ def check_coverage(requested: Requested, retrieved: Iterable[ChunkRecord]) -> Co
         ["*"] if not requested.tickers else [])
     for scope in scopes:
         pool = chunks if scope == "*" else by_ticker[scope.upper()]
+        anchors = frozenset(requested.fiscal_years)
         for year in requested.fiscal_years:
-            if not any(_covers_year(c, year) for c in pool):
+            if not any(_covers_year(c, year, anchors) for c in pool):
                 cov.missing_periods.append((scope, year))
     return cov

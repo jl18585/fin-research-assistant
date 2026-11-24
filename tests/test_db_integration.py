@@ -219,6 +219,15 @@ def test_pipeline_returns_a_verified_answer(db, migrated):
     assert "<chunk id=" in llm.calls[0][1] and 'unit="millions"' in llm.calls[0][1]
 
 
+def test_pipeline_with_model_written_queries_counts_that_call(db, migrated):
+    cfg = SearchConfig("keyword", ranker="bm25", scope="report", expand=True)
+    res, llm = _ask(db, ['{"queries": ["net sales revenue", "consolidated statements of income revenue", "Revenue was X."]}',
+                         _reply(db)], search=cfg)
+    assert res.status == "answered" and res.model_calls == 2 and len(llm.calls) == 2
+    assert res.filters["extra_queries"][0] == "net sales revenue"
+    assert res.filters["applied"]["doc_keys"] == ["ACME_2022_10K"]
+
+
 def test_pipeline_blocks_a_changed_number_and_a_made_up_quote(db, migrated):
     wrong = _reply(db, answer="Revenue was $13,500 million.")
     wrong["claims"][0]["text"] = "Revenue was $13,500 million in 2022."
@@ -300,6 +309,22 @@ def test_vector_and_hybrid_search(db, migrated):
     assert hybrid.hits[0].ticker == "GLBX" and set(hybrid.rankings) == {"keyword", "vector"}
     with pytest.raises(ValueError):
         search(db, "employees", SearchConfig(mode="vector"), companies, None)
+
+
+def test_search_with_extra_queries(db, migrated):
+    companies = load_companies(db)
+    cfg = SearchConfig("keyword", ranker="bm25", scope="report", expand=True, k=5)
+    with pytest.raises(ValueError):
+        search(db, "What does Acme sell (2022)?", cfg, companies)
+    # the question shares no word with the chunk about anvils; the extra query does
+    plain = search(db, "What goods does Acme offer (2022)?", SearchConfig("keyword", ranker="bm25", scope="report", k=5), companies)
+    wide = search(db, "What goods does Acme offer (2022)?", cfg, companies, expander=lambda q: ["anvils rocket skates"])
+    assert wide.queries == ["anvils rocket skates"] and set(wide.rankings) == {"keyword:0", "keyword:1"}
+    assert any("anvils" in h.text.lower() for h in wide.hits[:2])
+    assert {h.doc_key for h in wide.hits} == {"ACME_2022_10K"} and len(wide.hits) >= len(plain.hits)
+    # no extra queries (unusable model reply): same result as without expansion
+    same = search(db, "What goods does Acme offer (2022)?", cfg, companies, expander=lambda q: [])
+    assert [h.chunk_id for h in same.hits] == [h.chunk_id for h in plain.hits]
 
 
 def test_xbrl_facts_are_linked_to_corpus_filings(db, migrated, tmp_path):

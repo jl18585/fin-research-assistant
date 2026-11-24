@@ -42,6 +42,11 @@ RETRIEVAL: dict[str, SearchConfig] = {
     "vector-report-win": SearchConfig("vector", scope="report", dense="window"),
     "hybrid-bm25-rrf10-report-win": SearchConfig("hybrid", ranker="bm25", rrf_k=10, scope="report", dense="window"),
     "hybrid-bm25-report-win": SearchConfig("hybrid", ranker="bm25", scope="report", dense="window"),
+    # V1: three more queries written by the model, every ranking fused (app.retrieval.expand)
+    "keyword-bm25-report-x": SearchConfig("keyword", ranker="bm25", scope="report", expand=True, rrf_k=10),
+    "hybrid-bm25-rrf10-report-x": SearchConfig("hybrid", ranker="bm25", rrf_k=10, scope="report", expand=True),
+    "hybrid-bm25-rrf10-report-win-x": SearchConfig("hybrid", ranker="bm25", rrf_k=10, scope="report", dense="window",
+                                                   expand=True),
     "vector-nofilter": SearchConfig("vector", use_filters=False),
     "hybrid-nofilter": SearchConfig("hybrid", use_filters=False),
 }
@@ -63,6 +68,14 @@ PIPELINES: dict[str, dict[str, Any]] = {
                                     "validate": True, "prompt": "v0.2", "k": 30},
     "v1-hybridreportwin-haiku55": {"retrieval": "hybrid-bm25-rrf10-report-win", "llm": "claude-haiku-5-5",
                                    "validate": True, "prompt": "v0.2"},
+    "v1-hybridreportx-haiku55": {"retrieval": "hybrid-bm25-rrf10-report-x", "llm": "claude-haiku-5-5",
+                                 "validate": True, "prompt": "v0.2"},
+    "v1-hybridreportx-k30-haiku55": {"retrieval": "hybrid-bm25-rrf10-report-x", "llm": "claude-haiku-5-5",
+                                     "validate": True, "prompt": "v0.2", "k": 30},
+    "v1-hybridreportwinx-haiku55": {"retrieval": "hybrid-bm25-rrf10-report-win-x", "llm": "claude-haiku-5-5",
+                                    "validate": True, "prompt": "v0.2"},
+    "v1-hybridreportwinx-k30-haiku55": {"retrieval": "hybrid-bm25-rrf10-report-win-x", "llm": "claude-haiku-5-5",
+                                        "validate": True, "prompt": "v0.2", "k": 30},
     "v1-hybridreportwin-k30-haiku55": {"retrieval": "hybrid-bm25-rrf10-report-win", "llm": "claude-haiku-5-5",
                                        "validate": True, "prompt": "v0.2", "k": 30},
 }
