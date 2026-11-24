@@ -26,7 +26,7 @@
 - 重放验证（不调用模型）：`python eval/replay_validation.py --answers <answers_*.json>`。
 - 开发机：`bash scripts/dev_db.sh reset`，
   `EMBEDDER=none PIPELINES="" FB_CLONE=<FinanceBench 克隆> bash scripts/run_v0.sh <数据目录>`（只有关键词检索）。
-- 测试：`FRA_TEST_DATABASE_URL=postgresql://fra:fra@127.0.0.1:5432/fra python -m pytest -q`，258 个，本机跳过 1 个。
+- 测试：`FRA_TEST_DATABASE_URL=postgresql://fra:fra@127.0.0.1:5432/fra python -m pytest -q`，257 个，本机跳过 1 个。
 
 ## 环境事实
 
