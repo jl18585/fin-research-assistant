@@ -1,4 +1,4 @@
-# Application image: ingest, retrieval, validation and evaluation code.
+# Application image: ingest, retrieval, validation, evaluation, the HTTP API and the ingest worker.
 # The embedding model (fastembed) is not installed here; `docker compose up` runs the
 # smoke check with a deterministic test embedder.  Add ".[embed]" for real embeddings.
 FROM python:3.11-slim
@@ -10,7 +10,7 @@ RUN apt-get update \
 WORKDIR /srv/fra
 COPY pyproject.toml ./
 RUN pip install --no-cache-dir "pydantic>=2.6" "numpy>=1.26" "psycopg[binary]>=3.1" "pdfplumber>=0.11" \
-        "beautifulsoup4>=4.12" "lxml>=5"
+        "beautifulsoup4>=4.12" "lxml>=5" "fastapi>=0.110" "uvicorn>=0.29" "python-multipart>=0.0.9"
 
 COPY app ./app
 COPY eval ./eval

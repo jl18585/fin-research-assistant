@@ -117,3 +117,17 @@ def test_job_of_a_dead_worker_is_put_back_and_the_late_worker_cannot_finish_it(d
     assert jobs.succeed(db, job.id, "alive", document_id=None)
     assert jobs.get(db, job.id).status == "succeeded"
     assert jobs.counts(db).get("running", 0) == 0
+
+
+def test_worker_that_reconnects_puts_its_own_jobs_back(db):
+    mine, _ = jobs.enqueue(db, upload_id=_upload(db, 6))
+    assert jobs.claim(db, "w-reconnect").id == mine.id
+    other, _ = jobs.enqueue(db, upload_id=_upload(db, 7))
+    assert jobs.claim(db, "w-other").id == other.id
+    assert jobs.release(db, "w-reconnect", "lost the database connection") == [{"id": mine.id, "status": "queued"}]
+    assert jobs.get(db, mine.id).error == "lost the database connection"
+    assert jobs.get(db, other.id).status == "running"          # another worker's job is left alone
+    assert jobs.succeed(db, other.id, "w-other")
+    db.execute("UPDATE ingest_jobs SET run_after = now() WHERE id = %(id)s::bigint", {"id": mine.id})
+    again = jobs.claim(db, "w-reconnect")
+    assert again.id == mine.id and jobs.succeed(db, mine.id, "w-reconnect")

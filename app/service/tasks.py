@@ -17,6 +17,10 @@ from app.service.jobs import Job
 from app.service.log import bind, log
 
 
+class ConnectionLost(RuntimeError):
+    """The worker's database connection stopped working; the caller should open a new one."""
+
+
 def worker_name() -> str:
     return f"{socket.gethostname()}:{os.getpid()}:{uuid.uuid4().hex[:6]}"
 
@@ -76,8 +80,11 @@ def run_job(db: Database, job: Job, worker: str, *, embedder: Embedder | None = 
 
 def work(db: Database, *, embedder: Embedder | None = None, worker: str | None = None, poll_seconds: float = 1.0,
          stop: Callable[[], bool] = lambda: False, max_jobs: int | None = None,
-         sleep: Callable[[float], None] = time.sleep) -> int:
-    """Claim and run jobs until `stop()` is true (or `max_jobs` are done).  Returns jobs run."""
+         sleep: Callable[[float], None] = time.sleep, reconnect_on_error: bool = False) -> int:
+    """Claim and run jobs until `stop()` is true (or `max_jobs` are done).  Returns jobs run.
+
+    reconnect_on_error: a failed queue query raises ConnectionLost instead of being retried on the
+    same connection (a dropped psycopg connection does not come back by itself)."""
     worker = worker or worker_name()
     done = 0
     log("worker_started", worker=worker, embedder=getattr(embedder, "name", None))
@@ -87,7 +94,9 @@ def work(db: Database, *, embedder: Embedder | None = None, worker: str | None =
                 log("job_reaped", job_id=reaped["id"], status=reaped["status"])
             job = jobs.claim(db, worker)
         except Exception as exc:                      # database not reachable: wait and try again
-            log("worker_database_error", error=f"{type(exc).__name__}: {exc}")
+            log("worker_database_error", error=f"{type(exc).__name__}: {exc}"[:300])
+            if reconnect_on_error:
+                raise ConnectionLost(f"{type(exc).__name__}: {exc}") from exc
             sleep(poll_seconds)
             continue
         if job is None:

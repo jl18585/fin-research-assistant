@@ -152,6 +152,15 @@ def reap(db: Database) -> list[dict[str, Any]]:
          "base": BACKOFF_BASE_SECONDS, "cap": BACKOFF_MAX_SECONDS})
 
 
+def release(db: Database, worker: str, reason: str) -> list[dict[str, Any]]:
+    """Put back the jobs this worker holds (it lost its database connection mid-job and has just
+    reconnected: nobody is working on them, so they need not wait for their timeout)."""
+    return db.query(
+        "UPDATE ingest_jobs SET " + _PUT_BACK.format(retry="true") +
+        " WHERE status = 'running' AND locked_by = %(worker)s::text RETURNING id, status",
+        {"worker": worker, "error": reason[:2000], "base": BACKOFF_BASE_SECONDS, "cap": BACKOFF_MAX_SECONDS})
+
+
 def counts(db: Database) -> dict[str, int]:
     rows = db.query("SELECT status, count(*) AS n FROM ingest_jobs GROUP BY status")
     return {r["status"]: int(r["n"]) for r in rows}

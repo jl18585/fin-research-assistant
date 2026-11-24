@@ -26,7 +26,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - run: pip install pydantic numpy pytest mypy "psycopg[binary]>=3.1" pdfplumber beautifulsoup4 lxml "langgraph>=0.2"
+      - run: pip install pydantic numpy pytest mypy "psycopg[binary]>=3.1" pdfplumber beautifulsoup4 lxml "langgraph>=0.2" "fastapi>=0.110" "uvicorn>=0.29" "python-multipart>=0.0.9" "httpx>=0.27"
       - run: python -m mypy app eval --ignore-missing-imports
       - name: unit + integration tests (psycopg backend)
         run: python -m pytest -q -rs
@@ -58,13 +58,36 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: docker compose up (build, migrate, smoke check)
+      - name: docker compose up (database, API, worker)
         run: |
           start=$(date +%s)
-          docker compose up --build --abort-on-container-exit --exit-code-from app
+          docker compose up -d --build --wait
           echo "docker compose up took $(( $(date +%s) - start )) s"
-      - name: second start on the same volume
-        run: docker compose up --abort-on-container-exit --exit-code-from app
+          echo "COMPOSE_START=$start" >> "$GITHUB_ENV"
+      - name: upload, ingest, ask, concurrent duplicates, new version - over HTTP
+        run: |
+          python scripts/e2e_http.py --base http://127.0.0.1:8000 --key local-dev-key --out e2e.json
+          echo "from 'docker compose up' to the end of the checks: $(( $(date +%s) - COMPOSE_START )) s"
+      - name: one document and one job for the ten concurrent uploads (in the database)
+        run: |
+          sha=$(python -c "import json; print(json.load(open('e2e.json'))['ten_uploads']['sha256'])")
+          q() { docker compose exec -T db psql -U fra -d fra -At -c "$1"; }
+          uploads=$(q "SELECT count(*) FROM uploads WHERE sha256 = '$sha'")
+          jobs=$(q "SELECT count(*) FROM ingest_jobs j JOIN uploads u ON u.id = j.upload_id WHERE u.sha256 = '$sha' AND j.kind = 'parse'")
+          docs=$(q "SELECT count(*) FROM documents WHERE sha256 = '$sha'")
+          half=$(q "SELECT count(*) FROM answers WHERE status = 'answered' AND served_from IS NULL AND coalesce((answer_json->>'validated')::boolean, false) = false")
+          echo "uploads=$uploads parse_jobs=$jobs documents=$docs answered_without_validation=$half"
+          test "$uploads" = 1 && test "$jobs" = 1 && test "$docs" = 1 && test "$half" = 0
+      - name: the V0 smoke check still runs in the same stack
+        run: docker compose run --rm smoke
+      - name: restart on the same volumes and run the checks again
+        run: |
+          docker compose down
+          docker compose up -d --wait
+          python scripts/e2e_http.py --base http://127.0.0.1:8000 --key local-dev-key
+      - name: logs
+        if: always()
+        run: |
+          docker compose logs --no-color api worker | tail -n 150
       - if: always()
         run: docker compose down -v
-
