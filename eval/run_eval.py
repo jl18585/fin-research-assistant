@@ -22,7 +22,7 @@ import dataclasses
 import json
 import sys
 from dataclasses import asdict
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 from typing import Any
 
@@ -50,6 +50,37 @@ def table_answer_correct(answer: str, gold_value: float | int, gold_unit: str) -
             return True
         if abs(n.value) == gold * scale:
             return True
+    return False
+
+
+NUMERIC_REL_TOL = Decimal("0.01")          # docs/version-plan.md, V2: relative error <= 1%, or equal after rounding
+
+
+def _numeric_match(written: Decimal, decimals: int, gold: Decimal) -> bool:
+    written, gold = abs(written), abs(gold)
+    if gold != 0 and abs(written - gold) / gold <= NUMERIC_REL_TOL:
+        return True
+    return written == gold.quantize(Decimal(1).scaleb(-decimals), rounding=ROUND_HALF_UP)
+
+
+def numeric_answer_correct(answer: str, gold_value: str | float | int, gold_unit: str) -> bool:
+    """Does the answer state the reference number?  Magnitude only: the sign is often carried by a
+    word ("fell by 65.35%"), so direction is left to the person who reviews the grades."""
+    gold = Decimal(str(gold_value))
+    scale = next((v for k, v in _SCALES.items() if k in gold_unit.lower()), Decimal(1))
+    for n in extract_numbers(answer):
+        if gold_unit in ("percent", "pp"):
+            if n.scale == 1 and _numeric_match(n.mantissa, n.decimals, gold):
+                return True
+        elif gold_unit == "ratio":
+            if n.scale == 1 and not n.is_percent and not n.has_currency and _numeric_match(n.mantissa, n.decimals, gold):
+                return True
+        elif not n.is_percent:
+            # an amount: "8,543" and "$8,543 million" for a reference in millions, or "$8.5 billion"
+            if n.scale == 1 and _numeric_match(n.mantissa, n.decimals, gold):
+                return True
+            if n.scale != 1 and _numeric_match(n.mantissa, n.decimals, gold * scale / n.scale):
+                return True
     return False
 
 
@@ -120,6 +151,8 @@ def run(db: Database, llm: LLMClient, testset_path: Path, config_name: str, corp
             auto = False
         elif q["type"] == "table":
             auto = table_answer_correct(res.answer, q["gold_value"], q["gold_unit"])
+        elif q["type"] == "calculation" and q.get("gold_value") is not None:
+            auto = numeric_answer_correct(res.answer, q["gold_value"], q["gold_unit"])
         else:
             auto = None
         row = {

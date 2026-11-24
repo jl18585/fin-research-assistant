@@ -110,9 +110,9 @@ ORDER BY scored.score DESC, c.id
 
 def load_documents(db: Database) -> list[DocInfo]:
     """The filings that can be searched, for `filters.resolve_scope`."""
-    return [DocInfo(r["doc_key"], r["ticker"], int(r["fiscal_year"]), r["fiscal_period"], r["form_type"])
-            for r in db.query("SELECT doc_key, ticker, fiscal_year, fiscal_period, form_type FROM documents "
-                              "WHERE status = 'ready' ORDER BY doc_key")]
+    return [DocInfo(r["doc_key"], r["ticker"], int(r["fiscal_year"]), r["fiscal_period"], r["form_type"], r["report_date"])
+            for r in db.query("SELECT doc_key, ticker, fiscal_year, fiscal_period, form_type, report_date::text AS report_date "
+                              "FROM documents WHERE status = 'ready' ORDER BY doc_key")]
 
 
 def load_companies(db: Database) -> list[Company]:

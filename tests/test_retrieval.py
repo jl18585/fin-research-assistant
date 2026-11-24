@@ -105,3 +105,22 @@ def test_overlap_reranker_orders_by_shared_words():
     r = OverlapReranker()
     s = r.scores("customer concentration revenue", ["nothing relevant here", "one customer made up 16% of revenue"])
     assert s[1] > s[0]
+
+
+def test_a_date_written_in_the_question_selects_the_filing_for_that_period_end():
+    docs = [DocInfo("BA_2022_10K", "BA", 2022, "FY", "10-K", "2022-12-31"),
+            DocInfo("BA_2023Q1_10Q", "BA", 2023, "Q1", "10-Q", "2023-03-31"),
+            DocInfo("BA_2023Q2_10Q", "BA", 2023, "Q2", "10-Q", "2023-06-30"),
+            DocInfo("BA_2023Q3_10Q", "BA", 2023, "Q3", "10-Q", "2023-09-30"),
+            DocInfo("VZ_2023Q3_10Q", "VZ", 2023, "Q3", "10-Q", "2023-09-30")]
+
+    def scope(question):
+        return resolve_scope(parse_query(question, CO), docs)
+    assert parse_query("cash at Sept. 30, 2023 and December 31st 2022", CO).period_ends == ["2023-09-30", "2022-12-31"]
+    assert scope("What was Boeing's total backlog at September 30, 2023?") == ["BA_2023Q3_10Q"]
+    assert scope("By how much did Boeing's cash decline between December 31, 2022 and September 30, 2023?") == [
+        "BA_2022_10K", "BA_2023Q3_10Q"]
+    # a date no filing ends on decides nothing: the year rule applies as before
+    assert scope("What did Boeing announce on July 26, 2023?") == ["BA_2023Q1_10Q", "BA_2023Q2_10Q", "BA_2023Q3_10Q", "BA_2022_10K"]
+    # no company named: a date alone does not pick filings across companies
+    assert scope("What happened at September 30, 2023?") != ["BA_2023Q3_10Q", "VZ_2023Q3_10Q"]

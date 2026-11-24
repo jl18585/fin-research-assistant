@@ -299,6 +299,27 @@ def test_a_rejected_expression_gets_one_correction_then_abstains(db, migrated):
     assert res.status == "abstained" and res.issues[0]["code"] == "CALC_INVALID" and res.model_calls == 2
 
 
+def test_the_model_may_ask_for_calculations_once_more(db, migrated):
+    first, table = _plan(db, expression="current / prior", unit="ratio", label="wrong thing")
+    second, _ = _plan(db)
+    res, llm = _ask(db, [first, second, _final(table)], question=GROWTH_Q, prompt_version="v0.4")
+    assert res.status == "answered" and "7.76%" in res.answer and res.model_calls == 3, res.issues
+    assert [c["display"] for c in res.calculations] == ["7.76%"]            # the second list replaces the first
+    assert "you may instead reply once more" in llm.calls[1][1] and "you may instead reply once more" not in llm.calls[2][1]
+    res, llm = _ask(db, [first, second, second], question=GROWTH_Q, prompt_version="v0.4")
+    assert res.status == "abstained" and not res.calculations and res.model_calls == 3
+
+
+def test_an_untraceable_benchmark_costs_its_sentence_not_the_conclusion(db, migrated):
+    plan, table = _plan(db)
+    text = "Yes, revenue grew. The increase was 7.76%, well above the 3.5% typical for the industry. Growth was solid."
+    final = _final(table, "Revenue grew 7.76% from 2021 to 2022.")
+    final["answer"] = text                              # the claims stand; only the summary has the stray number
+    res, _ = _ask(db, [plan, final], question=GROWTH_Q, prompt_version="v0.4")
+    assert res.status == "answered" and res.answer == "Yes, revenue grew. Growth was solid."
+    assert "ANSWER_NUMBER_UNSUPPORTED" in {i["code"] for i in res.issues}
+
+
 def test_older_prompts_do_not_enter_the_calculation_step(db, migrated):
     plan, _ = _plan(db)
     res, llm = _ask(db, [plan], question=GROWTH_Q, prompt_version="v0.2")

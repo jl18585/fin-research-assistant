@@ -14,6 +14,8 @@ result.  With on_failure="fail" any issue fails the whole answer instead.
 
 from __future__ import annotations
 
+import re
+
 from decimal import Decimal, InvalidOperation
 from typing import Any, Callable, Iterable, Literal
 
@@ -156,6 +158,16 @@ def _unsupported_numbers(
     return out
 
 
+_SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[\"'(\[A-Z0-9$])")
+
+
+def _without_sentences(text: str, raws: list[str]) -> str:
+    """`text` without the sentences in which one of `raws` (numbers as written) occurs."""
+    def carries(sentence: str) -> bool:
+        return any(re.search(rf"(?<![\d.,]){re.escape(r)}(?!\d|[.,]\d)", sentence) for r in raws)
+    return " ".join(x for x in _SENTENCE_END.split(text.strip()) if x and not carries(x))
+
+
 def validate_answer(
     raw: dict[str, Any] | Answer,
     lookup: ChunkLookup,
@@ -258,7 +270,15 @@ def validate_answer(
                                       question_numbers, ignore_terms)
     for code, raw_num in bad_answer:
         issues.append(Issue("ANSWER_" + code, f"{raw_num!r} in the answer text is not traceable"))
-    if dropped or bad_answer or not ans.answer.strip():
+    if bad_answer and not dropped:
+        # every claim stands; only the summary has a number nobody can trace.  Take out the
+        # sentences that carry it and keep the rest, so the conclusion is not lost.
+        answer_text = _without_sentences(ans.answer, [raw for _, raw in bad_answer])
+        rewritten = True
+        if answer_text and _unsupported_numbers(answer_text, all_chunks, verified_calcs,
+                                                question_numbers, ignore_terms):
+            answer_text = ""
+    if dropped or not answer_text.strip():
         answer_text = " ".join(ans.claims[i].text.strip() for i in surviving)
         rewritten = True
 

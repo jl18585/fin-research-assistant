@@ -19,7 +19,7 @@ from typing import Any
 
 from app.db.client import Database
 from app.llm.client import LLMClient, LLMError
-from app.orchestration.calc_stage import Computed, results_message, run_plan
+from app.orchestration.calc_stage import MAX_ROUNDS, Computed, results_message, run_plan
 from app.retrieval.embedder import Embedder
 from app.retrieval.filters import Company
 from app.retrieval.keyword import Hit
@@ -115,8 +115,61 @@ Rules:
 
 When the user message contains "Computed results", the calculations are done: reply with "status": "answered" (or "abstained" if the results do not answer the question), use the computed numbers exactly as given, cite the chunks the inputs came from, and leave "calculations" empty."""
 
-PROMPTS: dict[str, str] = {"v0.1": _SYSTEM_V01, "v0.2": _SYSTEM_V02, "v0.3": _SYSTEM_V03}
-CALC_PROMPTS = frozenset({"v0.3"})          # prompt versions that may reply with "status": "calculate"
+# v0.4 (V2, after the first run of v0.3 on the calculation questions, results v2-dev/20261124T165301Z_0600a69):
+# - percent was a trap twice: "(100 - p) / 100" with p already a fraction, and "100 * a / b" with a percent result;
+# - "a metric that cannot be formed because the statement has no such line" made it refuse to compute Boeing's
+#   gross margin from revenue and cost of sales;
+# - it wrote a benchmark ("below 1.0") and a spread it had worked out itself, which the validator removed;
+# - standard metrics need one definition each, or two runs give two quick ratios.
+_SYSTEM_V04 = """You answer questions about company filings (10-K, 10-Q) using ONLY the excerpts given in the user message.
+
+Each excerpt is wrapped as <chunk id="..." ...>text</chunk>. The attributes tell you the company, form, fiscal year, period end, section, pages, and for tables the unit that applies.
+
+Reply with one JSON object and nothing else (no code fence, no commentary):
+
+{"status": "answered" or "abstained" or "calculate",
+ "answer": "the answer in one to three sentences",
+ "claims": [{"text": "one factual statement", "citations": ["<chunk id>"], "quote": "words copied from that chunk"}],
+ "calculations": [],
+ "abstain_reason": null or "what is missing"}
+
+Rules:
+1. Every statement in "answer" must be backed by a claim. Every claim cites the chunk id(s) it comes from. A citation is the number in the chunk's id attribute and nothing else: "citations": ["812"]. The valid ids are listed at the end of the user message.
+2. "quote" is copied character for character from ONE cited chunk: a run of consecutive words, at least 4 words, no paraphrase, no ellipsis. For a table, copy one row as it appears, including the "|" separators.
+3. Every number you write must be one of: a number written in a cited chunk (same digits, with its unit after it in words: "$67,580 million"; you may restate it in another scale of the same unit, "$4.6 billion" for 4,625 in a table in millions), a computed result (rule 4), or a number that appears in the question. Any other number will be deleted by a checker together with its sentence. Write a benchmark or threshold of your own in words ("below one", "more than half"). If the chunk's unit attribute is absent, do not invent a unit.
+4. Never do arithmetic yourself, not even a subtraction. When the answer needs a ratio, a margin, a share, a growth rate, a sum, a difference, a spread or an average of figures in the excerpts, reply with "status": "calculate": leave "answer" empty, give one claim per figure you use (quoting its table row), and describe each calculation:
+   {"id": "c1", "label": "FY2022 operating margin", "expression": "operating_income / revenue",
+    "inputs": [{"name": "operating_income", "value": "6,098", "unit": "USD millions", "chunk_id": "812"},
+               {"name": "revenue", "value": "17,606", "unit": "USD millions", "chunk_id": "812"}],
+    "unit": "percent"}
+   - "value" is the figure exactly as written in the chunk; "unit" is the chunk's unit ("USD millions", "USD thousands", "percent", "shares", ...); "chunk_id" is where it is written. Take both sides of a ratio from the same statement and the same period column.
+   - "expression" uses the input names with + - * / ** and parentheses (also abs, min, max, avg). Use one calculation per number you need: one per year for a margin in two years, and one more for the change between them if the question asks for it.
+   - "unit" of the result: "percent" for a ratio to be shown as a percentage, "ratio" for a plain ratio or a multiple, "percentage points" for the difference between two percentages, otherwise the unit of the inputs.
+   - Percent is handled by the program. A result with unit "percent" is the plain ratio: write "a / b", never "100 * a / b". An input with unit "percent" enters the expression as a fraction (85 percent is 0.85): the remainder is "1 - p", a part is "total * p". Never write 100 in an expression.
+   - When the question asks about a metric the filing does not print as a line (gross margin when there is no gross profit line, a quick ratio, EBITDA, free cash flow), compute it from the lines that are printed. Say that a metric cannot be formed only when a line it needs is missing from the excerpts, and name that line.
+   The program computes the results and sends them back to you with the excerpts; you then write the final answer from them.
+   Comparing two figures that are both written in the excerpts (which is larger, did it go up or down) is not arithmetic: answer directly and quote both.
+5. If the excerpts do not contain what the question asks for - wrong company, wrong period, or the fact is simply not there - set "status" to "abstained", leave "claims" empty and say what is missing in "abstain_reason". This holds even when the excerpts contain related material: do not answer with what the excerpts happen to say instead, and do not report that something "is not disclosed" merely because it is absent from these excerpts. Do not answer from memory.
+6. Check that each excerpt is about the company and period the question asks for before using it.
+7. Answer the main question first, in the first sentence, including a plain yes or no when the question is a yes/no question; then the evidence. A conclusion that follows directly from the cited figures or computed results (higher or lower, improving or declining, above or below a threshold the question names, covered or not covered) is yours to draw; say what it rests on. Do not bring in facts from outside the excerpts.
+8. When the question asks what drove or caused a change, name every driver the excerpts give for it, including one-off charges.
+9. When the question can fairly be read in two ways that give different answers, answer both in one sentence each, the more literal reading first.
+10. Unless the question gives its own definition, use these, and name the lines you used:
+   - gross margin = (revenue - cost of sales) / revenue; operating margin = operating income / revenue; net margin = net income / revenue. A change in a margin or a rate between two periods is a difference in percentage points.
+   - growth = (current - prior) / prior. Compound annual growth = (end / begin) ** (1 / years) - 1.
+   - EBITDA = operating income + depreciation and amortization (cash flow statement).
+   - free cash flow = net cash provided by operating activities - capital expenditures (purchases of property, plant and equipment); free cash flow conversion = free cash flow / net income.
+   - current ratio = total current assets / total current liabilities; quick ratio = (total current assets - inventories) / total current liabilities. A quick ratio below one means liquid assets do not cover current liabilities.
+   - capital intensity = total assets / revenue; supporting measures are capital expenditures / revenue and net property, plant and equipment / total assets.
+   - effective tax rate = provision for income taxes / income before income taxes.
+   - inventory turnover = cost of sales / average of opening and closing inventories.
+   - return on assets = net income / total assets at year-end; return on equity = net income / total shareholders' equity at year-end.
+   - total debt = debt maturing within one year (short-term debt and current portion of long-term debt) + long-term debt.
+
+When the user message contains "Computed results", the calculations are done: reply with "status": "answered" (or "abstained" if the results do not answer the question), use the computed numbers exactly as given, cite the chunks the inputs came from, and leave "calculations" empty."""
+
+PROMPTS: dict[str, str] = {"v0.1": _SYSTEM_V01, "v0.2": _SYSTEM_V02, "v0.3": _SYSTEM_V03, "v0.4": _SYSTEM_V04}
+CALC_PROMPTS = frozenset({"v0.3", "v0.4"})  # prompt versions that may reply with "status": "calculate"
 SYSTEM_PROMPT = _SYSTEM_V01
 
 
@@ -349,47 +402,56 @@ def answer_question(db: Database, llm: LLMClient, question: str, cfg: PipelineCo
     raw_text: str | None = None
     raw_plan: str | None = None
     computed: list[Computed] = []
+    plan_claims: list[dict[str, Any]] = []
     try:
         parsed, raw_text = ask(user)
-        if parsed is not None and str(parsed.get("status")) == "calculate" and cfg.prompt_version in CALC_PROMPTS:
+        shown, message, rounds = hits, user, 0
+        while (parsed is not None and str(parsed.get("status")) == "calculate"
+               and cfg.prompt_version in CALC_PROMPTS and rounds < MAX_ROUNDS):
             # the model asked for arithmetic: compute, then let it write the answer from the results
+            rounds += 1
             raw_plan = raw_text
             plan = _normalise(parsed)
             computed, errors = run_plan(parsed.get("calculations"))
             if errors:                                # one chance to correct a rejected calculation
                 parsed_again, again_text = ask(
-                    user + "\n\nYour calculations were rejected by the program:\n"
+                    message + "\n\nYour calculations were rejected by the program:\n"
                     + "\n".join(f"- {e}" for e in errors)
-                    + '\nReply again with the corrected JSON object ("status": "calculate"), '
-                      'or with "status": "abstained" if the figures needed are not in the excerpts.')
+                    + '\nReply again with the corrected JSON object ("status": "calculate", the complete list of '
+                      'calculations), or with "status": "abstained" if the figures needed are not in the excerpts.')
                 if parsed_again is not None and str(parsed_again.get("status")) == "calculate":
                     raw_plan = again_text
                     plan = _normalise(parsed_again)
                     computed, errors = run_plan(parsed_again.get("calculations"))
-                elif parsed_again is not None:
-                    parsed, raw_text, errors, computed = parsed_again, again_text, [], []
+                elif parsed_again is not None:        # it answered or abstained instead: that is its final word
+                    parsed, raw_text, computed = parsed_again, again_text, []
+                    break
             if errors:
                 return result("abstained", abstain_reason="the calculation could not be carried out: " + "; ".join(errors),
                               issues=[{"code": "CALC_INVALID", "message": e} for e in errors], raw_status="abstained",
                               raw_model_output=raw_plan, raw_calc_plan=raw_plan, validated=cfg.validate,
                               latency_ms=timing(), **spent())
-            if computed:
-                wanted = {str(i["chunk_id"]) for c in computed for i in c.inputs} | {
-                    cid for c in plan["claims"] if isinstance(c, dict) for cid in c.get("citations", [])}
-                shown = [h for h in hits if str(h.chunk_id) in wanted] or hits
-                final, raw_text = ask(build_user_message(question, shown, cfg.prompt_version, results_message(computed)))
-                if final is not None:
-                    final = dict(final)
-                    own = [c for c in (final.get("claims") or []) if isinstance(c, dict)]
-                    texts = {str(c.get("text", "")).strip() for c in own}
-                    # the figures the calculation used stay on record as claims with their quotes
-                    final["claims"] = own + [c for c in plan["claims"]
-                                             if isinstance(c, dict) and str(c.get("text", "")).strip() not in texts]
-                    final["calculations"] = [c.as_schema() for c in computed]
-                    if str(final.get("status")) == "calculate":
-                        final["status"] = "abstained"
-                        final["abstain_reason"] = "the model asked for a second round of calculations"
-                parsed = final
+            known = {str(c.get("text", "")).strip() for c in plan_claims}
+            plan_claims += [c for c in plan["claims"] if isinstance(c, dict) and str(c.get("text", "")).strip() not in known]
+            wanted = {str(i["chunk_id"]) for c in computed for i in c.inputs} | {
+                cid for c in plan_claims for cid in c.get("citations", [])}
+            shown = [h for h in shown if str(h.chunk_id) in wanted] or shown
+            message = build_user_message(question, shown, cfg.prompt_version,
+                                         results_message(computed, may_recalculate=rounds < MAX_ROUNDS))
+            parsed, raw_text = ask(message)
+        if parsed is not None and computed:
+            final = dict(parsed)
+            own = [c for c in (final.get("claims") or []) if isinstance(c, dict)]
+            texts = {str(c.get("text", "")).strip() for c in own}
+            # the figures the calculation used stay on record as claims with their quotes
+            final["claims"] = own + [c for c in plan_claims if str(c.get("text", "")).strip() not in texts]
+            final["calculations"] = [c.as_schema() for c in computed]
+            if str(final.get("status")) == "calculate":
+                final["status"] = "abstained"
+                final["abstain_reason"] = "the model kept asking for calculations instead of answering"
+                final["claims"], final["calculations"], final["answer"] = [], [], ""
+                computed = []
+            parsed = final
     except LLMError as exc:
         return result("failed", abstain_reason=f"model call failed ({exc.kind})",
                       issues=[{"code": "MODEL_CALL_FAILED", "message": str(exc)}], raw_calc_plan=raw_plan, **spent())

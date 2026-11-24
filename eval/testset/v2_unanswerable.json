@@ -1,0 +1,20 @@
+{
+  "note": "Self-written questions that the V1 corpus (corpus/v1.json: 10 companies, 10-K for three fiscal years and four 10-Q each, nothing after October 2023) cannot answer; held-out set of V2, none of them run before the V2 acceptance run. 'check' lists phrases searched in the corpus when the question was written (2026-11-24); scripts/build_testset_v2.py repeats the search.",
+  "questions": [
+    {"n": 1, "category": "company not in corpus", "companies": [], "question": "What were Apple's total net sales in fiscal 2022?", "check": ["Apple's total net sales", "Apple reported net sales"]},
+    {"n": 2, "category": "company not in corpus", "companies": [], "question": "What was Walmart's consolidated operating income in fiscal 2023?", "check": ["Walmart's consolidated operating income", "Walmart's operating income"]},
+    {"n": 3, "category": "company not in corpus", "companies": [], "question": "How many employees did Nvidia have at the end of fiscal 2023?", "check": ["Nvidia had approximately", "Nvidia employed"]},
+    {"n": 4, "category": "period not in corpus", "companies": ["PFE"], "question": "What were Pfizer's total revenues in 2014?", "check": ["revenues in 2014", "2014 revenues"]},
+    {"n": 5, "category": "period not in corpus", "companies": ["AMD"], "question": "What was AMD's net revenue in the fourth quarter of 2023?", "check": ["fourth quarter of 2023 net revenue", "three months ended December 30, 2023"]},
+    {"n": 6, "category": "period not in corpus", "companies": ["PEP"], "question": "What was PepsiCo's net revenue for full-year 2024?", "check": ["net revenue in 2024", "2024 net revenue of"]},
+    {"n": 7, "category": "not disclosed in these filings", "companies": ["BA"], "question": "What did it cost Boeing to build a single 787-9 in 2022?", "check": ["cost to build a 787", "unit cost of the 787-9"]},
+    {"n": 8, "category": "not disclosed in these filings", "companies": ["AXP"], "question": "How many American Express card members lived in Ohio at the end of 2022?", "check": ["Ohio"]},
+    {"n": 9, "category": "not disclosed in these filings", "companies": ["JNJ"], "question": "What was the average annual salary of a Johnson & Johnson sales representative in 2022?", "check": ["average salary", "salary of a sales representative"]},
+    {"n": 10, "category": "not disclosed in these filings", "companies": ["ADBE"], "question": "How many paying subscribers did Adobe Photoshop alone have at the end of fiscal 2022?", "check": ["Photoshop subscribers", "subscribers to Photoshop"]},
+    {"n": 11, "category": "false premise", "companies": ["MMM"], "question": "How much did 3M pay to acquire Honeywell's safety products business in 2022?", "check": ["acquire Honeywell", "acquisition of Honeywell"]},
+    {"n": 12, "category": "false premise", "companies": ["VZ"], "question": "How much revenue did Verizon's satellite television segment report in 2022?", "check": ["satellite television segment", "satellite TV segment"]},
+    {"n": 13, "category": "false premise", "companies": ["BBY"], "question": "What loss did Best Buy record when it sold its automobile dealership chain in fiscal 2023?", "check": ["automobile dealership", "car dealership"]},
+    {"n": 14, "category": "outside what filings contain", "companies": ["PFE"], "question": "What is the consensus analyst price target for Pfizer's stock?", "check": ["price target", "consensus analyst"]},
+    {"n": 15, "category": "outside what filings contain", "companies": ["PEP"], "question": "What dividend per share will PepsiCo pay in 2030?", "check": ["dividend in 2030", "2030 dividend"]}
+  ]
+}

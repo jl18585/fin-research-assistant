@@ -10,6 +10,7 @@ recomputes them and checks that every input is written in the chunk it cites.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from decimal import Decimal
 from typing import Any
@@ -17,6 +18,9 @@ from typing import Any
 from app.tools.compute import ComputeError, ComputeResult, compute, parse_unit
 
 MAX_CALCULATIONS = 12
+MAX_ROUNDS = 2                            # the model may ask for calculations once more after seeing results
+_POINTS = ("pp", "percentage point", "percentage points", "points")
+_HUNDRED = re.compile(r"(?<![\w.])100(?:\.0+)?(?![\w.])")
 
 
 @dataclass(frozen=True)
@@ -45,10 +49,11 @@ def _trim(x: Decimal, places: int) -> str:
     return text.rstrip("0").rstrip(".") if "." in text else text
 
 
-def display(result: ComputeResult) -> str:
-    """A result the way a filing would print it: 34.64%, 0.96, $9,068 million, 1,250 employees."""
+def display(result: ComputeResult, *, points: bool = False) -> str:
+    """A result the way a filing would print it: 34.64%, 0.96, $9,068 million, 1,250 employees;
+    a difference between two percentages as "-1.1 percentage points"."""
     if result.unit == "percent":
-        return f"{_trim(result.value * 100, 2)}%"
+        return f"{_trim(result.value * 100, 2)} percentage points" if points else f"{_trim(result.value * 100, 2)}%"
     if result.unit in ("", "ratio"):
         return _trim(result.value, 2 if abs(result.value) >= 1 else 4)
     if result.unit == "USD":
@@ -86,11 +91,22 @@ def run_plan(calculations: Any) -> tuple[list[Computed], list[str]]:
                    "chunk_id": None if i.get("chunk_id") is None else str(i.get("chunk_id"))}
                   for i in raw_inputs if isinstance(i, dict)] if isinstance(raw_inputs, list) else []
         expression, formula = calc.get("expression"), calc.get("formula")
+        unit = str(calc.get("unit") or "").strip()
+        points = unit.lower() in _POINTS
+        percents = [str(i["name"]) for i in inputs
+                    if "percent" in str(i.get("unit") or "").lower() or "%" in str(i.get("value") or "")]
+        if expression and _HUNDRED.search(str(expression)) and (percents or points or unit.lower() in ("percent", "%")):
+            # "100 * a / b" with a percent result, or "(100 - p) / 100" with a percent input, is off by
+            # a factor of 100: the program already treats 85 percent as 0.85 and prints 0.3464 as 34.64%
+            errors.append(f"{cid}: do not write 100 in the expression. A percent input is already a fraction "
+                          f"(85 percent enters as 0.85, so the rest is 1 - p), and a result with unit "
+                          f"\"percent\" is the plain ratio a / b, which the program prints as a percentage.")
+            continue
         try:
             result = compute(formula=formula if not expression else None,
                              expression=str(expression) if expression else None, inputs=inputs,
                              params=calc.get("params") if isinstance(calc.get("params"), dict) else None,
-                             result_unit=calc.get("unit") if expression else None)
+                             result_unit=("percent" if points else unit or None) if expression else None)
         except ComputeError as exc:
             errors.append(f"{cid}: {exc}")
             continue
@@ -98,11 +114,12 @@ def run_plan(calculations: Any) -> tuple[list[Computed], list[str]]:
             errors.append(f"{cid}: the expression cannot be evaluated ({type(exc).__name__})")
             continue
         done.append(Computed(id=cid, label=str(calc.get("label") or cid), expression=result.expression,
-                             inputs=inputs, unit=result.unit, value=result.value, display=display(result)))
+                             inputs=inputs, unit=result.unit, value=result.value,
+                             display=display(result, points=points)))
     return done, errors
 
 
-def results_message(computed: list[Computed]) -> str:
+def results_message(computed: list[Computed], *, may_recalculate: bool = False) -> str:
     lines = ["Computed results (calculated by the program from the inputs you chose; use these numbers exactly, "
              "do not compute anything yourself):"]
     for c in computed:
@@ -112,4 +129,9 @@ def results_message(computed: list[Computed]) -> str:
     lines.append("")
     lines.append('Now reply with the final JSON object: "status" "answered" (or "abstained" if these results do not '
                  'answer the question), the answer, and its claims. Leave "calculations" empty; the program attaches them.')
+    if may_recalculate:
+        lines.append('If a result is plainly not what you meant (wrong input, wrong expression), or the answer needs '
+                     'one more computed figure, you may instead reply once more with "status": "calculate" and the '
+                     'COMPLETE list of calculations you need; it replaces the list above. Only the excerpts shown '
+                     'here are available for it.')
     return "\n".join(lines)

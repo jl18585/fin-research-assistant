@@ -33,6 +33,7 @@ from app.retrieval.filters import Company, QueryFilters, parse_query, resolve_sc
 from app.retrieval.fusion import rrf_fuse
 from app.retrieval.keyword import Hit, keyword_search, load_documents
 from app.retrieval.rerank import Reranker, get_reranker
+from app.retrieval.statements import STATEMENT_DOCS_MAX, statement_hits
 from app.retrieval.vector import vector_search
 
 Mode = Literal["keyword", "vector", "hybrid"]
@@ -53,6 +54,7 @@ class SearchConfig:
     expand: bool = False            # also search with queries the model writes for the question
     rerank: str | None = None       # alias in app.retrieval.rerank.RERANKERS
     rerank_candidates: int = 50     # how many first-stage results the cross-encoder reads
+    statements: bool = False        # put the filing's three primary statements in front of the ranked chunks
 
 
 @dataclass
@@ -148,6 +150,21 @@ def _first_stage(db: Database, question: str, cfg: SearchConfig, companies: list
 def search(db: Database, question: str, cfg: SearchConfig, companies: list[Company],
            embedder: Embedder | None = None, reranker: Reranker | None = None,
            expander: Callable[[str], list[str]] | None = None) -> SearchResult:
+    found = _search(db, question, cfg, companies, embedder, reranker, expander)
+    docs = found.applied.doc_keys or []
+    if cfg.statements and found.hits and 0 < len(docs) <= STATEMENT_DOCS_MAX:
+        # numeric questions need the statements, and text search ranks them badly (see statements.py).
+        # They go in front, in addition to the k ranked chunks, so a context cut drops ranked tail first.
+        pinned = statement_hits(db, list(docs))
+        ids = {h.chunk_id for h in pinned}
+        found.rankings["statements"] = [h.chunk_id for h in pinned]
+        found.hits = pinned + [h for h in found.hits if h.chunk_id not in ids]
+    return found
+
+
+def _search(db: Database, question: str, cfg: SearchConfig, companies: list[Company],
+            embedder: Embedder | None = None, reranker: Reranker | None = None,
+            expander: Callable[[str], list[str]] | None = None) -> SearchResult:
     extra: list[str] = []
     if cfg.expand:
         if expander is None:

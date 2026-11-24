@@ -163,7 +163,7 @@ def test_chunk_id_forms_seen_in_real_model_output(written, expected):
 
 def test_prompt_versions_are_frozen_text_and_v02_lists_valid_ids():
     from app.orchestration.fixed_pipeline import PROMPTS, build_user_message
-    assert set(PROMPTS) == {"v0.1", "v0.2", "v0.3"} and PROMPTS["v0.1"] != PROMPTS["v0.2"]
+    assert set(PROMPTS) == {"v0.1", "v0.2", "v0.3", "v0.4"} and PROMPTS["v0.1"] != PROMPTS["v0.2"]
     assert '"citations": ["812"]' in PROMPTS["v0.2"] and "plain yes or no" in PROMPTS["v0.2"]
     h = Hit(7, 0.5, "D", "T", "Co", 2022, "FY", "10-K", None, "", 1, 1, "text", "body", {})
     assert "Valid chunk ids" not in build_user_message("q?", [h], "v0.1")
@@ -233,3 +233,66 @@ def test_calculation_results_are_displayed_the_way_a_filing_prints_them():
                              {"id": "z", "expression": "a + 1", "inputs": [{"name": "a", "value": "5"}]}])
     assert not done and len(errors) == 3 and errors[2].startswith("z:")
     assert run_plan([]) == ([], ["no calculation was given"])
+
+
+def test_numeric_grading_accepts_one_percent_or_equal_after_rounding():
+    from eval.run_eval import numeric_answer_correct as ok
+    assert ok("Adobe's net margin was 27.01% in fiscal 2022.", "27.01", "percent")
+    assert ok("Revenue grew about 10% year over year.", "10.31", "percent")           # equal after rounding
+    assert ok("Operating income fell by 65.4 percent.", "-65.35", "percent")           # magnitude; direction is reviewed
+    assert not ok("Revenue grew 11%.", "10.31", "percent")
+    assert ok("The margin declined by 1.74 percentage points.", "-1.74", "pp")
+    assert ok("The ratio of liabilities to equity was 8.24.", "8.241", "ratio")
+    assert not ok("Liabilities were $8.24 billion.", "8.241", "ratio")
+    assert ok("Revenues increased by $8,543 million.", "8543", "USD millions")
+    assert ok("Revenues increased by about $8.5 billion.", "8543", "USD millions")
+    assert ok("Cash fell by 7,803 (in millions).", "-7803", "USD millions")
+    assert not ok("Revenues increased by $8.9 billion, to $136,835 million.", "8543", "USD millions")
+    assert not ok("Net income was 546 percent higher.", "-546", "USD millions")
+
+
+def test_percent_traps_are_rejected_and_point_differences_are_labelled():
+    from app.orchestration.calc_stage import results_message, run_plan
+
+    def inp(name, value, unit="USD millions"):
+        return {"name": name, "value": value, "unit": unit, "chunk_id": "7"}
+    done, errors = run_plan([{"id": "c1", "expression": "100 * a / b", "inputs": [inp("a", "55,893"), inp("b", "66,608")], "unit": "percent"}])
+    assert not done and "do not write 100" in errors[0]
+    done, errors = run_plan([{"id": "c1", "expression": "total * (100 - p) / 100", "inputs": [inp("total", "700"), inp("p", "85", "percent")], "unit": "USD millions"}])
+    assert not done and "do not write 100" in errors[0]
+    done, errors = run_plan([
+        {"id": "left", "expression": "total * (1 - p)", "inputs": [inp("total", "700"), inp("p", "85", "percent")], "unit": "USD millions"},
+        {"id": "pts", "expression": "a - b", "inputs": [inp("a", "21.4%", "percent"), inp("b", "22.5%", "percent")], "unit": "percentage points"},
+        {"id": "per100", "expression": "a / 100", "inputs": [inp("a", "4,200", "employees")], "unit": "employees"}])
+    assert not errors and [c.display for c in done] == ["$105 million", "-1.1 percentage points", "42 employees"]
+    assert done[1].unit == "percent"                       # what the validator recomputes with
+    assert "you may instead reply once more" in results_message(done, may_recalculate=True)
+    assert "you may instead reply once more" not in results_message(done)
+
+
+def test_only_the_sentence_with_an_untraceable_number_is_removed():
+    from app.validation.validator import _without_sentences
+    text = ("No. At June 30, 2023 the quick ratio was 0.85, below 1.0, so liquid assets do not cover current "
+            "liabilities. On this measure the profile is not healthy.")
+    assert _without_sentences(text, ["1.0"]) == "No. On this measure the profile is not healthy."
+    assert _without_sentences("Revenue was $12,500 million. It grew 9.5%.", ["9.5%"]) == "Revenue was $12,500 million."
+    assert _without_sentences("It grew 9.5%.", ["9.5%"]) == ""
+    assert _without_sentences("Stores numbered 1,000 and 2.15 per share.", ["1", "15"]) == "Stores numbered 1,000 and 2.15 per share."
+
+
+def test_primary_statements_are_recognised_by_caption():
+    from app.retrieval.statements import statement_kind as kind
+    row = "\n|  | 2022 | 2021 |\n|---|---|---|\n| Revenue | 1 | 2 |"
+    assert kind("Consolidated Statements of Operations" + row) == "income"
+    assert kind("ADOBE INC.\nCONSOLIDATED STATEMENTS OF INCOME\n(In millions, except per share data)" + row) == "income"
+    assert kind("New York, New York\nFebruary 23, 2023\nConsolidated Statements of Income" + row) == "income"
+    assert kind("Condensed Consolidated Balance Sheets" + row) == "balance_sheet"
+    assert kind("Consolidated Statements of Financial Position" + row) == "balance_sheet"
+    assert kind("Consolidated Statement of Cash Flows (continued)\nFiscal years ended" + row) == "cash_flow"
+    assert kind("Consolidated Statements of Income and Comprehensive Income" + row) == "income"   # a combined statement
+    # not the statements themselves
+    assert kind("Consolidated Statements of Comprehensive Income" + row) is None
+    assert kind("Supplemental balance sheet information related to our operating leases is as follows:" + row) is None
+    assert kind("Note 14 — Supplemental Financial Information\nBalance Sheet" + row) is None
+    assert kind("Cost of Revenue" + row) is None
+    assert kind("| Consolidated Balance Sheets | 2022 |\n|---|---|\n| Cash | 1 |") is None      # a cell, not a caption

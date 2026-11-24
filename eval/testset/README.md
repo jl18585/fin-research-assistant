@@ -60,3 +60,43 @@ Corpus: `corpus/v1.json` (70 EDGAR HTML filings of 10 companies). Built by
 The FinanceBench questions on the same corpus that need arithmetic (ratios, growth rates,
 sums). Same split as above. They are V2's material and are not part of V1's thresholds;
 retrieval on the dev half is reported for information.
+
+## v2.jsonl - 73 questions (25 dev, 48 holdout), built by `scripts/build_testset_v2.py`
+
+| part | dev | holdout | source |
+|---|---|---|---|
+| calculation, FinanceBench | 12 | 5 | `v2_calculation_pool.jsonl`; split as drawn in V1, except one question moved to dev (below) |
+| calculation, self-written | 13 | 13 | `v2_calc_selfwritten.json` |
+| fact, self-written | 0 | 15 | `v2_fact_selfwritten.json` |
+| unanswerable, self-written | 0 | 15 | `v2_unanswerable.json` |
+
+- **The holdout half is run once, at V2 acceptance.** All 48 held-out questions are new to every
+  pipeline: the five FinanceBench calculation questions were set aside in V1 and never run, and the
+  rest were written on 2026-11-24 before the first V2 run.
+- `v2_moved_to_dev.json`: v1-fb-00215 was a held-out question; its reference answer was printed by
+  accident during development (a `head` on the pool file), so it is a development question now.
+  The references of the other five held-out FinanceBench questions have not been read; they are
+  read once, for screening (`v2_screening.json`), after the code is frozen for acceptance. The V1 questions (`v1.jsonl`, both
+  halves) have been run and are development material from now on.
+- Self-written calculation questions: every input is an XBRL fact that the named filing itself
+  reports (`financial_facts`, matched by accession, so a later restatement in another filing does
+  not leak in). The build script computes the reference answer from those values, refuses to build
+  if an input is not printed in a table of that filing, and draws the split with a fixed seed,
+  alternating within each company. `gold_value` / `gold_unit` hold the reference number
+  (percent and percentage points as written, e.g. 27.01; ratios to three decimals; amounts in USD
+  millions); `gold_inputs` the inputs.
+- Numeric grading (`eval.run_eval.numeric_answer_correct`): the answer states a number within 1%
+  of the reference, or equal to it after rounding to the precision the answer uses. Only the
+  magnitude is checked automatically; the direction ("fell", "rose") and the FinanceBench
+  calculation questions, whose references are sentences, are graded by a person.
+- Self-written fact questions are single-passage lookups, each read in the filing when written;
+  the build script checks that the answer keys occur together in one chunk of that filing.
+  They are likely easier than the FinanceBench fact questions used in V1, so V2's fact accuracy
+  is not comparable with V1-2 one to one.
+- Unanswerable questions: company not in the corpus (3), period not in the corpus (3), not
+  disclosed (4), false premise (3), outside what filings contain (2); the `check` phrases are
+  searched in the company's filings (or the whole corpus when the company is not ours).
+- Limits: one person wrote the questions; nine XBRL concepts (revenue, operating income, net
+  income, diluted EPS, assets, liabilities, equity, cash) bound what the self-written calculation
+  questions can ask, so they do not cover segment figures, cash-flow items or margins that need
+  cost lines. The FinanceBench calculation questions do.

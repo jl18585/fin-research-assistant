@@ -1,0 +1,15 @@
+{
+  "decided": "2026-11-24, project lead (same decision as for V1): questions with a disputed reference or a missing condition are picked out by written rules before the held-out run and reported separately, outside the denominators.",
+  "rules": {
+    "1": "The question points at one filing ('this 10-K', 'this report') without giving a year, a period or a document name, and the corpus holds several filings of that company.",
+    "2": "Read on its own terms (including any condition the question states), the filing gives an answer opposite to or different from the reference answer."
+  },
+  "applied": "Development half: 2026-11-24, by one person, to the FinanceBench calculation questions, after the first V2 run. Held-out half: the FinanceBench calculation questions are screened once, from the question, the reference and the filing, after the code is frozen for acceptance and before the held-out run; nothing is run on them first, and their references are not read before that point. The self-written questions are not screened: their references are computed from XBRL facts or were read in the filing when written.",
+  "screened": {
+    "v1-fb-00283": {"rule": "2", "split": "dev", "reason": "The reference (77.78) comes from '700/9', treating the $700 million total as the 90% already incurred; the filing it cites (Q2 2023 10-Q) says about $700 million in total of which about 90% has been incurred, which leaves about $70 million. The question also names no period, and the FY2022 10-K says 85%."}
+  },
+  "not_screened_but_noted": {
+    "v1-fb-00807": "quick ratio: the reference (0.96) uses (current assets - inventories) / current liabilities; the narrower textbook form (cash + securities + receivables) gives 0.85. Both are standard; the reference stands, and the prompt (v0.4) now fixes the definition.",
+    "v1-fb-00499": "the reference lists three measures (capex / revenue, fixed assets / total assets, return on assets). Graded correct when the conclusion (not capital-intensive) is given with at least one of them."
+  }
+}

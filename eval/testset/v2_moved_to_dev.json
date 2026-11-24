@@ -1,0 +1,6 @@
+{
+  "note": "Held-out questions whose reference answer was seen during development. A question in this list is no longer held-out: it is moved to the development half and never counted at acceptance.",
+  "moved": {
+    "v1-fb-00215": "2026-11-24: its reference answer and justification were printed by accident while inspecting the first line of v2_calculation_pool.jsonl (a `head` on the file, before any V2 run). Nothing had been run on it."
+  }
+}

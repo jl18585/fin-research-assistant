@@ -27,6 +27,7 @@ class QueryFilters:
     fiscal_years: list[int] = field(default_factory=list)
     fiscal_periods: list[str] = field(default_factory=list)    # "FY", "Q1".."Q4"
     form_types: list[str] = field(default_factory=list)        # "10-K", "10-Q"
+    period_ends: list[str] = field(default_factory=list)       # dates written out in the question, ISO
     doc_keys: list[str] = field(default_factory=list)          # explicit filings (see resolve_scope)
 
 
@@ -37,9 +38,14 @@ class DocInfo:
     fiscal_year: int
     fiscal_period: str            # "FY", "Q1".."Q3"
     form_type: str                # "10-K", "10-Q"
+    report_date: str | None = None   # period end the filing reports on, ISO
 
 
 _YEAR_MIN, _YEAR_MAX = 1990, 2100
+_MONTHS = {m: i for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"), 1)}
+_DATE = re.compile(r"\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|"
+                   r"Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+((?:19|20)\d{2})\b",
+                   re.IGNORECASE)
 _FY4 = re.compile(r"\b(?:FY|fiscal(?:\s+year)?)\s*'?((?:19|20)\d{2})\b", re.IGNORECASE)
 _FY2 = re.compile(r"\bFY\s*'?(\d{2})\b", re.IGNORECASE)
 _BARE_YEAR = re.compile(r"(?<![\d$.,])((?:19|20)\d{2})(?!\d|,\d|\.\d|\s*(?:million|billion|thousand|shares|employees|%))")
@@ -88,6 +94,14 @@ def parse_query(question: str, companies: Iterable[Company] = ()) -> QueryFilter
             years.append((m.start(1), int(m.group(1))))
     f.fiscal_years = _dedupe(y for _, y in sorted(years) if _YEAR_MIN <= y <= _YEAR_MAX)
 
+    # --- dates written out ("September 30, 2023"): a filing reports on exactly one such date
+    for m in _DATE.finditer(question):
+        month = _MONTHS[m.group(1)[:3].lower()]
+        day, year = int(m.group(2)), int(m.group(3))
+        if 1 <= day <= 31:
+            f.period_ends.append(f"{year:04d}-{month:02d}-{day:02d}")
+    f.period_ends = _dedupe(f.period_ends)
+
     # --- quarter / form type
     quarters = []
     for m in _QUARTER.finditer(question):
@@ -109,7 +123,8 @@ def resolve_scope(parsed: QueryFilters, docs: Iterable[DocInfo]) -> list[str] | 
     None: no restriction can be derived (no company, year or form named).
     []:   the question names a period that no filing in the corpus reports.
 
-    A fiscal year is reported in that year's annual report.  A 10-Q of the same
+    A date written out in the question that is a filing's period end selects that
+    filing.  Otherwise: a fiscal year is reported in that year's annual report.  A 10-Q of the same
     fiscal year repeats the statements for a shorter period, so searching both
     doubles the candidates and puts near-duplicates of every table in the list;
     the quarterly filings are used only when the question names a quarter or
@@ -119,6 +134,13 @@ def resolve_scope(parsed: QueryFilters, docs: Iterable[DocInfo]) -> list[str] | 
     """
     pool = [d for d in docs if not parsed.tickers or d.ticker in parsed.tickers]
     forms, years, quarters = parsed.form_types, parsed.fiscal_years, parsed.fiscal_periods
+    if parsed.period_ends and parsed.tickers:
+        # "at September 30, 2023", "the 12 weeks ended June 17, 2023": the filing for the period that ends
+        # on that date.  With two dates (a change between two balance sheet dates) the later filing shows
+        # both, and the earlier one is kept as well.  A date no filing ends on decides nothing.
+        dated = [d.doc_key for d in pool if d.report_date in parsed.period_ends]
+        if dated:
+            return list(dict.fromkeys(dated))
     if not years:
         if not parsed.tickers and not forms:
             return None

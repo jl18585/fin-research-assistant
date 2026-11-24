@@ -45,6 +45,10 @@ RETRIEVAL: dict[str, SearchConfig] = {
     # V1: three more queries written by the model, every ranking fused (app.retrieval.expand)
     "keyword-bm25-report-x": SearchConfig("keyword", ranker="bm25", scope="report", expand=True, rrf_k=10),
     "hybrid-bm25-rrf10-report-x": SearchConfig("hybrid", ranker="bm25", rrf_k=10, scope="report", expand=True),
+    # V2: the same, with the scoped filing's three primary statements put in front of the ranked chunks
+    "hybrid-bm25-rrf10-report-x-st": SearchConfig("hybrid", ranker="bm25", rrf_k=10, scope="report", expand=True,
+                                                  statements=True),
+    "keyword-bm25-report-st": SearchConfig("keyword", ranker="bm25", scope="report", statements=True),
     "hybrid-bm25-rrf10-report-win-x": SearchConfig("hybrid", ranker="bm25", rrf_k=10, scope="report", dense="window",
                                                    expand=True),
     "vector-nofilter": SearchConfig("vector", use_filters=False),
@@ -75,6 +79,10 @@ PIPELINES: dict[str, dict[str, Any]] = {
     # V2: the same retrieval and model; prompt v0.3 lets the model ask the program for calculations
     "v2-calc-k30-haiku55": {"retrieval": "hybrid-bm25-rrf10-report-x", "llm": "claude-haiku-5-5",
                             "validate": True, "prompt": "v0.3", "k": 30},
+    "v2-calc4-k30-haiku55": {"retrieval": "hybrid-bm25-rrf10-report-x", "llm": "claude-haiku-5-5",
+                             "validate": True, "prompt": "v0.4", "k": 30},
+    "v2-calc4st-k30-haiku55": {"retrieval": "hybrid-bm25-rrf10-report-x-st", "llm": "claude-haiku-5-5",
+                               "validate": True, "prompt": "v0.4", "k": 30},
     "v1-hybridreportwinx-haiku55": {"retrieval": "hybrid-bm25-rrf10-report-win-x", "llm": "claude-haiku-5-5",
                                     "validate": True, "prompt": "v0.2"},
     "v1-hybridreportwinx-k30-haiku55": {"retrieval": "hybrid-bm25-rrf10-report-win-x", "llm": "claude-haiku-5-5",
