@@ -547,8 +547,7 @@ def answer_question(db: Database, llm: LLMClient, question: str, cfg: PipelineCo
     def run_validation(obj: dict[str, Any]) -> ValidationResult:
         records = {str(h.chunk_id): to_record(h) for h in hits}      # only what the model was shown
         return validate_answer(obj, records.get, question=question,
-                               requested=Requested(tickers=tuple(found.parsed.tickers),
-                                                   fiscal_years=tuple(found.parsed.fiscal_years)),
+                               requested=Requested.from_parsed(found.parsed),
                                retrieved=list(records.values()))
 
     def stray_numbers(v: ValidationResult) -> list[str]:

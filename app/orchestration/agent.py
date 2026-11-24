@@ -41,6 +41,7 @@ from app.validation.validator import ValidationResult, validate_answer
 MAX_STEPS = 6
 MAX_SEARCHES_PER_STEP = 3
 SEARCH_K = 8                      # ranked passages per search, besides the filing's statements
+SEARCH_DEPTH_MAX = 40      # how far down the ranking a repeated search may look
 AGENT_PROMPT_VERSION = "a0.1"
 BASE_PROMPT = "v0.5"              # the fixed pipeline's rules on claims, quotes, numbers and definitions
 
@@ -142,10 +143,18 @@ class _Run:
             year, quarter = req.get("fiscal_year"), str(req.get("quarter") or "").upper()
             query = str(req.get("query") or "").strip()
             label = f"{name} {form} fiscal year {year}" + (f" {quarter}" if quarter.startswith("Q") and form == "10-Q" else "")
-            found = search(self.db, f"{label}: {query}", self.search_cfg, self.companies, self.embedder)
+            # A search that follows others looks further down the ranking, so that it brings up to SEARCH_K
+            # excerpts not shown yet; rewording a query moves the top of the ranking very little.
+            depth = min(SEARCH_K + len(self.shown), SEARCH_DEPTH_MAX)
+            found = search(self.db, f"{label}: {query}", dataclasses.replace(self.search_cfg, k=depth),
+                           self.companies, self.embedder)
             docs = found.applied.doc_keys or []
-            new = [h for h in found.hits if str(h.chunk_id) not in self.shown]
-            seen = [h for h in found.hits if str(h.chunk_id) in self.shown]
+            pinned = set(found.rankings.get("statements", []))           # the filing's statements come besides
+            fresh = [h for h in found.hits if str(h.chunk_id) not in self.shown]
+            ranked = [h for h in fresh if h.chunk_id not in pinned][:SEARCH_K]
+            new = [h for h in fresh if h.chunk_id in pinned] + ranked
+            last = found.hits.index(ranked[-1]) if ranked else len(found.hits)
+            seen = [h for h in found.hits[:last] if str(h.chunk_id) in self.shown]
             for h in new:
                 self.shown[str(h.chunk_id)] = h
             record = {"company": ticker, "fiscal_year": year, "form": form, "quarter": quarter or None, "query": query,
@@ -306,7 +315,7 @@ def run_agent(db: Database, llm: LLMClient, question: str, cfg: PipelineConfig, 
 
     def check(obj: dict[str, Any]) -> ValidationResult:
         return validate_answer(obj, records.get, question=question,
-                               requested=Requested(tickers=tuple(parsed.tickers), fiscal_years=tuple(parsed.fiscal_years)),
+                               requested=Requested.from_parsed(parsed),
                                retrieved=list(records.values()))
 
     final = assemble(reply)

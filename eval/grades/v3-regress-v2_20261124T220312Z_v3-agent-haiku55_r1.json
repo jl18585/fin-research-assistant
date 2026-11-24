@@ -1,0 +1,146 @@
+{
+ "_meta": {
+  "run": "ci-results v3-regress-v2/20261124T220312Z_7bc6746",
+  "config": "v3-agent-haiku55",
+  "repeat": 1,
+  "split": "all 88 questions of v2.jsonl (development use: all were run at V2)",
+  "graded_by": "Claude (project tech lead); self-written calculation questions and unanswerable questions by the automatic check, the rest read by hand; not double-checked by a second person.",
+  "date": "2026-11-24",
+  "rule": "as at V2 acceptance (eval/testset/README.md): a numeric answer within 1% of the reference or equal after rounding, and the conclusion asked for."
+ },
+ "v1-fb-00215": {
+  "correct": true,
+  "note": "yes; total assets 2.77 times revenue"
+ },
+ "v1-fb-00216": {
+  "correct": false,
+  "root_cause": "calculation",
+  "note": "conclusion agrees (no); quick ratio 0.707 by the prompt's definition, reference 0.54. Same as at V2 acceptance"
+ },
+ "v1-fb-00222": {
+  "correct": false,
+  "root_cause": "calculation",
+  "note": "conclusion agrees (yes); quick ratio 1.77 by the prompt's definition, reference 1.57. Same as at V2 acceptance"
+ },
+ "v1-fb-00283": {
+  "correct": false,
+  "root_cause": "other",
+  "note": "quotes $700 million total and 'about 70% incurred' from the FY2020 10-K and gives no figure for the remainder; reference 77.78. Screened."
+ },
+ "v1-fb-00438": {
+  "correct": true,
+  "note": "no; 36.76% to 34.64%, -2.12 points"
+ },
+ "v1-fb-00499": {
+  "correct": true,
+  "note": "no, not in a heavy sense; capex 5.11%, net PP&E 19.76% of total assets"
+ },
+ "v1-fb-00517": {
+  "correct": true,
+  "note": "yes; segments 38.83%, 34.77%, 26.44%"
+ },
+ "v1-fb-00563": {
+  "correct": true,
+  "note": "Data Center, +63.59%"
+ },
+ "v1-fb-00566": {
+  "correct": true,
+  "note": "no; $150,868 million to $150,639 million"
+ },
+ "v1-fb-00585": {
+  "correct": false,
+  "root_cause": "other",
+  "note": "screened. 0.62% and 14.76% as magnitudes; the reference has 0.62% and -14.76%"
+ },
+ "v1-fb-00591": {
+  "correct": true,
+  "note": "yes; 1.43 to 1.56 (reference 143% to 156%)"
+ },
+ "v1-fb-00678": {
+  "correct": false,
+  "root_cause": "calculation",
+  "note": "yes, improving, 4.9% to 5.3%; the reference has 4.8% for FY2021 (the same difference in cost lines as in the V2 development run)"
+ },
+ "v1-fb-00685": {
+  "correct": true,
+  "note": "yes; FY2021 to FY2023, largest yearly change 1.08 points"
+ },
+ "v1-fb-00711": {
+  "correct": true,
+  "note": "2.72 times"
+ },
+ "v1-fb-00807": {
+  "correct": true,
+  "note": "no; 0.9578, below one"
+ },
+ "v1-fb-03620": {
+  "correct": true,
+  "note": "$9,068 million"
+ },
+ "v1-fb-04481": {
+  "correct": true,
+  "note": "16.52%"
+ },
+ "v2-f01": {
+  "correct": false,
+  "root_cause": "retrieval_miss",
+  "note": "abstained after five searches of the Adobe FY2022 10-K: the passage with the headcount (29,239; 51% in the United States) was never among the eight excerpts a search returns, and the reworded searches kept returning the same ones (9 of 10 repeated). The fixed pipeline, with 20 excerpts and written query variants, had it"
+ },
+ "v2-f02": {
+  "correct": false,
+  "root_cause": "citation_not_supporting",
+  "note": "the model's answer was right (approximately $20 billion, half cash and half stock) but it cited the neighbouring chunk (14758) for a sentence that is in 14757 and 14717; the validator dropped the two claims, and the answer delivered was the one claim left (how the cash portion will be financed), which does not answer the question"
+ },
+ "v2-f03": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f04": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f05": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f06": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f07": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f08": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f09": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f10": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f11": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f12": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f13": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f14": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f15": {
+  "correct": true,
+  "note": "as the reference"
+ }
+}

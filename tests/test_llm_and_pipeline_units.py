@@ -421,3 +421,23 @@ def test_a_percentage_written_as_a_plain_ratio_is_the_same_number():
     assert ok("Boeing's total liabilities to total assets was 1.12, against 0.6821 for 3M.", "68.21", "percent")
     assert not ok("The ratio was 1.3.", "111.56", "percent") and not ok("It paid $1.12 per share.", "111.56", "percent")
     assert not ok("Revenue was 1 times.", "111.56", "percent")
+
+
+def test_coverage_checks_each_company_for_its_own_years():
+    # found at V3 acceptance (v3-m17): "AMD (2022), Best Buy (fiscal 2023) and Boeing (2022)" was checked
+    # as every company in every year, and a right answer was withheld for lack of "BA FY2023"
+    from app.retrieval.filters import Company, parse_query
+
+    def chunk(ticker, fy, text):
+        return ChunkRecord(chunk_id=f"{ticker}{fy}", text=text, ticker=ticker, company=ticker, fiscal_year=fy)
+    chunks = [chunk("AMD", 2022, "Net revenue | $23,601 | $16,434"), chunk("BBY", 2023, "Revenue | $46,298 | $51,761"),
+              chunk("BA", 2022, "Total revenues | $66,608 | $62,286")]
+    companies = [Company("AMD", "AMD"), Company("BBY", "Best Buy"), Company("BA", "Boeing")]
+    parsed = parse_query("Among AMD (2022), Best Buy (fiscal 2023) and Boeing (2022), which grew fastest?", companies)
+    assert check_coverage(Requested.from_parsed(parsed), chunks).ok
+    # without the pairing every company is asked for every year, as before
+    crossed = check_coverage(Requested(("AMD", "BBY", "BA"), (2022, 2023)), chunks)
+    assert ("BA", 2023) in crossed.missing_periods
+    # a company's own year still has to be covered
+    assert check_coverage(Requested.from_parsed(parsed), chunks[:2] + [chunk("BA", 2020, "Total revenues | $58,158")]
+                          ).missing_periods == [("BA", 2022)]

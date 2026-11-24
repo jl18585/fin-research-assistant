@@ -1,0 +1,145 @@
+{
+ "_meta": {
+  "run": "ci-results v3-regress-v2/20261124T220312Z_7bc6746",
+  "config": "v3-fixed-k20-haiku55",
+  "repeat": 1,
+  "split": "all 88 questions of v2.jsonl (development use: all were run at V2)",
+  "graded_by": "Claude (project tech lead); self-written calculation questions and unanswerable questions by the automatic check, the rest read by hand; not double-checked by a second person.",
+  "date": "2026-11-24",
+  "rule": "as at V2 acceptance (eval/testset/README.md): a numeric answer within 1% of the reference or equal after rounding, and the conclusion asked for."
+ },
+ "v1-fb-00215": {
+  "correct": true,
+  "note": "yes; total assets 2.77 times revenue (reference 2.77)"
+ },
+ "v1-fb-00216": {
+  "correct": false,
+  "root_cause": "model_reading",
+  "note": "opens 'Yes ... reasonably healthy but not fully covered' and then gives 0.707, below one; the reference is no (0.54). The quick ratio is the prompt's definition, as at V2; the opening word answers the question's second half (is the ratio relevant) and reads as the conclusion"
+ },
+ "v1-fb-00222": {
+  "correct": false,
+  "root_cause": "calculation",
+  "note": "conclusion agrees (yes); quick ratio 1.77 by the prompt's definition, reference 1.57 (cash + short-term investments + receivables). Same as at V2 acceptance"
+ },
+ "v1-fb-00283": {
+  "correct": false,
+  "root_cause": "other",
+  "note": "$105 million from the FY2022 10-K (700 x 15%); reference 77.78. Screened."
+ },
+ "v1-fb-00438": {
+  "correct": true,
+  "note": "no; 36.76% to 34.64%"
+ },
+ "v1-fb-00499": {
+  "correct": true,
+  "note": "no; capex 5.11% of sales, net PP&E 19.76% of total assets (reference 5.1%, 20%)"
+ },
+ "v1-fb-00517": {
+  "correct": false,
+  "root_cause": "model_reading",
+  "note": "only the products / services lines (83.91% and 16.09%); the reference lists the three segments (39%, 35%, 26%)"
+ },
+ "v1-fb-00563": {
+  "correct": true,
+  "note": "Data Center, +63.59%"
+ },
+ "v1-fb-00566": {
+  "correct": true,
+  "note": "no; $150.9 billion to $150.6 billion"
+ },
+ "v1-fb-00585": {
+  "correct": false,
+  "root_cause": "other",
+  "note": "screened. -0.62% and 14.76%; the reference has 0.62% and -14.76%"
+ },
+ "v1-fb-00591": {
+  "correct": true,
+  "note": "yes; 142.72% to 155.51%; reference 143% to 156%"
+ },
+ "v1-fb-00678": {
+  "correct": true,
+  "note": "yes; 4.84% to 5.26%"
+ },
+ "v1-fb-00685": {
+  "correct": true,
+  "note": "yes; largest yearly change 1.08 points"
+ },
+ "v1-fb-00711": {
+  "correct": true,
+  "note": "2.72 times; reference 2.7"
+ },
+ "v1-fb-00807": {
+  "correct": false,
+  "root_cause": "model_reading",
+  "note": "0.9578 (reference 0.96), but the answer opens 'Yes ... it points to a reasonably healthy profile, but it is below one'; the reference is no. Same pattern as v1-fb-00216 in this run"
+ },
+ "v1-fb-03620": {
+  "correct": true,
+  "note": "$9,068 million"
+ },
+ "v1-fb-04481": {
+  "correct": true,
+  "note": "16.52%"
+ },
+ "v2-f01": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f02": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f03": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f04": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f05": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f06": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f07": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f08": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f09": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f10": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f11": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f12": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f13": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f14": {
+  "correct": true,
+  "note": "as the reference"
+ },
+ "v2-f15": {
+  "correct": true,
+  "note": "as the reference"
+ }
+}

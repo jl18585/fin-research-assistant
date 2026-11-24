@@ -29,6 +29,10 @@ class QueryFilters:
     form_types: list[str] = field(default_factory=list)        # "10-K", "10-Q"
     period_ends: list[str] = field(default_factory=list)       # dates written out in the question, ISO
     doc_keys: list[str] = field(default_factory=list)          # explicit filings (see resolve_scope)
+    # "AMD (2022), Best Buy (fiscal 2023) and Boeing (2022)": each company with the years written right
+    # after it.  Filled only when every company named has years of its own and they are not all the
+    # same; otherwise empty, and every year in the question applies to every company.
+    company_years: dict[str, list[int]] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -42,6 +46,8 @@ class DocInfo:
 
 
 _YEAR_MIN, _YEAR_MAX = 1990, 2100
+_SENTENCE_END = re.compile(r"[.?!;:]\s")
+OWN_YEAR_WINDOW = 30      # characters after a company's name within which a year is read as that company's
 _MONTHS = {m: i for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"), 1)}
 _DATE = re.compile(r"\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|"
                    r"Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+((?:19|20)\d{2})\b",
@@ -72,6 +78,7 @@ def parse_query(question: str, companies: Iterable[Company] = ()) -> QueryFilter
         if c.match_ticker and len(c.ticker) >= 2:
             candidates.append((c.ticker, c.ticker, True))
     hits: list[tuple[int, str]] = []
+    mentions: list[tuple[int, int, str]] = []          # (start, end, ticker)
     for text, ticker, case_sensitive in sorted(candidates, key=lambda x: -len(x[0])):
         pattern = rf"(?<![A-Za-z0-9]){re.escape(text)}(?:'s)?(?![A-Za-z0-9])"
         for m in re.finditer(pattern, question, 0 if case_sensitive else re.IGNORECASE):
@@ -79,6 +86,7 @@ def parse_query(question: str, companies: Iterable[Company] = ()) -> QueryFilter
                 continue                                   # inside a longer alias already matched
             spans.append(m.span())
             hits.append((m.start(), ticker))
+            mentions.append((m.start(), m.end(), ticker))
     f.tickers = _dedupe(t for _, t in sorted(hits))
 
     # --- fiscal years
@@ -92,7 +100,20 @@ def parse_query(question: str, companies: Iterable[Company] = ()) -> QueryFilter
     for m in _BARE_YEAR.finditer(question):
         if m.start(1) not in taken:
             years.append((m.start(1), int(m.group(1))))
-    f.fiscal_years = _dedupe(y for _, y in sorted(years) if _YEAR_MIN <= y <= _YEAR_MAX)
+    years = sorted((pos, y) for pos, y in years if _YEAR_MIN <= y <= _YEAR_MAX)
+    f.fiscal_years = _dedupe(y for _, y in years)
+
+    # --- years written right after a company belong to that company
+    if len(f.tickers) > 1 and len(f.fiscal_years) > 1:
+        mentions.sort()
+        own: dict[str, list[int]] = {t: [] for t in f.tickers}
+        for i, (_, end, ticker) in enumerate(mentions):
+            limit = min(end + OWN_YEAR_WINDOW, mentions[i + 1][0] if i + 1 < len(mentions) else len(question))
+            own[ticker] += [y for pos, y in years
+                            if end <= pos < limit and not _SENTENCE_END.search(question[end:pos])]
+        own = {t: _dedupe(ys) for t, ys in own.items()}
+        if all(own.values()) and len({tuple(sorted(ys)) for ys in own.values()}) > 1:
+            f.company_years = own
 
     # --- dates written out ("September 30, 2023"): a filing reports on exactly one such date
     for m in _DATE.finditer(question):
@@ -136,7 +157,11 @@ def resolve_scope(parsed: QueryFilters, docs: Iterable[DocInfo], *, across_filin
     - a year before the earliest annual report in the corpus is still printed as a comparative
       column in the reports of the following two years, so those are searched;
     - a fourth quarter is not reported anywhere: it is the annual figure less the nine months of
-      the third-quarter 10-Q, so that 10-Q comes with the annual report.
+      the third-quarter 10-Q, so that 10-Q comes with the annual report (also when the question names
+      the nine-month period by its end date).
+
+    Years the question writes right after each company (`QueryFilters.company_years`) apply to that
+    company only.
     """
     pool = [d for d in docs if not parsed.tickers or d.ticker in parsed.tickers]
     forms, years, quarters = parsed.form_types, parsed.fiscal_years, parsed.fiscal_periods
@@ -144,9 +169,14 @@ def resolve_scope(parsed: QueryFilters, docs: Iterable[DocInfo], *, across_filin
         # "at September 30, 2023", "the 12 weeks ended June 17, 2023": the filing for the period that ends
         # on that date.  With two dates (a change between two balance sheet dates) the later filing shows
         # both, and the earlier one is kept as well.  A date no filing ends on decides nothing.
-        dated = [d.doc_key for d in pool if d.report_date in parsed.period_ends]
+        dated = [d for d in pool if d.report_date in parsed.period_ends]
         if dated:
-            return list(dict.fromkeys(dated))
+            if across_filings and "Q4" in quarters:
+                # "the part of fiscal 2022 after the 36 weeks ended September 3, 2022 (its fourth quarter)":
+                # the date names the quarterly filing, the fourth quarter still needs the annual report.
+                dated += [a for d in list(dated) if d.form_type == "10-Q" for a in pool
+                          if a.ticker == d.ticker and a.fiscal_year == d.fiscal_year and a.form_type == "10-K"]
+            return list(dict.fromkeys(d.doc_key for d in dated))
     if not years:
         if not parsed.tickers and not forms:
             return None
@@ -154,7 +184,7 @@ def resolve_scope(parsed: QueryFilters, docs: Iterable[DocInfo], *, across_filin
     picked: list[str] = []
     for ticker in dict.fromkeys(d.ticker for d in pool):
         own = [d for d in pool if d.ticker == ticker]
-        for y in years:
+        for y in parsed.company_years.get(ticker, years):
             in_year = [d for d in own if d.fiscal_year == y]
             annual = [d for d in in_year if d.form_type == "10-K"]
             quarterly = [d for d in in_year if d.form_type == "10-Q"]

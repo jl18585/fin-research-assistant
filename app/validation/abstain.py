@@ -20,6 +20,14 @@ class Requested:
 
     tickers: tuple[str, ...] = ()
     fiscal_years: tuple[int, ...] = ()
+    # years the question gives per company ("AMD (2022), Best Buy (fiscal 2023)"); a company listed
+    # here is checked for its own years only (filters.QueryFilters.company_years)
+    company_years: tuple[tuple[str, tuple[int, ...]], ...] = ()
+
+    @classmethod
+    def from_parsed(cls, parsed: object) -> "Requested":
+        return cls(tickers=tuple(getattr(parsed, "tickers", ())), fiscal_years=tuple(getattr(parsed, "fiscal_years", ())),
+                   company_years=tuple((t, tuple(ys)) for t, ys in getattr(parsed, "company_years", {}).items()))
 
 
 @dataclass
@@ -77,10 +85,12 @@ def check_coverage(requested: Requested, retrieved: Iterable[ChunkRecord]) -> Co
             cov.missing_companies.append(t)
     scopes = [t for t in requested.tickers if t.upper() in by_ticker] or (
         ["*"] if not requested.tickers else [])
+    own_years = {t.upper(): ys for t, ys in requested.company_years}
     for scope in scopes:
         pool = chunks if scope == "*" else by_ticker[scope.upper()]
-        anchors = frozenset(requested.fiscal_years)
-        for year in requested.fiscal_years:
+        wanted = own_years.get(scope.upper(), requested.fiscal_years)
+        anchors = frozenset(wanted)
+        for year in wanted:
             if not any(_covers_year(c, year, anchors) for c in pool):
                 cov.missing_periods.append((scope, year))
     return cov

@@ -160,3 +160,48 @@ def test_ranked_chunks_are_taken_from_the_filings_in_turn():
     hits = [hit(1, "A"), hit(2, "A"), hit(3, "A"), hit(4, "B"), hit(5, "A"), hit(6, "B"), hit(7, "C")]
     assert [h.chunk_id for h in _in_turn(hits, 5)] == [1, 4, 7, 2, 6]
     assert [h.chunk_id for h in _in_turn(hits, 20)] == [1, 4, 7, 2, 6, 3, 5]
+
+
+# ---- years written right after each company (found at V3 acceptance: v3-m17)
+
+_V3_COMPANIES = [Company("AMD", "Advanced Micro Devices", ("AMD",)), Company("BBY", "Best Buy"), Company("BA", "Boeing"),
+                 Company("VZ", "Verizon"), Company("PEP", "PepsiCo"), Company("MMM", "3M"), Company("ADBE", "Adobe")]
+_V3_DOCS = [DocInfo("AMD_2021_10K", "AMD", 2021, "FY", "10-K"), DocInfo("AMD_2022_10K", "AMD", 2022, "FY", "10-K"),
+            DocInfo("AMD_2023Q1_10Q", "AMD", 2023, "Q1", "10-Q"),
+            DocInfo("BESTBUY_2022_10K", "BBY", 2022, "FY", "10-K"), DocInfo("BESTBUY_2023_10K", "BBY", 2023, "FY", "10-K"),
+            DocInfo("BOEING_2022_10K", "BA", 2022, "FY", "10-K"), DocInfo("BOEING_2023Q1_10Q", "BA", 2023, "Q1", "10-Q"),
+            DocInfo("PEPSICO_2022_10K", "PEP", 2022, "FY", "10-K", "2022-12-31"),
+            DocInfo("PEPSICO_2022Q3_10Q", "PEP", 2022, "Q3", "10-Q", "2022-09-03")]
+
+
+def test_years_after_each_company_belong_to_that_company():
+    q = ("Among AMD (2022), Best Buy (fiscal 2023) and Boeing (2022), which had the fastest and which the "
+         "slowest revenue growth over the prior fiscal year?")
+    f = parse_query(q, _V3_COMPANIES)
+    assert f.fiscal_years == [2022, 2023]
+    assert f.company_years == {"AMD": [2022], "BBY": [2023], "BA": [2022]}
+    assert resolve_scope(f, _V3_DOCS, across_filings=True) == ["AMD_2022_10K", "BESTBUY_2023_10K", "BOEING_2022_10K"]
+
+
+def test_possessive_form_pairs_too():
+    f = parse_query("Compare Best Buy's fiscal 2023 net margin with Verizon's 2022 net margin.", _V3_COMPANIES)
+    assert f.company_years == {"BBY": [2023], "VZ": [2022]}
+
+
+def test_years_are_shared_when_not_every_company_has_its_own():
+    assert parse_query("Whose revenue grew faster in 2022 than in 2021, Verizon's or PepsiCo's?", _V3_COMPANIES).company_years == {}
+    assert parse_query("Compare AMD's 2022 revenue with Boeing's. And in 2021?", _V3_COMPANIES).company_years == {}
+    # the same year after each company: nothing to tell apart
+    assert parse_query("Compare the gross margins of 3M (2022) and Adobe (fiscal 2022).", _V3_COMPANIES).company_years == {}
+    # one company with two years is a comparison over time
+    assert parse_query("Did Verizon's operating margin improve between 2019 and 2022?", _V3_COMPANIES).company_years == {}
+
+
+def test_fourth_quarter_named_by_the_nine_month_date_keeps_the_annual_report():
+    q = ("What was PepsiCo's net revenue for the part of fiscal 2022 after the 36 weeks ended September 3, 2022 "
+         "(its fourth quarter)?")
+    f = parse_query(q, _V3_COMPANIES)
+    assert resolve_scope(f, _V3_DOCS, across_filings=True) == ["PEPSICO_2022Q3_10Q", "PEPSICO_2022_10K"]
+    assert resolve_scope(f, _V3_DOCS) == ["PEPSICO_2022Q3_10Q"]                 # V2 behaviour unchanged
+    plain = parse_query("What was PepsiCo's net revenue for the 36 weeks ended September 3, 2022?", _V3_COMPANIES)
+    assert resolve_scope(plain, _V3_DOCS, across_filings=True) == ["PEPSICO_2022Q3_10Q"]
