@@ -1,0 +1,16 @@
+{
+  "note": "Check of prompt v0.5 (four amendments to v0.4: false premises, no proxy metrics, both readings of 'performed best', the company's own reporting structure) on 32 development questions that have all been run before: 8 V1 fact questions, 8 V1 unanswerable questions, 16 development calculation questions. One round. Spend cap 0.20 USD; expected about 0.12 USD.",
+  "label": "v2-dev-check",
+  "corpus": "corpus/v1.json",
+  "testset": "eval/testset/v2_dev_check.jsonl",
+  "split": "dev",
+  "pipelines": [
+    "v2-calc5st-k30-haiku55"
+  ],
+  "embedder": "fastembed",
+  "budget_usd": 0.2,
+  "repeats": 1,
+  "retrieval_configs": [
+    "hybrid-bm25-rrf10-report-x-st"
+  ]
+}

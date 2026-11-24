@@ -1,0 +1,173 @@
+{
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "prompt_version": "x1",
+    "calls": 32,
+    "unusable_replies": 0,
+    "tokens_in": 10882,
+    "tokens_out": 6126,
+    "cost_usd": 0.004151
+  },
+  "queries": {
+    "What drove gross margin change as of the FY2022 for American Express? If gross margin is not a useful metric for a company like this, then please state that and explain why.": [
+      "gross margin drivers discount revenue net interest income provision for credit losses expenses",
+      "consolidated statements of income discount revenue net card fees net interest income total revenues net of interest expense provisions for losses marketing and promotion",
+      "Revenues net of interest expense increased due to higher discount revenue and card fees; gross margin is not a metric used by management as American Express does not report cost of sales"
+    ],
+    "Does AMEX have an improving operating margin profile as of 2022? If operating margin is not a useful metric for a company like this, then state that and explain why.": [
+      "operating margin pretax income revenues net of interest expense provisions for credit losses",
+      "consolidated statements of income discount revenue net card fees interest expense provision for losses pretax income",
+      "Pretax margin was X percent in 2022 compared with X percent in 2021 as revenues net of interest expense increased X percent"
+    ],
+    "What are the geographies that Pepsico primarily operates in as of FY2022?": [
+      "geographic areas principal operations segment information net revenue by geographic region United States Mexico Europe Asia",
+      "segment reporting geographic information net revenue long-lived assets by country consolidated financial statements notes",
+      "PepsiCo operates in more than 200 countries and territories with principal operations in the United States, Mexico, United Kingdom, Canada, Russia, and China"
+    ],
+    "What are the geographies that American Express primarily operates in as of 2022?": [
+      "geographic areas operations United States International Card Services segment revenues by geography",
+      "segment information geographic information total revenues net of interest expense long-lived assets by country United States outside United States",
+      "American Express operates primarily in the United States and internationally, with revenues from outside the United States representing approximately X% of total revenues"
+    ],
+    "Which Best Buy product category performed the best (by top line) in the domestic (USA) Market during Q2 of FY2024?": [
+      "Best Buy domestic revenue by product category computers and tablets mobile phones entertainment appliances gaming percentage of domestic revenue",
+      "disaggregated revenue domestic segment consolidated statements of earnings product category net sales thirteen weeks ended July 2023",
+      "Domestic net revenue by product category second quarter fiscal 2024 increased decreased compared with prior year period"
+    ],
+    "What drove operating margin change as of FY2022 for 3M? If operating margin is not a useful metric for a company like this, then please state that and explain why.": [
+      "operating margin change drivers segment operating income net sales cost of sales selling general administrative pricing volume foreign exchange",
+      "consolidated statements of income operating income operating expenses cost of sales selling development and research expenses general unallocated expenses",
+      "Operating income as a percent of net sales increased to X percent in 2022 compared to X percent in 2021, driven primarily by higher pricing and lower raw material costs partially offset by unfavorable foreign currency translation"
+    ],
+    "How much has the effective tax rate of American Express changed between FY2021 and FY2022?": [
+      "effective tax rate reconciliation statutory federal income tax rate state taxes income tax provision",
+      "consolidated statements of income income tax provision effective tax rate income before income taxes net income",
+      "The effective tax rate was X percent in 2022 compared with X percent in 2021, reflecting changes in discrete tax items and the mix of earnings"
+    ],
+    "What drove gross margin change as of FY2022 for JnJ? If gross margin is not a useful metric for a company like this, then please state that and explain why.": [
+      "gross margin cost of products sold gross profit percentage of sales change drivers product mix pricing manufacturing costs",
+      "consolidated statements of earnings net sales cost of products sold gross margin selling marketing and administrative expenses",
+      "Gross margin as a percentage of sales decreased to X% in 2022 compared to X% in 2021, primarily due to X"
+    ],
+    "What was the base salary of AMD's chief executive officer in fiscal 2022?": [
+      "chief executive officer base salary summary compensation table executive officers fiscal 2022",
+      "summary compensation table salary bonus stock awards non-equity incentive plan compensation named executive officers",
+      "Dr. Lisa Su base salary of $X for fiscal 2022 compensation committee approved annual base salary"
+    ],
+    "How many Pfizer shares did Pfizer's chief executive officer personally own at the end of 2022?": [
+      "security ownership of certain beneficial owners and management directors executive officers shares beneficially owned percent of class",
+      "beneficial ownership table executive officers and directors common stock owned as of December 31 2022 proxy statement stock options exercisable within 60 days",
+      "As of December 31, 2022, Dr. Bourla beneficially owned X shares of Pfizer common stock, representing less than 1% of outstanding common stock"
+    ],
+    "How much did AMD pay to acquire Nvidia's data center business in 2022?": [
+      "business combinations acquisition consideration transferred goodwill intangible assets acquired data center segment 2022",
+      "consolidated statements of cash flows acquisitions net of cash acquired business combinations purchase price allocation",
+      "The company did not acquire any business from NVIDIA in 2022; the acquisitions completed during 2022 were Xilinx, Pensando and ZT Systems with total purchase consideration of $X million"
+    ],
+    "How much revenue did American Express earn from its residential mortgage lending business in 2022?": [
+      "residential mortgage lending revenue discount revenue net interest income mortgage loans held for investment",
+      "consolidated statements of income discount revenue net card fees card member services segment results mortgage loans interest income",
+      "Revenues from residential mortgage lending were $X million for the year ended December 31, 2022"
+    ],
+    "How much did Verizon pay to acquire T-Mobile's prepaid business in 2021?": [
+      "business combinations acquisition purchase consideration prepaid wireless subscribers allocation of purchase price goodwill",
+      "consolidated statements of cash flows acquisitions net of cash acquired business combinations payments notes to consolidated financial statements acquisitions and divestitures",
+      "In 2021 the company completed the acquisition of the prepaid wireless business for total purchase consideration of $X billion in cash, net of cash acquired."
+    ],
+    "What was the revenue of Pfizer's electric vehicle battery division in 2022?": [
+      "segment revenue electric vehicle battery division net sales reportable segments",
+      "consolidated statements of operations segment information revenues by reportable segment total revenues",
+      "Revenues from the electric vehicle battery segment were $X million for the year ended December 31, 2022."
+    ],
+    "What goodwill impairment did PepsiCo record on its 2021 acquisition of Dr Pepper's bottling operations?": [
+      "goodwill impairment charge acquisition bottling operations reporting unit fair value",
+      "consolidated statements of income impairment charges goodwill and intangible assets acquisitions net of cash acquired",
+      "During 2021, the Company recorded a goodwill impairment charge of $X million related to its acquired bottling operations."
+    ],
+    "How many commercial aircraft engines did Johnson & Johnson sell in 2022?": [
+      "commercial aircraft engines units sold shipments deliveries product line",
+      "consolidated statements of earnings net sales by segment product category revenue",
+      "Johnson & Johnson net sales by segment Consumer Pharmaceutical MedTech; the Company does not manufacture commercial aircraft engines"
+    ],
+    "Is Verizon a capital intensive business based on FY 2022 data?": [
+      "capital expenditures property plant and equipment net sales revenue capital intensity telecommunications wireless network investment",
+      "consolidated statements of cash flows capital expenditures net cash provided by operating activities total operating revenues depreciation and amortization",
+      "Capital expenditures were $X billion in 2022, representing approximately X% of total operating revenues, reflecting continued investment in wireless and wireline networks."
+    ],
+    "How much does Pfizer expect to pay to spin off Upjohn in the future in USD million?": [
+      "Upjohn separation costs expected to be incurred future periods Viatris business combination",
+      "consolidated statements of income separation costs Upjohn business combination discontinued operations note",
+      "We expect to incur additional separation-related costs of approximately $X million related to the Upjohn separation and Viatris combination"
+    ],
+    "Does Adobe have an improving operating margin profile as of FY2022? If operating margin is not a useful metric for a company like this, then state that and explain why.": [
+      "operating income operating margin percentage of total revenue gross margin research and development sales and marketing",
+      "consolidated statements of income total revenue operating income costs and expenses cost of revenue research and development sales and marketing general and administrative",
+      "Operating income as a percentage of total revenue was X% in fiscal 2022 compared to X% in fiscal 2021, reflecting higher revenue partially offset by increased operating expenses"
+    ],
+    "Is 3M a capital-intensive business based on FY2022 data?": [
+      "capital expenditures property plant and equipment depreciation and amortization net cash provided by operating activities",
+      "consolidated statements of cash flows purchases of property plant and equipment capital expenditures depreciation total assets net property plant and equipment",
+      "Capital expenditures were $X billion in 2022, representing X% of net sales, and depreciation and amortization was $X billion"
+    ],
+    "Are there any product categories / service categories that represent more than 20% of Boeing's revenue for FY2022?": [
+      "revenue by product and service category commercial airplanes defense space security global services percentage of total revenues",
+      "consolidated statements of operations segment revenues commercial airplanes global services defense space and security eliminations total revenues",
+      "Commercial Airplanes, Global Services, and Defense, Space & Security revenues represented X% of total consolidated revenues for 2022"
+    ],
+    "From FY21 to FY22, excluding Embedded, in which AMD reporting segment did sales proportionally increase the most?": [
+      "segment net revenue Data Center Client Gaming Embedded reportable segments operating income",
+      "segment information note net revenue by reportable segment consolidated statements of operations Data Center Client Gaming Embedded",
+      "Data Center segment net revenue increased X% to $X million in 2022 compared to 2021 driven by higher sales of EPYC processors"
+    ],
+    "Has Verizon increased its debt on balance sheet between 2022 and the 2021 fiscal period?": [
+      "total debt long-term debt debt maturing within one year notes payable commercial paper borrowings",
+      "consolidated balance sheets long-term debt debt maturing within one year total liabilities current portion",
+      "total debt increased to $X billion as of December 31, 2022 compared to $X billion as of December 31, 2021"
+    ],
+    "Does Boeing have an improving gross margin profile as of FY2022? If gross margin is not a useful metric for a company like this, then state that and explain why.": [
+      "gross margin cost of sales product costs service costs total revenues consolidated statements of operations",
+      "consolidated statements of operations revenues product sales services cost of products cost of services total costs and expenses operating margin",
+      "Total revenues were $66.6 billion and cost of sales was $X billion, resulting in a gross margin of X% compared with X% in the prior year"
+    ],
+    "Are Best Buy's gross margins historically consistent (not fluctuating more than roughly 2% each year)? If gross margins are not a relevant metric for a company like this, then please state that and explain why.": [
+      "gross profit as percentage of revenue gross margin rate comparable sales fiscal year",
+      "consolidated statements of earnings net sales cost of sales gross profit selling general and administrative expenses",
+      "gross profit rate was X% of revenue compared with X% in prior fiscal year decrease increase basis points"
+    ],
+    "Does 3M have a reasonably healthy liquidity profile based on its quick ratio for Q2 of FY2023? If the quick ratio is not relevant to measure liquidity, please state that and explain why.": [
+      "quick ratio liquidity cash and cash equivalents marketable securities accounts receivable current liabilities",
+      "condensed consolidated balance sheet current assets cash and cash equivalents marketable securities accounts receivable net total current assets total current liabilities June 30 2023",
+      "As of June 30, 2023, the company had cash and cash equivalents of $X million and total current liabilities of $X million, resulting in a current ratio of X"
+    ],
+    "What is the FY2022 unadjusted EBITDA less capex for PepsiCo? Define unadjusted EBITDA as unadjusted operating income + depreciation and amortization [from cash flow statement]. Answer in USD millions. Respond to the question by assuming the perspective of an investment analyst who can only use the details shown within the statement of cash flows and the income statement.": [
+      "PepsiCo operating profit depreciation and amortization capital expenditures statement of cash flows 2022",
+      "consolidated statement of cash flows depreciation and amortization capital spending purchases of property plant and equipment net cash used for investing activities",
+      "PepsiCo 2022 operating profit of X depreciation and amortization of X capital expenditures of X million"
+    ],
+    "What is the FY2022 unadjusted EBITDA % margin for PepsiCo? Calculate unadjusted EBITDA using unadjusted operating income and D&A (from cash flow statement). Give a response to the question by relying on the details shown in the statement of cash flows and the P&L statement.": [
+      "PepsiCo depreciation and amortization operating profit net revenue reconciliation non-GAAP EBITDA margin",
+      "consolidated statement of income operating profit net revenue; consolidated statement of cash flows depreciation and amortization",
+      "PepsiCo 2022 operating profit of $X and depreciation and amortization of $X resulted in EBITDA margin of X% of net revenue"
+    ],
+    "By how much did AMD's operating income fall from fiscal 2021 to fiscal 2022, in percentage terms?": [
+      "operating income decreased percentage change compared to prior year operating expenses net revenue segment",
+      "consolidated statements of operations net revenue cost of sales gross margin research and development marketing general and administrative operating income (loss)",
+      "Operating income decreased by $X million, or X%, to $X million in 2022 from $X million in 2021, primarily due to"
+    ],
+    "What was 3M's return on assets for 2022, taking net income attributable to 3M over the average of total assets at the start and end of the year?": [
+      "return on assets net income attributable to company average total assets selected financial data",
+      "consolidated statements of income net income attributable to 3M total assets consolidated balance sheets",
+      "Return on average assets was X percent in 2022 based on net income attributable to 3M divided by average total assets"
+    ],
+    "What was Boeing's research and development expense as a percentage of total revenues in the second quarter of 2023?": [
+      "research and development expense percentage of revenues independent research and development costs",
+      "condensed consolidated statements of operations research and development selling general and administrative cost of sales three months ended June 30 2023",
+      "Research and development expense was $X million for the three months ended June 30, 2023, representing X% of total revenues"
+    ],
+    "What was Johnson & Johnson's free cash flow in fiscal 2022?": [
+      "free cash flow operating cash flow less capital expenditures additions to property plant and equipment liquidity",
+      "consolidated statements of cash flows net cash from operating activities additions to property plant and equipment purchases",
+      "Free cash flow for 2022 was $X billion, calculated as net cash from operating activities less additions to property, plant and equipment"
+    ]
+  }
+}

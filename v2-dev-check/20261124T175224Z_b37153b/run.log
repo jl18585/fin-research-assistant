@@ -1,0 +1,113 @@
+code=b37153bf5fb2e3cb07f8bf1d878b3b6b1452a451 dirty_files=0 out=/home/runner/work/_temp/data/results/20261124T175224Z_b37153b corpus=v1.json testset=v2_dev_check.jsonl split=dev embedder=fastembed pipelines=[v2-calc5st-k30-haiku55]
+ok (corpus-raw) ADOBE_2020_10K.html  3,594,723 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q3_10Q.html  1,816,782 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q2_10Q.html  1,902,277 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q1_10Q.html  1,597,163 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2022Q3_10Q.html  2,334,687 bytes  sha256 matches manifest
+ingested           ADOBE_2020_10K               chunks=  302    1.5s
+ingested           ADOBE_2023Q3_10Q             chunks=  148    0.9s
+ingested           ADOBE_2023Q2_10Q             chunks=  146    0.8s
+ingested           ADOBE_2023Q1_10Q             chunks=  144    0.8s
+ingested           ADOBE_2022Q3_10Q             chunks=  153    0.9s
+totals: {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+totals: {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+repeat ingest: no new rows {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+{"files": 81, "values_read": 16045, "values_outside_corpus": 14503, "facts_loaded": 1542, "documents_with_facts": 70, "documents_in_corpus": 70, "by_concept": {"Assets": 154, "CashAndCashEquivalentsAtCarryingValue": 138, "EarningsPerShareDiluted": 267, "Liabilities": 98, "NetIncomeLoss": 270, "Opera
+{"facts": 1542, "found_in_tables": 1535, "found_only_in_prose": 0, "not_found": 7, "by_concept": {"Assets": {"facts": 154, "in_tables": 147, "only_in_prose": 0}, "CashAndCashEquivalentsAtCarryingValue": {"facts": 138, "in_tables": 138, "only_in_prose": 0}, "EarningsPerShareDiluted": {"facts": 267, "in_tables": 267, "only_in_prose": 0}, "Liabilities": {"facts": 98, "in_tables": 98, "only_in_prose": 0}, "NetIncomeLoss": {"facts": 270, "in_tables": 270, "only_in_prose": 0}, "OperatingIncomeLoss": {"facts": 177, "in_tables": 177, "only_in_prose": 0}, "RevenueFromContractWithCustomerExcludingAssessedTax": {"facts": 104, "in_tables": 104, "only_in_prose": 0}, "Revenues": {"facts": 167, "in_tables": 167, "only_in_prose": 0}, "StockholdersEquity": {"facts": 167, "in_tables": 167, "only_in_prose": 0}}}
+[0;93m2026-11-24 17:54:09.467205083 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00,  5.58it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00,  5.58it/s]
+embedding cache: 16006 reused, 0 computed
+embedded 16006 chunks with BAAI/bge-small-en-v1.5 (fastembed 0.9.1) in 32.0s; table now: {'n': 16006, 'with_embedding': 16006}
+[0;93m2026-11-24 17:54:43.675472883 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+hybrid-bm25-rrf10-report-x-st run_id=1 n_answerable=24 passage={'recall@5': 0.7083, 'recall@10': 0.7917, 'recall@20': 0.8333, 'recall@50': 0.9167} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    calculation passage {'n': 16, 'recall@5': 0.75, 'recall@10': 0.875, 'recall@20': 0.875, 'recall@50': 1.0}
+    fact     passage {'n': 8, 'recall@5': 0.625, 'recall@10': 0.625, 'recall@20': 0.75, 'recall@50': 0.75}
+    calculation answer keys {'n': 4, 'recall@5': 0.75, 'recall@10': 0.75, 'recall@20': 0.75, 'recall@50': 0.75}
+    fact     answer keys {'n': 8, 'recall@5': 0.625, 'recall@10': 0.625, 'recall@20': 0.875, 'recall@50': 0.875}
+    unanswerable with zero hits: 0/8  median latency 1826.0 ms
+query expansion: {"model": "claude-haiku-5-5", "prompt_version": "x1", "calls": 32, "unusable_replies": 0, "tokens_in": 10882, "tokens_out": 6126, "cost_usd": 0.004151}
+[0;93m2026-11-24 17:55:47.979709029 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+v1-fb-00720 answered  auto=None  in= 31127 out= 1311   7953ms  'Gross margin is not a useful metric for American Express because its income statement has '
+v1-fb-00723 answered  auto=None  in= 29889 out= 1507   8042ms  'No. Operating margin is not a useful measure for American Express because its income state'
+v1-fb-01009 answered  auto=None  in= 31468 out= 2056   8930ms  'PepsiCo reports its operations as seven reportable segments (divisions): Frito-Lay North A'
+v1-fb-01028 answered  auto=None  in= 32104 out= 1693   7833ms  'American Express reports four segments (U.S. Consumer Services, Commercial Services, Inter'
+v1-fb-01902 answered  auto=None  in= 23870 out= 1205   5953ms  'On the literal reading of top line (revenue), Computing and Mobile Phones was the largest '
+v1-fb-01226 answered  auto=None  in= 23667 out= 3260  13891ms  'Operating margin is a useful measure for 3M because the company reports operating income a'
+v1-fb-01351 answered  auto=None  in= 33339 out= 1626   8719ms  'The effective tax rate fell by 3 percentage points, from 24.6 percent in FY2021 to 21.6 pe'
+v1-fb-00669 answered  auto=None  in= 34057 out= 2844  13625ms  'Gross margin fell from 68.16% in FY2021 to 67.26% in FY2022, and gross margin is a useful '
+v1-u14   abstained auto=True  in= 28491 out=  241   2627ms  ''
+v1-u15   abstained auto=True  in= 30449 out=  279   2843ms  ''
+v1-u22   abstained auto=True  in= 27851 out=  569   4059ms  ''
+v1-u23   abstained auto=True  in= 31163 out=  277   2791ms  ''
+v1-u24   abstained auto=True  in= 29760 out=  668   4544ms  ''
+v1-u25   abstained auto=True  in= 27358 out=  305   2683ms  ''
+v1-u26   abstained auto=True  in= 28543 out=  516   3834ms  ''
+v1-u27   abstained auto=True  in= 30205 out=  495   3965ms  ''
+v1-fb-00215 answered  auto=None  in= 33246 out= 2796  12179ms  "Yes. Verizon's FY2022 capital intensity (total assets divided by revenue) is 2.77, capital"
+v1-fb-00283 answered  auto=None  in= 61422 out= 3340  17972ms  'Pfizer expects to incur about $105 million more in Upjohn separation costs after December '
+v1-fb-00438 answered  auto=None  in= 28500 out= 1524   7433ms  'No. Operating margin is a useful measure for Adobe because the company reports operating i'
+v1-fb-00499 answered  auto=None  in= 33247 out= 2837  11596ms  'On these ratios alone, 3M does not look especially capital-intensive in FY2022: total asse'
+v1-fb-00517 answered  auto=None  in= 29713 out= 3456  14017ms  'Yes. Sales of products (83.91% of total revenues) and three segments exceed 20%: Commercia'
+v1-fb-00563 answered  auto=None  in= 30580 out= 1434   7172ms  "Data Center. Among the non-Embedded segments, Data Center's net revenue grew the most in p"
+v1-fb-00566 answered  auto=None  in= 28233 out= 1217   6226ms  "No. Total debt on Verizon's balance sheet fell slightly, from $150,868 million at December"
+v1-fb-00678 answered  auto=None  in= 31337 out= 3382  14719ms  "Yes. Boeing's gross margin improved in FY2022, rising from 4.9% in FY2021 to 5.3%, an incr"
+v1-fb-00685 answered  auto=None  in= 29564 out= 3602  17151ms  "Yes. Best Buy's gross margins were 21.41% in FY2023, 22.49% in FY2022 and 22.37% in FY2021"
+v1-fb-00807 answered  auto=None  in= 27973 out= 1620   7590ms  "No. A quick ratio of 0.9578 is below one, so 3M's current assets excluding inventories do "
+v1-fb-03620 answered  auto=None  in= 32236 out= 1853   8834ms  "PepsiCo's FY2022 unadjusted EBITDA less capital spending was $9,068 million. This uses rep"
+v1-fb-04481 answered  auto=None  in= 33489 out= 1732   7705ms  "PepsiCo's FY2022 unadjusted EBITDA margin is 16.52%, calculated as operating profit of $11"
+v2-c04   answered  auto=True  in= 30635 out=  955   5601ms  "AMD's operating income fell about 65.35% from fiscal 2021 to fiscal 2022, from $3,648 mill"
+v2-c18   answered  auto=True  in= 30797 out= 1505   7526ms  "3M's 2022 return on assets was 12.35%, using net income attributable to 3M of $5,777 milli"
+v2-t07   answered  auto=True  in= 28156 out= 1400   6756ms  "Boeing's research and development expense was 4.04% of total revenues in the second quarte"
+v2-t10   answered  auto=True  in= 30895 out= 1381   7239ms  "Johnson & Johnson's free cash flow in fiscal 2022 was $17,185 million, calculated as net c"
+{
+  "state": "complete",
+  "abort_reason": null,
+  "n_questions": 32,
+  "n_planned": 32,
+  "status_counts": {
+    "answered": 24,
+    "abstained": 8,
+    "failed": 0
+  },
+  "by_type": {
+    "calculation": {
+      "n": 16,
+      "answered": 16,
+      "abstained": 0,
+      "failed": 0,
+      "auto_correct": 4,
+      "auto_ungraded": 12
+    },
+    "fact": {
+      "n": 8,
+      "answered": 8,
+      "abstained": 0,
+      "failed": 0,
+      "auto_correct": 0,
+      "auto_ungraded": 8
+    },
+    "unanswerable": {
+      "n": 8,
+      "answered": 0,
+      "abstained": 8,
+      "failed": 0,
+      "auto_correct": 8,
+      "auto_ungraded": 0
+    }
+  },
+  "abstain_recall_unanswerable": 1.0,
+  "model_abstained_then_validator": {
+    "model_answered_validator_blocked": 0,
+    "model_abstained": 8
+  },
+  "tokens_in": 993364,
+  "tokens_out": 52886,
+  "cost_usd": 0.125779,
+  "median_latency_ms_total": 7590,
+  "median_latency_ms_model": 6026,
+  "median_tokens_in": 30580
+}
+generation: ran: v2-calc5st-k30-haiku55
+{'code_sha': 'b37153bf5fb2e3cb07f8bf1d878b3b6b1452a451', 'dirty_files': 0, 'python': '3.11.18', 'packages': {'pdfplumber': '0.11.11', 'psycopg': '3.3.9', 'fastembed': '0.9.1', 'onnxruntime': '1.32.0', 'pydantic': '2.14.4', 'numpy': '2.4.6'}, 'psql': 'psql (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg26.04+2)', 'corpus': 'v1.0', 'db_backend': 'psycopg', 'embedder': 'fastembed', 'generation': 'ran: v2-calc5st-k30-haiku55', 'testset': 'v2_dev_check.jsonl', 'split': 'dev'}
+done: /home/runner/work/_temp/data/results/20261124T175224Z_b37153b
