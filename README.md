@@ -4,7 +4,7 @@ Question answering over public 10-K / 10-Q filings where every conclusion cites 
 passage, every number is either in the source or the output of an auditable calculation, and
 the system abstains when the evidence is not there.
 
-Plan: `project-a-financial-research-assistant.md` (stages A1–A8).
+Plan: `project-a-financial-research-assistant.md`. Requirements and their status: `docs/requirements.md`. Version plan: `docs/version-plan.md`. Where things stand: `docs/STATUS.md`.
 
 ## Status
 
@@ -16,7 +16,7 @@ Plan: `project-a-financial-research-assistant.md` (stages A1–A8).
 | Data download, PDF/HTML parsing, database, retrieval, orchestration, service | not started |
 | Any measurement on real filings | none yet |
 
-Nothing in this repository has been run against real filings yet. See `reports/` for what was
+CI (mypy + pytest on Python 3.11 and 3.13) passes. Nothing in this repository has been run against real filings yet. See `reports/` for what was
 measured and how.
 
 ## Run the tests

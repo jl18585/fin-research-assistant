@@ -141,3 +141,9 @@ python -m mypy app eval --ignore-missing-imports
 5. 数据库表结构与入库；重复入库测试；30 块人工抽检。
 
 需要决策的事项见对话。
+
+## 补记（2026-11-23 晚）
+
+- 负责人已创建仓库 `jl18585/fin-research-assistant`。`main` 已推送至 `5c85745`。
+- CI 首次运行通过：GitHub Actions run 45297265411，Python 3.11 与 3.13 两个任务均成功。上文"`ci.yml` 未运行过"和"GitHub 读、写未通过"两条因此不再成立。
+- Colab 与云端工作区外网的状态未变。
