@@ -54,6 +54,17 @@ PIPELINES: dict[str, dict[str, Any]] = {
     "fixed-hybridrrf10-haiku55-p02": {"retrieval": "hybrid-rrf10", "llm": "claude-haiku-5-5", "validate": True,
                                       "prompt": "v0.2"},
     "fixed-hybrid-haiku55-novalidate": {"retrieval": "hybrid", "llm": "claude-haiku-5-5", "validate": False},
+    # V1 (EDGAR corpus): filings resolved per question; 10 or 30 chunks of context
+    "v1-bm25report-haiku55": {"retrieval": "keyword-bm25-report", "llm": "claude-haiku-5-5", "validate": True,
+                              "prompt": "v0.2"},
+    "v1-hybridreport-haiku55": {"retrieval": "hybrid-bm25-rrf10-report", "llm": "claude-haiku-5-5", "validate": True,
+                                "prompt": "v0.2"},
+    "v1-hybridreport-k30-haiku55": {"retrieval": "hybrid-bm25-rrf10-report", "llm": "claude-haiku-5-5",
+                                    "validate": True, "prompt": "v0.2", "k": 30},
+    "v1-hybridreportwin-haiku55": {"retrieval": "hybrid-bm25-rrf10-report-win", "llm": "claude-haiku-5-5",
+                                   "validate": True, "prompt": "v0.2"},
+    "v1-hybridreportwin-k30-haiku55": {"retrieval": "hybrid-bm25-rrf10-report-win", "llm": "claude-haiku-5-5",
+                                       "validate": True, "prompt": "v0.2", "k": 30},
 }
 
 
@@ -68,5 +79,5 @@ def search_settings(name: str) -> dict[str, Any]:
 def pipeline_config(name: str, k: int = 10) -> PipelineConfig:
     p = PIPELINES[name]
     base = RETRIEVAL[p["retrieval"]]
-    return PipelineConfig(search=dataclasses.replace(base, k=k), validate=p["validate"],
+    return PipelineConfig(search=dataclasses.replace(base, k=p.get("k", k)), validate=p["validate"],
                           prompt_version=p.get("prompt", DEFAULT_PROMPT_VERSION))

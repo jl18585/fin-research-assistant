@@ -34,8 +34,8 @@ from app.orchestration.fixed_pipeline import PipelineResult, answer_question  # 
 from app.retrieval.embedder import Embedder                                   # noqa: E402
 from app.retrieval.keyword import load_companies                              # noqa: E402
 from app.tools.numparse import extract_numbers                                # noqa: E402
-from eval.common import (corpus_version, covers, evidence_ranks, load_testset, make_embedder,   # noqa: E402
-                         passage_ranks, start_run)
+from eval.common import (answer_key_rank, corpus_version, covers, evidence_ranks, load_testset,   # noqa: E402
+                         make_embedder, passage_ranks, start_run)
 from eval.configs import PIPELINES, needs_embedder, pipeline_config, search_settings   # noqa: E402
 
 _SCALES = {"thousand": Decimal(1000), "million": Decimal(10) ** 6, "billion": Decimal(10) ** 9}
@@ -129,6 +129,8 @@ def run(db: Database, llm: LLMClient, testset_path: Path, config_name: str, corp
             "evidence_ranks_in_context": evidence_ranks(shown, gold),
             "passage_ranks_in_context": passage_ranks(
                 [(r["doc"], r["page_start"], r["page_end"], texts.get(r["chunk_id"], "")) for r in res.retrieved], gold),
+            "answer_key_rank_in_context": answer_key_rank(
+                [(r["doc"], texts.get(r["chunk_id"], "")) for r in res.retrieved], q),
             "cites_gold_page": (any(covers(d, a, b, e) for d, a, b in cited for e in gold) if gold and cited else None),
             "n_context_chunks": len(res.retrieved), "retrieved": res.retrieved, "filters": res.filters,
             "tokens_in": res.tokens_in, "tokens_out": res.tokens_out, "cost_usd": res.cost_usd,

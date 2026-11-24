@@ -1,20 +1,18 @@
 {
-  "note": "fourth V1 run: sentence-window embeddings (about 56,000 windows of the text chunks, computed once and cached) next to the chunk embeddings; XBRL facts loaded and checked against the parsed tables. Development half only. No generation.",
+  "note": "fifth V1 run: first generation on the V1 corpus, development half (17 fact + 15 unanswerable questions), Claude Haiku 5.5, hybrid retrieval with filings resolved per question, 10 and 30 chunks of context. Spend cap 0.15 USD per pipeline; expected about 0.08 USD in total.",
   "label": "v1",
   "corpus": "corpus/v1.json",
   "testset": "eval/testset/v1.jsonl",
   "split": "dev",
-  "pipelines": [],
+  "pipelines": [
+    "v1-hybridreport-haiku55",
+    "v1-hybridreport-k30-haiku55"
+  ],
   "embedder": "fastembed",
-  "budget_usd": 1.0,
+  "budget_usd": 0.15,
   "repeats": 1,
-  "windows": true,
   "retrieval_configs": [
     "keyword-bm25-report",
-    "vector-report",
-    "vector-report-win",
-    "hybrid-bm25-rrf10-report",
-    "hybrid-bm25-rrf10-report-win",
-    "hybrid-bm25-report-win"
+    "hybrid-bm25-rrf10-report"
   ]
 }
