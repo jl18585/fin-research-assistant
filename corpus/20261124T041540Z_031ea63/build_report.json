@@ -1,0 +1,858 @@
+{
+ "companies": [
+  {
+   "ticker": "AMD",
+   "cik": 2488,
+   "edgar_name": "ADVANCED MICRO DEVICES INC",
+   "edgar_tickers": [
+    "AMD"
+   ],
+   "fiscal_year_end": "1226",
+   "filings": [
+    {
+     "doc_key": "AMD_2022_10K",
+     "form": "10-K",
+     "report_date": "2022-12-31",
+     "fy": 2022,
+     "fp": "FY",
+     "labelled": true,
+     "bytes": 2648358
+    },
+    {
+     "doc_key": "AMD_2021_10K",
+     "form": "10-K",
+     "report_date": "2021-12-25",
+     "fy": 2021,
+     "fp": "FY",
+     "labelled": true,
+     "bytes": 2224445
+    },
+    {
+     "doc_key": "AMD_2020_10K",
+     "form": "10-K",
+     "report_date": "2020-12-26",
+     "fy": 2020,
+     "fp": "FY",
+     "labelled": true,
+     "bytes": 2403947
+    },
+    {
+     "doc_key": "AMD_2023Q3_10Q",
+     "form": "10-Q",
+     "report_date": "2023-09-30",
+     "fy": 2023,
+     "fp": "Q3",
+     "labelled": true,
+     "bytes": 1251762
+    },
+    {
+     "doc_key": "AMD_2023Q2_10Q",
+     "form": "10-Q",
+     "report_date": "2023-07-01",
+     "fy": 2023,
+     "fp": "Q2",
+     "labelled": true,
+     "bytes": 1220456
+    },
+    {
+     "doc_key": "AMD_2023Q1_10Q",
+     "form": "10-Q",
+     "report_date": "2023-04-01",
+     "fy": 2023,
+     "fp": "Q1",
+     "labelled": true,
+     "bytes": 1334532
+    },
+    {
+     "doc_key": "AMD_2022Q3_10Q",
+     "form": "10-Q",
+     "report_date": "2022-09-24",
+     "fy": 2022,
+     "fp": "Q3",
+     "labelled": true,
+     "bytes": 1788845
+    }
+   ],
+   "xbrl_concepts": {
+    "Assets": 132,
+    "Liabilities": null,
+    "StockholdersEquity": 181,
+    "Revenues": 4,
+    "RevenueFromContractWithCustomerExcludingAssessedTax": 136,
+    "NetIncomeLoss": 246,
+    "OperatingIncomeLoss": 296,
+    "CashAndCashEquivalentsAtCarryingValue": 210,
+    "EarningsPerShareDiluted": 296
+   }
+  },
+  {
+   "ticker": "AXP",
+   "cik": 4962,
+   "edgar_name": "AMERICAN EXPRESS CO",
+   "edgar_tickers": [
+    "AXP"
+   ],
+   "fiscal_year_end": "1231",
+   "filings": [
+    {
+     "doc_key": "AMERICANEXPRESS_2022_10K",
+     "form": "10-K",
+     "report_date": "2022-12-31",
+     "fy": 2022,
+     "fp": "FY",
+     "labelled": true,
+     "bytes": 5852876
+    },
+    {
+     "doc_key": "AMERICANEXPRESS_2021_10K",
+     "form": "10-K",
+     "report_date": "2021-12-31",
+     "fy": 2021,
+     "fp": "FY",
+     "labelled": true,
+     "bytes": 5759485
+    },
+    {
+     "doc_key": "AMERICANEXPRESS_2020_10K",
+     "form": "10-K",
+     "report_date": "2020-12-31",
+     "fy": 2020,
+     "fp": "FY",
+     "labelled": true,
+     "bytes": 5826798
+    },
+    {
+     "doc_key": "AMERICANEXPRESS_2023Q3_10Q",
+     "form": "10-Q",
+     "report_date": "2023-09-30",
+     "fy": 2023,
+     "fp": "Q3",
+     "labelled": true,
+     "bytes": 3099578
+    },
+    {
+     "doc_key": "AMERICANEXPRESS_2023Q2_10Q",
+     "form": "10-Q",
+     "report_date": "2023-06-30",
+     "fy": 2023,
+     "fp": "Q2",
+     "labelled": true,
+     "bytes": 3095464
+    },
+    {
+     "doc_key": "AMERICANEXPRESS_2023Q1_10Q",
+     "form": "10-Q",
+     "report_date": "2023-03-31",
+     "fy": 2023,
+     "fp": "Q1",
+     "labelled": true,
+     "bytes": 2886641
+    },
+    {
+     "doc_key": "AMERICANEXPRESS_2022Q3_10Q",
+     "form": "10-Q",
+     "report_date": "2022-09-30",
+     "fy": 2022,
+     "fp": "Q3",
+     "labelled": true,
+     "bytes": 3761208
+    }
+   ],
+   "xbrl_concepts": {
+    "Assets": 183,
+    "Liabilities": 140,
+    "StockholdersEquity": 261,
+    "Revenues": 3,
+    "RevenueFromContractWithCustomerExcludingAssessedTax": 111,
+    "NetIncomeLoss": 315,
+    "OperatingIncomeLoss": 21,
+    "CashAndCashEquivalentsAtCarryingValue": 34,
+    "EarningsPerShareDiluted": 256
+   }
+  },
+  {
+   "ticker": "BA",
+   "cik": 12927,
+   "edgar_name": "BOEING CO",
+   "edgar_tickers": [
+    "BA",
+    "BA-PA"
+   ],
+   "fiscal_year_end": "1231",
+   "filings": [
+    {
+     "doc_key": "BOEING_2022_10K",
+     "form": "10-K",
+     "report_date": "2022-12-31",
+     "fy": 2022,
+     "fp": "FY",
+     "labelled": true,
+     "bytes": 4270930
+    },
+    {
+     "doc_key": "BOEING_2021_10K",
+     "form": "10-K",
+     "report_date": "2021-12-31",
+     "fy": 2021,
+     "fp": "FY",
+     "labelled": true,
+     "bytes": 4358585
+    },
+    {
+     "doc_key": "BOEING_2020_10K",
+     "form": "10-K",
+     "report_date": "2020-12-31",
+     "fy": 2020,
+     "fp": "FY",
+     "labelled": true,
+     "bytes": 4538817
+    },
+    {
+     "doc_key": "BOEING_2023Q3_10Q",
+     "form": "10-Q",
+     "report_date": "2023-09-30",
+     "fy": 2023,
+     "fp": "Q3",
+     "labelled": true,
+     "bytes": 1936579
+    },
+    {
+     "doc_key": "BOEING_2023Q2_10Q",
+     "form": "10-Q",
+     "report_date": "2023-06-30",
+     "fy": 2023,
+     "fp": "Q2",
+     "labelled": true,
+     "bytes": 1896907
+    },
+    {
+     "doc_key": "BOEING_2023Q1_10Q",
+     "form": "10-Q",
+     "report_date": "2023-03-31",
+     "fy": 2023,
+     "fp": "Q1",
+     "labelled": true,
+     "bytes": 1883554
+    },
+    {
+     "doc_key": "BOEING_2022Q3_10Q",
+     "form": "10-Q",
+     "report_date": "2022-09-30",
+     "fy": 2022,
+     "fp": "Q3",
+     "labelled": true,
+     "bytes": 2598363
+    }
+   ],
+   "xbrl_concepts": {
+    "Assets": 140,
+    "Liabilities": 70,
+    "StockholdersEquity": 140,
+    "Revenues": 317,
+    "RevenueFromContractWithCustomerExcludingAssessedTax": 3,
+    "NetIncomeLoss": 317,
+    "OperatingIncomeLoss": 317,
+    "CashAndCashEquivalentsAtCarryingValue": 245,
+    "EarningsPerShareDiluted": 317
+   }
+  },
+  {
+   "ticker": "PEP",
+   "cik": 77476,
+   "edgar_name": "PEPSICO INC",
+   "edgar_tickers": [
+    "PEP"
+   ],
+   "fiscal_year_end": "1226",
+   "filings": [
+    {
+     "doc_key": "PEPSICO_2022_10K",
+     "form": "10-K",
+     "report_date": "2022-12-31",
+     "fy": 2022,
+     "fp": "FY",
+     "labelled": true,
+     "bytes": 4988212
+    },
+    {
+     "doc_key": "PEPSICO_2021_10K",
+     "form": "10-K",
+     "report_date": "2021-12-25",
+     "fy": 2021,
+     "fp": "FY",
+     "labelled": true,
+     "bytes": 4833146
+    },
+    {
+     "doc_key": "PEPSICO_2020_10K",
+     "form": "10-K",
+     "report_date": "2020-12-26",
+     "fy": 2020,
+     "fp": "FY",
+     "labelled": true,
+     "bytes": 4943967
+    },
+    {
+     "doc_key": "PEPSICO_2023Q3_10Q",
+     "form": "10-Q",
+     "report_date": "2023-09-09",
+     "fy": 2023,
+     "fp": "Q3",
+     "labelled": true,
+     "bytes": 2570228
+    },
+    {
+     "doc_key": "PEPSICO_2023Q2_10Q",
+     "form": "10-Q",
+     "report_date": "2023-06-17",
+     "fy": 2023,
+     "fp": "Q2",
+     "labelled": true,
+     "bytes": 2474739
+    },
+    {
+     "doc_key": "PEPSICO_2023Q1_10Q",
+     "form": "10-Q",
+     "report_date": "2023-03-25",
+     "fy": 2023,
+     "fp": "Q1",
+     "labelled": true,
+     "bytes": 2090972
+    },
+    {
+     "doc_key": "PEPSICO_2022Q3_10Q",
+     "form": "10-Q",
+     "report_date": "2022-09-03",
+     "fy": 2022,
+     "fp": "Q3",
+     "labelled": true,
+     "bytes": 3329289
+    }
+   ],
+   "xbrl_concepts": {
+    "Assets": 149,
+    "Liabilities": 144,
+    "StockholdersEquity": 154,
+    "Revenues": 123,
+    "RevenueFromContractWithCustomerExcludingAssessedTax": null,
+    "NetIncomeLoss": 242,
+    "OperatingIncomeLoss": 242,
+    "CashAndCashEquivalentsAtCarryingValue": 216,
+    "EarningsPerShareDiluted": 244
+   }
+  },
+  {
+   "ticker": "MMM",
+   "cik": 66740,
+   "edgar_name": "3M CO",
+   "edgar_tickers": [
+    "MMM"
+   ],
+   "fiscal_year_end": "1231",
+   "filings": [
+    {
+     "doc_key": "3M_2022_10K",
+     "form": "10-K",
+     "report_date": "2022-12-31",
+     "fy": 2022,
+     "fp": "FY",
+     "labelled": true,
+     "bytes": 6551762
+    },
+    {
+     "doc_key": "3M_2021_10K",
+     "form": "10-K",
+     "report_date": "2021-12-31",
+     "fy": 2021,
+     "fp": "FY",
+     "labelled": true,
+     "bytes": 6745682
+    },
+    {
+     "doc_key": "3M_2020_10K",
+     "form": "10-K",
+     "report_date": "2020-12-31",
+     "fy": 2020,
+     "fp": "FY",
+     "labelled": true,
+     "bytes": 9544199
+    },
+    {
+     "doc_key": "3M_2023Q3_10Q",
+     "form": "10-Q",
+     "report_date": "2023-09-30",
+     "fy": 2023,
+     "fp": "Q3",
+     "labelled": true,
+     "bytes": 3121603
+    },
+    {
+     "doc_key": "3M_2023Q2_10Q",
+     "form": "10-Q",
+     "report_date": "2023-06-30",
+     "fy": 2023,
+     "fp": "Q2",
+     "labelled": true,
+     "bytes": 3060486
+    },
+    {
+     "doc_key": "3M_2023Q1_10Q",
+     "form": "10-Q",
+     "report_date": "2023-03-31",
+     "fy": 2023,
+     "fp": "Q1",
+     "labelled": true,
+     "bytes": 2632831
+    },
+    {
+     "doc_key": "3M_2022Q3_10Q",
+     "form": "10-Q",
+     "report_date": "2022-09-30",
+     "fy": 2022,
+     "fp": "Q3",
+     "labelled": true,
+     "bytes": 3511393
+    }
+   ],
+   "xbrl_concepts": {
+    "Assets": 172,
+    "Liabilities": 156,
+    "StockholdersEquity": 156,
+    "Revenues": 125,
+    "RevenueFromContractWithCustomerExcludingAssessedTax": 106,
+    "NetIncomeLoss": 382,
+    "OperatingIncomeLoss": 253,
+    "CashAndCashEquivalentsAtCarryingValue": 153,
+    "EarningsPerShareDiluted": 397
+   }
+  },
+  {
+   "ticker": "JNJ",
+   "cik": 200406,
+   "edgar_name": "JOHNSON & JOHNSON",
+   "edgar_tickers": [
+    "JNJ"
+   ],
+   "fiscal_year_end": "0103",
+   "filings": [
+    {
+     "doc_key": "JOHNSON_JOHNSON_2022_10K",
+     "form": "10-K",
+     "report_date": "2023-01-01",
+     "fy": 2022,
+     "fp": "FY",
+     "labelled": true,
+     "bytes": 5351234
+    },
+    {
+     "doc_key": "JOHNSON_JOHNSON_2021_10K",
+     "form": "10-K",
+     "report_date": "2022-01-02",
+     "fy": 2021,
+     "fp": "FY",
+     "labelled": true,
+     "bytes": 5427279
+    },
+    {
+     "doc_key": "JOHNSON_JOHNSON_2020_10K",
+     "form": "10-K",
+     "report_date": "2021-01-03",
+     "fy": 2020,
+     "fp": "FY",
+     "labelled": true,
+     "bytes": 5402142
+    },
+    {
+     "doc_key": "JOHNSON_JOHNSON_2023Q3_10Q",
+     "form": "10-Q",
+     "report_date": "2023-10-01",
+     "fy": 2023,
+     "fp": "Q3",
+     "labelled": true,
+     "bytes": 3154285
+    },
+    {
+     "doc_key": "JOHNSON_JOHNSON_2023Q2_10Q",
+     "form": "10-Q",
+     "report_date": "2023-07-02",
+     "fy": 2023,
+     "fp": "Q2",
+     "labelled": true,
+     "bytes": 3240546
+    },
+    {
+     "doc_key": "JOHNSON_JOHNSON_2023Q1_10Q",
+     "form": "10-Q",
+     "report_date": "2023-04-02",
+     "fy": 2023,
+     "fp": "Q1",
+     "labelled": true,
+     "bytes": 2822989
+    },
+    {
+     "doc_key": "JOHNSON_JOHNSON_2022Q3_10Q",
+     "form": "10-Q",
+     "report_date": "2022-10-02",
+     "fy": 2022,
+     "fp": "Q3",
+     "labelled": true,
+     "bytes": 4050090
+    }
+   ],
+   "xbrl_concepts": {
+    "Assets": 145,
+    "Liabilities": 140,
+    "StockholdersEquity": 22,
+    "Revenues": 18,
+    "RevenueFromContractWithCustomerExcludingAssessedTax": 132,
+    "NetIncomeLoss": 274,
+    "OperatingIncomeLoss": 52,
+    "CashAndCashEquivalentsAtCarryingValue": 222,
+    "EarningsPerShareDiluted": 317
+   }
+  },
+  {
+   "ticker": "PFE",
+   "cik": 78003,
+   "edgar_name": "PFIZER INC",
+   "edgar_tickers": [
+    "PFE"
+   ],
+   "fiscal_year_end": "1231",
+   "filings": [
+    {
+     "doc_key": "PFIZER_2022_10K",
+     "form": "10-K",
+     "report_date": "2022-12-31",
+     "fy": 2022,
+     "fp": "FY",
+     "labelled": true,
+     "bytes": 6902607
+    },
+    {
+     "doc_key": "PFIZER_2021_10K",
+     "form": "10-K",
+     "report_date": "2021-12-31",
+     "fy": 2021,
+     "fp": "FY",
+     "labelled": true,
+     "bytes": 7350905
+    },
+    {
+     "doc_key": "PFIZER_2020_10K",
+     "form": "10-K",
+     "report_date": "2020-12-31",
+     "fy": 2020,
+     "fp": "FY",
+     "labelled": true,
+     "bytes": 7546752
+    },
+    {
+     "doc_key": "PFIZER_2023Q3_10Q",
+     "form": "10-Q",
+     "report_date": "2023-10-01",
+     "fy": 2023,
+     "fp": "Q3",
+     "labelled": true,
+     "bytes": 3093889
+    },
+    {
+     "doc_key": "PFIZER_2023Q2_10Q",
+     "form": "10-Q",
+     "report_date": "2023-07-02",
+     "fy": 2023,
+     "fp": "Q2",
+     "labelled": true,
+     "bytes": 3087440
+    },
+    {
+     "doc_key": "PFIZER_2023Q1_10Q",
+     "form": "10-Q",
+     "report_date": "2023-04-02",
+     "fy": 2023,
+     "fp": "Q1",
+     "labelled": true,
+     "bytes": 2932830
+    },
+    {
+     "doc_key": "PFIZER_2022Q3_10Q",
+     "form": "10-Q",
+     "report_date": "2022-10-02",
+     "fy": 2022,
+     "fp": "Q3",
+     "labelled": true,
+     "bytes": 3929679
+    }
+   ],
+   "xbrl_concepts": {
+    "Assets": 140,
+    "Liabilities": 140,
+    "StockholdersEquity": 140,
+    "Revenues": 52,
+    "RevenueFromContractWithCustomerExcludingAssessedTax": 63,
+    "NetIncomeLoss": 229,
+    "OperatingIncomeLoss": null,
+    "CashAndCashEquivalentsAtCarryingValue": 211,
+    "EarningsPerShareDiluted": 229
+   }
+  },
+  {
+   "ticker": "VZ",
+   "cik": 732712,
+   "edgar_name": "VERIZON COMMUNICATIONS INC",
+   "edgar_tickers": [
+    "VZ"
+   ],
+   "fiscal_year_end": "1231",
+   "filings": [
+    {
+     "doc_key": "VERIZON_2022_10K",
+     "form": "10-K",
+     "report_date": "2022-12-31",
+     "fy": 2022,
+     "fp": "FY",
+     "labelled": true,
+     "bytes": 5033843
+    },
+    {
+     "doc_key": "VERIZON_2021_10K",
+     "form": "10-K",
+     "report_date": "2021-12-31",
+     "fy": 2021,
+     "fp": "FY",
+     "labelled": true,
+     "bytes": 5031777
+    },
+    {
+     "doc_key": "VERIZON_2020_10K",
+     "form": "10-K",
+     "report_date": "2020-12-31",
+     "fy": 2020,
+     "fp": "FY",
+     "labelled": true,
+     "bytes": 5086102
+    },
+    {
+     "doc_key": "VERIZON_2023Q3_10Q",
+     "form": "10-Q",
+     "report_date": "2023-09-30",
+     "fy": 2023,
+     "fp": "Q3",
+     "labelled": true,
+     "bytes": 2560304
+    },
+    {
+     "doc_key": "VERIZON_2023Q2_10Q",
+     "form": "10-Q",
+     "report_date": "2023-06-30",
+     "fy": 2023,
+     "fp": "Q2",
+     "labelled": true,
+     "bytes": 2508722
+    },
+    {
+     "doc_key": "VERIZON_2023Q1_10Q",
+     "form": "10-Q",
+     "report_date": "2023-03-31",
+     "fy": 2023,
+     "fp": "Q1",
+     "labelled": true,
+     "bytes": 2353455
+    },
+    {
+     "doc_key": "VERIZON_2022Q3_10Q",
+     "form": "10-Q",
+     "report_date": "2022-09-30",
+     "fy": 2022,
+     "fp": "Q3",
+     "labelled": true,
+     "bytes": 3282835
+    }
+   ],
+   "xbrl_concepts": {
+    "Assets": 150,
+    "Liabilities": null,
+    "StockholdersEquity": null,
+    "Revenues": 347,
+    "RevenueFromContractWithCustomerExcludingAssessedTax": null,
+    "NetIncomeLoss": 352,
+    "OperatingIncomeLoss": 347,
+    "CashAndCashEquivalentsAtCarryingValue": 224,
+    "EarningsPerShareDiluted": 347
+   }
+  },
+  {
+   "ticker": "BBY",
+   "cik": 764478,
+   "edgar_name": "BEST BUY CO INC",
+   "edgar_tickers": [
+    "BBY"
+   ],
+   "fiscal_year_end": "0130",
+   "filings": [
+    {
+     "doc_key": "BESTBUY_2023_10K",
+     "form": "10-K",
+     "report_date": "2023-01-28",
+     "fy": 2023,
+     "fp": "FY",
+     "labelled": true,
+     "bytes": 7271576
+    },
+    {
+     "doc_key": "BESTBUY_2022_10K",
+     "form": "10-K",
+     "report_date": "2022-01-29",
+     "fy": 2022,
+     "fp": "FY",
+     "labelled": true,
+     "bytes": 7187942
+    },
+    {
+     "doc_key": "BESTBUY_2020_10K",
+     "form": "10-K",
+     "report_date": "2021-01-30",
+     "fy": 2020,
+     "fp": "FY",
+     "labelled": true,
+     "bytes": 7767440
+    },
+    {
+     "doc_key": "BESTBUY_2024Q3_10Q",
+     "form": "10-Q",
+     "report_date": "2023-10-28",
+     "fy": 2024,
+     "fp": "Q3",
+     "labelled": true,
+     "bytes": 4924411
+    },
+    {
+     "doc_key": "BESTBUY_2024Q2_10Q",
+     "form": "10-Q",
+     "report_date": "2023-07-29",
+     "fy": 2024,
+     "fp": "Q2",
+     "labelled": true,
+     "bytes": 4949968
+    },
+    {
+     "doc_key": "BESTBUY_2024Q1_10Q",
+     "form": "10-Q",
+     "report_date": "2023-04-29",
+     "fy": 2024,
+     "fp": "Q1",
+     "labelled": true,
+     "bytes": 3699826
+    },
+    {
+     "doc_key": "BESTBUY_2023Q3_10Q",
+     "form": "10-Q",
+     "report_date": "2022-10-29",
+     "fy": 2023,
+     "fp": "Q3",
+     "labelled": true,
+     "bytes": 4970537
+    }
+   ],
+   "xbrl_concepts": {
+    "Assets": 205,
+    "Liabilities": null,
+    "StockholdersEquity": 172,
+    "Revenues": 100,
+    "RevenueFromContractWithCustomerExcludingAssessedTax": null,
+    "NetIncomeLoss": 330,
+    "OperatingIncomeLoss": 325,
+    "CashAndCashEquivalentsAtCarryingValue": 238,
+    "EarningsPerShareDiluted": 319
+   }
+  },
+  {
+   "ticker": "ADBE",
+   "cik": 796343,
+   "edgar_name": "ADOBE INC.",
+   "edgar_tickers": [
+    "ADBE"
+   ],
+   "fiscal_year_end": "1127",
+   "filings": [
+    {
+     "doc_key": "ADOBE_2022_10K",
+     "form": "10-K",
+     "report_date": "2022-12-02",
+     "fy": 2022,
+     "fp": "FY",
+     "labelled": true,
+     "bytes": 2990790
+    },
+    {
+     "doc_key": "ADOBE_2021_10K",
+     "form": "10-K",
+     "report_date": "2021-12-03",
+     "fy": 2021,
+     "fp": "FY",
+     "labelled": true,
+     "bytes": 3033520
+    },
+    {
+     "doc_key": "ADOBE_2020_10K",
+     "form": "10-K",
+     "report_date": "2020-11-27",
+     "fy": 2020,
+     "fp": "FY",
+     "labelled": true,
+     "bytes": 3594723
+    },
+    {
+     "doc_key": "ADOBE_2023Q3_10Q",
+     "form": "10-Q",
+     "report_date": "2023-09-01",
+     "fy": 2023,
+     "fp": "Q3",
+     "labelled": true,
+     "bytes": 1816782
+    },
+    {
+     "doc_key": "ADOBE_2023Q2_10Q",
+     "form": "10-Q",
+     "report_date": "2023-06-02",
+     "fy": 2023,
+     "fp": "Q2",
+     "labelled": true,
+     "bytes": 1902277
+    },
+    {
+     "doc_key": "ADOBE_2023Q1_10Q",
+     "form": "10-Q",
+     "report_date": "2023-03-03",
+     "fy": 2023,
+     "fp": "Q1",
+     "labelled": true,
+     "bytes": 1597163
+    },
+    {
+     "doc_key": "ADOBE_2022Q3_10Q",
+     "form": "10-Q",
+     "report_date": "2022-09-02",
+     "fy": 2022,
+     "fp": "Q3",
+     "labelled": true,
+     "bytes": 2334687
+    }
+   ],
+   "xbrl_concepts": {
+    "Assets": 140,
+    "Liabilities": 140,
+    "StockholdersEquity": 254,
+    "Revenues": 317,
+    "RevenueFromContractWithCustomerExcludingAssessedTax": null,
+    "NetIncomeLoss": 317,
+    "OperatingIncomeLoss": 229,
+    "CashAndCashEquivalentsAtCarryingValue": 244,
+    "EarningsPerShareDiluted": 317
+   }
+  }
+ ],
+ "errors": [],
+ "n_documents": 70,
+ "bytes": 273227986
+}
