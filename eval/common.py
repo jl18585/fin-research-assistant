@@ -3,6 +3,7 @@ matching, embedder selection, run bookkeeping in the database."""
 
 from __future__ import annotations
 
+import collections
 import hashlib
 import json
 import subprocess
@@ -11,6 +12,8 @@ from typing import Any
 
 from app.db.client import Database
 from app.retrieval.embedder import Embedder
+from app.validation.citations import quote_in_text
+from app.validation.citations import tokens as cite_tokens
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -37,16 +40,75 @@ def corpus_version(manifest: Path) -> str:
 
 
 def covers(doc_key: str, page_start: int | None, page_end: int | None, evidence: dict[str, Any]) -> bool:
+    """Page-level match: same document and the evidence page lies in the chunk's page range."""
     return (doc_key == evidence["doc"] and page_start is not None and page_end is not None
             and page_start <= evidence["page"] <= page_end)
 
 
+def _shingles(tokens: list[str], n: int = 3) -> list[tuple[str, ...]]:
+    if len(tokens) < n:
+        return [tuple(tokens)] if tokens else []
+    return [tuple(tokens[i:i + n]) for i in range(len(tokens) - n + 1)]
+
+
+def _containment(part: list[str], whole: list[str]) -> float:
+    """Share of `part`'s word 3-grams (with multiplicity) that also occur in
+    `whole`.  3-grams, not single words: half the words of any English sentence
+    are in any 400-word chunk, so single-word overlap matches everything."""
+    a, b = _shingles(part), _shingles(whole)
+    if not a:
+        return 0.0
+    have = collections.Counter(b)
+    need = collections.Counter(a)
+    return sum(min(n, have[t]) for t, n in need.items()) / len(a)
+
+
+PASSAGE_THRESHOLD = 0.5        # share of the evidence text that must be inside one chunk
+PART_OF_EVIDENCE = 0.8         # ... or share of the chunk that lies inside a longer evidence text
+
+
+def passage_covers(doc_key: str, page_start: int | None, page_end: int | None, text: str,
+                   evidence: dict[str, Any]) -> bool:
+    """Passage-level match: does this chunk hold the evidence itself, not just
+    share a page with it?
+
+    * `quote`      - the quote is a contiguous run of the chunk's words;
+    * `contains`   - every listed string occurs in the chunk;
+    * `evidence_text` (FinanceBench's annotated sentence, paragraph or page) -
+      at least half of its word 3-grams are in the chunk, or the chunk sits on the
+      evidence page and at least 80% of the chunk's 3-grams are in the evidence
+      (an evidence text longer than one chunk);
+    * none of these - falls back to the page-level match.
+    """
+    if doc_key != evidence["doc"]:
+        return False
+    if evidence.get("quote"):
+        return quote_in_text(evidence["quote"], text)[0]
+    if evidence.get("contains"):
+        folded = " ".join(text.casefold().split())
+        return all(" ".join(str(c).casefold().split()) in folded for c in evidence["contains"])
+    if evidence.get("evidence_text"):
+        ev, ch = cite_tokens(evidence["evidence_text"]), cite_tokens(text)
+        if _containment(ev, ch) >= PASSAGE_THRESHOLD:
+            return True
+        return covers(doc_key, page_start, page_end, evidence) and _containment(ch, ev) >= PART_OF_EVIDENCE
+    return covers(doc_key, page_start, page_end, evidence)
+
+
 def evidence_ranks(ranked: list[tuple[str, int | None, int | None]], gold: list[dict[str, Any]]) -> list[int | None]:
-    """For each gold evidence item, the 1-based rank of the first retrieved
-    chunk that covers it (None if none does).  ranked: (doc_key, page_start, page_end)."""
+    """Page level.  For each gold evidence item, the 1-based rank of the first
+    retrieved chunk that covers it (None if none does).  ranked: (doc_key, page_start, page_end)."""
     out: list[int | None] = []
     for e in gold:
         out.append(next((i for i, (d, a, b) in enumerate(ranked, start=1) if covers(d, a, b, e)), None))
+    return out
+
+
+def passage_ranks(ranked: list[tuple[str, int | None, int | None, str]], gold: list[dict[str, Any]]) -> list[int | None]:
+    """Passage level.  ranked: (doc_key, page_start, page_end, chunk text)."""
+    out: list[int | None] = []
+    for e in gold:
+        out.append(next((i for i, (d, a, b, t) in enumerate(ranked, start=1) if passage_covers(d, a, b, t, e)), None))
     return out
 
 

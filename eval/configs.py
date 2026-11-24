@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from app.orchestration.fixed_pipeline import PROMPT_VERSION, PipelineConfig
+from app.orchestration.fixed_pipeline import DEFAULT_PROMPT_VERSION, PipelineConfig
 from app.retrieval.search import SearchConfig
 
 RETRIEVAL: dict[str, SearchConfig] = {
@@ -31,6 +31,8 @@ PIPELINES: dict[str, dict[str, Any]] = {
     "fixed-keyword-haiku55": {"retrieval": "keyword", "llm": "claude-haiku-5-5", "validate": True},
     "fixed-hybrid-haiku55": {"retrieval": "hybrid", "llm": "claude-haiku-5-5", "validate": True},
     "fixed-hybridrrf10-haiku55": {"retrieval": "hybrid-rrf10", "llm": "claude-haiku-5-5", "validate": True},
+    "fixed-hybridrrf10-haiku55-p02": {"retrieval": "hybrid-rrf10", "llm": "claude-haiku-5-5", "validate": True,
+                                      "prompt": "v0.2"},
     "fixed-hybrid-haiku55-novalidate": {"retrieval": "hybrid", "llm": "claude-haiku-5-5", "validate": False},
 }
 
@@ -51,4 +53,4 @@ def pipeline_config(name: str, k: int = 10) -> PipelineConfig:
     return PipelineConfig(
         search=SearchConfig(base.mode, base.use_filters, k, base.candidates, base.rrf_k, base.normalization,
                             base.relax_year),
-        validate=p["validate"], prompt_version=PROMPT_VERSION)
+        validate=p["validate"], prompt_version=p.get("prompt", DEFAULT_PROMPT_VERSION))

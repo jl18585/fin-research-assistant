@@ -1,10 +1,11 @@
 {
-  "note": "sixth run: both hybrid pipelines with Haiku 5.5 after the citation-id fix (the first generation run lost two answers to ids written as 'chunk 35'). Parser unchanged.",
+  "note": "V1 groundwork on the V0 corpus: parser v6, passage-level recall, prompt v0.1 vs v0.2 (two repeats each), embedding cache",
   "pipelines": [
-    "fixed-hybrid-haiku55",
-    "fixed-hybridrrf10-haiku55"
+    "fixed-hybridrrf10-haiku55",
+    "fixed-hybridrrf10-haiku55-p02"
   ],
   "embedder": "fastembed",
-  "table_seed": 23,
-  "budget_usd": 1.0
+  "table_seed": 31,
+  "budget_usd": 1.0,
+  "repeats": 2
 }

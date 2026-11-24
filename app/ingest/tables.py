@@ -229,6 +229,23 @@ def needs_unit(rows: Sequence[Sequence[str]]) -> bool:
     return any(is_numeric(c) and not c.rstrip(") ").endswith("%") for row in rows for c in row)
 
 
+_MONEY_LIKE = re.compile(r"[$€£¥]|\d,\d{3}|^\(\d")
+
+
+def money_like(rows: Sequence[Sequence[str]]) -> bool:
+    """Does the table hold amounts (a currency sign, a thousands separator or a
+    parenthesised negative), as opposed to rates, years, counts of a few units?
+    A unit caption found away from the table is only applied to such tables."""
+    return any(is_numeric(c) and _MONEY_LIKE.search(c.strip()) for row in rows for c in row)
+
+
+def is_layout_grid(grid: Grid) -> bool:
+    """A "table" that is page layout rather than data: no numeric cell and at
+    most two columns with content (bullet + text, label + text)."""
+    filled = sum(1 for i in range(grid.n_cols) if any(row[i] for row in grid.rows))
+    return grid.n_numeric_cells == 0 and filled <= 2
+
+
 def _escape(cell: str) -> str:
     return cell.replace("|", "\\|")
 

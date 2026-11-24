@@ -34,7 +34,8 @@ from app.orchestration.fixed_pipeline import PipelineResult, answer_question  # 
 from app.retrieval.embedder import Embedder                                   # noqa: E402
 from app.retrieval.keyword import load_companies                              # noqa: E402
 from app.tools.numparse import extract_numbers                                # noqa: E402
-from eval.common import corpus_version, covers, evidence_ranks, load_testset, make_embedder, start_run   # noqa: E402
+from eval.common import (corpus_version, covers, evidence_ranks, load_testset, make_embedder,   # noqa: E402
+                         passage_ranks, start_run)
 from eval.configs import PIPELINES, needs_embedder, pipeline_config, search_settings   # noqa: E402
 
 _SCALES = {"thousand": Decimal(1000), "million": Decimal(10) ** 6, "billion": Decimal(10) ** 9}
@@ -105,6 +106,9 @@ def run(db: Database, llm: LLMClient, testset_path: Path, config_name: str, corp
         answer_id = save_answer(db, res, cfg_id)
         gold = q.get("gold_evidence", [])
         shown = [(r["doc"], r["page_start"], r["page_end"]) for r in res.retrieved]
+        ids = [int(r["chunk_id"]) for r in res.retrieved]
+        texts = ({row["id"]: row["text"] for row in db.query(
+            "SELECT id, text FROM chunks WHERE id = ANY (%(ids)s::bigint[])", {"ids": ids})} if ids else {})
         cited_ids = {str(c) for claim in res.claims for c in claim.get("citations", [])}
         cited = [(r["doc"], r["page_start"], r["page_end"]) for r in res.retrieved if str(r["chunk_id"]) in cited_ids]
         auto: bool | None
@@ -122,6 +126,8 @@ def run(db: Database, llm: LLMClient, testset_path: Path, config_name: str, corp
             "status": res.status, "raw_status": res.raw_status, "answer": res.answer, "claims": res.claims,
             "abstain_reason": res.abstain_reason, "issues": res.issues, "auto_correct": auto,
             "evidence_ranks_in_context": evidence_ranks(shown, gold),
+            "passage_ranks_in_context": passage_ranks(
+                [(r["doc"], r["page_start"], r["page_end"], texts.get(r["chunk_id"], "")) for r in res.retrieved], gold),
             "cites_gold_page": (any(covers(d, a, b, e) for d, a, b in cited for e in gold) if gold and cited else None),
             "n_context_chunks": len(res.retrieved), "retrieved": res.retrieved, "filters": res.filters,
             "tokens_in": res.tokens_in, "tokens_out": res.tokens_out, "cost_usd": res.cost_usd,
@@ -178,6 +184,7 @@ def main() -> int:
     ap.add_argument("--corpus-manifest", default=str(ROOT / "corpus" / "v0.json"))
     ap.add_argument("--budget-usd", type=float, default=1.0)
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--tag", default="", help="suffix for the output file, e.g. r2 for a repeat run")
     ap.add_argument("--out-dir")
     args = ap.parse_args()
     db = connect()
@@ -188,7 +195,9 @@ def main() -> int:
     if args.out_dir:
         out = Path(args.out_dir)
         out.mkdir(parents=True, exist_ok=True)
-        (out / f"answers_{Path(args.testset).stem}_{args.config}.json").write_text(
+        suffix = f"_{args.tag}" if args.tag else ""
+        result["tag"] = args.tag
+        (out / f"answers_{Path(args.testset).stem}_{args.config}{suffix}.json").write_text(
             json.dumps(result, indent=2, default=str), encoding="utf-8")
     db.close()
     return 0 if result["summary"]["state"] == "complete" else 2

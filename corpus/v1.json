@@ -1,0 +1,692 @@
+{
+  "corpus_version": "v1.0-draft",
+  "note": "V1 corpus, first part: annual reports (and three quarterly reports) that FinanceBench provides as PDF for ten companies, plus the one EDGAR 10-Q from V0. Still to add from EDGAR: American Express FY2020 and FY2021 10-K, and recent 10-Q filings for every company. report_date is null where it has not been confirmed against EDGAR. CIK numbers were entered by hand and have not been checked against EDGAR, except AMD's.",
+  "sources": {
+    "financebench": {
+      "repo": "https://github.com/patronus-ai/financebench",
+      "commit": "cc39aeb4afdf33909ee1412188bf89035950c2eb",
+      "license": "No licence file or licence statement in the repository at this commit. The project plan records the open-source sample as non-commercial use only; confirm against the dataset card before any redistribution."
+    },
+    "edgar": {
+      "site": "https://www.sec.gov/edgar",
+      "note": "resolved through data.sec.gov/submissions by CIK, form and period of report"
+    }
+  },
+  "documents": [
+    {
+      "doc_key": "AMD_2020_10K",
+      "company": "Advanced Micro Devices, Inc.",
+      "ticker": "AMD",
+      "aliases": [
+        "Advanced Micro Devices",
+        "AMD"
+      ],
+      "match_ticker": true,
+      "cik": 2488,
+      "form_type": "10-K",
+      "fiscal_year": 2020,
+      "fiscal_period": "FY",
+      "report_date": null,
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/AMD_2020_10K.pdf",
+      "source_url": "https://ir.amd.com/sec-filings/filter/annual-filings/content/0001628280-21-001185/0001628280-21-001185.pdf",
+      "sha256": "3eb78bd130cf34d69e83c9f22bc7675459ed14b20dae696598d9dac647df40bf",
+      "bytes": 1964354
+    },
+    {
+      "doc_key": "AMD_2021_10K",
+      "company": "Advanced Micro Devices, Inc.",
+      "ticker": "AMD",
+      "aliases": [
+        "Advanced Micro Devices",
+        "AMD"
+      ],
+      "match_ticker": true,
+      "cik": 2488,
+      "form_type": "10-K",
+      "fiscal_year": 2021,
+      "fiscal_period": "FY",
+      "report_date": null,
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/AMD_2021_10K.pdf",
+      "source_url": "https://ir.amd.com/sec-filings/filter/annual-filings/content/0000002488-22-000016/0000002488-22-000016.pdf",
+      "sha256": "51c1fbfb4587b375fe64a1d8daa3d103ecc09f8194c6a6e2537149c618d97271",
+      "bytes": 1518628
+    },
+    {
+      "doc_key": "AMD_2022_10K",
+      "company": "Advanced Micro Devices, Inc.",
+      "ticker": "AMD",
+      "aliases": [
+        "Advanced Micro Devices",
+        "AMD"
+      ],
+      "match_ticker": true,
+      "cik": 2488,
+      "form_type": "10-K",
+      "fiscal_year": 2022,
+      "fiscal_period": "FY",
+      "report_date": "2022-12-31",
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/AMD_2022_10K.pdf",
+      "source_url": "https://ir.amd.com/sec-filings/content/0000002488-23-000047/0000002488-23-000047.pdf",
+      "sha256": "a3bd74088fae0ad4aa03d04998a1f4c64fd0b3c693841601b0ac49b46cf5c1f4",
+      "bytes": 5122473
+    },
+    {
+      "doc_key": "AMERICANEXPRESS_2022_10K",
+      "company": "American Express Company",
+      "ticker": "AXP",
+      "aliases": [
+        "American Express",
+        "AmEx",
+        "AMEX",
+        "American Express Company"
+      ],
+      "match_ticker": true,
+      "cik": 4962,
+      "form_type": "10-K",
+      "fiscal_year": 2022,
+      "fiscal_period": "FY",
+      "report_date": "2022-12-31",
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/AMERICANEXPRESS_2022_10K.pdf",
+      "source_url": "https://s26.q4cdn.com/747928648/files/doc_financials/2022/q4/AMEX-10K-4Q22.pdf",
+      "sha256": "d3bbc7ab23d6160e07eab50a359e4d68c40efff9fde3baa168e7c40e06f568e6",
+      "bytes": 2436166
+    },
+    {
+      "doc_key": "BOEING_2020_10K",
+      "company": "The Boeing Company",
+      "ticker": "BA",
+      "aliases": [
+        "Boeing",
+        "The Boeing Company"
+      ],
+      "match_ticker": false,
+      "cik": 12927,
+      "form_type": "10-K",
+      "fiscal_year": 2020,
+      "fiscal_period": "FY",
+      "report_date": null,
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/BOEING_2020_10K.pdf",
+      "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000012927/31b93a2e-c565-4279-9806-69750eaa5361.pdf",
+      "sha256": "e40e574b0fb556763fe43660bb392f6ed56e09c66fa7bf737a4b4eed99f377f8",
+      "bytes": 966465
+    },
+    {
+      "doc_key": "BOEING_2021_10K",
+      "company": "The Boeing Company",
+      "ticker": "BA",
+      "aliases": [
+        "Boeing",
+        "The Boeing Company"
+      ],
+      "match_ticker": false,
+      "cik": 12927,
+      "form_type": "10-K",
+      "fiscal_year": 2021,
+      "fiscal_period": "FY",
+      "report_date": null,
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/BOEING_2021_10K.pdf",
+      "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000012927/0c5ce0eb-2517-45fe-afc8-b1a9bb9ab4b7.pdf",
+      "sha256": "947c298acb17e663db8faca2028a26ca53520864a660676abdc313afd23d46a9",
+      "bytes": 1250296
+    },
+    {
+      "doc_key": "BOEING_2022_10K",
+      "company": "The Boeing Company",
+      "ticker": "BA",
+      "aliases": [
+        "Boeing",
+        "The Boeing Company"
+      ],
+      "match_ticker": false,
+      "cik": 12927,
+      "form_type": "10-K",
+      "fiscal_year": 2022,
+      "fiscal_period": "FY",
+      "report_date": "2022-12-31",
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/BOEING_2022_10K.pdf",
+      "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000012927/c93682a4-8b3c-4251-a2ed-97c4e474a214.pdf",
+      "sha256": "09285ff7ee737d3302977104aa05cc53c9dfb0161f3461a89b583dc38b9f2ab6",
+      "bytes": 1366995
+    },
+    {
+      "doc_key": "PEPSICO_2020_10K",
+      "company": "PepsiCo, Inc.",
+      "ticker": "PEP",
+      "aliases": [
+        "PepsiCo",
+        "Pepsico",
+        "Pepsi"
+      ],
+      "match_ticker": true,
+      "cik": 77476,
+      "form_type": "10-K",
+      "fiscal_year": 2020,
+      "fiscal_period": "FY",
+      "report_date": null,
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/PEPSICO_2020_10K.pdf",
+      "source_url": "https://pepsico.gcs-web.com/static-files/366a24b9-c906-4ca3-bdc1-c07d9a074b11",
+      "sha256": "04ee1f204d73fa23586032ac0acb99f3b42804879da5c1e771bd7538870f22f0",
+      "bytes": 2288916
+    },
+    {
+      "doc_key": "PEPSICO_2021_10K",
+      "company": "PepsiCo, Inc.",
+      "ticker": "PEP",
+      "aliases": [
+        "PepsiCo",
+        "Pepsico",
+        "Pepsi"
+      ],
+      "match_ticker": true,
+      "cik": 77476,
+      "form_type": "10-K",
+      "fiscal_year": 2021,
+      "fiscal_period": "FY",
+      "report_date": null,
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/PEPSICO_2021_10K.pdf",
+      "source_url": "https://pepsico.gcs-web.com/static-files/a5a1d988-8e28-4dc7-ac4e-e6a2abfd0310",
+      "sha256": "f2c7cf1969c7f6dfc8c0596824e1d6b3cc70f662ee2dd06be84bb27af5635364",
+      "bytes": 2139398
+    },
+    {
+      "doc_key": "PEPSICO_2022_10K",
+      "company": "PepsiCo, Inc.",
+      "ticker": "PEP",
+      "aliases": [
+        "PepsiCo",
+        "Pepsico",
+        "Pepsi"
+      ],
+      "match_ticker": true,
+      "cik": 77476,
+      "form_type": "10-K",
+      "fiscal_year": 2022,
+      "fiscal_period": "FY",
+      "report_date": null,
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/PEPSICO_2022_10K.pdf",
+      "source_url": "https://pepsico.gcs-web.com/static-files/d051bdd6-c6d2-4814-826f-ece589b88d4c",
+      "sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+      "bytes": 2993516
+    },
+    {
+      "doc_key": "3M_2020_10K",
+      "company": "3M Company",
+      "ticker": "MMM",
+      "aliases": [
+        "3M",
+        "3M Company"
+      ],
+      "match_ticker": true,
+      "cik": 66740,
+      "form_type": "10-K",
+      "fiscal_year": 2020,
+      "fiscal_period": "FY",
+      "report_date": null,
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/3M_2020_10K.pdf",
+      "source_url": "https://investors.3m.com/financials/sec-filings/content/0001558370-21-000737/0001558370-21-000737.pdf",
+      "sha256": "3f08a9350074d19b85c4c3476962a2b6d55614f50e58ea41d0defad56ae7d146",
+      "bytes": 1114965
+    },
+    {
+      "doc_key": "3M_2021_10K",
+      "company": "3M Company",
+      "ticker": "MMM",
+      "aliases": [
+        "3M",
+        "3M Company"
+      ],
+      "match_ticker": true,
+      "cik": 66740,
+      "form_type": "10-K",
+      "fiscal_year": 2021,
+      "fiscal_period": "FY",
+      "report_date": null,
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/3M_2021_10K.pdf",
+      "source_url": "https://investors.3m.com/financials/sec-filings/content/0000066740-22-000010/0000066740-22-000010.pdf",
+      "sha256": "ba87f86df45ba4c6117c3e8fdc17298022d01a3306e5821f9b2b2c3d4d10ca6f",
+      "bytes": 1144721
+    },
+    {
+      "doc_key": "3M_2022_10K",
+      "company": "3M Company",
+      "ticker": "MMM",
+      "aliases": [
+        "3M",
+        "3M Company"
+      ],
+      "match_ticker": true,
+      "cik": 66740,
+      "form_type": "10-K",
+      "fiscal_year": 2022,
+      "fiscal_period": "FY",
+      "report_date": null,
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/3M_2022_10K.pdf",
+      "source_url": "https://investors.3m.com/financials/sec-filings/content/0000066740-23-000014/0000066740-23-000014.pdf",
+      "sha256": "d5cf549543a24b04228fd2af979ff2ca94cf64fb008a789340cb9117fbcfde5d",
+      "bytes": 1655681
+    },
+    {
+      "doc_key": "3M_2023Q2_10Q",
+      "company": "3M Company",
+      "ticker": "MMM",
+      "aliases": [
+        "3M",
+        "3M Company"
+      ],
+      "match_ticker": true,
+      "cik": 66740,
+      "form_type": "10-Q",
+      "fiscal_year": 2023,
+      "fiscal_period": "Q2",
+      "report_date": null,
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/3M_2023Q2_10Q.pdf",
+      "source_url": "https://investors.3m.com/financials/sec-filings/content/0000066740-23-000058/0000066740-23-000058.pdf",
+      "sha256": "3e66115793459f42185feeeab4e7f07dd27ab6dd465d0694ce415e861029cf93",
+      "bytes": 5287301
+    },
+    {
+      "doc_key": "JOHNSON_JOHNSON_2020_10K",
+      "company": "Johnson & Johnson",
+      "ticker": "JNJ",
+      "aliases": [
+        "Johnson & Johnson",
+        "J&J",
+        "JnJ",
+        "Johnson and Johnson"
+      ],
+      "match_ticker": true,
+      "cik": 200406,
+      "form_type": "10-K",
+      "fiscal_year": 2020,
+      "fiscal_period": "FY",
+      "report_date": null,
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/JOHNSON_JOHNSON_2020_10K.pdf",
+      "source_url": "https://johnsonandjohnson.gcs-web.com/static-files/57acda11-88ca-47cd-8fb9-7727bb9ffe77",
+      "sha256": "2d2207c4de37167fa7da69c279cf8074042c45e55da265d3fada47ec2046d5bb",
+      "bytes": 2109544
+    },
+    {
+      "doc_key": "JOHNSON_JOHNSON_2021_10K",
+      "company": "Johnson & Johnson",
+      "ticker": "JNJ",
+      "aliases": [
+        "Johnson & Johnson",
+        "J&J",
+        "JnJ",
+        "Johnson and Johnson"
+      ],
+      "match_ticker": true,
+      "cik": 200406,
+      "form_type": "10-K",
+      "fiscal_year": 2021,
+      "fiscal_period": "FY",
+      "report_date": null,
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/JOHNSON_JOHNSON_2021_10K.pdf",
+      "source_url": "https://johnsonandjohnson.gcs-web.com/static-files/34874041-aca5-4319-98e8-6c1880a1a708",
+      "sha256": "64cbca719de42b6308609b7bb8f684c7ab55ccca0ee3174be5ca261ec15f3652",
+      "bytes": 2001016
+    },
+    {
+      "doc_key": "JOHNSON_JOHNSON_2022_10K",
+      "company": "Johnson & Johnson",
+      "ticker": "JNJ",
+      "aliases": [
+        "Johnson & Johnson",
+        "J&J",
+        "JnJ",
+        "Johnson and Johnson"
+      ],
+      "match_ticker": true,
+      "cik": 200406,
+      "form_type": "10-K",
+      "fiscal_year": 2022,
+      "fiscal_period": "FY",
+      "report_date": null,
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/JOHNSON_JOHNSON_2022_10K.pdf",
+      "source_url": "https://johnsonandjohnson.gcs-web.com/static-files/9b012500-471a-4df9-93fc-6cee2b420678",
+      "sha256": "dba7d6cc97734abd6dcbc1a6a34f82b5d228e60d0a1a32425a90404fd4d3e290",
+      "bytes": 1941368
+    },
+    {
+      "doc_key": "PFIZER_2020_10K",
+      "company": "Pfizer Inc.",
+      "ticker": "PFE",
+      "aliases": [
+        "Pfizer"
+      ],
+      "match_ticker": true,
+      "cik": 78003,
+      "form_type": "10-K",
+      "fiscal_year": 2020,
+      "fiscal_period": "FY",
+      "report_date": null,
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/PFIZER_2020_10K.pdf",
+      "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000078003/9353920d-d7a2-4609-9685-f302fe931480.pdf",
+      "sha256": "57386f5d72aa857925b947a47d88d40906ae9916325a64f44c9b7958ec62d721",
+      "bytes": 1295394
+    },
+    {
+      "doc_key": "PFIZER_2021_10K",
+      "company": "Pfizer Inc.",
+      "ticker": "PFE",
+      "aliases": [
+        "Pfizer"
+      ],
+      "match_ticker": true,
+      "cik": 78003,
+      "form_type": "10-K",
+      "fiscal_year": 2021,
+      "fiscal_period": "FY",
+      "report_date": null,
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/PFIZER_2021_10K.pdf",
+      "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000078003/fa35a206-5bac-4a7a-9571-1e194b4436b5.pdf",
+      "sha256": "ff3307d5f633c5dbe59a976f5ff5e086af04ba5a5135f2b6411c89538a22a665",
+      "bytes": 1171782
+    },
+    {
+      "doc_key": "PFIZER_2022_10K",
+      "company": "Pfizer Inc.",
+      "ticker": "PFE",
+      "aliases": [
+        "Pfizer"
+      ],
+      "match_ticker": true,
+      "cik": 78003,
+      "form_type": "10-K",
+      "fiscal_year": 2022,
+      "fiscal_period": "FY",
+      "report_date": null,
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/PFIZER_2022_10K.pdf",
+      "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000078003/de8a877e-8aa4-4fb9-a84a-7ff78e3e0dbf.pdf",
+      "sha256": "0cb303feeff5290bff4f6a31c57b13c2e220dc24e57191820a47fa1d23058f8a",
+      "bytes": 2231275
+    },
+    {
+      "doc_key": "Pfizer_2023Q2_10Q",
+      "company": "Pfizer Inc.",
+      "ticker": "PFE",
+      "aliases": [
+        "Pfizer"
+      ],
+      "match_ticker": true,
+      "cik": 78003,
+      "form_type": "10-Q",
+      "fiscal_year": 2023,
+      "fiscal_period": "Q2",
+      "report_date": null,
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/Pfizer_2023Q2_10Q.pdf",
+      "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000078003/c7518e4a-3aaf-4987-ae85-27460d0f526c.pdf",
+      "sha256": "bf6c059a1dd71bd56581c94bce650bd85b56de2f4d0a25b45f05804a8bd6684d",
+      "bytes": 743533
+    },
+    {
+      "doc_key": "VERIZON_2020_10K",
+      "company": "Verizon Communications Inc.",
+      "ticker": "VZ",
+      "aliases": [
+        "Verizon",
+        "Verizon Communications"
+      ],
+      "match_ticker": true,
+      "cik": 732712,
+      "form_type": "10-K",
+      "fiscal_year": 2020,
+      "fiscal_period": "FY",
+      "report_date": null,
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/VERIZON_2020_10K.pdf",
+      "source_url": "https://quotes.quotemedia.com/data/downloadFiling?webmasterId=104600&ref=115669233&type=PDF",
+      "sha256": "3631e14a418c2b4c76f2c2a996838099a5fc757252b9ffdfb6c87918e2c8a0d1",
+      "bytes": 1421020
+    },
+    {
+      "doc_key": "VERIZON_2021_10K",
+      "company": "Verizon Communications Inc.",
+      "ticker": "VZ",
+      "aliases": [
+        "Verizon",
+        "Verizon Communications"
+      ],
+      "match_ticker": true,
+      "cik": 732712,
+      "form_type": "10-K",
+      "fiscal_year": 2021,
+      "fiscal_period": "FY",
+      "report_date": null,
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/VERIZON_2021_10K.pdf",
+      "source_url": "https://www.verizon.com/about/sites/default/files/2021-Annual-Report-on-Form-10-K.pdf",
+      "sha256": "f7fcb508f920e3df9a07bc858a6d9f0d3cd1e976a46efe72375c9ffb983822ac",
+      "bytes": 2098068
+    },
+    {
+      "doc_key": "VERIZON_2022_10K",
+      "company": "Verizon Communications Inc.",
+      "ticker": "VZ",
+      "aliases": [
+        "Verizon",
+        "Verizon Communications"
+      ],
+      "match_ticker": true,
+      "cik": 732712,
+      "form_type": "10-K",
+      "fiscal_year": 2022,
+      "fiscal_period": "FY",
+      "report_date": null,
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/VERIZON_2022_10K.pdf",
+      "source_url": "https://www.verizon.com/about/sites/default/files/2022-Annual-Report-on-Form-10K.pdf",
+      "sha256": "403d7346e8a059472863d1789527f16e5127a61c2f6c4429012e6227f27576d7",
+      "bytes": 2315268
+    },
+    {
+      "doc_key": "BESTBUY_2021_10K",
+      "company": "Best Buy Co., Inc.",
+      "ticker": "BBY",
+      "aliases": [
+        "Best Buy",
+        "BestBuy"
+      ],
+      "match_ticker": true,
+      "cik": 764478,
+      "form_type": "10-K",
+      "fiscal_year": 2021,
+      "fiscal_period": "FY",
+      "report_date": null,
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/BESTBUY_2021_10K.pdf",
+      "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000764478/7f2f273e-9cff-4b97-9f91-0150210498d9.pdf",
+      "sha256": "6b6b627551bc05df2b3467dc717a4e51843d20793965fbe5c5b8463a68d90a5b",
+      "bytes": 968248
+    },
+    {
+      "doc_key": "BESTBUY_2022_10K",
+      "company": "Best Buy Co., Inc.",
+      "ticker": "BBY",
+      "aliases": [
+        "Best Buy",
+        "BestBuy"
+      ],
+      "match_ticker": true,
+      "cik": 764478,
+      "form_type": "10-K",
+      "fiscal_year": 2022,
+      "fiscal_period": "FY",
+      "report_date": null,
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/BESTBUY_2022_10K.pdf",
+      "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000764478/4f9a6673-8fd9-4fda-a06a-1dd389e73cb6.pdf",
+      "sha256": "4500be5e8b75be0a421ab5d7fac90605ef9cf02c89732d94f591b32a9157570a",
+      "bytes": 967635
+    },
+    {
+      "doc_key": "BESTBUY_2023_10K",
+      "company": "Best Buy Co., Inc.",
+      "ticker": "BBY",
+      "aliases": [
+        "Best Buy",
+        "BestBuy"
+      ],
+      "match_ticker": true,
+      "cik": 764478,
+      "form_type": "10-K",
+      "fiscal_year": 2023,
+      "fiscal_period": "FY",
+      "report_date": null,
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/BESTBUY_2023_10K.pdf",
+      "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000764478/a7d1c855-4d22-48e4-9d17-b5f5af923dbe.pdf",
+      "sha256": "7ca465d31a08be29e8c08d756644d33d818c7254a1215720f265227005cda696",
+      "bytes": 703034
+    },
+    {
+      "doc_key": "BESTBUY_2024Q2_10Q",
+      "company": "Best Buy Co., Inc.",
+      "ticker": "BBY",
+      "aliases": [
+        "Best Buy",
+        "BestBuy"
+      ],
+      "match_ticker": true,
+      "cik": 764478,
+      "form_type": "10-Q",
+      "fiscal_year": 2024,
+      "fiscal_period": "Q2",
+      "report_date": null,
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/BESTBUY_2024Q2_10Q.pdf",
+      "source_url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000764478/5e179976-086d-4c3c-af0c-85fda4b35b9d.pdf",
+      "sha256": "cf9efb922bdd28d726d7e1605c5fa1f263dda72e033989e3bc9ee3a3bb356c03",
+      "bytes": 442386
+    },
+    {
+      "doc_key": "ADOBE_2020_10K",
+      "company": "Adobe Inc.",
+      "ticker": "ADBE",
+      "aliases": [
+        "Adobe"
+      ],
+      "match_ticker": true,
+      "cik": 796343,
+      "form_type": "10-K",
+      "fiscal_year": 2020,
+      "fiscal_period": "FY",
+      "report_date": null,
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/ADOBE_2020_10K.pdf",
+      "source_url": "https://www.adobe.com/pdf-page.html?pdfTarget=aHR0cHM6Ly93d3cuYWRvYmUuY29tL2NvbnRlbnQvZGFtL2NjL2VuL2ludmVzdG9yLXJlbGF0aW9ucy9wZGZzL0FEQkUtMTBLLUZZMjAtRklOQUwucGRm",
+      "sha256": "60bca947de880e85c2c78290dc44dc517a91d28261840902a610284e062fe73c",
+      "bytes": 706905
+    },
+    {
+      "doc_key": "ADOBE_2021_10K",
+      "company": "Adobe Inc.",
+      "ticker": "ADBE",
+      "aliases": [
+        "Adobe"
+      ],
+      "match_ticker": true,
+      "cik": 796343,
+      "form_type": "10-K",
+      "fiscal_year": 2021,
+      "fiscal_period": "FY",
+      "report_date": null,
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/ADOBE_2021_10K.pdf",
+      "source_url": "https://www.adobe.com/pdf-page.html?pdfTarget=aHR0cHM6Ly93d3cuYWRvYmUuY29tL2NvbnRlbnQvZGFtL2NjL2VuL2ludmVzdG9yLXJlbGF0aW9ucy9wZGZzL0FEQkUtMTBLLUZZMjEtRklOQUwucGRm",
+      "sha256": "c8b1340273afaceab32d238860651bd1b3c1716639a7abf7fb6eecc47b423b16",
+      "bytes": 633302
+    },
+    {
+      "doc_key": "ADOBE_2022_10K",
+      "company": "Adobe Inc.",
+      "ticker": "ADBE",
+      "aliases": [
+        "Adobe"
+      ],
+      "match_ticker": true,
+      "cik": 796343,
+      "form_type": "10-K",
+      "fiscal_year": 2022,
+      "fiscal_period": "FY",
+      "report_date": null,
+      "source_format": "pdf",
+      "source": "financebench",
+      "source_path": "pdfs/ADOBE_2022_10K.pdf",
+      "source_url": "https://www.adobe.com/pdf-page.html?pdfTarget=aHR0cHM6Ly93d3cuYWRvYmUuY29tL2NvbnRlbnQvZGFtL2NjL2VuL2ludmVzdG9yLXJlbGF0aW9ucy9wZGZzL0FEQkUtMTBLLUZZMjItRklOQUwucGRm",
+      "sha256": "ce8c716abac26bfa38ae6b71d703112852c8591a4bb19f7c1177beb1dfc87ad2",
+      "bytes": 620288
+    },
+    {
+      "doc_key": "AMD_2023Q1_10Q",
+      "company": "Advanced Micro Devices, Inc.",
+      "ticker": "AMD",
+      "aliases": [
+        "Advanced Micro Devices",
+        "AMD"
+      ],
+      "match_ticker": true,
+      "form_type": "10-Q",
+      "fiscal_year": 2023,
+      "fiscal_period": "Q1",
+      "report_date": "2023-04-01",
+      "source_format": "html",
+      "source": "edgar",
+      "cik": 2488,
+      "sha256": "e8316fabf1993d63583465a4d873f8d309fb7e7a78a9df232106326e314c6768",
+      "required": false,
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248823000076/amd-20230401.htm"
+    }
+  ]
+}

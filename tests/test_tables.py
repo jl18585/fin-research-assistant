@@ -2,8 +2,8 @@
 from what pdfplumber returns for real 10-K tables (AMD, American Express,
 Boeing FY2022), reduced to a few rows."""
 
-from app.ingest.tables import (drop_empty_columns, find_unit, is_numeric, max_abs_value, needs_unit,
-                               normalize_grid, to_markdown)
+from app.ingest.tables import (Grid, drop_empty_columns, find_unit, is_layout_grid, is_numeric, max_abs_value,
+                               money_like, needs_unit, normalize_grid, to_markdown)
 
 
 def test_currency_sign_and_spanning_numbers_share_a_column():
@@ -116,3 +116,22 @@ def test_markdown_has_empty_header_unless_given_and_escapes_pipes():
     assert "a\\|b" in md
     md = to_markdown([["Revenue", "1"]], header=["", "2022"])
     assert md.splitlines()[0] == "|  | 2022 |"
+
+
+def test_money_like_separates_amounts_from_rates_years_and_small_counts():
+    assert money_like([["Card Member Loans", "14", "$81"]])
+    assert money_like([["Inventories", "3,771", "1,955"]])
+    assert money_like([["Net loss", "(118)", "(88)"]])
+    # AMD FY2022 p.83: valuation assumptions - no unit applies
+    assert not money_like([["Expected volatility", "57.75%", "55.74%"], ["Expected term (in years)", "3.00", "2.48"]])
+    assert not money_like([["2023", "5"], ["2024", "7"]])
+
+
+def test_bullet_lists_drawn_as_tables_are_layout_not_data():
+    # AMD FY2022 p.44: bullet in one cell, sentence in the other
+    bullets = normalize_grid([["", "We announced the availability of the AMD Instinct ecosystem."],
+                              ["", "We introduced the AMD Ryzen Embedded R2000 Series."]], drop_empty=False)
+    assert is_layout_grid(bullets)
+    assert not is_layout_grid(normalize_grid([["Union", "Represented", "Status"], ["IAM", "22%", "Expires 2024"]]))
+    assert not is_layout_grid(normalize_grid([["Fiscal Year", "(In millions)"], ["2024", "750"]]))
+    assert not is_layout_grid(Grid(rows=[["a", "b", "c"], ["d", "e", "f"]]))       # three text columns: keep

@@ -159,3 +159,25 @@ def test_key_is_cleaned_of_pasted_whitespace_and_quotes():
 ])
 def test_chunk_id_forms_seen_in_real_model_output(written, expected):
     assert _chunk_id(written) == expected
+
+
+def test_prompt_versions_are_frozen_text_and_v02_lists_valid_ids():
+    from app.orchestration.fixed_pipeline import PROMPTS, build_user_message
+    assert set(PROMPTS) == {"v0.1", "v0.2"} and PROMPTS["v0.1"] != PROMPTS["v0.2"]
+    assert '"citations": ["812"]' in PROMPTS["v0.2"] and "plain yes or no" in PROMPTS["v0.2"]
+    h = Hit(7, 0.5, "D", "T", "Co", 2022, "FY", "10-K", None, "", 1, 1, "text", "body", {})
+    assert "Valid chunk ids" not in build_user_message("q?", [h], "v0.1")
+    assert build_user_message("q?", [h, h], "v0.2").endswith("Valid chunk ids: 7, 7")
+
+
+def test_embedding_cache_round_trip(tmp_path):
+    from app.retrieval.vector import EmbeddingCache
+    path = tmp_path / "sub" / "vectors.npz"
+    c = EmbeddingCache(path)
+    assert c.get("m", "hello") is None
+    c.put("m", "hello", [0.5, -0.25, 1.0])
+    c.save()
+    again = EmbeddingCache(path)
+    assert again.get("m", "hello") == [0.5, -0.25, 1.0]
+    assert again.get("other-model", "hello") is None and again.get("m", "hello ") is None
+    assert (again.hits, again.misses) == (1, 2)

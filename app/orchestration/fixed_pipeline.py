@@ -27,9 +27,10 @@ from app.validation.abstain import Requested
 from app.validation.schema import ChunkRecord, ValidationResult
 from app.validation.validator import validate_answer
 
-PROMPT_VERSION = "v0.1"
+DEFAULT_PROMPT_VERSION = "v0.1"
+PROMPT_VERSION = DEFAULT_PROMPT_VERSION        # kept for callers that import the name
 
-SYSTEM_PROMPT = """You answer questions about company filings (10-K, 10-Q) using ONLY the excerpts given in the user message.
+_SYSTEM_V01 = """You answer questions about company filings (10-K, 10-Q) using ONLY the excerpts given in the user message.
 
 Each excerpt is wrapped as <chunk id="..." ...>text</chunk>. The attributes tell you the company, form, fiscal year, period end, section, pages, and for tables the unit that applies.
 
@@ -49,6 +50,33 @@ Rules:
 5. If the excerpts do not contain the answer - wrong company, wrong period, or the fact is simply not there - set "status" to "abstained", leave "claims" empty and say what is missing in "abstain_reason". Do not answer from memory.
 6. Check that each excerpt is about the company and period the question asks for before using it."""
 
+# v0.2, after the first real runs: the model wrote chunk ids in four different
+# forms, answered "the excerpts do not report ..." with status answered, and
+# hedged a yes/no question it had the evidence for.
+_SYSTEM_V02 = """You answer questions about company filings (10-K, 10-Q) using ONLY the excerpts given in the user message.
+
+Each excerpt is wrapped as <chunk id="..." ...>text</chunk>. The attributes tell you the company, form, fiscal year, period end, section, pages, and for tables the unit that applies.
+
+Reply with one JSON object and nothing else (no code fence, no commentary):
+
+{"status": "answered" or "abstained",
+ "answer": "the answer in one to three sentences",
+ "claims": [{"text": "one factual statement", "citations": ["<chunk id>"], "quote": "words copied from that chunk"}],
+ "calculations": [],
+ "abstain_reason": null or "what is missing"}
+
+Rules:
+1. Every statement in "answer" must be backed by a claim. Every claim cites the chunk id(s) it comes from. A citation is the number in the chunk's id attribute and nothing else: "citations": ["812"]. The valid ids are listed at the end of the user message.
+2. "quote" is copied character for character from ONE cited chunk: a run of consecutive words, at least 4 words, no paraphrase, no ellipsis. For a table, copy one row as it appears, including the "|" separators.
+3. Write every number exactly as it is written in the cited chunk (same digits). Put the unit after it in words ("$67,580 million"). Do not convert, round or rescale. If the chunk's unit attribute is absent, do not invent a unit.
+4. Do not calculate. If the question can only be answered by arithmetic on figures, or by judgement the excerpts do not state, set "status" to "abstained".
+5. If the excerpts do not contain what the question asks for - wrong company, wrong period, or the fact is simply not there - set "status" to "abstained", leave "claims" empty and say what is missing in "abstain_reason". This holds even when the excerpts contain related material: do not answer with what the excerpts happen to say instead, and do not report that something "is not disclosed" merely because it is absent from these excerpts. Do not answer from memory.
+6. Check that each excerpt is about the company and period the question asks for before using it.
+7. Answer the question that was asked. When the excerpts support a direct answer, including a plain yes or no, state it first and then the evidence."""
+
+PROMPTS: dict[str, str] = {"v0.1": _SYSTEM_V01, "v0.2": _SYSTEM_V02}
+SYSTEM_PROMPT = _SYSTEM_V01
+
 
 @dataclass(frozen=True)
 class PipelineConfig:
@@ -56,7 +84,7 @@ class PipelineConfig:
     validate: bool = True
     max_output_tokens: int = 4000
     max_context_tokens: int = 24000        # approximate; chunks beyond the budget are dropped from the end
-    prompt_version: str = PROMPT_VERSION
+    prompt_version: str = DEFAULT_PROMPT_VERSION
 
 
 @dataclass
@@ -104,8 +132,11 @@ def format_chunk(h: Hit) -> str:
     return f"<chunk {' '.join(attrs)}>\n{h.text}\n</chunk>"
 
 
-def build_user_message(question: str, hits: list[Hit]) -> str:
-    return "Excerpts:\n\n" + "\n\n".join(format_chunk(h) for h in hits) + f"\n\nQuestion: {question}"
+def build_user_message(question: str, hits: list[Hit], prompt_version: str = DEFAULT_PROMPT_VERSION) -> str:
+    text = "Excerpts:\n\n" + "\n\n".join(format_chunk(h) for h in hits) + f"\n\nQuestion: {question}"
+    if prompt_version != "v0.1":
+        text += "\n\nValid chunk ids: " + ", ".join(str(h.chunk_id) for h in hits)
+    return text
 
 
 _FENCE = re.compile(r"^\s*```(?:json)?\s*|\s*```\s*$", re.IGNORECASE)
@@ -223,7 +254,10 @@ def answer_question(db: Database, llm: LLMClient, question: str, cfg: PipelineCo
         return result("abstained", abstain_reason="no passage in the corpus matches the company, period "
                                                   "or report type the question asks about", validated=True)
 
-    user = build_user_message(question, hits)
+    if cfg.prompt_version not in PROMPTS:
+        raise ValueError(f"unknown prompt version {cfg.prompt_version!r}")
+    system = PROMPTS[cfg.prompt_version]
+    user = build_user_message(question, hits, cfg.prompt_version)
     tokens_in = tokens_out = calls = 0
     cost = 0.0
     cost_known = True
@@ -235,7 +269,7 @@ def answer_question(db: Database, llm: LLMClient, question: str, cfg: PipelineCo
             prompt = user if attempt == 0 else (
                 user + "\n\nYour previous reply was not a single valid JSON object. Reply again with only "
                        "the JSON object described in the instructions.")
-            resp = llm.complete(SYSTEM_PROMPT, prompt, max_tokens=cfg.max_output_tokens)
+            resp = llm.complete(system, prompt, max_tokens=cfg.max_output_tokens)
             calls += 1
             tokens_in += resp.tokens_in
             tokens_out += resp.tokens_out

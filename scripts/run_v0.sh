@@ -14,6 +14,9 @@
 #   PIPELINES           space-separated names from eval/configs.py (default "fixed-hybridrrf10-haiku55");
 #                       skipped, with a message, when ANTHROPIC_API_KEY is not set
 #   BUDGET_USD          model spend cap per pipeline run (default 1.00)
+#   REPEATS             how many times to run each pipeline (default 1); the model's sampling
+#                       cannot be fixed, so comparing configurations needs repeats
+#   EMBED_CACHE         file with cached embedding vectors (optional)
 #   TABLE_SEED          seed of the 10-table inspection sample (default 7)
 #   PYTHON              interpreter (default python3)
 # Results land in <data-dir>/results/<UTC timestamp>_<short sha>/ ; the path is printed last.
@@ -25,6 +28,7 @@ EMBEDDER="${EMBEDDER:-fastembed}"
 PIPELINES="${PIPELINES-fixed-hybridrrf10-haiku55}"
 BUDGET_USD="${BUDGET_USD:-1.00}"
 TABLE_SEED="${TABLE_SEED:-7}"
+REPEATS="${REPEATS:-1}"
 SHA="$(git -C "$ROOT" rev-parse HEAD)"
 DIRTY="$(git -C "$ROOT" status --porcelain | wc -l | tr -d ' ')"
 OUT="$DATA_DIR/results/$(date -u +%Y%m%dT%H%M%SZ)_${SHA:0:7}"
@@ -54,7 +58,9 @@ rm -f "$OUT/fb_questions.jsonl"
 
 RETRIEVAL=(--config keyword-nofilter --config keyword-filtered --config keyword)
 if [ "$EMBEDDER" != "none" ]; then
-  "$PY" "$ROOT/scripts/embed_corpus.py" --embedder "$EMBEDDER"
+  CACHE_ARGS=()
+  if [ -n "${EMBED_CACHE:-}" ]; then CACHE_ARGS=(--cache "$EMBED_CACHE"); fi
+  "$PY" "$ROOT/scripts/embed_corpus.py" --embedder "$EMBEDDER" "${CACHE_ARGS[@]}"
   RETRIEVAL+=(--config vector --config hybrid --config vector-nofilter --config hybrid-nofilter
               --config hybrid-rrf10 --config hybrid-c20)
 fi
@@ -66,8 +72,12 @@ GEN_RC=0
 if [ -n "${ANTHROPIC_API_KEY:-}" ] && [ -n "$PIPELINES" ]; then
   GENERATION="ran: $PIPELINES"
   for cfg in $PIPELINES; do
-    "$PY" "$ROOT/eval/run_eval.py" --config "$cfg" --testset "$ROOT/eval/testset/v0.jsonl" \
-        --embedder "$EMBEDDER" --budget-usd "$BUDGET_USD" --out-dir "$OUT" || { GEN_RC=$?; GENERATION="$GENERATION ($cfg exited $GEN_RC)"; }
+    for rep in $(seq 1 "$REPEATS"); do
+      TAG=""; if [ "$REPEATS" -gt 1 ]; then TAG="r$rep"; fi
+      "$PY" "$ROOT/eval/run_eval.py" --config "$cfg" --testset "$ROOT/eval/testset/v0.jsonl" \
+          --embedder "$EMBEDDER" --budget-usd "$BUDGET_USD" --tag "$TAG" --out-dir "$OUT" \
+          || { GEN_RC=$?; GENERATION="$GENERATION ($cfg $TAG exited $GEN_RC)"; }
+    done
   done
 elif [ -z "$PIPELINES" ]; then
   GENERATION="skipped: no pipeline requested"

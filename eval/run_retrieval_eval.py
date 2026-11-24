@@ -7,6 +7,11 @@ top k chunks.  A chunk matches an evidence item when it belongs to the same
 document and the evidence page lies within the chunk's page range.
 "any": at least one evidence item is matched; "all": every one.
 
+Two matching levels are reported.  "page": the chunk shares a page with the
+evidence (what V0 reported; it over-counts when a page is split into several
+chunks).  "passage": the chunk holds the evidence text itself - see
+`eval.common.passage_covers`.  Passage level is the one to quote.
+
 Each run is stored in `eval_runs` / `eval_results` with the git commit, the
 test set's sha256 and the corpus version, and optionally written as JSON.
 """
@@ -28,7 +33,8 @@ from app.db.client import Database, connect                      # noqa: E402
 from app.retrieval.embedder import Embedder                       # noqa: E402
 from app.retrieval.keyword import load_companies                  # noqa: E402
 from app.retrieval.search import search                           # noqa: E402
-from eval.common import corpus_version, evidence_ranks, load_testset, make_embedder, start_run   # noqa: E402
+from eval.common import (corpus_version, evidence_ranks, load_testset, make_embedder, passage_ranks,   # noqa: E402
+                         start_run)
 from eval.configs import RETRIEVAL, needs_embedder, search_settings   # noqa: E402
 
 KS = (5, 10, 20)
@@ -45,13 +51,17 @@ def run(db: Database, testset_path: Path, config_name: str, corpus: str,
         found = search(db, q["question"], cfg, companies, embedder)
         ms = (time.perf_counter() - t0) * 1000
         hits = found.hits
-        ranks = evidence_ranks([(h.doc_key, h.page_start, h.page_end) for h in hits], q.get("gold_evidence", []))
+        gold = q.get("gold_evidence", [])
+        ranks = evidence_ranks([(h.doc_key, h.page_start, h.page_end) for h in hits], gold)
+        pranks = passage_ranks([(h.doc_key, h.page_start, h.page_end, h.text) for h in hits], gold)
         got = [r for r in ranks if r is not None]
+        pgot = [r for r in pranks if r is not None]
         per_question.append({
             "question_id": q["id"], "type": q["type"], "answerable": q["answerable"],
-            "n_hits": len(hits), "evidence_ranks": ranks,
+            "n_hits": len(hits), "evidence_ranks": ranks, "passage_ranks": pranks,
             "best_rank": min(got) if got else None,
             "worst_rank": max(got) if ranks and len(got) == len(ranks) else None,
+            "best_passage_rank": min(pgot) if pgot else None,
             "filters": {"tickers": found.applied.tickers, "fiscal_years": found.applied.fiscal_years,
                         "form_types": found.applied.form_types, "year_relaxed": found.year_relaxed},
             "latency_ms": round(ms, 1),
@@ -69,7 +79,11 @@ def run(db: Database, testset_path: Path, config_name: str, corpus: str,
     answerable = [r for r in per_question if r["answerable"]]
     summary: dict[str, Any] = {
         "n_questions": len(per_question), "n_answerable": len(answerable),
+        "passage": recall(per_question, "best_passage_rank"),
         "any": recall(per_question, "best_rank"), "all": recall(per_question, "worst_rank"),
+        "by_type_passage": {t: {"n": sum(1 for r in answerable if r["type"] == t),
+                                **recall([r for r in per_question if r["type"] == t], "best_passage_rank")}
+                            for t in sorted({r["type"] for r in answerable})},
         "by_type_any": {t: {"n": sum(1 for r in answerable if r["type"] == t),
                             **recall([r for r in per_question if r["type"] == t], "best_rank")}
                         for t in sorted({r["type"] for r in answerable})},
@@ -105,10 +119,10 @@ def main() -> int:
     for name in args.config:
         result = run(db, Path(args.testset), name, corpus, embedder)
         s = result["summary"]
-        print(f"{name:26s} run_id={result['run_id']} n_answerable={s['n_answerable']} any={s['any']} "
-              f"all={s['all']}")
-        for t, v in s["by_type_any"].items():
-            print(f"    {t:8s} {v}")
+        print(f"{name:26s} run_id={result['run_id']} n_answerable={s['n_answerable']} passage={s['passage']} "
+              f"page={s['any']}")
+        for t, v in s["by_type_passage"].items():
+            print(f"    {t:8s} passage {v}")
         print(f"    unanswerable with zero hits: {s['unanswerable_with_zero_hits']}/{s['n_unanswerable']}  "
               f"median latency {s['median_latency_ms']} ms")
         if args.out_dir:

@@ -41,6 +41,12 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install pydantic numpy "psycopg[binary]>=3.1" pdfplumber "fastembed>=0.4" beautifulsoup4 lxml
+      - name: restore cached embedding vectors
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/embcache
+          key: emb-bge-small-en-v1.5-${{ github.run_id }}
+          restore-keys: emb-bge-small-en-v1.5-
       - name: which secrets are present (names only)
         run: |
           for n in ANTHROPIC_API_KEY SEC_USER_AGENT; do
@@ -64,6 +70,7 @@ jobs:
           print("export TABLE_SEED=" + shlex.quote(str(r.get("table_seed", 7))))
           print("export BUDGET_USD=" + shlex.quote(str(r.get("budget_usd", 1.0))))
           print("export EMBEDDER=" + shlex.quote(r.get("embedder", "fastembed")))
+          print("export REPEATS=" + shlex.quote(str(r.get("repeats", 1))))
           PY
           )"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then export PIPELINES="${{ inputs.pipelines }}"; fi
@@ -73,6 +80,7 @@ jobs:
             echo "MODEL_ACCESS=failed" >> "$GITHUB_ENV"
             export PIPELINES=""
           fi
+          export EMBED_CACHE="$RUNNER_TEMP/embcache/vectors.npz"
           set +e
           bash scripts/run_v0.sh "$RUNNER_TEMP/data" 2>&1 | tee "$RUNNER_TEMP/run.log"
           rc=${PIPESTATUS[0]}

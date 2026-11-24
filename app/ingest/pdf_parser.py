@@ -22,11 +22,11 @@ from pathlib import Path
 from typing import Any
 
 from app.ingest.chunking import Block
-from app.ingest.tables import (Grid, Unit, drop_empty_columns, find_unit, max_abs_value, needs_unit,
-                               normalize_grid, to_markdown)
+from app.ingest.tables import (Grid, Unit, drop_empty_columns, find_unit, is_layout_grid, max_abs_value,
+                               money_like, needs_unit, normalize_grid, to_markdown)
 
 PARSER_NAME = "pdfplumber-lattice"
-PARSER_VERSION = "5"
+PARSER_VERSION = "6"
 
 # A section-level unit ("Dollars in millions") is not applied to a table that
 # contains a number this large: in millions that would be a trillion dollars,
@@ -340,6 +340,7 @@ def parse_pdf(path: str | Path, *, max_pages: int | None = None) -> ParsedDocume
     empty_pages: list[int] = []
     unmapped_pages: list[int] = []        # pages where some glyphs had no Unicode mapping
     rejected_tables = 0
+    layout_tables = 0
     with pdfplumber.open(str(path)) as pdf:
         n_pages = len(pdf.pages)
         for pno, page in enumerate(pdf.pages[:max_pages], start=1):
@@ -362,6 +363,9 @@ def parse_pdf(path: str | Path, *, max_pages: int | None = None) -> ParsedDocume
                 grid = normalize_grid(raw, bboxes, drop_empty=False)
                 if drop_empty_columns(grid, None)[0].n_cols < 2 or len(grid.rows) < 2:
                     rejected_tables += 1
+                    continue
+                if is_layout_grid(grid):          # bullet lists and boxed text stay in the prose flow
+                    layout_tables += 1
                     continue
                 found.append((bbox, grid))
             found.sort(key=lambda x: x[0][1])
@@ -440,12 +444,15 @@ def parse_pdf(path: str | Path, *, max_pages: int | None = None) -> ParsedDocume
                 unit: Unit | None = None
                 unit_source: str | None = None
                 if needs_unit(grid.rows):
+                    inheritable = money_like(grid.rows)
                     for src, text, last in (
                         ("caption", caption_text + "\n" + header_text, True),
                         ("table", table_text, False),
                         ("page_above", page_text_above, True),
                         ("page_below", page_text_below, False),
                     ):
+                        if src.startswith("page_") and not inheritable:
+                            continue                # rates, years, counts: a caption elsewhere is not theirs
                         unit = find_unit(text, last=last)
                         if unit:
                             unit_source = src
@@ -480,7 +487,7 @@ def parse_pdf(path: str | Path, *, max_pages: int | None = None) -> ParsedDocume
                 note = ""
                 if unit and unit_source in ("page_above", "page_below"):
                     note = f"[unit caption found elsewhere on this page: {unit.caption}]"
-                elif unit is None and needs_unit(grid.rows) and section_unit is not None \
+                elif unit is None and needs_unit(grid.rows) and money_like(grid.rows) and section_unit is not None \
                         and max_abs_value(grid.rows) < SECTION_UNIT_MAX_VALUE:
                     unit, unit_source = section_unit[0], "section_default"
                     note = (f"[unit caption stated for this section on page {section_unit[1]}: "
@@ -507,6 +514,7 @@ def parse_pdf(path: str | Path, *, max_pages: int | None = None) -> ParsedDocume
         "n_pages": n_pages, "n_text_pages": n_text_pages, "empty_pages": empty_pages,
         "pages_with_unmapped_glyphs": unmapped_pages,
         "n_blocks": len(blocks), "n_tables": len(tables), "rejected_table_candidates": rejected_tables,
+        "layout_tables_as_text": layout_tables,
         "n_numeric_tables": sum(1 for t in tables if t.n_numeric_cells > 0),
         "n_numeric_tables_with_unit": sum(1 for t in tables if t.n_numeric_cells > 0 and t.unit),
         "unit_sources": {k: sum(1 for t in tables if t.unit_source == k)

@@ -18,10 +18,11 @@ from typing import Any
 
 from app.ingest.chunking import Block
 from app.ingest.pdf_parser import SECTION_UNIT_MAX_VALUE, ParsedDocument, TableInfo, item_heading
-from app.ingest.tables import Unit, find_unit, max_abs_value, needs_unit, normalize_grid, to_markdown
+from app.ingest.tables import (Unit, find_unit, is_layout_grid, max_abs_value, money_like, needs_unit,
+                               normalize_grid, to_markdown)
 
 PARSER_NAME = "bs4-edgar-html"
-PARSER_VERSION = "2"
+PARSER_VERSION = "3"
 
 _BLOCK_TAGS = {"p", "div", "table", "h1", "h2", "h3", "h4", "h5", "h6", "li", "ul", "ol", "tr", "td", "th",
                "section", "article", "blockquote", "center", "body", "html", "hr", "pre"}
@@ -118,7 +119,7 @@ def parse_html(path: str | Path) -> ParsedDocument:
         if not raw_rows:
             return
         grid = normalize_grid(raw_rows)
-        if grid.n_numeric_cells == 0 and grid.n_cols <= 2 or len(grid.rows) < 2 or grid.n_cols < 2:
+        if is_layout_grid(grid) or len(grid.rows) < 2 or grid.n_cols < 2:
             layout_tables += 1
             for row in grid.rows:
                 emit_text(" ".join(c for c in row if c))
@@ -131,9 +132,10 @@ def parse_html(path: str | Path) -> ParsedDocument:
             source = "table" if unit else None
             if unit is None:
                 caption_text = "\n".join(t for t in recent_text[-2:] if len(t) <= 250)
-                unit = find_unit(caption_text, last=True)
+                unit = find_unit(caption_text, last=True) if money_like(grid.rows) else None
                 source = "caption" if unit else None
-            if unit is None and section_unit is not None and max_abs_value(grid.rows) < SECTION_UNIT_MAX_VALUE:
+            if unit is None and section_unit is not None and money_like(grid.rows) \
+                    and max_abs_value(grid.rows) < SECTION_UNIT_MAX_VALUE:
                 unit, source = section_unit, "section_default"
                 note = f"[unit caption stated earlier in this section: {unit.caption}]"
         text = "\n".join(x for x in (note, to_markdown(grid.rows)) if x)
