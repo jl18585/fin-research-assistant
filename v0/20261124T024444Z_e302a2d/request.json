@@ -1,0 +1,9 @@
+{
+  "note": "fifth run: same request as the fourth. The key was still rejected (401), so the workflow now runs everything that needs no model (RRF variants, HTML parser v2) and fails only at the end.",
+  "pipelines": [
+    "fixed-hybrid-haiku55"
+  ],
+  "embedder": "fastembed",
+  "table_seed": 23,
+  "budget_usd": 1.0
+}

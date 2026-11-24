@@ -1,0 +1,277 @@
+{
+  "corpus_version": "v0.2",
+  "db_backend": "psycopg",
+  "migrations": {
+    "applied": [
+      "0001_init.sql",
+      "0002_pgvector.sql"
+    ],
+    "skipped": [],
+    "already": []
+  },
+  "results": [
+    {
+      "doc_key": "AMD_2022_10K",
+      "status": "ingested",
+      "document_id": 1,
+      "n_chunks": 281,
+      "seconds": 17.290281534194946,
+      "error": null,
+      "stats": {
+        "parser": "pdfplumber-lattice",
+        "parser_version": "5",
+        "n_pages": 121,
+        "n_text_pages": 121,
+        "empty_pages": [],
+        "pages_with_unmapped_glyphs": [],
+        "n_blocks": 1113,
+        "n_tables": 61,
+        "rejected_table_candidates": 2,
+        "n_numeric_tables": 56,
+        "n_numeric_tables_with_unit": 53,
+        "unit_sources": {
+          "caption": 44,
+          "table": 5,
+          "page_above": 1,
+          "page_below": 3,
+          "section_default": 0
+        },
+        "n_tables_with_header": 56,
+        "sections": [
+          "Item 1. BUSINESS",
+          "Item 1A. RISK FACTORS",
+          "Item 1B. UNRESOLVED STAFF COMMENTS",
+          "Item 2. PROPERTIES",
+          "Item 3. LEGAL PROCEEDINGS",
+          "Item 4. MINE SAFETY DISCLOSURES",
+          "Item 5. MARKET FOR REGISTRANT\u2019S COMMON EQUITY, RELATED STOCKHOLDER MATTERS AND ISSUER PURCHASES OF EQUITY SECURITIES",
+          "Item 6. [RESERVED]",
+          "Item 7. MANAGEMENT\u2019S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS",
+          "Item 7A. QUANTITATIVE AND QUALITATIVE DISCLOSURE ABOUT MARKET RISK",
+          "Item 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA",
+          "Item 9. CHANGES IN AND DISAGREEMENTS WITH ACCOUNTANTS ON ACCOUNTING AND FINANCIAL DISCLOSURE",
+          "Item 9A. CONTROLS AND PROCEDURES",
+          "Item 9B. OTHER INFORMATION",
+          "Item 9C. DISCLOSURE REGARDING FOREIGN JURISDICTIONS THAT PREVENT INSPECTIONS",
+          "Item 10. DIRECTORS, EXECUTIVE OFFICERS AND CORPORATE GOVERNANCE",
+          "Item 11. EXECUTIVE COMPENSATION",
+          "Item 12. SECURITY OWNERSHIP OF CERTAIN BENEFICIAL OWNERS AND MANAGEMENT AND",
+          "Item 13. CERTAIN RELATIONSHIPS AND RELATED TRANSACTIONS AND DIRECTOR INDEPENDENCE",
+          "Item 14. PRINCIPAL ACCOUNTING FEES AND SERVICES",
+          "Item 15. EXHIBITS, FINANCIAL STATEMENT SCHEDULES",
+          "Item 16. FORM 10-K SUMMARY"
+        ],
+        "n_chunks": 281,
+        "n_chunks_dropped_exact_repeat": 3,
+        "n_table_chunks": 61,
+        "n_split_table_chunks": 0,
+        "n_chunks_without_section": 3,
+        "chunk_params": {
+          "target_tokens": 400,
+          "max_tokens": 500,
+          "overlap_tokens": 50,
+          "table_hard_max": 3000
+        },
+        "parse_seconds": 17.3
+      }
+    },
+    {
+      "doc_key": "AMERICANEXPRESS_2022_10K",
+      "status": "ingested",
+      "document_id": 2,
+      "n_chunks": 506,
+      "seconds": 33.441811084747314,
+      "error": null,
+      "stats": {
+        "parser": "pdfplumber-lattice",
+        "parser_version": "5",
+        "n_pages": 260,
+        "n_text_pages": 260,
+        "empty_pages": [],
+        "pages_with_unmapped_glyphs": [
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          248,
+          249,
+          250,
+          251
+        ],
+        "n_blocks": 2253,
+        "n_tables": 108,
+        "rejected_table_candidates": 0,
+        "n_numeric_tables": 100,
+        "n_numeric_tables_with_unit": 91,
+        "unit_sources": {
+          "caption": 71,
+          "table": 8,
+          "page_above": 11,
+          "page_below": 1,
+          "section_default": 0
+        },
+        "n_tables_with_header": 85,
+        "sections": [
+          "Item 1. BUSINESS",
+          "Item 1A. RISK FACTORS",
+          "Item 1B. UNRESOLVED STAFF COMMENTS",
+          "Item 2. PROPERTIES",
+          "Item 3. LEGAL PROCEEDINGS",
+          "Item 4. MINE SAFETY DISCLOSURES",
+          "Item 5. MARKET FOR REGISTRANT\u2019S COMMON EQUITY, RELATED STOCKHOLDER",
+          "Item 6. [RESERVED]",
+          "Item 7. MANAGEMENT\u2019S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND",
+          "Item 7A. QUANTITATIVE AND QUALITATIVE DISCLOSURES ABOUT MARKET RISK",
+          "Item 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA",
+          "Item 9. CHANGES IN AND DISAGREEMENTS WITH ACCOUNTANTS ON ACCOUNTING AND",
+          "Item 9A. CONTROLS AND PROCEDURES",
+          "Item 9B. OTHER INFORMATION",
+          "Item 9C. DISCLOSURE REGARDING FOREIGN JURISDICTIONS THAT PREVENT",
+          "Items 10, 11, 12 and 13. DIRECTORS, EXECUTIVE OFFICERS AND CORPORATE GOVERNANCE;",
+          "Item 14. PRINCIPAL ACCOUNTANT FEES AND SERVICES",
+          "Item 15. EXHIBIT AND FINANCIAL STATEMENT SCHEDULES",
+          "Item 16. FORM 10-K SUMMARY"
+        ],
+        "n_chunks": 506,
+        "n_chunks_dropped_exact_repeat": 1,
+        "n_table_chunks": 108,
+        "n_split_table_chunks": 0,
+        "n_chunks_without_section": 4,
+        "chunk_params": {
+          "target_tokens": 400,
+          "max_tokens": 500,
+          "overlap_tokens": 50,
+          "table_hard_max": 3000
+        },
+        "parse_seconds": 33.4
+      }
+    },
+    {
+      "doc_key": "BOEING_2022_10K",
+      "status": "ingested",
+      "document_id": 3,
+      "n_chunks": 371,
+      "seconds": 22.310439586639404,
+      "error": null,
+      "stats": {
+        "parser": "pdfplumber-lattice",
+        "parser_version": "5",
+        "n_pages": 190,
+        "n_text_pages": 189,
+        "empty_pages": [
+          60
+        ],
+        "pages_with_unmapped_glyphs": [],
+        "n_blocks": 1634,
+        "n_tables": 103,
+        "rejected_table_candidates": 1,
+        "n_numeric_tables": 103,
+        "n_numeric_tables_with_unit": 95,
+        "unit_sources": {
+          "caption": 27,
+          "table": 1,
+          "page_above": 2,
+          "page_below": 0,
+          "section_default": 65
+        },
+        "n_tables_with_header": 95,
+        "sections": [
+          "Item 1. Business",
+          "Item 1A. Risk Factors",
+          "Item 1B. Unresolved Staff Comments",
+          "Item 2. Properties",
+          "Item 3. Legal Proceedings",
+          "Item 4. Mine Safety Disclosures",
+          "Item 5. Market for Registrant\u2019s Common Equity, Related Stockholder Matters and Issuer Purchases of Equity Securities",
+          "Item 6. [Reserved]",
+          "Item 7. Management\u2019s Discussion and Analysis of Financial Condition and Results of Operations",
+          "Item 7A. Quantitative and Qualitative Disclosures About Market Risk",
+          "Item 8. Financial Statements and Supplementary Data",
+          "Item 9. Changes in and Disagreements with Accountants on Accounting and Financial Disclosure",
+          "Item 9A. Controls and Procedures",
+          "Item 9B. Other Information",
+          "Item 9C. Disclosure Regarding Foreign Jurisdictions that Prevent Inspections",
+          "Item 10. Directors, Executive Officers and Corporate Governance",
+          "Item 11. Executive Compensation",
+          "Item 12. Security Ownership of Certain Beneficial Owners and Management and Related Stockholder Matters",
+          "Item 13. Certain Relationships and Related Transactions, and Director Independence",
+          "Item 14. Principal Accountant Fees and Services",
+          "Item 15. Exhibits and Financial Statement Schedules",
+          "Item 16. Form 10-K Summary"
+        ],
+        "n_chunks": 371,
+        "n_chunks_dropped_exact_repeat": 4,
+        "n_table_chunks": 103,
+        "n_split_table_chunks": 0,
+        "n_chunks_without_section": 3,
+        "chunk_params": {
+          "target_tokens": 400,
+          "max_tokens": 500,
+          "overlap_tokens": 50,
+          "table_hard_max": 3000
+        },
+        "parse_seconds": 22.3
+      }
+    },
+    {
+      "doc_key": "AMD_2023Q1_10Q",
+      "status": "ingested",
+      "document_id": 4,
+      "n_chunks": 136,
+      "seconds": 0.28636884689331055,
+      "error": null,
+      "stats": {
+        "parser": "bs4-edgar-html",
+        "parser_version": "2",
+        "n_pages": null,
+        "n_blocks": 507,
+        "n_tables": 32,
+        "layout_tables_as_text": 11,
+        "furniture_lines_dropped": 100,
+        "n_numeric_tables": 29,
+        "n_numeric_tables_with_unit": 27,
+        "unit_sources": {
+          "caption": 0,
+          "table": 27,
+          "section_default": 0
+        },
+        "n_tables_with_header": 0,
+        "sections": [
+          "Part I",
+          "Part I, Item 1. CONDENSED CONSOLIDATED FINANCIAL STATEMENTS",
+          "Part I, Item 2. MANAGEMENT\u2019S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS",
+          "Part I, Item 3. QUANTITATIVE AND QUALITATIVE DISCLOSURES ABOUT MARKET RISK",
+          "Part I, Item 4. CONTROLS AND PROCEDURES",
+          "Part II",
+          "Part II, Item 1. LEGAL PROCEEDINGS",
+          "Part II, Item 1A. RISK FACTORS",
+          "Part II, Item 2. UNREGISTERED SALES OF EQUITY SECURITIES AND USE OF PROCEEDS",
+          "Part II, Item 6. EXHIBITS"
+        ],
+        "n_chars": 189607,
+        "n_chunks": 136,
+        "n_chunks_dropped_exact_repeat": 0,
+        "n_table_chunks": 32,
+        "n_split_table_chunks": 0,
+        "n_chunks_without_section": 6,
+        "chunk_params": {
+          "target_tokens": 400,
+          "max_tokens": 500,
+          "overlap_tokens": 50,
+          "table_hard_max": 3000
+        },
+        "parse_seconds": 0.3
+      }
+    }
+  ],
+  "totals": {
+    "documents": 4,
+    "ready": 4,
+    "failed": 0,
+    "chunks": 1294
+  }
+}
