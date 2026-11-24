@@ -1,0 +1,86 @@
+code=9ed6e6602146091d578db29d2f8e07e08a08cc6c dirty_files=0 out=/home/runner/work/_temp/data/results/20261124T055449Z_9ed6e66 corpus=v1.json testset=v1.jsonl split=dev embedder=fastembed pipelines=[]
+ok (corpus-raw) ADOBE_2020_10K.html  3,594,723 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q3_10Q.html  1,816,782 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q2_10Q.html  1,902,277 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q1_10Q.html  1,597,163 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2022Q3_10Q.html  2,334,687 bytes  sha256 matches manifest
+ingested           ADOBE_2020_10K               chunks=  302    0.9s
+ingested           ADOBE_2023Q3_10Q             chunks=  148    0.6s
+ingested           ADOBE_2023Q2_10Q             chunks=  146    0.5s
+ingested           ADOBE_2023Q1_10Q             chunks=  144    0.5s
+ingested           ADOBE_2022Q3_10Q             chunks=  153    0.8s
+totals: {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+totals: {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+repeat ingest: no new rows {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+[0;93m2026-11-24 05:55:57.872528280 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 5 files: 100%|██████████| 5/5 [00:01<00:00,  4.77it/s]Fetching 5 files: 100%|██████████| 5/5 [00:01<00:00,  4.77it/s]
+  embedded 640 / 7185
+  embedded 1280 / 7185
+  embedded 1920 / 7185
+  embedded 2560 / 7185
+  embedded 3200 / 7185
+  embedded 3840 / 7185
+  embedded 4480 / 7185
+  embedded 5120 / 7185
+  embedded 5760 / 7185
+  embedded 6400 / 7185
+  embedded 7040 / 7185
+embedding cache: 8821 reused, 7185 computed
+embedded 16006 chunks with BAAI/bge-small-en-v1.5 (fastembed 0.9.1) in 1248.1s; table now: {'n': 16006, 'with_embedding': 16006}
+[0;93m2026-11-24 06:16:47.982057047 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+keyword-nofilter           run_id=1 n_answerable=28 passage={'recall@5': 0.0357, 'recall@10': 0.0714, 'recall@20': 0.1786} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0}
+    calculation passage {'n': 11, 'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0909}
+    fact     passage {'n': 17, 'recall@5': 0.0588, 'recall@10': 0.1176, 'recall@20': 0.2353}
+    unanswerable with zero hits: 0/0  median latency 36.0 ms
+keyword-filtered           run_id=2 n_answerable=28 passage={'recall@5': 0.1429, 'recall@10': 0.1786, 'recall@20': 0.4286} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0}
+    calculation passage {'n': 11, 'recall@5': 0.0909, 'recall@10': 0.0909, 'recall@20': 0.1818}
+    fact     passage {'n': 17, 'recall@5': 0.1765, 'recall@10': 0.2353, 'recall@20': 0.5882}
+    unanswerable with zero hits: 0/0  median latency 13.9 ms
+keyword                    run_id=3 n_answerable=28 passage={'recall@5': 0.1071, 'recall@10': 0.2143, 'recall@20': 0.3571} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0}
+    calculation passage {'n': 11, 'recall@5': 0.0909, 'recall@10': 0.0909, 'recall@20': 0.1818}
+    fact     passage {'n': 17, 'recall@5': 0.1176, 'recall@10': 0.2941, 'recall@20': 0.4706}
+    unanswerable with zero hits: 0/0  median latency 15.5 ms
+keyword-bm25-nofilter      run_id=4 n_answerable=28 passage={'recall@5': 0.0, 'recall@10': 0.0357, 'recall@20': 0.1071} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0}
+    calculation passage {'n': 11, 'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0}
+    fact     passage {'n': 17, 'recall@5': 0.0, 'recall@10': 0.0588, 'recall@20': 0.1765}
+    unanswerable with zero hits: 0/0  median latency 1542.8 ms
+keyword-bm25               run_id=5 n_answerable=28 passage={'recall@5': 0.1786, 'recall@10': 0.25, 'recall@20': 0.3929} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0}
+    calculation passage {'n': 11, 'recall@5': 0.0909, 'recall@10': 0.0909, 'recall@20': 0.0909}
+    fact     passage {'n': 17, 'recall@5': 0.2353, 'recall@10': 0.3529, 'recall@20': 0.5882}
+    unanswerable with zero hits: 0/0  median latency 68.9 ms
+vector                     run_id=6 n_answerable=28 passage={'recall@5': 0.1071, 'recall@10': 0.2143, 'recall@20': 0.3214} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0}
+    calculation passage {'n': 11, 'recall@5': 0.1818, 'recall@10': 0.1818, 'recall@20': 0.3636}
+    fact     passage {'n': 17, 'recall@5': 0.0588, 'recall@10': 0.2353, 'recall@20': 0.2941}
+    unanswerable with zero hits: 0/0  median latency 13.8 ms
+hybrid                     run_id=7 n_answerable=28 passage={'recall@5': 0.0714, 'recall@10': 0.2143, 'recall@20': 0.3214} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0}
+    calculation passage {'n': 11, 'recall@5': 0.0, 'recall@10': 0.0909, 'recall@20': 0.2727}
+    fact     passage {'n': 17, 'recall@5': 0.1176, 'recall@10': 0.2941, 'recall@20': 0.3529}
+    unanswerable with zero hits: 0/0  median latency 28.3 ms
+vector-nofilter            run_id=8 n_answerable=28 passage={'recall@5': 0.1071, 'recall@10': 0.1071, 'recall@20': 0.1786} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0}
+    calculation passage {'n': 11, 'recall@5': 0.0909, 'recall@10': 0.0909, 'recall@20': 0.1818}
+    fact     passage {'n': 17, 'recall@5': 0.1176, 'recall@10': 0.1176, 'recall@20': 0.1765}
+    unanswerable with zero hits: 0/0  median latency 63.0 ms
+hybrid-nofilter            run_id=9 n_answerable=28 passage={'recall@5': 0.0357, 'recall@10': 0.0714, 'recall@20': 0.1429} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0}
+    calculation passage {'n': 11, 'recall@5': 0.0, 'recall@10': 0.0909, 'recall@20': 0.0909}
+    fact     passage {'n': 17, 'recall@5': 0.0588, 'recall@10': 0.0588, 'recall@20': 0.1765}
+    unanswerable with zero hits: 0/0  median latency 97.9 ms
+hybrid-rrf10               run_id=10 n_answerable=28 passage={'recall@5': 0.1071, 'recall@10': 0.1786, 'recall@20': 0.3214} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0}
+    calculation passage {'n': 11, 'recall@5': 0.0909, 'recall@10': 0.2727, 'recall@20': 0.2727}
+    fact     passage {'n': 17, 'recall@5': 0.1176, 'recall@10': 0.1176, 'recall@20': 0.3529}
+    unanswerable with zero hits: 0/0  median latency 29.9 ms
+hybrid-c20                 run_id=11 n_answerable=28 passage={'recall@5': 0.1429, 'recall@10': 0.1786, 'recall@20': 0.3571} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0}
+    calculation passage {'n': 11, 'recall@5': 0.1818, 'recall@10': 0.2727, 'recall@20': 0.2727}
+    fact     passage {'n': 17, 'recall@5': 0.1176, 'recall@10': 0.1176, 'recall@20': 0.4118}
+    unanswerable with zero hits: 0/0  median latency 28.3 ms
+hybrid-bm25                run_id=12 n_answerable=28 passage={'recall@5': 0.1071, 'recall@10': 0.25, 'recall@20': 0.2857} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0}
+    calculation passage {'n': 11, 'recall@5': 0.0, 'recall@10': 0.0909, 'recall@20': 0.1818}
+    fact     passage {'n': 17, 'recall@5': 0.1765, 'recall@10': 0.3529, 'recall@20': 0.3529}
+    unanswerable with zero hits: 0/0  median latency 86.1 ms
+hybrid-bm25-rrf10          run_id=13 n_answerable=28 passage={'recall@5': 0.1429, 'recall@10': 0.3214, 'recall@20': 0.3929} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0}
+    calculation passage {'n': 11, 'recall@5': 0.0909, 'recall@10': 0.2727, 'recall@20': 0.2727}
+    fact     passage {'n': 17, 'recall@5': 0.1765, 'recall@10': 0.3529, 'recall@20': 0.4706}
+    unanswerable with zero hits: 0/0  median latency 89.6 ms
+generation: skipped: no pipeline requested
+{'code_sha': '9ed6e6602146091d578db29d2f8e07e08a08cc6c', 'dirty_files': 0, 'python': '3.11.18', 'packages': {'pdfplumber': '0.11.11', 'psycopg': '3.3.9', 'fastembed': '0.9.1', 'onnxruntime': '1.32.0', 'pydantic': '2.14.4', 'numpy': '2.4.6'}, 'psql': 'psql (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg26.04+2)', 'corpus': 'v1.0', 'db_backend': 'psycopg', 'embedder': 'fastembed', 'generation': 'skipped: no pipeline requested', 'testset': 'v1.jsonl', 'split': 'dev'}
+done: /home/runner/work/_temp/data/results/20261124T055449Z_9ed6e66

@@ -1,0 +1,20 @@
+{
+  "code_sha": "9ed6e6602146091d578db29d2f8e07e08a08cc6c",
+  "dirty_files": 0,
+  "python": "3.11.18",
+  "packages": {
+    "pdfplumber": "0.11.11",
+    "psycopg": "3.3.9",
+    "fastembed": "0.9.1",
+    "onnxruntime": "1.32.0",
+    "pydantic": "2.14.4",
+    "numpy": "2.4.6"
+  },
+  "psql": "psql (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg26.04+2)",
+  "corpus": "v1.0",
+  "db_backend": "psycopg",
+  "embedder": "fastembed",
+  "generation": "skipped: no pipeline requested",
+  "testset": "v1.jsonl",
+  "split": "dev"
+}
