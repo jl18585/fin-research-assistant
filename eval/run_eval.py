@@ -127,6 +127,7 @@ def run(db: Database, llm: LLMClient, testset_path: Path, config_name: str, corp
             "question": q["question"], "gold_answer": q.get("gold_answer"),
             "status": res.status, "raw_status": res.raw_status, "answer": res.answer, "claims": res.claims,
             "abstain_reason": res.abstain_reason, "issues": res.issues, "auto_correct": auto,
+            "calculations": res.calculations, "raw_calc_plan": res.raw_calc_plan, "model_calls": res.model_calls,
             "evidence_ranks_in_context": evidence_ranks(shown, gold),
             "passage_ranks_in_context": passage_ranks(
                 [(r["doc"], r["page_start"], r["page_end"], texts.get(r["chunk_id"], "")) for r in res.retrieved], gold),

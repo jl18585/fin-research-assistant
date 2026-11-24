@@ -163,7 +163,7 @@ def test_chunk_id_forms_seen_in_real_model_output(written, expected):
 
 def test_prompt_versions_are_frozen_text_and_v02_lists_valid_ids():
     from app.orchestration.fixed_pipeline import PROMPTS, build_user_message
-    assert set(PROMPTS) == {"v0.1", "v0.2"} and PROMPTS["v0.1"] != PROMPTS["v0.2"]
+    assert set(PROMPTS) == {"v0.1", "v0.2", "v0.3"} and PROMPTS["v0.1"] != PROMPTS["v0.2"]
     assert '"citations": ["812"]' in PROMPTS["v0.2"] and "plain yes or no" in PROMPTS["v0.2"]
     h = Hit(7, 0.5, "D", "T", "Co", 2022, "FY", "10-K", None, "", 1, 1, "text", "body", {})
     assert "Valid chunk ids" not in build_user_message("q?", [h], "v0.1")
@@ -210,3 +210,26 @@ def test_query_expander_parses_caches_and_survives_bad_replies():
     assert x("Did it keep its customers?") and x.calls == 1 and x.failures == 0          # cached
     assert x("second question") == [] and x("third question") == [] and x.failures == 2
     assert "Do not answer" in llm.calls[0][0] and llm.calls[0][1] == "Did it keep its customers?"
+
+
+def test_calculation_results_are_displayed_the_way_a_filing_prints_them():
+    from app.orchestration.calc_stage import results_message, run_plan
+
+    def inp(name, value, unit="USD millions"):
+        return {"name": name, "value": value, "unit": unit, "chunk_id": "7"}
+    done, errors = run_plan([
+        {"id": "margin", "label": "operating margin", "expression": "op / rev", "inputs": [inp("op", "6,098"), inp("rev", "17,606")], "unit": "percent"},
+        {"id": "ebitda", "expression": "op + da - capex", "inputs": [inp("op", "11,512"), inp("da", "2,763"), inp("capex", "5,207")], "unit": "USD millions"},
+        {"id": "quick", "expression": "(cash + recv) / liab", "inputs": [inp("cash", "4,258"), inp("recv", "4,947"), inp("liab", "9,523")], "unit": "ratio"},
+        {"id": "pp", "expression": "a / b - c / d", "inputs": [inp("a", "6,098"), inp("b", "17,606"), inp("c", "5,802"), inp("d", "15,785")], "unit": "percent"},
+        {"id": "neg", "expression": "a - b", "inputs": [inp("a", "150,639"), inp("b", "150,868")], "unit": "USD millions"},
+    ])
+    assert not errors
+    assert [c.display for c in done] == ["34.64%", "$9,068 million", "0.9666", "-2.12%", "-$229 million"]
+    text = results_message(done)
+    assert "margin, operating margin = 34.64%" in text and "(chunk 7)" in text
+    done, errors = run_plan([{"id": "x", "expression": "a / b", "inputs": [inp("a", "5"), inp("b", "0")]},
+                             {"id": "y", "expression": "a + ", "inputs": [inp("a", "5")]},
+                             {"id": "z", "expression": "a + 1", "inputs": [{"name": "a", "value": "5"}]}])
+    assert not done and len(errors) == 3 and errors[2].startswith("z:")
+    assert run_plan([]) == ([], ["no calculation was given"])

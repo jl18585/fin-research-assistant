@@ -228,6 +228,83 @@ def test_pipeline_with_model_written_queries_counts_that_call(db, migrated):
     assert res.filters["applied"]["doc_keys"] == ["ACME_2022_10K"]
 
 
+def _plan(db, **calc):
+    table = str(db.query("SELECT id FROM chunks WHERE chunk_type = 'table'")[0]["id"])
+    base = {"id": "c1", "label": "revenue growth 2021 to 2022", "expression": "(current - prior) / prior",
+            "inputs": [{"name": "current", "value": "12,500", "unit": "USD millions", "chunk_id": table},
+                       {"name": "prior", "value": "11,600", "unit": "USD millions", "chunk_id": table}],
+            "unit": "percent"}
+    base.update(calc)
+    return {"status": "calculate", "answer": "",
+            "claims": [{"text": "Revenue was $12,500 million in 2022 and $11,600 million in 2021.", "citations": [table],
+                        "quote": "| Revenue | $12,500 | $11,600 |"}],
+            "calculations": [base], "abstain_reason": None}, table
+
+
+def _final(table, text="Acme's revenue grew 7.76% from 2021 to 2022."):
+    return {"status": "answered", "answer": text,
+            "claims": [{"text": text, "citations": [table], "quote": "| Revenue | $12,500 | $11,600 |"}],
+            "calculations": [], "abstain_reason": None}
+
+
+GROWTH_Q = "By how much did Acme's revenue grow from 2021 to 2022?"
+
+
+def test_pipeline_computes_what_the_model_asks_for_and_verifies_it(db, migrated):
+    plan, table = _plan(db)
+    res, llm = _ask(db, [plan, _final(table)], question=GROWTH_Q, prompt_version="v0.3")
+    assert res.status == "answered" and "7.76%" in res.answer and not res.issues, res.issues
+    assert res.model_calls == 2 and res.raw_status == "answered" and res.raw_calc_plan
+    assert res.calculations[0]["display"] == "7.76%" and res.calculations[0]["id"] == "c1"
+    second = llm.calls[1][1]
+    assert "Computed results" in second and "c1, revenue growth 2021 to 2022 = 7.76%" in second
+    assert "Never do arithmetic yourself" in llm.calls[0][0]
+    # the figures the calculation used are kept as a claim with its quote
+    assert any("11,600" in c["text"] for c in res.claims)
+
+
+def test_a_computed_amount_and_ratio_are_accepted_as_displayed(db, migrated):
+    plan, table = _plan(db, expression="current - prior", unit="USD millions", label="increase in revenue")
+    plan["calculations"].append({"id": "c2", "label": "2022 revenue as a multiple of 2021", "expression": "current / prior",
+                                 "inputs": plan["calculations"][0]["inputs"], "unit": "ratio"})
+    text = "Acme's revenue rose by $900 million, to 1.08 times the 2021 level."
+    res, llm = _ask(db, [plan, _final(table, text)], question=GROWTH_Q, prompt_version="v0.3")
+    assert [c["display"] for c in res.calculations] == ["$900 million", "1.08"]
+    assert res.status == "answered" and "$900 million" in res.answer and "1.08" in res.answer, res.issues
+    assert not [i for i in res.issues if i["code"].startswith(("NUMBER", "CALC"))], res.issues
+
+
+def test_a_result_the_model_changes_is_not_accepted(db, migrated):
+    plan, table = _plan(db)
+    res, _ = _ask(db, [plan, _final(table, "Acme's revenue grew 9.5% from 2021 to 2022.")],
+                  question=GROWTH_Q, prompt_version="v0.3")
+    assert "9.5" not in res.answer
+    assert {i["code"] for i in res.issues} >= {"NUMBER_UNSUPPORTED"}
+
+
+def test_an_input_that_is_not_in_the_chunk_voids_the_calculation(db, migrated):
+    plan, table = _plan(db)
+    plan["calculations"][0]["inputs"][1]["value"] = "10,000"            # not in the table
+    res, _ = _ask(db, [plan, _final(table, "Acme's revenue grew 25% from 2021 to 2022.")],
+                  question=GROWTH_Q, prompt_version="v0.3")
+    assert "25%" not in res.answer and "CALC_INPUT_NOT_IN_CHUNK" in {i["code"] for i in res.issues}
+
+
+def test_a_rejected_expression_gets_one_correction_then_abstains(db, migrated):
+    bad, table = _plan(db, expression="__import__('os').system('true')")
+    good, _ = _plan(db)
+    res, llm = _ask(db, [bad, good, _final(table)], question=GROWTH_Q, prompt_version="v0.3")
+    assert res.status == "answered" and res.model_calls == 3 and "rejected by the program" in llm.calls[1][1]
+    res, llm = _ask(db, [bad, bad], question=GROWTH_Q, prompt_version="v0.3")
+    assert res.status == "abstained" and res.issues[0]["code"] == "CALC_INVALID" and res.model_calls == 2
+
+
+def test_older_prompts_do_not_enter_the_calculation_step(db, migrated):
+    plan, _ = _plan(db)
+    res, llm = _ask(db, [plan], question=GROWTH_Q, prompt_version="v0.2")
+    assert (res.status, res.model_calls, res.calculations) == ("abstained", 1, []), (res.status, res.issues)
+
+
 def test_pipeline_blocks_a_changed_number_and_a_made_up_quote(db, migrated):
     wrong = _reply(db, answer="Revenue was $13,500 million.")
     wrong["claims"][0]["text"] = "Revenue was $13,500 million in 2022."

@@ -19,6 +19,7 @@ from typing import Any
 
 from app.db.client import Database
 from app.llm.client import LLMClient, LLMError
+from app.orchestration.calc_stage import Computed, results_message, run_plan
 from app.retrieval.embedder import Embedder
 from app.retrieval.filters import Company
 from app.retrieval.keyword import Hit
@@ -75,7 +76,47 @@ Rules:
 6. Check that each excerpt is about the company and period the question asks for before using it.
 7. Answer the question that was asked. When the excerpts support a direct answer, including a plain yes or no, state it first and then the evidence."""
 
-PROMPTS: dict[str, str] = {"v0.1": _SYSTEM_V01, "v0.2": _SYSTEM_V02}
+# v0.3 (V2): calculations.  v0.2 told the model not to calculate; on the calculation questions it
+# then listed the inputs it had found and abstained.  Here it hands the arithmetic to the program:
+# first reply = the inputs and the expression, the program computes, second reply = the answer.
+# Also from the V1 acceptance run: it refused to compare two rates it had quoted, gave one reading
+# of a question that had two, and left out named drivers.
+_SYSTEM_V03 = """You answer questions about company filings (10-K, 10-Q) using ONLY the excerpts given in the user message.
+
+Each excerpt is wrapped as <chunk id="..." ...>text</chunk>. The attributes tell you the company, form, fiscal year, period end, section, pages, and for tables the unit that applies.
+
+Reply with one JSON object and nothing else (no code fence, no commentary):
+
+{"status": "answered" or "abstained" or "calculate",
+ "answer": "the answer in one to three sentences",
+ "claims": [{"text": "one factual statement", "citations": ["<chunk id>"], "quote": "words copied from that chunk"}],
+ "calculations": [],
+ "abstain_reason": null or "what is missing"}
+
+Rules:
+1. Every statement in "answer" must be backed by a claim. Every claim cites the chunk id(s) it comes from. A citation is the number in the chunk's id attribute and nothing else: "citations": ["812"]. The valid ids are listed at the end of the user message.
+2. "quote" is copied character for character from ONE cited chunk: a run of consecutive words, at least 4 words, no paraphrase, no ellipsis. For a table, copy one row as it appears, including the "|" separators.
+3. Write every number from an excerpt exactly as it is written in the cited chunk (same digits), with its unit after it in words ("$67,580 million"). You may also restate it in another scale of the same unit ("$4.6 billion" for 4,625 in a table in millions). If the chunk's unit attribute is absent, do not invent a unit.
+4. Never do arithmetic yourself. When the answer needs a ratio, a margin, a share, a growth rate, a sum, a difference or an average of figures in the excerpts, reply with "status": "calculate": leave "answer" empty, give one claim per figure you use (quoting its table row), and describe each calculation:
+   {"id": "c1", "label": "FY2022 operating margin", "expression": "operating_income / revenue",
+    "inputs": [{"name": "operating_income", "value": "6,098", "unit": "USD millions", "chunk_id": "812"},
+               {"name": "revenue", "value": "17,606", "unit": "USD millions", "chunk_id": "812"}],
+    "unit": "percent"}
+   - "value" is the figure exactly as written in the chunk; "unit" is the chunk's unit ("USD millions", "USD thousands", "percent", "shares", ...); "chunk_id" is where it is written.
+   - "expression" uses the input names with + - * / ** and parentheses (also abs, min, max, avg). Use one calculation per number you need: one per year for a margin in two years, and one more for the change between them if the question asks for it.
+   - "unit" of the result: "percent" for a ratio to be shown as a percentage, "ratio" for a plain ratio, otherwise the unit of the inputs.
+   The program computes the results and sends them back to you with the excerpts; you then write the final answer from them.
+   Comparing two figures that are both written in the excerpts (which is larger, did it go up or down) is not arithmetic: answer directly and quote both.
+5. If the excerpts do not contain what the question asks for - wrong company, wrong period, or the fact is simply not there - set "status" to "abstained", leave "claims" empty and say what is missing in "abstain_reason". This holds even when the excerpts contain related material: do not answer with what the excerpts happen to say instead, and do not report that something "is not disclosed" merely because it is absent from these excerpts. Do not answer from memory.
+6. Check that each excerpt is about the company and period the question asks for before using it.
+7. Answer the question that was asked. When the excerpts support a direct answer, including a plain yes or no, state it first and then the evidence. A conclusion that follows directly from the cited figures or computed results (higher or lower, improving or declining, above or below a threshold the question names, a metric that cannot be formed because the statement has no such line) is yours to draw; say what it rests on. Do not bring in knowledge from outside the excerpts.
+8. When the question asks what drove or caused a change, name every driver the excerpts give for it, including one-off charges.
+9. When the question can fairly be read in two ways that give different answers, answer both in one sentence each, the more literal reading first.
+
+When the user message contains "Computed results", the calculations are done: reply with "status": "answered" (or "abstained" if the results do not answer the question), use the computed numbers exactly as given, cite the chunks the inputs came from, and leave "calculations" empty."""
+
+PROMPTS: dict[str, str] = {"v0.1": _SYSTEM_V01, "v0.2": _SYSTEM_V02, "v0.3": _SYSTEM_V03}
+CALC_PROMPTS = frozenset({"v0.3"})          # prompt versions that may reply with "status": "calculate"
 SYSTEM_PROMPT = _SYSTEM_V01
 
 
@@ -107,6 +148,8 @@ class PipelineResult:
     model_calls: int = 0
     validated: bool = False
     raw_status: str | None = None           # what the model said before validation
+    calculations: list[dict[str, Any]] = field(default_factory=list)   # computed by the program (V2)
+    raw_calc_plan: str | None = None        # the model's first reply when it asked for calculations
 
 
 def to_record(h: Hit) -> ChunkRecord:
@@ -133,8 +176,11 @@ def format_chunk(h: Hit) -> str:
     return f"<chunk {' '.join(attrs)}>\n{h.text}\n</chunk>"
 
 
-def build_user_message(question: str, hits: list[Hit], prompt_version: str = DEFAULT_PROMPT_VERSION) -> str:
+def build_user_message(question: str, hits: list[Hit], prompt_version: str = DEFAULT_PROMPT_VERSION,
+                       computed: str | None = None) -> str:
     text = "Excerpts:\n\n" + "\n\n".join(format_chunk(h) for h in hits) + f"\n\nQuestion: {question}"
+    if computed:
+        text += "\n\n" + computed
     if prompt_version != "v0.1":
         text += "\n\nValid chunk ids: " + ", ".join(str(h.chunk_id) for h in hits)
     return text
@@ -267,43 +313,105 @@ def answer_question(db: Database, llm: LLMClient, question: str, cfg: PipelineCo
         raise ValueError(f"unknown prompt version {cfg.prompt_version!r}")
     system = PROMPTS[cfg.prompt_version]
     user = build_user_message(question, hits, cfg.prompt_version)
-    tokens_in, tokens_out, calls = x_in, x_out, x_calls
-    cost = x_cost
-    cost_known = True
+    usage = {"tokens_in": x_in, "tokens_out": x_out, "calls": x_calls, "cost": x_cost, "cost_known": True}
     t1 = time.perf_counter()
-    raw_text: str | None = None
-    parsed: dict[str, Any] | None = None
-    try:
-        for attempt in range(2):                     # one repair attempt if the reply is not JSON
-            prompt = user if attempt == 0 else (
-                user + "\n\nYour previous reply was not a single valid JSON object. Reply again with only "
-                       "the JSON object described in the instructions.")
+
+    def ask(prompt_text: str) -> tuple[dict[str, Any] | None, str | None]:
+        """One exchange with the model; one repair attempt if the reply is not JSON."""
+        text: str | None = None
+        obj: dict[str, Any] | None = None
+        for attempt in range(2):
+            prompt = prompt_text if attempt == 0 else (
+                prompt_text + "\n\nYour previous reply was not a single valid JSON object. Reply again with only "
+                              "the JSON object described in the instructions.")
             resp = llm.complete(system, prompt, max_tokens=cfg.max_output_tokens)
-            calls += 1
-            tokens_in += resp.tokens_in
-            tokens_out += resp.tokens_out
+            usage["calls"] += 1
+            usage["tokens_in"] += resp.tokens_in
+            usage["tokens_out"] += resp.tokens_out
             if resp.cost_usd is None:
-                cost_known = False
+                usage["cost_known"] = False
             else:
-                cost += resp.cost_usd
-            raw_text = resp.text
-            parsed = parse_model_json(resp.text)
-            if parsed is not None:
+                usage["cost"] += resp.cost_usd
+            text = resp.text
+            obj = parse_model_json(resp.text)
+            if obj is not None:
                 break
+        return obj, text
+
+    def spent() -> dict[str, Any]:
+        return dict(tokens_in=usage["tokens_in"], tokens_out=usage["tokens_out"], model_calls=usage["calls"],
+                    cost_usd=round(usage["cost"], 6) if usage["cost_known"] else None)
+
+    def timing(**extra: int) -> dict[str, int]:
+        return {"search": t_search, "model": int((time.perf_counter() - t1) * 1000), **extra,
+                "total": int((time.perf_counter() - t0) * 1000)}
+
+    raw_text: str | None = None
+    raw_plan: str | None = None
+    computed: list[Computed] = []
+    try:
+        parsed, raw_text = ask(user)
+        if parsed is not None and str(parsed.get("status")) == "calculate" and cfg.prompt_version in CALC_PROMPTS:
+            # the model asked for arithmetic: compute, then let it write the answer from the results
+            raw_plan = raw_text
+            plan = _normalise(parsed)
+            computed, errors = run_plan(parsed.get("calculations"))
+            if errors:                                # one chance to correct a rejected calculation
+                parsed_again, again_text = ask(
+                    user + "\n\nYour calculations were rejected by the program:\n"
+                    + "\n".join(f"- {e}" for e in errors)
+                    + '\nReply again with the corrected JSON object ("status": "calculate"), '
+                      'or with "status": "abstained" if the figures needed are not in the excerpts.')
+                if parsed_again is not None and str(parsed_again.get("status")) == "calculate":
+                    raw_plan = again_text
+                    plan = _normalise(parsed_again)
+                    computed, errors = run_plan(parsed_again.get("calculations"))
+                elif parsed_again is not None:
+                    parsed, raw_text, errors, computed = parsed_again, again_text, [], []
+            if errors:
+                return result("abstained", abstain_reason="the calculation could not be carried out: " + "; ".join(errors),
+                              issues=[{"code": "CALC_INVALID", "message": e} for e in errors], raw_status="abstained",
+                              raw_model_output=raw_plan, raw_calc_plan=raw_plan, validated=cfg.validate,
+                              latency_ms=timing(), **spent())
+            if computed:
+                wanted = {str(i["chunk_id"]) for c in computed for i in c.inputs} | {
+                    cid for c in plan["claims"] if isinstance(c, dict) for cid in c.get("citations", [])}
+                shown = [h for h in hits if str(h.chunk_id) in wanted] or hits
+                final, raw_text = ask(build_user_message(question, shown, cfg.prompt_version, results_message(computed)))
+                if final is not None:
+                    final = dict(final)
+                    own = [c for c in (final.get("claims") or []) if isinstance(c, dict)]
+                    texts = {str(c.get("text", "")).strip() for c in own}
+                    # the figures the calculation used stay on record as claims with their quotes
+                    final["claims"] = own + [c for c in plan["claims"]
+                                             if isinstance(c, dict) and str(c.get("text", "")).strip() not in texts]
+                    final["calculations"] = [c.as_schema() for c in computed]
+                    if str(final.get("status")) == "calculate":
+                        final["status"] = "abstained"
+                        final["abstain_reason"] = "the model asked for a second round of calculations"
+                parsed = final
     except LLMError as exc:
         return result("failed", abstain_reason=f"model call failed ({exc.kind})",
-                      issues=[{"code": "MODEL_CALL_FAILED", "message": str(exc)}], model_calls=calls,
-                      tokens_in=tokens_in, tokens_out=tokens_out, cost_usd=cost if cost_known else None)
-    t_model = int((time.perf_counter() - t1) * 1000)
-    common: dict[str, Any] = dict(raw_model_output=raw_text, tokens_in=tokens_in, tokens_out=tokens_out,
-                                  cost_usd=round(cost, 6) if cost_known else None, model_calls=calls)
+                      issues=[{"code": "MODEL_CALL_FAILED", "message": str(exc)}], raw_calc_plan=raw_plan, **spent())
+    calc_records = [c.as_record() for c in computed]
+    common: dict[str, Any] = dict(raw_model_output=raw_text, raw_calc_plan=raw_plan, calculations=calc_records,
+                                  **spent())
     if parsed is None:
         return result("failed", abstain_reason="model reply was not valid JSON",
                       issues=[{"code": "OUTPUT_NOT_JSON", "message": "no JSON object in the model reply"}],
-                      latency_ms={"search": t_search, "model": t_model,
-                                  "total": int((time.perf_counter() - t0) * 1000)}, **common)
-    parsed = _normalise(parsed)
-    raw_status = str(parsed.get("status"))
+                      latency_ms=timing(), **common)
+    if not computed:
+        parsed = _normalise(parsed)
+    else:
+        kept_calcs = parsed["calculations"]
+        parsed = _normalise(parsed)
+        parsed["calculations"] = kept_calcs
+    if str(parsed.get("status")) == "calculate":      # a prompt without the calculation step, or nothing computed
+        parsed["status"] = "abstained"
+        parsed["abstain_reason"] = parsed.get("abstain_reason") or "the answer needs a calculation that was not carried out"
+        parsed["claims"], parsed["calculations"], parsed["answer"] = [], [], ""      # a plan is not an answer
+    raw_status = str(parsed.get("status"))            # the model's final word, before validation
+    t_model = int((time.perf_counter() - t1) * 1000)
 
     t2 = time.perf_counter()
     if cfg.validate:
@@ -316,7 +424,8 @@ def answer_question(db: Database, llm: LLMClient, question: str, cfg: PipelineCo
         status: str = v.status
         answer, claims = v.answer, v.claims
         reason = v.abstain_reason
-        issues = [{"code": i.code, "message": i.message, "claim_index": i.claim_index} for i in v.issues]
+        issues = [{"code": i.code, "message": i.message, "claim_index": i.claim_index, "calc_index": i.calc_index}
+                  for i in v.issues]
     else:                                             # validation switched off (comparison runs only)
         status = raw_status if raw_status in ("answered", "abstained") else "failed"
         answer, claims = str(parsed.get("answer", "")), list(parsed.get("claims", []))

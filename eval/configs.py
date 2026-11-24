@@ -72,6 +72,9 @@ PIPELINES: dict[str, dict[str, Any]] = {
                                  "validate": True, "prompt": "v0.2"},
     "v1-hybridreportx-k30-haiku55": {"retrieval": "hybrid-bm25-rrf10-report-x", "llm": "claude-haiku-5-5",
                                      "validate": True, "prompt": "v0.2", "k": 30},
+    # V2: the same retrieval and model; prompt v0.3 lets the model ask the program for calculations
+    "v2-calc-k30-haiku55": {"retrieval": "hybrid-bm25-rrf10-report-x", "llm": "claude-haiku-5-5",
+                            "validate": True, "prompt": "v0.3", "k": 30},
     "v1-hybridreportwinx-haiku55": {"retrieval": "hybrid-bm25-rrf10-report-win-x", "llm": "claude-haiku-5-5",
                                     "validate": True, "prompt": "v0.2"},
     "v1-hybridreportwinx-k30-haiku55": {"retrieval": "hybrid-bm25-rrf10-report-win-x", "llm": "claude-haiku-5-5",

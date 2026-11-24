@@ -1,0 +1,115 @@
+"""The calculation step of the fixed pipeline (V2).
+
+The model never does arithmetic.  When a question needs it, the model's first
+reply names the inputs (value as written, unit, the chunk it is written in) and
+an expression; this module runs `app.tools.compute` on them and formats the
+results for the model's second reply.  The same calculations, with the
+program's results, are attached to the final answer, where the validator
+recomputes them and checks that every input is written in the chunk it cites.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from decimal import Decimal
+from typing import Any
+
+from app.tools.compute import ComputeError, ComputeResult, compute, parse_unit
+
+MAX_CALCULATIONS = 12
+
+
+@dataclass(frozen=True)
+class Computed:
+    id: str
+    label: str
+    expression: str
+    inputs: list[dict[str, Any]]          # as the model gave them: name, value, unit, chunk_id
+    unit: str                             # unit of the result: "percent", "ratio", "USD", ...
+    value: Decimal                        # base units; a percentage as a fraction
+    display: str                          # what the model is shown and may write
+
+    def as_schema(self) -> dict[str, Any]:
+        """The shape `app.validation.schema.Calculation` accepts, with the program's result."""
+        return {"expression": self.expression, "inputs": self.inputs, "params": {},
+                "result": str(self.value), "unit": self.unit or None}
+
+    def as_record(self) -> dict[str, Any]:
+        return {"id": self.id, "label": self.label, "expression": self.expression, "inputs": self.inputs,
+                "unit": self.unit, "value": str(self.value), "display": self.display}
+
+
+def _trim(x: Decimal, places: int) -> str:
+    q = x.quantize(Decimal(1).scaleb(-places))
+    text = f"{q:,.{places}f}"
+    return text.rstrip("0").rstrip(".") if "." in text else text
+
+
+def display(result: ComputeResult) -> str:
+    """A result the way a filing would print it: 34.64%, 0.96, $9,068 million, 1,250 employees."""
+    if result.unit == "percent":
+        return f"{_trim(result.value * 100, 2)}%"
+    if result.unit in ("", "ratio"):
+        return _trim(result.value, 2 if abs(result.value) >= 1 else 4)
+    if result.unit == "USD":
+        scales = [parse_unit(i["unit"]).scale for i in result.inputs if i["unit"].startswith("USD")]
+        scale = min((s for s in scales if s > 1), default=Decimal(1))
+        word = {Decimal(10) ** 3: " thousand", Decimal(10) ** 6: " million", Decimal(10) ** 9: " billion",
+                Decimal(10) ** 12: " trillion"}.get(scale, "")
+        amount = result.value / scale
+        sign = "-" if amount < 0 else ""
+        return f"{sign}${_trim(abs(amount), 2)}{word}"
+    return f"{_trim(result.value, 2)} {result.unit}"
+
+
+def run_plan(calculations: Any) -> tuple[list[Computed], list[str]]:
+    """Compute what the model asked for.  Returns the results and, for every
+    calculation that was rejected, a message that is safe to show the model."""
+    if not isinstance(calculations, list) or not calculations:
+        return [], ["no calculation was given"]
+    if len(calculations) > MAX_CALCULATIONS:
+        return [], [f"too many calculations ({len(calculations)}); at most {MAX_CALCULATIONS}"]
+    done: list[Computed] = []
+    errors: list[str] = []
+    seen: set[str] = set()
+    for n, calc in enumerate(calculations, start=1):
+        if not isinstance(calc, dict):
+            errors.append(f"calculation #{n} is not an object")
+            continue
+        cid = str(calc.get("id") or f"c{n}")
+        if cid in seen:
+            errors.append(f"calculation id {cid!r} is used twice")
+            continue
+        seen.add(cid)
+        raw_inputs = calc.get("inputs")
+        inputs = [{"name": i.get("name"), "value": i.get("value"), "unit": i.get("unit"),
+                   "chunk_id": None if i.get("chunk_id") is None else str(i.get("chunk_id"))}
+                  for i in raw_inputs if isinstance(i, dict)] if isinstance(raw_inputs, list) else []
+        expression, formula = calc.get("expression"), calc.get("formula")
+        try:
+            result = compute(formula=formula if not expression else None,
+                             expression=str(expression) if expression else None, inputs=inputs,
+                             params=calc.get("params") if isinstance(calc.get("params"), dict) else None,
+                             result_unit=calc.get("unit") if expression else None)
+        except ComputeError as exc:
+            errors.append(f"{cid}: {exc}")
+            continue
+        except (ZeroDivisionError, ArithmeticError) as exc:
+            errors.append(f"{cid}: the expression cannot be evaluated ({type(exc).__name__})")
+            continue
+        done.append(Computed(id=cid, label=str(calc.get("label") or cid), expression=result.expression,
+                             inputs=inputs, unit=result.unit, value=result.value, display=display(result)))
+    return done, errors
+
+
+def results_message(computed: list[Computed]) -> str:
+    lines = ["Computed results (calculated by the program from the inputs you chose; use these numbers exactly, "
+             "do not compute anything yourself):"]
+    for c in computed:
+        ins = ", ".join(f"{i['name']} = {i['value']} {i['unit'] or ''}".strip() + f" (chunk {i['chunk_id']})"
+                        for i in c.inputs)
+        lines.append(f"- {c.id}, {c.label} = {c.display}   [{c.expression}; {ins}]")
+    lines.append("")
+    lines.append('Now reply with the final JSON object: "status" "answered" (or "abstained" if these results do not '
+                 'answer the question), the answer, and its claims. Leave "calculations" empty; the program attaches them.')
+    return "\n".join(lines)
