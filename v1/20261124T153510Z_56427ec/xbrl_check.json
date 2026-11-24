@@ -1,0 +1,146 @@
+{
+  "facts": 1542,
+  "found_in_tables": 1535,
+  "found_only_in_prose": 0,
+  "not_found": 7,
+  "by_concept": {
+    "Assets": {
+      "facts": 154,
+      "in_tables": 147,
+      "only_in_prose": 0
+    },
+    "CashAndCashEquivalentsAtCarryingValue": {
+      "facts": 138,
+      "in_tables": 138,
+      "only_in_prose": 0
+    },
+    "EarningsPerShareDiluted": {
+      "facts": 267,
+      "in_tables": 267,
+      "only_in_prose": 0
+    },
+    "Liabilities": {
+      "facts": 98,
+      "in_tables": 98,
+      "only_in_prose": 0
+    },
+    "NetIncomeLoss": {
+      "facts": 270,
+      "in_tables": 270,
+      "only_in_prose": 0
+    },
+    "OperatingIncomeLoss": {
+      "facts": 177,
+      "in_tables": 177,
+      "only_in_prose": 0
+    },
+    "RevenueFromContractWithCustomerExcludingAssessedTax": {
+      "facts": 104,
+      "in_tables": 104,
+      "only_in_prose": 0
+    },
+    "Revenues": {
+      "facts": 167,
+      "in_tables": 167,
+      "only_in_prose": 0
+    },
+    "StockholdersEquity": {
+      "facts": 167,
+      "in_tables": 167,
+      "only_in_prose": 0
+    }
+  },
+  "not_found_examples": [
+    {
+      "doc_key": "AMERICANEXPRESS_2020_10K",
+      "concept": "Assets",
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2018-12-31",
+      "value": "189000000000",
+      "looked_for": [
+        "189,000",
+        "189,000,000",
+        "189,000,000,000"
+      ]
+    },
+    {
+      "doc_key": "AMERICANEXPRESS_2021_10K",
+      "concept": "Assets",
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2019-12-31",
+      "value": "198000000000",
+      "looked_for": [
+        "198,000",
+        "198,000,000",
+        "198,000,000,000"
+      ]
+    },
+    {
+      "doc_key": "AMERICANEXPRESS_2022_10K",
+      "concept": "Assets",
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2020-12-31",
+      "value": "191000000000",
+      "looked_for": [
+        "191,000",
+        "191,000,000",
+        "191,000,000,000"
+      ]
+    },
+    {
+      "doc_key": "AMERICANEXPRESS_2022Q3_10Q",
+      "concept": "Assets",
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2021-09-30",
+      "value": "184000000000",
+      "looked_for": [
+        "184,000",
+        "184,000,000",
+        "184,000,000,000"
+      ]
+    },
+    {
+      "doc_key": "AMERICANEXPRESS_2023Q1_10Q",
+      "concept": "Assets",
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2022-03-31",
+      "value": "196000000000",
+      "looked_for": [
+        "196,000",
+        "196,000,000",
+        "196,000,000,000"
+      ]
+    },
+    {
+      "doc_key": "AMERICANEXPRESS_2023Q2_10Q",
+      "concept": "Assets",
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2022-06-30",
+      "value": "205000000000",
+      "looked_for": [
+        "205,000",
+        "205,000,000",
+        "205,000,000,000"
+      ]
+    },
+    {
+      "doc_key": "AMERICANEXPRESS_2023Q3_10Q",
+      "concept": "Assets",
+      "unit": "USD",
+      "period_start": null,
+      "period_end": "2022-09-30",
+      "value": "215000000000",
+      "looked_for": [
+        "215,000",
+        "215,000,000",
+        "215,000,000,000"
+      ]
+    }
+  ]
+}
