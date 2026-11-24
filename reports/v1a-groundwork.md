@@ -92,3 +92,7 @@ python eval/apply_grades.py --answers <answers_*.json> --grades eval/grades/v0_2
 - **选项 C：混用。** 表格识别正常的 22 份用 PDF，其余用 HTML。两套引用格式并存，评估时多一个变量。
 
 不依赖这个决定的工作我先做：EDGAR 元数据解析（CIK、财年、报告期）和 10-Q 下载两种选项都需要，XBRL 数据和 V1 测试集也是。
+
+**决定（2026-11-23）**：负责人选择选项 A。此后的进展：`scripts/build_corpus.py` 从 EDGAR 取回 70 份 HTML 原件（`corpus/v1.json`），
+在开发机上全部解析入库（17,034 块，失败 0）。之前识别不出表格的 Pfizer、Verizon、Adobe，每份 10-K 现在有 71–119 张表。
+FinanceBench 落在语料内的 55 道题里，53 道的证据原文能在 HTML 切出的块里找到。

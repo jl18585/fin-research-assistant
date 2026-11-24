@@ -12,6 +12,10 @@ from app.retrieval.embedder import Embedder
 from app.retrieval.filters import QueryFilters
 from app.retrieval.keyword import Hit
 
+# {order}: with metadata filters the nearest neighbours are computed exactly over the
+# filtered rows ("+ 0" keeps the planner off the HNSW index: an approximate index scan
+# filtered afterwards can return far fewer than k rows when the filter is selective).
+# Without filters the HNSW index is used, with ef_search raised to cover k.
 _SQL = """
 SELECT c.id AS chunk_id, (1 - (c.embedding <=> %(q)s::real[]::vector))::float8 AS score,
        d.doc_key, d.ticker, d.company, d.fiscal_year, d.fiscal_period, d.form_type,
@@ -22,15 +26,20 @@ WHERE d.status = 'ready' AND c.embedding IS NOT NULL
   AND (%(tickers)s::text[] IS NULL OR d.ticker = ANY (%(tickers)s::text[]))
   AND (%(years)s::int[] IS NULL OR d.fiscal_year = ANY (%(years)s::int[]))
   AND (%(forms)s::text[] IS NULL OR d.form_type = ANY (%(forms)s::text[]))
-ORDER BY c.embedding <=> %(q)s::real[]::vector, c.id
+ORDER BY {order}, c.id
 LIMIT %(k)s::int
 """
+_ORDER_INDEX = "c.embedding <=> %(q)s::real[]::vector"
+_ORDER_EXACT = "(c.embedding <=> %(q)s::real[]::vector) + 0"
 
 
 def vector_search(db: Database, query_embedding: list[float], *, k: int = 10,
                   filters: QueryFilters | None = None) -> list[Hit]:
     f = filters or QueryFilters()
-    rows = db.query(_SQL, {
+    filtered = bool(f.tickers or f.fiscal_years or f.form_types)
+    if not filtered:
+        db.execute(f"SET hnsw.ef_search = {min(1000, max(100, 4 * int(k)))}")
+    rows = db.query(_SQL.format(order=_ORDER_EXACT if filtered else _ORDER_INDEX), {
         "q": [round(x, 6) for x in query_embedding], "k": k,
         "tickers": f.tickers or None, "years": f.fiscal_years or None, "forms": f.form_types or None,
     })
@@ -76,7 +85,8 @@ class EmbeddingCache:
             np.savez_compressed(f, keys=keys, vectors=matrix)
 
 
-def embed_missing(db: Database, embedder: Embedder, *, batch: int = 64, cache: EmbeddingCache | None = None) -> int:
+def embed_missing(db: Database, embedder: Embedder, *, batch: int = 64, cache: EmbeddingCache | None = None,
+                  progress: bool = False) -> int:
     """Embed every chunk that has no embedding from this model yet."""
     rows = db.query(
         "SELECT id, text FROM chunks WHERE embedding IS NULL OR embedding_model IS DISTINCT FROM %(m)s::text "
@@ -98,13 +108,17 @@ def embed_missing(db: Database, embedder: Embedder, *, batch: int = 64, cache: E
             store(r["id"], cached)
         else:
             todo.append(r)
-    for i in range(0, len(todo), batch):
+    for n, i in enumerate(range(0, len(todo), batch), start=1):
         part = todo[i:i + batch]
         vectors = embedder.embed_passages([r["text"] for r in part])
         for r, v in zip(part, vectors):
             store(r["id"], v)
             if cache is not None:
                 cache.put(embedder.name, r["text"], v)
+        if cache is not None and n % 25 == 0:        # a long run that dies keeps what it has computed
+            cache.save()
+        if progress and n % 10 == 0:
+            print(f"  embedded {min(i + batch, len(todo))} / {len(todo)}", flush=True)
     if cache is not None and todo:
         cache.save()
     return len(rows)

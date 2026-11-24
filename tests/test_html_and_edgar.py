@@ -142,3 +142,12 @@ def test_annual_fiscal_year_label_follows_the_period_end():
     assert annual_fiscal_year("2021-01-03") == 2020
     assert annual_fiscal_year("2021-01-30") == 2021          # Best Buy fiscal 2021
     assert annual_fiscal_year("2022-12-02") == 2022          # Adobe
+
+
+def test_words_split_across_inline_tags_are_rejoined_and_blocks_still_separate(parsed):
+    assert "Part II, Item 2. UNREGISTERED SALES OF EQUITY SECURITIES" in parsed.stats["sections"]
+    text = [b.text for b in parsed.blocks if b.text.startswith("We repurchased")][0]
+    assert text == "We repurchased 1.2 million shares. No shares were sold."
+    # cells and block children are still separate words
+    assert any("Item 1. Financial Statements 4" in b.text or "| Item 1. | Financial Statements | 4 |" in b.text
+               for b in parsed.blocks)

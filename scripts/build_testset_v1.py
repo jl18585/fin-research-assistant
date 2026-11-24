@@ -1,0 +1,70 @@
+"""Build the FinanceBench part of the V1 test set.
+
+Takes every FinanceBench open-source question whose document is in the corpus,
+attaches the annotated evidence text (matching is passage-level; the corpus is
+HTML, so page numbers do not apply), and splits the questions into a
+development half and a held-out half, stratified by company, with a fixed seed.
+
+    python scripts/build_testset_v1.py --financebench-jsonl fb.jsonl --corpus corpus/v1.json \
+        --out eval/testset/v1.jsonl [--seed 20261123]
+
+The held-out half is run once, at V1 acceptance.  Do not tune on it.
+"""
+
+from __future__ import annotations
+
+import argparse
+import collections
+import json
+import random
+from pathlib import Path
+
+
+def build(fb_rows: list[dict], corpus: dict, seed: int) -> list[dict]:
+    by_upper = {d["doc_key"].upper(): d for d in corpus["documents"]}
+    picked = [q for q in fb_rows if q["doc_name"].upper() in by_upper]
+    by_company: dict[str, list[dict]] = collections.defaultdict(list)
+    for q in picked:
+        by_company[by_upper[q["doc_name"].upper()]["ticker"]].append(q)
+    rng = random.Random(seed)
+    out: list[dict] = []
+    flip = False                                   # carries over between companies so the halves stay even
+    for ticker in sorted(by_company):
+        qs = sorted(by_company[ticker], key=lambda q: q["financebench_id"])
+        rng.shuffle(qs)
+        for q in qs:
+            doc = by_upper[q["doc_name"].upper()]
+            out.append({
+                "id": "v1-fb-" + q["financebench_id"].split("_")[-1],
+                "type": "financebench",
+                "fb_question_type": q["question_type"], "fb_reasoning": q["question_reasoning"],
+                "needs_calculation": None,          # labelled by hand before answers are graded
+                "question": q["question"], "companies": [ticker], "answerable": True,
+                "gold_answer": q["answer"], "gold_justification": q.get("justification"),
+                "gold_evidence": [{"doc": doc["doc_key"], "evidence_text": e["evidence_text"]} for e in q["evidence"]],
+                "gold_formula": None, "source": "financebench", "source_id": q["financebench_id"],
+                "split": "holdout" if flip else "dev",
+            })
+            flip = not flip
+    out.sort(key=lambda r: r["id"])
+    return out
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--financebench-jsonl", required=True)
+    ap.add_argument("--corpus", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--seed", type=int, default=20261123)
+    args = ap.parse_args()
+    fb = [json.loads(l) for l in Path(args.financebench_jsonl).read_text(encoding="utf-8").splitlines() if l.strip()]
+    rows = build(fb, json.loads(Path(args.corpus).read_text(encoding="utf-8")), args.seed)
+    Path(args.out).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    counts = collections.Counter((r["split"], r["companies"][0]) for r in rows)
+    print(len(rows), "questions;", dict(collections.Counter(r["split"] for r in rows)))
+    for t in sorted({c for _, c in counts}):
+        print(f"  {t:5s} dev={counts[('dev', t)]} holdout={counts[('holdout', t)]}")
+
+
+if __name__ == "__main__":
+    main()

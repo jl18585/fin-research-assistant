@@ -72,10 +72,11 @@ def save_answer(db: Database, res: PipelineResult, model_config_id: int) -> int:
 
 
 def run(db: Database, llm: LLMClient, testset_path: Path, config_name: str, corpus: str,
-        embedder: Embedder | None, budget_usd: float | None, limit: int | None) -> dict[str, Any]:
+        embedder: Embedder | None, budget_usd: float | None, limit: int | None,
+        split: str | None = None) -> dict[str, Any]:
     cfg = pipeline_config(config_name)
     spec = PIPELINES[config_name]
-    questions, testset_sha = load_testset(testset_path)
+    questions, testset_sha = load_testset(testset_path, split)
     if limit:
         questions = questions[:limit]
     companies = load_companies(db)
@@ -184,13 +185,15 @@ def main() -> int:
     ap.add_argument("--corpus-manifest", default=str(ROOT / "corpus" / "v0.json"))
     ap.add_argument("--budget-usd", type=float, default=1.0)
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--split", help="run only questions of this split (dev | holdout)")
     ap.add_argument("--tag", default="", help="suffix for the output file, e.g. r2 for a repeat run")
     ap.add_argument("--out-dir")
     args = ap.parse_args()
     db = connect()
     llm = AnthropicClient(PIPELINES[args.config]["llm"])
     result = run(db, llm, Path(args.testset), args.config, corpus_version(Path(args.corpus_manifest)),
-                 make_embedder(args.embedder), args.budget_usd, args.limit)
+                 make_embedder(args.embedder), args.budget_usd, args.limit, args.split)
+    result["split"] = args.split
     print(json.dumps(result["summary"], indent=2))
     if args.out_dir:
         out = Path(args.out_dir)

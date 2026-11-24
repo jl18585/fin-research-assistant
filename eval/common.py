@@ -29,10 +29,13 @@ def git_state() -> tuple[str, bool]:
         return "unknown", True
 
 
-def load_testset(path: Path) -> tuple[list[dict[str, Any]], str]:
+def load_testset(path: Path, split: str | None = None) -> tuple[list[dict[str, Any]], str]:
+    """Questions (optionally only one split) and the sha256 of the whole file."""
     raw = path.read_bytes()
-    return ([json.loads(l) for l in raw.decode("utf-8").splitlines() if l.strip()],
-            hashlib.sha256(raw).hexdigest())
+    rows = [json.loads(l) for l in raw.decode("utf-8").splitlines() if l.strip()]
+    if split:
+        rows = [r for r in rows if r.get("split") == split]
+    return rows, hashlib.sha256(raw).hexdigest()
 
 
 def corpus_version(manifest: Path) -> str:
@@ -41,8 +44,9 @@ def corpus_version(manifest: Path) -> str:
 
 def covers(doc_key: str, page_start: int | None, page_end: int | None, evidence: dict[str, Any]) -> bool:
     """Page-level match: same document and the evidence page lies in the chunk's page range."""
-    return (doc_key == evidence["doc"] and page_start is not None and page_end is not None
-            and page_start <= evidence["page"] <= page_end)
+    page = evidence.get("page")
+    return (doc_key == evidence["doc"] and page is not None and page_start is not None and page_end is not None
+            and page_start <= page <= page_end)
 
 
 def _shingles(tokens: list[str], n: int = 3) -> list[tuple[str, ...]]:
@@ -91,7 +95,9 @@ def passage_covers(doc_key: str, page_start: int | None, page_end: int | None, t
         ev, ch = cite_tokens(evidence["evidence_text"]), cite_tokens(text)
         if _containment(ev, ch) >= PASSAGE_THRESHOLD:
             return True
-        return covers(doc_key, page_start, page_end, evidence) and _containment(ch, ev) >= PART_OF_EVIDENCE
+        # the chunk is a piece of a longer evidence text; with a page number it must also be on that page
+        on_page = evidence.get("page") is None or covers(doc_key, page_start, page_end, evidence)
+        return on_page and len(ch) >= 30 and _containment(ch, ev) >= PART_OF_EVIDENCE
     return covers(doc_key, page_start, page_end, evidence)
 
 

@@ -22,7 +22,7 @@ from app.ingest.tables import (Unit, find_unit, is_layout_grid, max_abs_value, m
                                normalize_grid, to_markdown)
 
 PARSER_NAME = "bs4-edgar-html"
-PARSER_VERSION = "3"
+PARSER_VERSION = "4"
 
 _BLOCK_TAGS = {"p", "div", "table", "h1", "h2", "h3", "h4", "h5", "h6", "li", "ul", "ol", "tr", "td", "th",
                "section", "article", "blockquote", "center", "body", "html", "hr", "pre"}
@@ -31,14 +31,31 @@ _FURNITURE = re.compile(r"^(table\s+of\s+contents|\d{1,3}|[ivxlc]{1,6})$", re.IG
 _WS = re.compile(r"\s+")
 
 
-_SPACE_BEFORE_CLOSE = re.compile(r"(?<=\d)\s+(?=[)%])")       # "(1,593 )" and "15 %" come from adjacent <span>s
-
-
+_SPACE_BEFORE_CLOSE = re.compile(r"(?<=\d)\s+(?=[)%])")
 _SPACE_BEFORE_PUNCT = re.compile(r"(?<=[\w%)])\s+(?=[.,;:](?:\s|$))")
+# tags that separate words: anything block-level, table cells and line breaks.
+# Inline tags (span, font, b, i, a, ix:nonFraction ...) do not: EDGAR HTML
+# routinely splits one word across spans ("Unre" + "gistered").
+_BREAKING = _BLOCK_TAGS | {"br"}
+
+
+def _collect(node: Any, out: list[str]) -> None:
+    for child in getattr(node, "children", []):
+        name = getattr(child, "name", None)
+        if name is None:
+            out.append(str(child))
+        elif name in _BREAKING:
+            out.append(" ")
+            _collect(child, out)
+            out.append(" ")
+        else:
+            _collect(child, out)
 
 
 def _text(node: Any) -> str:
-    text = _WS.sub(" ", node.get_text(" ", strip=True).replace("\xa0", " ")).strip()
+    parts: list[str] = []
+    _collect(node, parts)
+    text = _WS.sub(" ", "".join(parts).replace("\xa0", " ")).strip()
     return _SPACE_BEFORE_PUNCT.sub("", _SPACE_BEFORE_CLOSE.sub("", text))
 
 

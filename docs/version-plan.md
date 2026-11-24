@@ -118,7 +118,7 @@ V0 基线（20 题开发集，3 轮）：事实题正确 3–4 / 8，不可回�
 | 环境 | 用途 | 当前状态（2026-11-23 深夜） |
 |---|---|---|
 | GitHub | 代码、报告 | 可用 |
-| GitHub Actions | CI；完整流程的运行环境（外网、pgvector、向量模型、EDGAR、模型接口） | `v0-run` 已跑通到检索评估；生成环节因密钥无效未能运行 |
+| GitHub Actions | CI；完整流程的运行环境（外网、pgvector、向量模型、EDGAR、模型接口） | `full-run`（完整流程）和 `corpus-build`（从 EDGAR 建语料）可用 |
 | Google Drive | 结果副本、备份 | 可用 |
 | 云端工作区 | 开发、单元测试、PDF 解析与关键词检索 | 可用；外网仍只通 GitHub |
 | Colab | GPU 实验 | 未使用；V0–V2 不需要 GPU |

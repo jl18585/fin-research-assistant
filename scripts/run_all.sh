@@ -1,15 +1,19 @@
 #!/usr/bin/env bash
-# V0 end to end, one command, from an empty database:
+# The whole pipeline, one command, from an empty database:
 #   fetch -> parse -> chunk -> store (twice: the second pass must add nothing)
 #   -> page-alignment check -> table sample -> embed -> retrieval evaluation
 #   -> answer generation + validation on the test set.
 #
-#   bash scripts/run_v0.sh <data-dir>
+#   bash scripts/run_all.sh <data-dir>
 #
 # Environment:
+#   CORPUS              corpus manifest (default corpus/v0.json)
+#   TESTSET             test set (default eval/testset/v0.jsonl)
+#   SPLIT               evaluate only this split of the test set: dev | holdout (default: all questions)
+#   EDGAR_CACHE         checkout of the corpus-raw branch; EDGAR filings are read from it instead of downloaded
 #   FRA_DATABASE_URL    PostgreSQL with an EMPTY database (default postgresql://fra:fra@127.0.0.1:5432/fra)
 #   FB_CLONE            local clone of the FinanceBench repository; without it files are downloaded
-#                       from raw.githubusercontent.com at the commit pinned in corpus/v0.json
+#                       from raw.githubusercontent.com at the commit pinned in the manifest
 #   EMBEDDER            fastembed | none        (default fastembed; none = keyword retrieval only)
 #   PIPELINES           space-separated names from eval/configs.py (default "fixed-hybridrrf10-haiku55");
 #                       skipped, with a message, when ANTHROPIC_API_KEY is not set
@@ -29,19 +33,28 @@ PIPELINES="${PIPELINES-fixed-hybridrrf10-haiku55}"
 BUDGET_USD="${BUDGET_USD:-1.00}"
 TABLE_SEED="${TABLE_SEED:-7}"
 REPEATS="${REPEATS:-1}"
+CORPUS="${CORPUS:-$ROOT/corpus/v0.json}"
+TESTSET="${TESTSET:-$ROOT/eval/testset/v0.jsonl}"
+SPLIT="${SPLIT:-}"
+case "$CORPUS" in /*) ;; *) CORPUS="$ROOT/$CORPUS";; esac
+case "$TESTSET" in /*) ;; *) TESTSET="$ROOT/$TESTSET";; esac
+SPLIT_ARGS=(); if [ -n "$SPLIT" ]; then SPLIT_ARGS=(--split "$SPLIT"); fi
+HAS_PDF="$("$PY" -c "import json,sys; print(int(any(d['source_format']=='pdf' for d in json.load(open(sys.argv[1]))['documents'])))" "$CORPUS")"
 SHA="$(git -C "$ROOT" rev-parse HEAD)"
 DIRTY="$(git -C "$ROOT" status --porcelain | wc -l | tr -d ' ')"
 OUT="$DATA_DIR/results/$(date -u +%Y%m%dT%H%M%SZ)_${SHA:0:7}"
 mkdir -p "$OUT" "$DATA_DIR/raw"
-echo "code=$SHA dirty_files=$DIRTY out=$OUT embedder=$EMBEDDER pipelines=[$PIPELINES]"
+echo "code=$SHA dirty_files=$DIRTY out=$OUT corpus=$(basename "$CORPUS") testset=$(basename "$TESTSET") split=${SPLIT:-all} embedder=$EMBEDDER pipelines=[$PIPELINES]"
 
 FB_ARGS=()
 if [ -n "${FB_CLONE:-}" ]; then FB_ARGS=(--financebench "$FB_CLONE"); fi
-"$PY" "$ROOT/scripts/fetch_corpus.py" --manifest "$ROOT/corpus/v0.json" --out "$DATA_DIR/raw" "${FB_ARGS[@]}"
+EDGAR_ARGS=()
+if [ -n "${EDGAR_CACHE:-}" ]; then EDGAR_ARGS=(--edgar-cache "$EDGAR_CACHE"); fi
+"$PY" "$ROOT/scripts/fetch_corpus.py" --manifest "$CORPUS" --out "$DATA_DIR/raw" "${FB_ARGS[@]}" "${EDGAR_ARGS[@]}" | tail -5
 cp "$DATA_DIR"/raw/*.source.json "$OUT"/ 2>/dev/null || true
 
-"$PY" "$ROOT/scripts/ingest_corpus.py" --manifest "$ROOT/corpus/v0.json" --raw "$DATA_DIR/raw" --report "$OUT/ingest.json"
-"$PY" "$ROOT/scripts/ingest_corpus.py" --manifest "$ROOT/corpus/v0.json" --raw "$DATA_DIR/raw" --report "$OUT/ingest_repeat.json"
+"$PY" "$ROOT/scripts/ingest_corpus.py" --manifest "$CORPUS" --raw "$DATA_DIR/raw" --report "$OUT/ingest.json" | tail -6
+"$PY" "$ROOT/scripts/ingest_corpus.py" --manifest "$CORPUS" --raw "$DATA_DIR/raw" --report "$OUT/ingest_repeat.json" | tail -1
 "$PY" - "$OUT" <<'PY'
 import json, sys
 a = json.load(open(sys.argv[1] + "/ingest.json")); b = json.load(open(sys.argv[1] + "/ingest_repeat.json"))
@@ -50,11 +63,13 @@ assert all(r["status"] in ("skipped_duplicate", "missing") for r in b["results"]
 print("repeat ingest: no new rows", b["totals"])
 PY
 
-"$PY" "$ROOT/scripts/fetch_corpus.py" --manifest "$ROOT/corpus/v0.json" --financebench-questions "$OUT/fb_questions.jsonl" "${FB_ARGS[@]}"
-"$PY" "$ROOT/scripts/check_page_alignment.py" --financebench-jsonl "$OUT/fb_questions.jsonl" --out "$OUT/page_alignment.json" | tail -1
-rm -f "$OUT/fb_questions.jsonl"
-"$PY" "$ROOT/scripts/sample_tables.py" --raw "$DATA_DIR/raw" --n 10 --seed "$TABLE_SEED" > "$OUT/tables_sample_seed${TABLE_SEED}.md"
-"$PY" "$ROOT/scripts/dump_document.py" --format html --tables 8 --text 12 > "$OUT/html_documents_dump.md"
+if [ "$HAS_PDF" = "1" ]; then      # checks that need page numbers and page images: PDF corpora only
+  "$PY" "$ROOT/scripts/fetch_corpus.py" --manifest "$CORPUS" --financebench-questions "$OUT/fb_questions.jsonl" "${FB_ARGS[@]}"
+  "$PY" "$ROOT/scripts/check_page_alignment.py" --financebench-jsonl "$OUT/fb_questions.jsonl" --out "$OUT/page_alignment.json" | tail -1
+  rm -f "$OUT/fb_questions.jsonl"
+  "$PY" "$ROOT/scripts/sample_tables.py" --raw "$DATA_DIR/raw" --n 10 --seed "$TABLE_SEED" > "$OUT/tables_sample_seed${TABLE_SEED}.md"
+fi
+"$PY" "$ROOT/scripts/dump_document.py" --format html --tables 3 --text 3 > "$OUT/html_documents_dump.md"
 
 RETRIEVAL=(--config keyword-nofilter --config keyword-filtered --config keyword)
 if [ "$EMBEDDER" != "none" ]; then
@@ -64,8 +79,8 @@ if [ "$EMBEDDER" != "none" ]; then
   RETRIEVAL+=(--config vector --config hybrid --config vector-nofilter --config hybrid-nofilter
               --config hybrid-rrf10 --config hybrid-c20)
 fi
-"$PY" "$ROOT/eval/run_retrieval_eval.py" --testset "$ROOT/eval/testset/v0.jsonl" --embedder "$EMBEDDER" \
-    "${RETRIEVAL[@]}" --out-dir "$OUT"
+"$PY" "$ROOT/eval/run_retrieval_eval.py" --testset "$TESTSET" --corpus-manifest "$CORPUS" --embedder "$EMBEDDER" \
+    "${SPLIT_ARGS[@]}" "${RETRIEVAL[@]}" --out-dir "$OUT"
 
 GENERATION="skipped: ANTHROPIC_API_KEY not set"
 GEN_RC=0
@@ -74,8 +89,8 @@ if [ -n "${ANTHROPIC_API_KEY:-}" ] && [ -n "$PIPELINES" ]; then
   for cfg in $PIPELINES; do
     for rep in $(seq 1 "$REPEATS"); do
       TAG=""; if [ "$REPEATS" -gt 1 ]; then TAG="r$rep"; fi
-      "$PY" "$ROOT/eval/run_eval.py" --config "$cfg" --testset "$ROOT/eval/testset/v0.jsonl" \
-          --embedder "$EMBEDDER" --budget-usd "$BUDGET_USD" --tag "$TAG" --out-dir "$OUT" \
+      "$PY" "$ROOT/eval/run_eval.py" --config "$cfg" --testset "$TESTSET" --corpus-manifest "$CORPUS" \
+          "${SPLIT_ARGS[@]}" --embedder "$EMBEDDER" --budget-usd "$BUDGET_USD" --tag "$TAG" --out-dir "$OUT" \
           || { GEN_RC=$?; GENERATION="$GENERATION ($cfg $TAG exited $GEN_RC)"; }
     done
   done
@@ -84,9 +99,9 @@ elif [ -z "$PIPELINES" ]; then
 fi
 echo "generation: $GENERATION"
 
-"$PY" - "$OUT" "$SHA" "$DIRTY" "$EMBEDDER" "$GENERATION" <<'PY'
+"$PY" - "$OUT" "$SHA" "$DIRTY" "$EMBEDDER" "$GENERATION" "$(basename "$TESTSET")" "${SPLIT:-all}" <<'PY'
 import importlib.metadata as md, json, platform, subprocess, sys
-out, sha, dirty, embedder, generation = sys.argv[1:6]
+out, sha, dirty, embedder, generation, testset, split = sys.argv[1:8]
 def ver(p):
     try: return md.version(p)
     except md.PackageNotFoundError: return None
@@ -95,7 +110,7 @@ meta = {"code_sha": sha, "dirty_files": int(dirty), "python": platform.python_ve
         "psql": subprocess.run(["psql", "--version"], capture_output=True, text=True).stdout.strip(),
         "corpus": json.load(open(out + "/ingest.json"))["corpus_version"],
         "db_backend": json.load(open(out + "/ingest.json"))["db_backend"],
-        "embedder": embedder, "generation": generation}
+        "embedder": embedder, "generation": generation, "testset": testset, "split": split}
 json.dump(meta, open(out + "/run.json", "w"), indent=2)
 print(meta)
 PY

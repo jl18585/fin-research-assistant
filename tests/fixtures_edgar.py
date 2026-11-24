@@ -33,4 +33,6 @@ HTML = """<html><head><title>acme-20230401</title></head><body>
 <div><span>PART II. OTHER INFORMATION</span></div>
 <div><span>ITEM 1. LEGAL PROCEEDINGS</span></div>
 <div><span>For a discussion of our legal proceedings, see Note 12.</span></div>
+<div><span>ITEM 2. UNRE</span><span>GISTERED SALES OF EQUITY SECURITIES</span></div>
+<div><span>We repurchased </span><ix:nonFraction name="x">1.2</ix:nonFraction><span> million shares</span><span>.</span><br/>No shares were sold.</div>
 </body></html>"""

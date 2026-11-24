@@ -31,19 +31,19 @@ FRA_TEST_DATABASE_URL=postgresql://fra:fra@127.0.0.1:5432/fra python -m pytest -
 
 ## Run V0 on the real filings
 
-The full run (pgvector, embeddings, EDGAR, model calls) is the `v0-run` GitHub Actions workflow; results
+The full run (pgvector, embeddings, EDGAR, model calls) is the `full-run` GitHub Actions workflow; results
 are committed to the `ci-results` branch. Locally, with PostgreSQL + pgvector and network access:
 
 ```bash
 pip install pydantic numpy "psycopg[binary]" pdfplumber fastembed beautifulsoup4 lxml
-SEC_USER_AGENT="Name email" bash scripts/run_v0.sh /path/to/data        # ANTHROPIC_API_KEY optional
+SEC_USER_AGENT="Name email" bash scripts/run_all.sh /path/to/data        # ANTHROPIC_API_KEY optional
 ```
 
 Keyword retrieval only, no network beyond a local FinanceBench clone:
 
 ```bash
 git clone --filter=blob:none --no-checkout https://github.com/patronus-ai/financebench /path/to/financebench
-EMBEDDER=none PIPELINES="" FB_CLONE=/path/to/financebench bash scripts/run_v0.sh /path/to/data
+EMBEDDER=none PIPELINES="" FB_CLONE=/path/to/financebench bash scripts/run_all.sh /path/to/data
 ```
 
 ## Layout
@@ -59,9 +59,9 @@ app/orchestration/ fixed_pipeline.py
 corpus/           v0.json (documents, sources, sha256)
 eval/             configs.py, run_retrieval_eval.py, run_eval.py, apply_grades.py, replay_validation.py,
                   metrics.py, testset/v0.jsonl, grades/
-scripts/          run_v0.sh, fetch_corpus.py, ingest_corpus.py, embed_corpus.py, check_page_alignment.py,
+scripts/          run_all.sh, build_corpus.py, build_testset_v1.py, fetch_corpus.py, ingest_corpus.py, embed_corpus.py, check_page_alignment.py,
                   sample_tables.py, dump_document.py, dev_db.sh, colab_bootstrap.sh (never run)
-runs/v0/          request.json (pushing a change starts the v0-run workflow)
+runs/full/        request.json (pushing a change starts the full-run workflow); runs/corpus/ starts corpus-build
 reports/          stage reports and evidence
 ```
 

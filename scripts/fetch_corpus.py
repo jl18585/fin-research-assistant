@@ -33,15 +33,29 @@ def _from_github(repo_url: str, commit: str, rel: str) -> bytes:
         return resp.read()
 
 
-def _fetch_edgar(doc: dict, target: Path) -> bool:
-    """Resolve the filing on EDGAR, download it, check or report its sha256 and
-    write `<file>.source.json` with where it came from."""
+def _fetch_edgar(doc: dict, target: Path, cache: Path | None = None) -> bool:
+    """Get one EDGAR filing: from a local copy of the `corpus-raw` branch if
+    given, else from EDGAR (directly by URL when the manifest has one, otherwise
+    resolved by CIK, form and period).  Checks the sha256 when the manifest pins
+    one and writes `<file>.source.json` with where the file came from."""
+    import gzip
+
     from app.ingest.edgar import EdgarClient, EdgarError
 
+    meta = {"url": doc.get("source_url"), "accession": doc.get("accession"), "filing_date": doc.get("filing_date")}
+    origin = "edgar"
     try:
-        client = EdgarClient()
-        ref = client.find_filing(int(doc["cik"]), doc["form_type"], doc["report_date"])
-        data = client.download(ref)
+        cached = cache / "edgar" / f"{doc['doc_key']}.html.gz" if cache else None
+        if cached is not None and cached.exists():
+            data = gzip.decompress(cached.read_bytes())
+            origin = "corpus-raw"
+        elif doc.get("source_url"):
+            data = EdgarClient().get(doc["source_url"])
+        else:
+            client = EdgarClient()
+            ref = client.find_filing(int(doc["cik"]), doc["form_type"], doc["report_date"])
+            data = client.download(ref)
+            meta = {"url": ref.url, "accession": ref.accession, "filing_date": ref.filing_date}
     except EdgarError as exc:
         print(f"EDGAR FAILED   {doc['doc_key']}: {exc}")
         return False
@@ -50,10 +64,9 @@ def _fetch_edgar(doc: dict, target: Path) -> bool:
         print(f"SHA MISMATCH   {doc['doc_key']}: got {digest}, manifest says {doc['sha256']}")
         return False
     target.write_bytes(data)
-    Path(str(target) + ".source.json").write_text(json.dumps(
-        {"url": ref.url, "accession": ref.accession, "filing_date": ref.filing_date, "sha256": digest}, indent=2))
+    Path(str(target) + ".source.json").write_text(json.dumps({**meta, "sha256": digest}, indent=2))
     pinned = "matches manifest" if doc.get("sha256") else "NOT PINNED YET - record it in the manifest"
-    print(f"ok (edgar)     {target.name}  {len(data):,} bytes  {ref.url}  sha256={digest} ({pinned})")
+    print(f"ok ({origin:10s}) {target.name}  {len(data):,} bytes  sha256 {pinned}")
     return True
 
 
@@ -62,6 +75,7 @@ def main() -> int:
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--out")
     ap.add_argument("--financebench", help="path to a local clone of the FinanceBench repository")
+    ap.add_argument("--edgar-cache", help="path to a checkout of the corpus-raw branch (gzip copies of EDGAR filings)")
     ap.add_argument("--financebench-questions", metavar="FILE",
                     help="instead of documents, write FinanceBench's question file (pinned commit) to FILE")
     args = ap.parse_args()
@@ -85,9 +99,8 @@ def main() -> int:
         if target.exists() and doc.get("sha256") and hashlib.sha256(target.read_bytes()).hexdigest() == doc["sha256"]:
             print(f"ok (present)   {target.name}")
             continue
-        src = manifest["sources"][doc["source"]]
         if doc["source"] == "edgar":
-            ok = _fetch_edgar(doc, target)
+            ok = _fetch_edgar(doc, target, Path(args.edgar_cache) if args.edgar_cache else None)
             if not ok and doc.get("required", True):
                 failures += 1
             continue
@@ -95,6 +108,7 @@ def main() -> int:
             print(f"SKIP           {doc['doc_key']}: source {doc['source']!r} not implemented")
             failures += 1
             continue
+        src = manifest["sources"][doc["source"]]
         data = (_from_clone(Path(args.financebench), src["commit"], doc["source_path"]) if args.financebench
                 else _from_github(src["repo"], src["commit"], doc["source_path"]))
         digest = hashlib.sha256(data).hexdigest()

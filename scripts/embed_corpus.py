@@ -27,7 +27,7 @@ def main() -> int:
     assert embedder is not None
     t0 = time.time()
     cache = EmbeddingCache(args.cache) if args.cache else None
-    n = embed_missing(db, embedder, cache=cache)
+    n = embed_missing(db, embedder, cache=cache, progress=True)
     if cache is not None:
         print(f"embedding cache: {cache.hits} reused, {cache.misses} computed")
     done = db.query("SELECT count(*) AS n, count(embedding) AS with_embedding FROM chunks")[0]

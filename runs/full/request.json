@@ -1,0 +1,11 @@
+{
+  "note": "first V1 run: 70 EDGAR filings, embeddings for ~17,000 chunks (slow the first time, cached afterwards), retrieval comparison on the development half of the V1 test set. No generation yet.",
+  "label": "v1",
+  "corpus": "corpus/v1.json",
+  "testset": "eval/testset/v1.jsonl",
+  "split": "dev",
+  "pipelines": [],
+  "embedder": "fastembed",
+  "budget_usd": 1.0,
+  "repeats": 1
+}

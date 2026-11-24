@@ -41,9 +41,9 @@ KS = (5, 10, 20)
 
 
 def run(db: Database, testset_path: Path, config_name: str, corpus: str,
-        embedder: Embedder | None) -> dict[str, Any]:
+        embedder: Embedder | None, split: str | None = None) -> dict[str, Any]:
     cfg = replace(RETRIEVAL[config_name], k=max(KS))
-    questions, testset_sha = load_testset(testset_path)
+    questions, testset_sha = load_testset(testset_path, split)
     companies = load_companies(db)
     per_question: list[dict[str, Any]] = []
     for q in questions:
@@ -96,7 +96,7 @@ def run(db: Database, testset_path: Path, config_name: str, corpus: str,
     _, run_id, sha, dirty = start_run(
         db, config_name=config_name, retrieval_mode=cfg.mode, k=max(KS), params=settings, llm=None,
         embedding_model=emb_name, prompt_version=None, orchestration=None, testset_name=testset_path.name,
-        testset_sha=testset_sha, corpus=corpus, summary=summary)
+        testset_sha=testset_sha, corpus=corpus, summary={**summary, "split": split})
     db.copy_rows("eval_results", ["run_id", "question_id", "metrics"],
                  ([run_id, r["question_id"], r] for r in per_question))
     return {"run_id": run_id, "config": config_name, "settings": settings, "embedding_model": emb_name,
@@ -111,13 +111,15 @@ def main() -> int:
     ap.add_argument("--config", required=True, choices=sorted(RETRIEVAL), action="append")
     ap.add_argument("--embedder", default="none", choices=["none", "fastembed", "hashing"])
     ap.add_argument("--corpus-manifest", default=str(ROOT / "corpus" / "v0.json"))
+    ap.add_argument("--split", help="evaluate only questions of this split (dev | holdout)")
     ap.add_argument("--out-dir")
     args = ap.parse_args()
     corpus = corpus_version(Path(args.corpus_manifest))
     db = connect()
     embedder = make_embedder(args.embedder)
     for name in args.config:
-        result = run(db, Path(args.testset), name, corpus, embedder)
+        result = run(db, Path(args.testset), name, corpus, embedder, args.split)
+        result["split"] = args.split
         s = result["summary"]
         print(f"{name:26s} run_id={result['run_id']} n_answerable={s['n_answerable']} passage={s['passage']} "
               f"page={s['any']}")

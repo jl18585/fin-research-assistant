@@ -1,7 +1,8 @@
-name: v0-run
-# Full V0 run on a clean runner: real filings, pgvector, embeddings, model calls.
-# Starts when runs/v0/request.json changes on dev, or manually.
-# Results are committed to the `ci-results` branch under v0/<timestamp>_<sha>/.
+name: full-run
+# The whole pipeline on a clean runner: real filings, pgvector, embeddings, model calls.
+# Starts when runs/full/request.json changes on dev, or manually.  The request names the
+# corpus, the test set and split, the pipelines and a label; results are committed to the
+# `ci-results` branch under <label>/<timestamp>_<sha>/.
 on:
   workflow_dispatch:
     inputs:
@@ -10,16 +11,16 @@ on:
         default: "fixed-hybridrrf10-haiku55"
   push:
     branches: [dev]
-    paths: ["runs/v0/request.json"]
+    paths: ["runs/full/request.json"]
 permissions:
   contents: write
 concurrency:
-  group: v0-run
+  group: full-run
   cancel-in-progress: false
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 240
     services:
       postgres:
         image: pgvector/pgvector:pg16
@@ -42,7 +43,7 @@ jobs:
           python-version: "3.11"
       - run: pip install pydantic numpy "psycopg[binary]>=3.1" pdfplumber "fastembed>=0.4" beautifulsoup4 lxml
       - name: restore cached embedding vectors
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/embcache
           key: emb-bge-small-en-v1.5-${{ github.run_id }}
@@ -65,14 +66,24 @@ jobs:
         run: |
           eval "$(python - <<'PY'
           import json, shlex
-          r = json.load(open("runs/v0/request.json"))
-          print("export PIPELINES=" + shlex.quote(" ".join(r.get("pipelines", []))))
-          print("export TABLE_SEED=" + shlex.quote(str(r.get("table_seed", 7))))
-          print("export BUDGET_USD=" + shlex.quote(str(r.get("budget_usd", 1.0))))
-          print("export EMBEDDER=" + shlex.quote(r.get("embedder", "fastembed")))
-          print("export REPEATS=" + shlex.quote(str(r.get("repeats", 1))))
+          r = json.load(open("runs/full/request.json"))
+          def ex(name, value): print(f"export {name}=" + shlex.quote(str(value)))
+          ex("PIPELINES", " ".join(r.get("pipelines", [])))
+          ex("TABLE_SEED", r.get("table_seed", 7))
+          ex("BUDGET_USD", r.get("budget_usd", 1.0))
+          ex("EMBEDDER", r.get("embedder", "fastembed"))
+          ex("REPEATS", r.get("repeats", 1))
+          ex("CORPUS", r.get("corpus", "corpus/v0.json"))
+          ex("TESTSET", r.get("testset", "eval/testset/v0.jsonl"))
+          ex("SPLIT", r.get("split", ""))
+          ex("LABEL", r.get("label", "v0"))
           PY
           )"
+          echo "LABEL=$LABEL" >> "$GITHUB_ENV"
+          if grep -q '"source": "edgar"' "$CORPUS"; then
+            git clone --quiet --depth 1 --branch corpus-raw "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/corpus-raw" \
+              && export EDGAR_CACHE="$RUNNER_TEMP/corpus-raw" || echo "corpus-raw branch not available; filings will be downloaded from EDGAR"
+          fi
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then export PIPELINES="${{ inputs.pipelines }}"; fi
           # check the key with one tiny call first; if it is rejected, still run everything
           # that needs no model, and fail the job at the end so the problem stays visible
@@ -82,7 +93,7 @@ jobs:
           fi
           export EMBED_CACHE="$RUNNER_TEMP/embcache/vectors.npz"
           set +e
-          bash scripts/run_v0.sh "$RUNNER_TEMP/data" 2>&1 | tee "$RUNNER_TEMP/run.log"
+          bash scripts/run_all.sh "$RUNNER_TEMP/data" 2>&1 | tee "$RUNNER_TEMP/run.log"
           rc=${PIPESTATUS[0]}
           echo "OUT=$(grep '^done: ' "$RUNNER_TEMP/run.log" | tail -1 | sed 's/^done: //')" >> "$GITHUB_ENV"
           exit "$rc"
@@ -94,23 +105,30 @@ jobs:
           OUT="${OUT%/}"
           [ -d "$OUT" ] || { echo "no results directory"; exit 0; }
           cp "$RUNNER_TEMP/run.log" "$OUT/run.log" || true
-          cp runs/v0/request.json "$OUT/request.json"
+          cp runs/full/request.json "$OUT/request.json"
+          LABEL="${LABEL:-v0}"
           REMOTE="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
           cd "$RUNNER_TEMP"
           if git clone --quiet --depth 1 --branch ci-results "$REMOTE" res 2>/dev/null; then :; else
             mkdir res && cd res && git init --quiet -b ci-results && git remote add origin "$REMOTE" && cd ..
           fi
-          mkdir -p res/v0 && cp -r "$OUT" "res/v0/$(basename "$OUT")"
+          mkdir -p "res/$LABEL" && cp -r "$OUT" "res/$LABEL/$(basename "$OUT")"
           cd res
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A && git commit --quiet -m "v0 run $(basename "$OUT") (code ${GITHUB_SHA::7}, run ${GITHUB_RUN_ID})"
+          git add -A && git commit --quiet -m "$LABEL run $(basename "$OUT") (code ${GITHUB_SHA::7}, run ${GITHUB_RUN_ID})"
           git push --quiet origin ci-results
-          echo "published v0/$(basename "$OUT")"
+          echo "published $LABEL/$(basename "$OUT")"
+      - name: save embedding vectors for the next run
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/embcache
+          key: emb-bge-small-en-v1.5-${{ github.run_id }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v0-results
+          name: results
           path: ${{ runner.temp }}/data/results/
       - name: fail if the requested generation could not run
         if: env.MODEL_ACCESS == 'failed'
