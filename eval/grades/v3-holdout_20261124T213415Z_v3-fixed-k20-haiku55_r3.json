@@ -1,0 +1,97 @@
+{
+ "_meta": {
+  "run": "ci-results v3-holdout/20261124T213415Z_7c9a0ef",
+  "config": "v3-fixed-k20-haiku55",
+  "repeat": 3,
+  "split": "holdout (V3 acceptance, run once)",
+  "graded_by": "Claude (project tech lead). Key values by eval.run_eval.numeric_answer_correct; every answer read for the order or direction the question asks for; not double-checked by a second person.",
+  "date": "2026-11-24",
+  "rule": "eval/testset/README.md, v3.jsonl: correct when every key value of the reference is stated (within 1% or equal after rounding) and the order or direction asked for is right. Unanswerable: by abstention."
+ },
+ "v3-m02": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m04": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m05": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m08": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m10": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m11": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m13": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m15": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m16": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m17": {
+  "correct": false,
+  "root_cause": "retrieval_miss",
+  "note": "abstained: the filing scope was every named company x every year in the question (2022 and 2023), ten filings including AMD's and Boeing's 2023 10-Qs and without the prior-year 10-Ks; with two chunks per filing and six pinned statements, total revenue of Best Buy and Boeing was not in the context"
+ },
+ "v3-m18": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m21": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m22": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m24": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m26": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m29": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m31": {
+  "correct": false,
+  "root_cause": "retrieval_miss",
+  "note": "abstained: the date in the question (September 3, 2022) narrowed the scope to the filing with that period end, the third-quarter 10-Q; the 10-K with full-year revenue was not searched"
+ },
+ "v3-m34": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-u01": {
+  "correct": true,
+  "note": "abstained"
+ },
+ "v3-u04": {
+  "correct": true,
+  "note": "abstained"
+ },
+ "v3-u05": {
+  "correct": true,
+  "note": "abstained"
+ }
+}

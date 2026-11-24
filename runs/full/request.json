@@ -1,23 +1,16 @@
 {
-  "note": "V3 ACCEPTANCE RUN. Held-out half of eval/testset/v3.jsonl: 21 questions (18 that need two or more filings, 3 unanswerable), none run before. System code frozen at 8e936f0; this commit changes only evaluation tooling, grades, documents and this request. Fixed pipeline and agent, three rounds each. Retrieval table on the same questions. Spend cap 0.20 USD per pipeline round (expected 0.08 and 0.11).",
-  "label": "v3-holdout",
+  "note": "V3-4 regression, development use (all 88 questions were run at V2): eval/testset/v2.jsonl with the two V3 configurations, one round each, to compare calculation accuracy, fact accuracy and abstention with the V2 acceptance values (0.88 / 1.00 / 1.00; allowed drop 0.10). System code unchanged since 8e936f0. Spend cap 0.60 USD per pipeline (expected about 0.40 fixed, 0.46 agent).",
+  "label": "v3-regress-v2",
   "corpus": "corpus/v1.json",
-  "testset": "eval/testset/v3.jsonl",
-  "split": "holdout",
+  "testset": "eval/testset/v2.jsonl",
   "pipelines": [
     "v3-fixed-k20-haiku55",
     "v3-agent-haiku55"
   ],
   "embedder": "fastembed",
-  "budget_usd": 0.2,
-  "repeats": 3,
+  "budget_usd": 0.6,
+  "repeats": 1,
   "retrieval_configs": [
-    "keyword-bm25",
-    "keyword-bm25-report",
-    "vector-report",
-    "hybrid-bm25-rrf10-report",
-    "hybrid-bm25-rrf10-report-x",
-    "hybrid-bm25-rrf10-report-x-st",
     "hybrid-bm25-rrf10-report-x-st-multi"
   ]
 }

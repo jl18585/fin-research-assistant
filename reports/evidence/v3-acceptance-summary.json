@@ -1,0 +1,545 @@
+{
+ "v3-fixed-k20-haiku55": {
+  "summary": {
+   "V3-1 multi-document accuracy": {
+    "per_round": [
+     0.8889,
+     0.8889,
+     0.8889
+    ],
+    "median": 0.8889,
+    "min": 0.8889,
+    "max": 0.8889,
+    "counts": [
+     "16/18",
+     "16/18",
+     "16/18"
+    ]
+   },
+   "V3-2 wrong-answer rate": {
+    "per_round": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "counts": [
+     "0/21",
+     "0/21",
+     "0/21"
+    ]
+   },
+   "unanswerable abstained": [
+    "3/3",
+    "3/3",
+    "3/3"
+   ],
+   "cost per question (USD)": {
+    "per_round": [
+     0.003594,
+     0.003563,
+     0.003629
+    ],
+    "median": 0.0036,
+    "min": 0.003563,
+    "max": 0.003629
+   },
+   "model calls per question": {
+    "per_round": [
+     2.71,
+     2.71,
+     2.76
+    ],
+    "median": 2.71,
+    "min": 2.71,
+    "max": 2.76
+   },
+   "median latency (ms)": {
+    "per_round": [
+     8693,
+     8292,
+     8133
+    ],
+    "median": 8292,
+    "min": 8133,
+    "max": 8693
+   },
+   "total cost (USD)": 0.226516
+  },
+  "rounds": [
+   {
+    "n": 21,
+    "status": {
+     "answered": 16,
+     "abstained": 5,
+     "failed": 0
+    },
+    "V3-1": {
+     "k": 16,
+     "n": 18,
+     "rate": 0.8889,
+     "by_kind": {
+      "annual+quarterly": {
+       "k": 2,
+       "n": 3,
+       "rate": 0.6667
+      },
+      "cross-company": {
+       "k": 7,
+       "n": 7,
+       "rate": 1.0
+      },
+      "multi-year": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0
+      },
+      "ranking": {
+       "k": 3,
+       "n": 4,
+       "rate": 0.75
+      }
+     }
+    },
+    "V3-2": {
+     "k": 0,
+     "n": 21,
+     "rate": 0.0,
+     "wrong_ids": []
+    },
+    "abstained_unanswerable": {
+     "k": 3,
+     "n": 3,
+     "rate": 1.0
+    },
+    "abstained_answerable": [
+     "v3-m17",
+     "v3-m31"
+    ],
+    "failed": [],
+    "not_correct": [
+     {
+      "id": "v3-m17",
+      "status": "abstained",
+      "root_cause": "retrieval_miss"
+     },
+     {
+      "id": "v3-m31",
+      "status": "abstained",
+      "root_cause": "retrieval_miss"
+     }
+    ],
+    "cost_usd": 0.075479,
+    "cost_per_question": 0.003594,
+    "calls_per_question": 2.71,
+    "tokens_in_per_question": 41106,
+    "median_latency_ms": 8693
+   },
+   {
+    "n": 21,
+    "status": {
+     "answered": 16,
+     "abstained": 5,
+     "failed": 0
+    },
+    "V3-1": {
+     "k": 16,
+     "n": 18,
+     "rate": 0.8889,
+     "by_kind": {
+      "annual+quarterly": {
+       "k": 2,
+       "n": 3,
+       "rate": 0.6667
+      },
+      "cross-company": {
+       "k": 7,
+       "n": 7,
+       "rate": 1.0
+      },
+      "multi-year": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0
+      },
+      "ranking": {
+       "k": 3,
+       "n": 4,
+       "rate": 0.75
+      }
+     }
+    },
+    "V3-2": {
+     "k": 0,
+     "n": 21,
+     "rate": 0.0,
+     "wrong_ids": []
+    },
+    "abstained_unanswerable": {
+     "k": 3,
+     "n": 3,
+     "rate": 1.0
+    },
+    "abstained_answerable": [
+     "v3-m17",
+     "v3-m31"
+    ],
+    "failed": [],
+    "not_correct": [
+     {
+      "id": "v3-m17",
+      "status": "abstained",
+      "root_cause": "retrieval_miss"
+     },
+     {
+      "id": "v3-m31",
+      "status": "abstained",
+      "root_cause": "retrieval_miss"
+     }
+    ],
+    "cost_usd": 0.07482,
+    "cost_per_question": 0.003563,
+    "calls_per_question": 2.71,
+    "tokens_in_per_question": 40943,
+    "median_latency_ms": 8292
+   },
+   {
+    "n": 21,
+    "status": {
+     "answered": 16,
+     "abstained": 5,
+     "failed": 0
+    },
+    "V3-1": {
+     "k": 16,
+     "n": 18,
+     "rate": 0.8889,
+     "by_kind": {
+      "annual+quarterly": {
+       "k": 2,
+       "n": 3,
+       "rate": 0.6667
+      },
+      "cross-company": {
+       "k": 7,
+       "n": 7,
+       "rate": 1.0
+      },
+      "multi-year": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0
+      },
+      "ranking": {
+       "k": 3,
+       "n": 4,
+       "rate": 0.75
+      }
+     }
+    },
+    "V3-2": {
+     "k": 0,
+     "n": 21,
+     "rate": 0.0,
+     "wrong_ids": []
+    },
+    "abstained_unanswerable": {
+     "k": 3,
+     "n": 3,
+     "rate": 1.0
+    },
+    "abstained_answerable": [
+     "v3-m17",
+     "v3-m31"
+    ],
+    "failed": [],
+    "not_correct": [
+     {
+      "id": "v3-m17",
+      "status": "abstained",
+      "root_cause": "retrieval_miss"
+     },
+     {
+      "id": "v3-m31",
+      "status": "abstained",
+      "root_cause": "retrieval_miss"
+     }
+    ],
+    "cost_usd": 0.076217,
+    "cost_per_question": 0.003629,
+    "calls_per_question": 2.76,
+    "tokens_in_per_question": 42663,
+    "median_latency_ms": 8133
+   }
+  ]
+ },
+ "v3-agent-haiku55": {
+  "summary": {
+   "V3-1 multi-document accuracy": {
+    "per_round": [
+     0.9444,
+     0.9444,
+     0.9444
+    ],
+    "median": 0.9444,
+    "min": 0.9444,
+    "max": 0.9444,
+    "counts": [
+     "17/18",
+     "17/18",
+     "17/18"
+    ]
+   },
+   "V3-2 wrong-answer rate": {
+    "per_round": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "counts": [
+     "0/21",
+     "0/21",
+     "0/21"
+    ]
+   },
+   "unanswerable abstained": [
+    "3/3",
+    "3/3",
+    "3/3"
+   ],
+   "cost per question (USD)": {
+    "per_round": [
+     0.005254,
+     0.004941,
+     0.004547
+    ],
+    "median": 0.0049,
+    "min": 0.004547,
+    "max": 0.005254
+   },
+   "model calls per question": {
+    "per_round": [
+     2.67,
+     2.76,
+     2.67
+    ],
+    "median": 2.67,
+    "min": 2.67,
+    "max": 2.76
+   },
+   "median latency (ms)": {
+    "per_round": [
+     6505,
+     6859,
+     7031
+    ],
+    "median": 6859,
+    "min": 6505,
+    "max": 7031
+   },
+   "total cost (USD)": 0.309595
+  },
+  "rounds": [
+   {
+    "n": 21,
+    "status": {
+     "answered": 17,
+     "abstained": 4,
+     "failed": 0
+    },
+    "V3-1": {
+     "k": 17,
+     "n": 18,
+     "rate": 0.9444,
+     "by_kind": {
+      "annual+quarterly": {
+       "k": 3,
+       "n": 3,
+       "rate": 1.0
+      },
+      "cross-company": {
+       "k": 7,
+       "n": 7,
+       "rate": 1.0
+      },
+      "multi-year": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0
+      },
+      "ranking": {
+       "k": 3,
+       "n": 4,
+       "rate": 0.75
+      }
+     }
+    },
+    "V3-2": {
+     "k": 0,
+     "n": 21,
+     "rate": 0.0,
+     "wrong_ids": []
+    },
+    "abstained_unanswerable": {
+     "k": 3,
+     "n": 3,
+     "rate": 1.0
+    },
+    "abstained_answerable": [
+     "v3-m17"
+    ],
+    "failed": [],
+    "not_correct": [
+     {
+      "id": "v3-m17",
+      "status": "abstained",
+      "root_cause": "validator_false_block"
+     }
+    ],
+    "cost_usd": 0.110336,
+    "cost_per_question": 0.005254,
+    "calls_per_question": 2.67,
+    "tokens_in_per_question": 48581,
+    "median_latency_ms": 6505
+   },
+   {
+    "n": 21,
+    "status": {
+     "answered": 17,
+     "abstained": 4,
+     "failed": 0
+    },
+    "V3-1": {
+     "k": 17,
+     "n": 18,
+     "rate": 0.9444,
+     "by_kind": {
+      "annual+quarterly": {
+       "k": 3,
+       "n": 3,
+       "rate": 1.0
+      },
+      "cross-company": {
+       "k": 7,
+       "n": 7,
+       "rate": 1.0
+      },
+      "multi-year": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0
+      },
+      "ranking": {
+       "k": 3,
+       "n": 4,
+       "rate": 0.75
+      }
+     }
+    },
+    "V3-2": {
+     "k": 0,
+     "n": 21,
+     "rate": 0.0,
+     "wrong_ids": []
+    },
+    "abstained_unanswerable": {
+     "k": 3,
+     "n": 3,
+     "rate": 1.0
+    },
+    "abstained_answerable": [
+     "v3-m17"
+    ],
+    "failed": [],
+    "not_correct": [
+     {
+      "id": "v3-m17",
+      "status": "abstained",
+      "root_cause": "validator_false_block"
+     }
+    ],
+    "cost_usd": 0.103763,
+    "cost_per_question": 0.004941,
+    "calls_per_question": 2.76,
+    "tokens_in_per_question": 51667,
+    "median_latency_ms": 6859
+   },
+   {
+    "n": 21,
+    "status": {
+     "answered": 17,
+     "abstained": 4,
+     "failed": 0
+    },
+    "V3-1": {
+     "k": 17,
+     "n": 18,
+     "rate": 0.9444,
+     "by_kind": {
+      "annual+quarterly": {
+       "k": 3,
+       "n": 3,
+       "rate": 1.0
+      },
+      "cross-company": {
+       "k": 7,
+       "n": 7,
+       "rate": 1.0
+      },
+      "multi-year": {
+       "k": 4,
+       "n": 4,
+       "rate": 1.0
+      },
+      "ranking": {
+       "k": 3,
+       "n": 4,
+       "rate": 0.75
+      }
+     }
+    },
+    "V3-2": {
+     "k": 0,
+     "n": 21,
+     "rate": 0.0,
+     "wrong_ids": []
+    },
+    "abstained_unanswerable": {
+     "k": 3,
+     "n": 3,
+     "rate": 1.0
+    },
+    "abstained_answerable": [
+     "v3-m17"
+    ],
+    "failed": [],
+    "not_correct": [
+     {
+      "id": "v3-m17",
+      "status": "abstained",
+      "root_cause": "validator_false_block"
+     }
+    ],
+    "cost_usd": 0.095496,
+    "cost_per_question": 0.004547,
+    "calls_per_question": 2.67,
+    "tokens_in_per_question": 48962,
+    "median_latency_ms": 7031
+   }
+  ]
+ },
+ "difference": {
+  "v3-agent-haiku55 minus v3-fixed-k20-haiku55": {
+   "V3-1 multi-document accuracy": 0.0555,
+   "V3-2 wrong-answer rate": 0.0,
+   "cost per question (USD)": 0.0013,
+   "model calls per question": -0.04,
+   "median latency (ms)": -1433
+  }
+ }
+}
