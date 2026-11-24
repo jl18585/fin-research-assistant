@@ -1,0 +1,141 @@
+"""Model client retry behaviour and the pipeline's parsing helpers (no network, no database)."""
+
+import json
+
+import pytest
+
+from app.llm.client import AnthropicClient, LLMError, LLMResponse
+from app.orchestration.fixed_pipeline import _normalise, format_chunk, parse_model_json
+from app.retrieval.embedder import BGE_QUERY_PREFIX, HashingEmbedder
+from app.retrieval.keyword import Hit
+from app.validation.abstain import Requested, check_coverage
+from app.validation.schema import ChunkRecord
+
+
+def _ok(text="hello", thinking=True):
+    blocks = ([{"type": "thinking", "thinking": "", "signature": "x"}] if thinking else []) + [
+        {"type": "text", "text": text}]
+    body = {"model": "claude-haiku-5-5", "content": blocks, "stop_reason": "end_turn",
+            "usage": {"input_tokens": 1200, "output_tokens": 300}}
+    return 200, {}, json.dumps(body).encode()
+
+
+class _Transport:
+    def __init__(self, replies):
+        self.replies = list(replies)
+        self.requests = []
+
+    def __call__(self, url, headers, body, timeout):
+        self.requests.append((url, headers, json.loads(body)))
+        r = self.replies.pop(0)
+        if isinstance(r, Exception):
+            raise r
+        return r
+
+
+def _client(replies, **kw):
+    t = _Transport(replies)
+    sleeps = []
+    return AnthropicClient(api_key="test-key", transport=t, sleep=sleeps.append, **kw), t, sleeps
+
+
+def test_reads_text_blocks_not_the_first_block_and_prices_the_call():
+    c, t, _ = _client([_ok("the answer")])
+    r = c.complete("sys", "user")
+    assert r.text == "the answer" and r.tokens_in == 1200 and r.tokens_out == 300
+    assert r.cost_usd == pytest.approx((1200 * 0.10 + 300 * 0.50) / 1e6)
+    _, headers, body = t.requests[0]
+    assert headers["x-api-key"] == "test-key" and headers["anthropic-version"] == "2023-06-01"
+    assert body["model"] == "claude-haiku-5-5" and body["system"] == "sys"
+    # Haiku 5.5 rejects non-default sampling parameters: none may be sent
+    assert not {"temperature", "top_p", "top_k"} & set(body)
+
+
+def test_retries_rate_limit_server_error_and_timeout_then_succeeds():
+    c, t, sleeps = _client([(429, {"retry-after": "3"}, b""), (503, {}, b""), TimeoutError("slow"), _ok()])
+    r = c.complete("s", "u")
+    assert r.attempts == 4 and len(t.requests) == 4
+    assert sleeps[0] == 3.0 and len(sleeps) == 3
+
+
+def test_gives_up_after_max_attempts_with_the_failure_kind():
+    c, _, _ = _client([(529, {}, b"")] * 3, max_attempts=3)
+    with pytest.raises(LLMError) as e:
+        c.complete("s", "u")
+    assert e.value.kind == "rate_limit" and e.value.attempts == 3
+
+
+def test_client_errors_are_not_retried():
+    c, t, sleeps = _client([(400, {}, b'{"error":{"message":"temperature must be 1"}}'), _ok()])
+    with pytest.raises(LLMError) as e:
+        c.complete("s", "u")
+    assert e.value.kind == "client" and "temperature" in str(e.value)
+    assert len(t.requests) == 1 and sleeps == []
+
+
+def test_malformed_success_body_is_an_error_not_an_empty_answer():
+    c, _, _ = _client([(200, {}, b'{"content": "oops"}')])
+    with pytest.raises(LLMError) as e:
+        c.complete("s", "u")
+    assert e.value.kind == "bad_response"
+
+
+def test_missing_key_is_reported(monkeypatch):
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    with pytest.raises(LLMError):
+        AnthropicClient()
+
+
+def test_unknown_model_has_no_price():
+    assert LLMResponse("x", "some-other-model", 10, 10, 1).cost_usd is None
+
+
+@pytest.mark.parametrize("text", [
+    '{"status": "answered", "answer": "a"}',
+    '```json\n{"status": "answered", "answer": "a"}\n```',
+    'Here is the result:\n{"status": "answered", "answer": "a"}\nHope this helps.',
+    'note {not json} then {"status": "answered", "answer": "a"}',
+])
+def test_parse_model_json_tolerates_wrapping(text):
+    assert parse_model_json(text) == {"status": "answered", "answer": "a"}
+
+
+def test_parse_model_json_handles_braces_inside_strings_and_rejects_garbage():
+    assert parse_model_json('x {"answer": "set {a} and \\"b\\"", "status": "answered"} y')["answer"] == 'set {a} and "b"'
+    assert parse_model_json("no json here") is None
+    assert parse_model_json("[1, 2, 3]") is None
+    assert parse_model_json('{"status": "answered"') is None
+
+
+def test_normalise_coerces_ids_and_nulls_only():
+    out = _normalise({"status": "answered", "answer": None, "calculations": None,
+                      "claims": [{"text": "t", "citations": 12, "quote": None}]})
+    assert out["claims"][0]["citations"] == ["12"] and out["claims"][0]["quote"] == ""
+    assert out["answer"] == "" and out["calculations"] == []
+
+
+def test_chunk_format_carries_unit_and_marks_inherited_units():
+    h = Hit(7, 0.5, "BA_2022_10K", "BA", 'The "Boeing" Company', 2022, "FY", "10-K", "2022-12-31",
+            "Item 8. Financial Statements", 78, 78, "table", "| a | 1 |",
+            {"unit": "millions", "unit_source": "section_default"})
+    s = format_chunk(h)
+    assert s.startswith('<chunk id="7" ') and 'unit="millions"' in s and 'unit_inherited="yes"' in s
+    assert "company=\"The 'Boeing' Company\"" in s and 'pages="78"' in s
+
+
+def test_hashing_embedder_is_deterministic_and_normalised():
+    e = HashingEmbedder()
+    a, b = e.embed_query("total revenues 2022"), e.embed_passages(["total revenues 2022"])[0]
+    assert a == b and len(a) == 384 and abs(sum(x * x for x in a) - 1) < 1e-9
+    assert BGE_QUERY_PREFIX.endswith(": ")
+
+
+def _chunk(fy, text):
+    return ChunkRecord(chunk_id="c", text=text, ticker="BA", company="Boeing", fiscal_year=fy)
+
+
+def test_coverage_accepts_next_year_outlook_but_not_further_ahead():
+    outlook = _chunk(2022, "We expect to increase 737 production rates in 2023.")
+    assert check_coverage(Requested(("BA",), (2023,)), [outlook]).ok
+    assert not check_coverage(Requested(("BA",), (2024,)), [_chunk(2022, "deliveries through 2024")]).ok
+    assert not check_coverage(Requested(("BA",), (2023,)), [_chunk(2022, "Revenue was $66,608 in 2022.")]).ok

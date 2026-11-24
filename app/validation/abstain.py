@@ -42,19 +42,22 @@ class Coverage:
 
 
 COMPARATIVE_YEARS = 2   # a 10-K presents the two prior fiscal years alongside the current one
+FORWARD_YEARS = 1       # ... and discusses plans and guidance for the year after it
 
 
 def _covers_year(chunk: ChunkRecord, year: int) -> bool:
-    """A chunk covers a fiscal year if it comes from that year's report, or it
-    comes from a report at most COMPARATIVE_YEARS later *and* the year is
-    written in it (prior-year comparative columns).  A bare mention is not
-    enough: "notes due 2019" in a FY2015 report says nothing about FY2019."""
+    """A chunk covers a fiscal year if it comes from that year's report, or the
+    year is written in it and the report is close enough to speak about it:
+    at most COMPARATIVE_YEARS later (prior-year comparative columns) or
+    FORWARD_YEARS earlier (outlook: the FY2022 report on "production rates in
+    2023").  A bare mention is not enough: "notes due 2029" in a FY2022
+    report says nothing about FY2029."""
     if chunk.fiscal_year == year:
         return True
     mentioned = re.search(rf"(?<!\d){year}(?!\d)", chunk.text) is not None
     if chunk.fiscal_year is None:
         return mentioned
-    return mentioned and 0 < chunk.fiscal_year - year <= COMPARATIVE_YEARS
+    return mentioned and -FORWARD_YEARS <= chunk.fiscal_year - year <= COMPARATIVE_YEARS
 
 
 def check_coverage(requested: Requested, retrieved: Iterable[ChunkRecord]) -> Coverage:

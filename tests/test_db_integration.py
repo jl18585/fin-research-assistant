@@ -18,8 +18,13 @@ from app.ingest import pipeline
 from app.ingest.chunking import Block
 from app.ingest.pdf_parser import ParsedDocument
 from app.ingest.pipeline import DocMeta, ingest_document
+from app.llm.client import LLMError, ScriptedClient
+from app.orchestration.fixed_pipeline import PipelineConfig, answer_question
+from app.retrieval.embedder import HashingEmbedder
 from app.retrieval.filters import QueryFilters
 from app.retrieval.keyword import keyword_search, load_companies
+from app.retrieval.search import SearchConfig, search
+from app.retrieval.vector import embed_missing, vector_search
 
 URL = os.environ.get("FRA_TEST_DATABASE_URL")
 pytestmark = pytest.mark.skipif(not URL, reason="FRA_TEST_DATABASE_URL not set")
@@ -145,3 +150,116 @@ def test_keyword_search_ranks_and_filters(db, migrated):
     assert keyword_search(db, "revenue", k=5, filters=QueryFilters(tickers=["ACME"], fiscal_years=[2019])) == []
     assert keyword_search(db, "the of and", k=5) == []                 # only stop words: no query
     assert keyword_search(db, "O'Brien's \"quoted\" | & ! (text)", k=5) == []
+
+
+# ------------------------------------------------------------ fixed pipeline
+
+def _reply(db, **overrides):
+    table = db.query("SELECT id FROM chunks WHERE chunk_type = 'table'")[0]["id"]
+    base = {"status": "answered", "answer": "Acme's revenue was $12,500 million in 2022.",
+            "claims": [{"text": "Revenue was $12,500 million in 2022.", "citations": [str(table)],
+                        "quote": "| Revenue | $12,500 | $11,600 |"}],
+            "calculations": [], "abstain_reason": None}
+    base.update(overrides)
+    return base
+
+
+Q = "What was Acme's revenue in 2022?"
+
+
+def _ask(db, replies, question=Q, **cfg):
+    import json as _json
+    llm = ScriptedClient([r if isinstance(r, (str, Exception)) else _json.dumps(r) for r in replies])
+    res = answer_question(db, llm, question, PipelineConfig(**cfg), load_companies(db))
+    return res, llm
+
+
+def test_pipeline_returns_a_verified_answer(db, migrated):
+    res, llm = _ask(db, [_reply(db)])
+    assert res.status == "answered" and "12,500" in res.answer and res.validated
+    assert res.claims and res.model_calls == 1 and len(llm.calls) == 1
+    assert res.filters["parsed"]["tickers"] == ["ACME"] and res.retrieved[0]["doc"] == "ACME_2022_10K"
+    assert "<chunk id=" in llm.calls[0][1] and 'unit="millions"' in llm.calls[0][1]
+
+
+def test_pipeline_blocks_a_changed_number_and_a_made_up_quote(db, migrated):
+    wrong = _reply(db, answer="Revenue was $13,500 million.")
+    wrong["claims"][0]["text"] = "Revenue was $13,500 million in 2022."
+    res, _ = _ask(db, [wrong])
+    assert res.status == "abstained" and any(i["code"] == "NUMBER_UNSUPPORTED" for i in res.issues)
+
+    fake = _reply(db)
+    fake["claims"][0]["quote"] = "Revenue grew strongly across all regions"
+    res, _ = _ask(db, [fake])
+    assert res.status == "abstained" and any(i["code"] == "QUOTE_NOT_FOUND" for i in res.issues)
+
+    ghost = _reply(db)
+    ghost["claims"][0]["citations"] = ["999999999"]            # a chunk the model was never shown
+    res, _ = _ask(db, [ghost])
+    assert res.status == "abstained" and any(i["code"] == "CHUNK_NOT_FOUND" for i in res.issues)
+
+
+def test_pipeline_repairs_one_bad_reply_then_fails_cleanly(db, migrated):
+    res, llm = _ask(db, ["Sure! The revenue was high.", _reply(db)])
+    assert res.status == "answered" and res.model_calls == 2
+    assert "not a single valid JSON object" in llm.calls[1][1]
+
+    res, _ = _ask(db, ["not json", "still not json"])
+    assert res.status == "failed" and res.answer == "" and res.issues[0]["code"] == "OUTPUT_NOT_JSON"
+
+    res, _ = _ask(db, [LLMError("timeout", "no reply")])
+    assert res.status == "failed" and res.answer == "" and res.issues[0]["code"] == "MODEL_CALL_FAILED"
+
+
+def test_pipeline_abstains_without_calling_the_model_when_nothing_matches(db, migrated):
+    res, llm = _ask(db, [], question="What was Acme's revenue according to its 10-Q for the third quarter?")
+    assert res.status == "abstained" and llm.calls == [] and res.model_calls == 0
+
+
+def test_year_filter_is_relaxed_but_coverage_still_decides(db, migrated):
+    companies = load_companies(db)
+    found = search(db, "What will Acme's revenue be in 2031?", SearchConfig(), companies)
+    assert found.year_relaxed and found.hits and found.applied.fiscal_years == []
+    # the model answers anyway; the validator sees that no FY2031 evidence was retrieved
+    res, _ = _ask(db, [_reply(db)], question="What will Acme's revenue be in 2031?")
+    assert res.status == "abstained" and any(i["code"] == "MISSING_PERIOD" for i in res.issues)
+
+
+def test_model_abstention_is_passed_through(db, migrated):
+    res, _ = _ask(db, [{"status": "abstained", "answer": "", "claims": [], "calculations": [],
+                        "abstain_reason": "headcount by country is not disclosed"}])
+    assert res.status == "abstained" and "not disclosed" in res.abstain_reason and res.raw_status == "abstained"
+
+
+def test_validation_can_be_switched_off_for_comparison_runs(db, migrated):
+    wrong = _reply(db, answer="Revenue was $13,500 million.")
+    res, _ = _ask(db, [wrong], validate=False)
+    assert res.status == "answered" and "13,500" in res.answer and not res.validated
+
+
+# ------------------------------------------------------- vector and hybrid search
+
+def _has_vector(db):
+    return bool(db.query("SELECT 1 AS x FROM information_schema.columns "
+                         "WHERE table_name = 'chunks' AND column_name = 'embedding' "
+                         "AND table_schema = current_schema()"))
+
+
+def test_vector_and_hybrid_search(db, migrated):
+    if not _has_vector(db):
+        pytest.skip("pgvector is not available on this server")
+    emb = HashingEmbedder()
+    n = embed_missing(db, emb)
+    assert n == db.query("SELECT count(*) AS c FROM chunks")[0]["c"] and embed_missing(db, emb) == 0
+    hits = vector_search(db, emb.embed_query("anvils and rocket skates for coyotes"), k=3)
+    assert hits and hits[0].doc_key == "ACME_2022_10K" and "anvils" in hits[0].text
+    assert hits[0].score > hits[-1].score or len(hits) == 1
+    only = vector_search(db, emb.embed_query("employees"), k=5, filters=QueryFilters(tickers=["GLBX"]))
+    assert {h.ticker for h in only} == {"GLBX"}
+
+    companies = load_companies(db)
+    hybrid = search(db, "How many full-time employees does Globex have?",
+                    SearchConfig(mode="hybrid", k=3), companies, emb)
+    assert hybrid.hits[0].ticker == "GLBX" and set(hybrid.rankings) == {"keyword", "vector"}
+    with pytest.raises(ValueError):
+        search(db, "employees", SearchConfig(mode="vector"), companies, None)

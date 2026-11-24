@@ -1,0 +1,189 @@
+"""End-to-end evaluation of a pipeline configuration (plan A5).
+
+    python eval/run_eval.py --config fixed-hybrid-haiku55 --testset eval/testset/v0.jsonl --embedder fastembed
+
+For every question: retrieve, call the model once, validate, store the answer
+and its citations, and grade what can be graded automatically:
+
+* unanswerable -> correct iff the system abstained;
+* table        -> correct iff the gold figure is written in the answer
+                  (as written in the filing, or the same amount at another scale);
+* fact         -> left ungraded here (`auto_correct: null`); graded by a person
+                  with `eval/apply_grades.py`.
+
+The run is written to `eval_runs` / `eval_results`, the answers to `answers` /
+`citations`.  `--budget-usd` stops the run before the model spend exceeds it.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from dataclasses import asdict
+from decimal import Decimal
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from app.db.client import Database, connect                                  # noqa: E402
+from app.llm.client import AnthropicClient, LLMClient                         # noqa: E402
+from app.orchestration.fixed_pipeline import PipelineResult, answer_question  # noqa: E402
+from app.retrieval.embedder import Embedder                                   # noqa: E402
+from app.retrieval.keyword import load_companies                              # noqa: E402
+from app.tools.numparse import extract_numbers                                # noqa: E402
+from eval.common import corpus_version, covers, evidence_ranks, load_testset, make_embedder, start_run   # noqa: E402
+from eval.configs import PIPELINES, needs_embedder, pipeline_config, search_settings   # noqa: E402
+
+_SCALES = {"thousand": Decimal(1000), "million": Decimal(10) ** 6, "billion": Decimal(10) ** 9}
+
+
+def table_answer_correct(answer: str, gold_value: float | int, gold_unit: str) -> bool:
+    gold = abs(Decimal(str(gold_value)))
+    scale = next((v for k, v in _SCALES.items() if k in gold_unit.lower()), Decimal(1))
+    for n in extract_numbers(answer):
+        if abs(n.mantissa) == gold and n.scale in (Decimal(1), scale):
+            return True
+        if abs(n.value) == gold * scale:
+            return True
+    return False
+
+
+def save_answer(db: Database, res: PipelineResult, model_config_id: int) -> int:
+    payload = {"answer": res.answer, "claims": res.claims, "abstain_reason": res.abstain_reason,
+               "issues": res.issues, "raw_status": res.raw_status, "validated": res.validated,
+               "retrieved": res.retrieved, "filters": res.filters}
+    answer_id = db.query(
+        "INSERT INTO answers (question, answer_json, status, model_config_id, latency_ms, tokens_in, "
+        "tokens_out, cost) VALUES (%(q)s::text, %(a)s::jsonb, %(s)s::text, %(c)s::bigint, %(l)s::int, "
+        "%(ti)s::int, %(to)s::int, %(cost)s::numeric) RETURNING id",
+        {"q": res.question, "a": payload, "s": res.status, "c": model_config_id,
+         "l": res.latency_ms.get("total"), "ti": res.tokens_in, "to": res.tokens_out,
+         "cost": res.cost_usd})[0]["id"]
+    shown = {str(r["chunk_id"]) for r in res.retrieved}
+    rows = [[answer_id, int(cid), claim.get("quote", ""), res.validated]
+            for claim in res.claims for cid in claim.get("citations", []) if str(cid) in shown]
+    if rows:
+        db.copy_rows("citations", ["answer_id", "chunk_id", "quote", "verified"], rows)
+    return int(answer_id)
+
+
+def run(db: Database, llm: LLMClient, testset_path: Path, config_name: str, corpus: str,
+        embedder: Embedder | None, budget_usd: float | None, limit: int | None) -> dict[str, Any]:
+    cfg = pipeline_config(config_name)
+    spec = PIPELINES[config_name]
+    questions, testset_sha = load_testset(testset_path)
+    if limit:
+        questions = questions[:limit]
+    companies = load_companies(db)
+    emb_name = embedder.name if (embedder is not None and needs_embedder(spec["retrieval"])) else None
+    cfg_id, run_id, sha, dirty = start_run(
+        db, config_name=config_name, retrieval_mode=cfg.search.mode, k=cfg.search.k,
+        params={"search": search_settings(spec["retrieval"]), "validate": cfg.validate,
+                "max_context_tokens": cfg.max_context_tokens}, llm=spec["llm"], embedding_model=emb_name,
+        prompt_version=cfg.prompt_version, orchestration="fixed", testset_name=testset_path.name,
+        testset_sha=testset_sha, corpus=corpus, summary={"state": "running"})
+
+    rows: list[dict[str, Any]] = []
+    spent = 0.0
+    stopped_for_budget = False
+    for q in questions:
+        if budget_usd is not None and spent >= budget_usd:
+            stopped_for_budget = True
+            break
+        res = answer_question(db, llm, q["question"], cfg, companies, embedder)
+        spent += res.cost_usd or 0.0
+        answer_id = save_answer(db, res, cfg_id)
+        gold = q.get("gold_evidence", [])
+        shown = [(r["doc"], r["page_start"], r["page_end"]) for r in res.retrieved]
+        cited_ids = {str(c) for claim in res.claims for c in claim.get("citations", [])}
+        cited = [(r["doc"], r["page_start"], r["page_end"]) for r in res.retrieved if str(r["chunk_id"]) in cited_ids]
+        auto: bool | None
+        if not q["answerable"]:
+            auto = res.status == "abstained"
+        elif res.status != "answered":
+            auto = False
+        elif q["type"] == "table":
+            auto = table_answer_correct(res.answer, q["gold_value"], q["gold_unit"])
+        else:
+            auto = None
+        row = {
+            "question_id": q["id"], "type": q["type"], "answerable": q["answerable"],
+            "question": q["question"], "gold_answer": q.get("gold_answer"),
+            "status": res.status, "raw_status": res.raw_status, "answer": res.answer, "claims": res.claims,
+            "abstain_reason": res.abstain_reason, "issues": res.issues, "auto_correct": auto,
+            "evidence_ranks_in_context": evidence_ranks(shown, gold),
+            "cites_gold_page": (any(covers(d, a, b, e) for d, a, b in cited for e in gold) if gold and cited else None),
+            "n_context_chunks": len(res.retrieved), "filters": res.filters,
+            "tokens_in": res.tokens_in, "tokens_out": res.tokens_out, "cost_usd": res.cost_usd,
+            "latency_ms": res.latency_ms, "model_calls": res.model_calls, "answer_id": answer_id,
+            "raw_model_output": res.raw_model_output,
+        }
+        rows.append(row)
+        print(f"{q['id']:8s} {res.status:9s} auto={str(auto):5s} in={res.tokens_in:6d} out={res.tokens_out:5d} "
+              f"{res.latency_ms.get('total', 0):6d}ms  {res.answer[:90]!r}", flush=True)
+
+    def med(values: list[float]) -> float | None:
+        values = sorted(values)
+        return values[len(values) // 2] if values else None
+
+    called = [r for r in rows if r["model_calls"]]
+    unans = [r for r in rows if not r["answerable"]]
+    summary: dict[str, Any] = {
+        "state": "stopped_for_budget" if stopped_for_budget else "complete",
+        "n_questions": len(rows), "n_planned": len(questions),
+        "status_counts": {s: sum(1 for r in rows if r["status"] == s) for s in ("answered", "abstained", "failed")},
+        "by_type": {t: {"n": sum(1 for r in rows if r["type"] == t),
+                        "answered": sum(1 for r in rows if r["type"] == t and r["status"] == "answered"),
+                        "abstained": sum(1 for r in rows if r["type"] == t and r["status"] == "abstained"),
+                        "failed": sum(1 for r in rows if r["type"] == t and r["status"] == "failed"),
+                        "auto_correct": sum(1 for r in rows if r["type"] == t and r["auto_correct"] is True),
+                        "auto_ungraded": sum(1 for r in rows if r["type"] == t and r["auto_correct"] is None)}
+                    for t in sorted({r["type"] for r in rows})},
+        "abstain_recall_unanswerable": (sum(1 for r in unans if r["status"] == "abstained") / len(unans)) if unans else None,
+        "model_abstained_then_validator": {
+            "model_answered_validator_blocked": sum(1 for r in rows if r["raw_status"] == "answered" and r["status"] != "answered"),
+            "model_abstained": sum(1 for r in rows if r["raw_status"] == "abstained")},
+        "tokens_in": sum(r["tokens_in"] for r in rows), "tokens_out": sum(r["tokens_out"] for r in rows),
+        "cost_usd": round(spent, 6),
+        "median_latency_ms_total": med([r["latency_ms"].get("total", 0) for r in called]),
+        "median_latency_ms_model": med([r["latency_ms"].get("model", 0) for r in called]),
+        "median_tokens_in": med([r["tokens_in"] for r in called]),
+    }
+    db.execute("UPDATE eval_runs SET summary = %(s)s::jsonb WHERE id = %(id)s::bigint", {"s": summary, "id": run_id})
+    db.copy_rows("eval_results", ["run_id", "question_id", "metrics"],
+                 ([run_id, r["question_id"], {k: v for k, v in r.items() if k != "raw_model_output"}] for r in rows))
+    return {"run_id": run_id, "config": config_name, "pipeline": spec, "search": search_settings(spec["retrieval"]),
+            "prompt_version": cfg.prompt_version, "llm": getattr(llm, "model", None), "embedding_model": emb_name,
+            "git_sha": sha, "git_dirty": dirty, "testset": testset_path.name, "testset_sha256": testset_sha,
+            "corpus_version": corpus, "db_backend": db.backend, "summary": summary, "per_question": rows}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", required=True, choices=sorted(PIPELINES))
+    ap.add_argument("--testset", default=str(ROOT / "eval" / "testset" / "v0.jsonl"))
+    ap.add_argument("--embedder", default="none", choices=["none", "fastembed", "hashing"])
+    ap.add_argument("--corpus-manifest", default=str(ROOT / "corpus" / "v0.json"))
+    ap.add_argument("--budget-usd", type=float, default=1.0)
+    ap.add_argument("--limit", type=int)
+    ap.add_argument("--out-dir")
+    args = ap.parse_args()
+    db = connect()
+    llm = AnthropicClient(PIPELINES[args.config]["llm"])
+    result = run(db, llm, Path(args.testset), args.config, corpus_version(Path(args.corpus_manifest)),
+                 make_embedder(args.embedder), args.budget_usd, args.limit)
+    print(json.dumps(result["summary"], indent=2))
+    if args.out_dir:
+        out = Path(args.out_dir)
+        out.mkdir(parents=True, exist_ok=True)
+        (out / f"answers_{Path(args.testset).stem}_{args.config}.json").write_text(
+            json.dumps(result, indent=2, default=str), encoding="utf-8")
+    db.close()
+    return 0 if result["summary"]["state"] == "complete" else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

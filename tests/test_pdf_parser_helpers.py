@@ -2,7 +2,7 @@
 
 import pytest
 
-from app.ingest.pdf_parser import Line, Word, _column_heads, _group_lines, item_heading
+from app.ingest.pdf_parser import Line, Word, _column_heads, _group_lines, _join_stacked, _merge_striped, item_heading
 from app.ingest.tables import Grid
 
 
@@ -69,3 +69,71 @@ def test_no_header_when_nothing_sits_over_a_data_column():
     lines = [_line(0, (20, 150, "Accounts receivable consisted of the following:"))]
     header, rest = _column_heads(lines, grid)
     assert header is None and rest == lines
+
+
+# ---------------------------------------------------------------- table regions
+
+class _Row:
+    def __init__(self, cells):
+        self.cells = cells
+
+
+class _Cand:
+    """Stand-in for a pdfplumber Table: bbox, rows[].cells, extract()."""
+
+    def __init__(self, top, rows, edges=(20, 200, 260, 320)):
+        self._rows = rows
+        h = 10
+        self.bbox = (edges[0], top, edges[-1], top + h * len(rows))
+        self.rows = [_Row([(edges[n], top + h * i, edges[n + 1], top + h * (i + 1)) for n in range(len(edges) - 1)])
+                     for i in range(len(rows))]
+
+    def extract(self):
+        return self._rows
+
+
+def test_stacked_blocks_of_one_table_are_joined():
+    upper = _Cand(100, [["Commercial", "$9,560", "$7,527"], ["Government", "7,681", "8,553"],
+                        ["Total", "17,241", "16,080"]])
+    lower = _Cand(135, [["Revenue recognized at a point in time", "50%", "45%"],
+                        ["Revenue from the U.S. government", "33%", "40%"],
+                        ["Revenue on fixed-price contracts", "88%", "86%"]])      # gap 5, nothing between
+    joined = _merge_striped(None, [upper, lower], lines=[])
+    assert len(joined) == 1
+    bbox, raw, _ = joined[0]
+    assert [r[0] for r in raw][2:4] == ["Total", "Revenue recognized at a point in time"]
+    assert bbox[1] == 100 and bbox[3] == 165
+
+
+def test_tables_with_text_between_or_other_columns_stay_separate():
+    upper = ((20, 100, 320, 120), [["a", "1", "2"], ["b", "3", "4"]],
+             [[(20, 100, 200, 110), (200, 100, 260, 110), (260, 100, 320, 110)]] * 2)
+    lower = ((20, 126, 320, 146), [["c", "5", "6"], ["d", "7", "8"]],
+             [[(20, 126, 200, 136), (200, 126, 260, 136), (260, 126, 320, 136)]] * 2)
+    caption = _line(121, (20, 150, "Year ended December 31:"))
+    caption.words[0].bottom = 125
+    assert len(_join_stacked([upper, lower], [caption])) == 2
+    assert len(_join_stacked([upper, lower], [])) == 1
+    other_cols = (lower[0], lower[1], [[(20, 126, 180, 136), (180, 126, 250, 136), (250, 126, 320, 136)]] * 2)
+    assert len(_join_stacked([upper, other_cols], [])) == 2
+    far = ((20, 160, 320, 180), lower[1], [[(20, 160, 200, 170), (200, 160, 260, 170), (260, 160, 320, 170)]] * 2)
+    assert len(_join_stacked([upper, far], [])) == 2
+
+
+def test_striped_rows_are_merged_and_a_sentence_above_is_not_absorbed():
+    # shaded rows at y=100 and y=120; unshaded rows at 110 and 130; a sentence at 88
+    stripes = [_Cand(100, [["Money market funds", "3,017", "3,017"]]),
+               _Cand(120, [["U.S. Treasury securities", "471", "466"]])]
+    for c in stripes:
+        c.bbox = (20, c.bbox[1], 320, c.bbox[1] + 10)
+    lines = [
+        _line(88, (20, 300, "The maturities as of December 31, 2022 were as follows:")),
+        _line(101, (22, 120, "Money market funds"), (230, 255, "3,017"), (290, 315, "3,017")),
+        _line(111, (22, 100, "Commercial paper"), (235, 255, "669"), (295, 315, "665")),
+        _line(121, (22, 140, "U.S. Treasury securities"), (235, 255, "471"), (295, 315, "466")),
+        _line(131, (22, 60, "Total"), (225, 255, "$4,157"), (285, 315, "$4,148")),
+    ]
+    merged = _merge_striped(None, stripes, lines)
+    assert len(merged) == 1
+    labels = [r[0] for r in merged[0][1]]
+    assert labels == ["Money market funds", "Commercial paper", "U.S. Treasury securities", "Total"]

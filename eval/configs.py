@@ -1,0 +1,49 @@
+"""Named experiment configurations.  A result is always reported under the
+name of the configuration that produced it; changing a setting means adding a
+name, not editing one."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from app.orchestration.fixed_pipeline import PROMPT_VERSION, PipelineConfig
+from app.retrieval.search import SearchConfig
+
+RETRIEVAL: dict[str, SearchConfig] = {
+    # V0a baselines (kept as first measured: no year relaxation)
+    "keyword-nofilter": SearchConfig("keyword", use_filters=False, normalization=1, relax_year=False),
+    "keyword-filtered": SearchConfig("keyword", use_filters=True, normalization=1, relax_year=False),
+    "keyword-filtered-norm0": SearchConfig("keyword", use_filters=True, normalization=0, relax_year=False),
+    # current
+    "keyword": SearchConfig("keyword"),
+    "vector": SearchConfig("vector"),
+    "hybrid": SearchConfig("hybrid"),
+    "vector-nofilter": SearchConfig("vector", use_filters=False),
+    "hybrid-nofilter": SearchConfig("hybrid", use_filters=False),
+}
+
+PIPELINES: dict[str, dict[str, Any]] = {
+    # name -> retrieval config, model, validation
+    "fixed-keyword-haiku55": {"retrieval": "keyword", "llm": "claude-haiku-5-5", "validate": True},
+    "fixed-hybrid-haiku55": {"retrieval": "hybrid", "llm": "claude-haiku-5-5", "validate": True},
+    "fixed-hybrid-haiku55-novalidate": {"retrieval": "hybrid", "llm": "claude-haiku-5-5", "validate": False},
+}
+
+
+def needs_embedder(retrieval_name: str) -> bool:
+    return RETRIEVAL[retrieval_name].mode != "keyword"
+
+
+def search_settings(name: str) -> dict[str, Any]:
+    c = RETRIEVAL[name]
+    return {"mode": c.mode, "use_filters": c.use_filters, "k": c.k, "candidates": c.candidates,
+            "rrf_k": c.rrf_k, "normalization": c.normalization, "relax_year": c.relax_year}
+
+
+def pipeline_config(name: str, k: int = 10) -> PipelineConfig:
+    p = PIPELINES[name]
+    base = RETRIEVAL[p["retrieval"]]
+    return PipelineConfig(
+        search=SearchConfig(base.mode, base.use_filters, k, base.candidates, base.rrf_k, base.normalization,
+                            base.relax_year),
+        validate=p["validate"], prompt_version=PROMPT_VERSION)

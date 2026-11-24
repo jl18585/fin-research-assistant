@@ -26,7 +26,7 @@ from app.ingest.tables import (Grid, Unit, drop_empty_columns, find_unit, max_ab
                                normalize_grid, to_markdown)
 
 PARSER_NAME = "pdfplumber-lattice"
-PARSER_VERSION = "3"
+PARSER_VERSION = "4"
 
 _ITEM = re.compile(
     r"^items?\s+(\d{1,2}[A-C]?(?:\s*(?:,|and|&|,\s*and)\s*\d{1,2}[A-C]?)*)\s*[.:\-–—]?\s*(.{0,140})$",
@@ -231,9 +231,19 @@ def _merge_striped(page: Any, cands: list[Any], lines: list["Line"]) -> list[tup
         top, bottom = group[0].bbox[1], group[-1].bbox[3]
         row_h = max(group[0].bbox[3] - group[0].bbox[1], 8.0)
 
+        label_right = min((c[2] for g in group for r in g.rows for c in r.cells[:1] if c), default=x0)
+
         def is_row(line: "Line") -> bool:
-            nums = [w for w in line.words[1:] if _NUM_TOKEN.match(w.text)]
-            return bool(nums) and line.x0 >= x0 - 3 and line.x1 <= x1 + 3
+            """An unshaded table row: sits inside the table's width and what it
+            has to the right of the label column is mostly numbers.  A sentence
+            that merely contains a year is not a row."""
+            if line.x0 < x0 - 3 or line.x1 > x1 + 3:
+                return False
+            data = [w for w in line.words if (w.x0 + w.x1) / 2 > label_right - 2]
+            nums = [w for w in data if _NUM_TOKEN.match(w.text) or w.text in "$€£"]
+            if not nums or len(nums) < 0.6 * len(data):
+                return False
+            return not line.text.rstrip().endswith((":", "."))
 
         grew = True
         while grew:
@@ -263,6 +273,31 @@ def _merge_striped(page: Any, cands: list[Any], lines: list["Line"]) -> list[tup
             boxes.append([(edges[n], line.top, edges[n + 1], line.bottom) for n in range(len(edges) - 1)])
         out.append(((x0, top, x1, bottom), raw, boxes))
         i = j
+    return _join_stacked(out, lines)
+
+
+def _edges(boxes: list[list[Any]]) -> list[float]:
+    return sorted({round(c[0]) for row in boxes for c in row if c} | {round(c[2]) for row in boxes for c in row if c})
+
+
+def _join_stacked(tables: list[Any], lines: list["Line"], max_gap: float = 12.0) -> list[Any]:
+    """Join tables that are one table drawn in two blocks: same width, same
+    column edges, a small vertical gap and no text in the gap (so the lower
+    block has no caption or column heads of its own)."""
+    tables = sorted(tables, key=lambda t: t[0][1])
+    out: list[Any] = []
+    for bbox, raw, boxes in tables:
+        if out:
+            pb, praw, pboxes = out[-1]
+            gap = bbox[1] - pb[3]
+            same_width = abs(pb[0] - bbox[0]) < 3 and abs(pb[2] - bbox[2]) < 3
+            same_cols = bool(raw) and bool(praw) and len(raw[0]) == len(praw[0]) and _edges(boxes) == _edges(pboxes)
+            text_between = any(pb[3] - 1 < (l.top + l.bottom) / 2 < bbox[1] + 1
+                               and l.x1 > bbox[0] and l.x0 < bbox[2] for l in lines)
+            if same_width and same_cols and -1 <= gap <= max_gap and not text_between:
+                out[-1] = ((pb[0], pb[1], pb[2], bbox[3]), list(praw) + list(raw), list(pboxes) + list(boxes))
+                continue
+        out.append((bbox, raw, boxes))
     return out
 
 

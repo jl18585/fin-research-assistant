@@ -34,11 +34,23 @@ def _from_github(repo_url: str, commit: str, rel: str) -> bytes:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", required=True)
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--out")
     ap.add_argument("--financebench", help="path to a local clone of the FinanceBench repository")
+    ap.add_argument("--financebench-questions", metavar="FILE",
+                    help="instead of documents, write FinanceBench's question file (pinned commit) to FILE")
     args = ap.parse_args()
 
     manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
+    if args.financebench_questions:
+        src = manifest["sources"]["financebench"]
+        rel = "data/financebench_open_source.jsonl"
+        data = (_from_clone(Path(args.financebench), src["commit"], rel) if args.financebench
+                else _from_github(src["repo"], src["commit"], rel))
+        Path(args.financebench_questions).write_bytes(data)
+        print(f"ok (fetched)   {rel}  {len(data):,} bytes")
+        return 0
+    if not args.out:
+        ap.error("--out is required")
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     failures = 0
