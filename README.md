@@ -10,10 +10,11 @@ Plan: `project-a-financial-research-assistant.md`. Requirements and their status
 
 | Area | State |
 |---|---|
-| PDF parsing (pages, tables with column heads and unit captions), chunking, ingest into PostgreSQL | runs on 3 real 10-K filings (571 pages, 1162 chunks); 1 of 10 sampled tables was split, so the table check is not passed yet |
-| Keyword retrieval (PostgreSQL full-text search, company / year filters) | measured: Recall@10 = 0.60 on 15 questions (baseline, not BM25) |
+| Ingest: PDF and EDGAR HTML parsing (tables with column heads and unit captions), chunking, PostgreSQL | runs on 4 real filings (3 10-K PDFs, 1 10-Q HTML; 1294 chunks). Table checks on three samples of 10: 1 / 0 / 0 split tables, 0 / 2 / 1 wrong unit attributions |
+| Retrieval: full-text, pgvector (bge-small-en-v1.5), RRF hybrid, company / year filters | measured on 15 questions: Recall@10 = 11 / 12 / 12 of 15 (keyword / vector / hybrid). Too few questions to rank the methods |
+| Fixed pipeline (retrieve, one Claude Haiku 5.5 call, validate), end-to-end eval script | implemented and tested with a scripted model; **no real model run yet** (the API key configured for CI is rejected) |
 | `compute` tool, output validation | implemented, unit-tested on synthetic data; not yet run on model output |
-| Vector and hybrid retrieval, answer generation, orchestration, service | not started (pgvector migration is in place and applied in CI) |
+| Agent orchestration, service, load and fault testing, deployment | not started |
 
 Reports with what was measured and how: `reports/`. Twenty development questions do not support a claim
 about overall accuracy.
@@ -27,11 +28,21 @@ bash scripts/dev_db.sh reset                          # local PostgreSQL 16, rol
 FRA_TEST_DATABASE_URL=postgresql://fra:fra@127.0.0.1:5432/fra python -m pytest -q   # + integration tests
 ```
 
-## Run V0 (offline part) on the real filings
+## Run V0 on the real filings
+
+The full run (pgvector, embeddings, EDGAR, model calls) is the `v0-run` GitHub Actions workflow; results
+are committed to the `ci-results` branch. Locally, with PostgreSQL + pgvector and network access:
+
+```bash
+pip install pydantic numpy "psycopg[binary]" pdfplumber fastembed beautifulsoup4 lxml
+SEC_USER_AGENT="Name email" bash scripts/run_v0.sh /path/to/data        # ANTHROPIC_API_KEY optional
+```
+
+Keyword retrieval only, no network beyond a local FinanceBench clone:
 
 ```bash
 git clone --filter=blob:none --no-checkout https://github.com/patronus-ai/financebench /path/to/financebench
-bash scripts/run_v0_offline.sh /path/to/data --financebench /path/to/financebench
+EMBEDDER=none PIPELINES="" FB_CLONE=/path/to/financebench bash scripts/run_v0.sh /path/to/data
 ```
 
 ## Layout
@@ -39,19 +50,22 @@ bash scripts/run_v0_offline.sh /path/to/data --financebench /path/to/financebenc
 ```
 app/tools/        compute.py, numparse.py
 app/validation/   validator.py (entry point), citations.py, numbers.py, abstain.py, schema.py
-app/ingest/       pdf_parser.py, tables.py, chunking.py, dedupe.py, pipeline.py
+app/ingest/       pdf_parser.py, html_parser.py, edgar.py, tables.py, chunking.py, dedupe.py, pipeline.py
 app/db/           client.py (psycopg / psql backends), migrate.py, migrations/*.sql
-app/retrieval/    keyword.py (full-text search), fusion.py (RRF), filters.py (query parsing)
+app/retrieval/    search.py (entry point), keyword.py, vector.py, embedder.py, fusion.py (RRF), filters.py
+app/llm/          client.py (Anthropic Messages API, retries)
+app/orchestration/ fixed_pipeline.py
 corpus/           v0.json (documents, sources, sha256)
-eval/             metrics.py, run_retrieval_eval.py, testset/v0.jsonl
-scripts/          run_v0_offline.sh, fetch_corpus.py, ingest_corpus.py, check_page_alignment.py,
-                  sample_tables.py, dev_db.sh, colab_bootstrap.sh (not yet run on Colab)
+eval/             configs.py, run_retrieval_eval.py, run_eval.py, metrics.py, testset/v0.jsonl
+scripts/          run_v0.sh, fetch_corpus.py, ingest_corpus.py, embed_corpus.py, check_page_alignment.py,
+                  sample_tables.py, dump_document.py, dev_db.sh, colab_bootstrap.sh (never run)
+runs/v0/          request.json (pushing a change starts the v0-run workflow)
 reports/          stage reports and evidence
 ```
 
 ## Data and licences
 
-Filings are public SEC documents. The three V0 PDFs and eight of the twenty V0 questions come from
+Filings are public SEC documents; the 10-Q is downloaded from SEC EDGAR. The three V0 PDFs and eight of the twenty V0 questions come from
 the FinanceBench open-source sample (https://github.com/patronus-ai/financebench, commit pinned in
 `corpus/v0.json`). The project plan records that sample as non-commercial use only; the repository
 at the pinned commit carries no licence file, so confirm against the dataset card before any

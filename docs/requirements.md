@@ -1,6 +1,6 @@
 # 需求清单与状态
 
-来源：`project-a-financial-research-assistant.md`。更新：2026-11-23，代码 `4870c5b`。
+来源：`project-a-financial-research-assistant.md`。更新：2026-11-23 晚，实测代码 `6117b43`。
 
 状态定义：
 
@@ -10,43 +10,43 @@
 - **已验证**：按原方案写明的验收条件，或在真实数据上，实际运行并通过
 - **受阻**：缺少外部条件，无法推进
 
-真实财报上的运行从 V0a 开始（3 份 10-K PDF），见 `reports/v0a-offline-ingest-and-keyword-retrieval.md`。
+真实财报上的运行见 `reports/v0a-offline-ingest-and-keyword-retrieval.md` 与 `reports/v0b-html-vector-hybrid-pipeline.md`（3 份 10-K PDF + 1 份 10-Q HTML）。
 "已验证"只指在说明栏写明的范围内验证过。
 
 ## 数据接入（A1）
 
 | # | 需求 | 状态 | 说明 |
 |---|---|---|---|
-| R1.1 | 下载 10-K / 10-Q，保存原始文件与来源地址，请求带身份标识 | 开发中 | FinanceBench PDF 按固定 commit 取回并校验 sha256（`corpus/v0.json`、`scripts/fetch_corpus.py`）；EDGAR 下载未做，开发机访问不了 sec.gov |
+| R1.1 | 下载 10-K / 10-Q，保存原始文件与来源地址，请求带身份标识 | 已验证（4 份文件） | FinanceBench PDF 按固定 commit 取回；EDGAR 按 CIK、报告类型、报告期解析地址并下载，请求带 `SEC_USER_AGENT`，间隔 0.25 秒；sha256 固定在 `corpus/v0.json` |
 | R1.2 | PDF 逐页解析并保留页码 | 已验证（3 份 PDF） | pdfplumber；页码与 FinanceBench 23 条证据全部对齐。PyMuPDF 与 Docling 的对比未做 |
-| R1.3 | HTML 按 Item 分节 | 未开始 | |
-| R1.4 | 表格单独成块、转 Markdown、不被切断 | 开发中 | 列头与单位说明已并入表格块；抽检 10 张，1 张被切断，未达标 |
+| R1.3 | HTML 按 Item 分节 | 已实现，1 份真实 10-Q 上运行 | `app/ingest/html_parser.py`；章节带 Part；人工看过章节序列并对了 8 个表内数值；没有系统抽检 |
+| R1.4 | 表格单独成块、转 Markdown、不被切断 | 开发中 | 三次各 10 张的抽检：切断 1 / 0 / 0，单位状态错误 0 / 2 / 1。第三次满足 V0-3，但每次都有新的错误类型 |
 | R1.5 | 文件 sha256 去重 | 已验证 | `documents.sha256` 唯一约束；真实文件重复入库不新增行 |
 | R1.6 | 块级近重复检查 | 已实现未验证 | 合成文本上测试 |
 | R1.7 | 按章节再按 300–500 token 切分，带重叠与元数据 | 已实现未验证 | 已在 3 份文件上运行（1162 块），Item 章节序列正确；块级元数据未做 30 块抽检；token 计数是正则近似 |
 | R1.8 | 另存 XBRL 财务数据作为数值核对来源 | 受阻 | 需要外网 |
 | R1.9 | 验收：30 块抽检元数据正确率 ≥ 95%，表格未被切断 | 未开始 | |
 | R1.10 | 验收：同一文件重复入库不新增行 | 已验证 | 3 份文件；集成测试覆盖两种数据库后端 |
-| R1.11 | 验收：记录文件数、块数、解析失败数及原因 | 已验证（3 份 PDF） | `documents.parse_stats`、`documents.error`、入库报告 JSON |
+| R1.11 | 验收：记录文件数、块数、解析失败数及原因 | 已验证（4 份文件） | `documents.parse_stats`、`documents.error`、入库报告 JSON |
 
 ## 检索（A2）
 
 | # | 需求 | 状态 | 说明 |
 |---|---|---|---|
-| R2.1 | PostgreSQL 全文检索（tsvector + GIN） | 已验证 | `app/retrieval/keyword.py`；15 题上 Recall@10 = 0.60；排序是 `ts_rank`，不是 BM25 |
-| R2.2 | pgvector 向量检索（HNSW，余弦），固定并记录向量模型版本 | 开发中 | 迁移 `0002_pgvector.sql` 在 CI 的 pgvector 0.8.7 上执行成功；向量化与检索未做 |
-| R2.3 | RRF 混合检索 | 已实现未验证 | 合并函数已有，未接 SQL |
-| R2.4 | 从问题解析公司 / 财年 / 报告类型作为筛选条件 | 开发中 | 已接入 SQL，公司表来自 `companies`；财年筛选会排除答案所在文件（v0-f08），语义待定 |
+| R2.1 | PostgreSQL 全文检索（tsvector + GIN） | 已验证 | `app/retrieval/keyword.py`；带筛选 15 题 Recall@10 = 11/15；排序是 `ts_rank`，不是 BM25 |
+| R2.2 | pgvector 向量检索（HNSW，余弦），固定并记录向量模型版本 | 已验证 | pgvector HNSW，余弦；bge-small-en-v1.5（fastembed 0.9.1），版本写入 `model_configs` 和 `run.json`；15 题 Recall@10 = 12/15 |
+| R2.3 | RRF 混合检索 | 已验证（有缺陷） | `app/retrieval/search.py`；15 题 Recall@10 = 12/15。RRF 会把只在一路排第一的证据挤出前 10，见 V0b 报告 4.3 |
+| R2.4 | 从问题解析公司 / 财年 / 报告类型作为筛选条件 | 已验证（V0 范围） | 筛选无结果时去掉财年重查；验证器允许报告覆盖下一财年的展望 |
 | R2.5 | 可选：交叉编码器重排 | 未开始 | |
-| R2.6 | 验收：三种检索 × 有无筛选的 Recall@5/10/20，按题型分列，并写出结论 | 未开始 | 指标函数已有 |
+| R2.6 | 验收：三种检索 × 有无筛选的 Recall@5/10/20，按题型分列，并写出结论 | 开发中 | 三种检索 × 有无筛选已在 15 题上测量；题量不足以写结论，按题型分列的正式对比在 V1 |
 
 ## 工具与编排（A3）
 
 | # | 需求 | 状态 | 说明 |
 |---|---|---|---|
-| R3.1 | `search_reports` 工具 | 未开始 | |
+| R3.1 | `search_reports` 工具 | 开发中 | 检索入口 `search()` 已有；还没有包成模型可调用的工具 |
 | R3.2 | `compute` 工具：白名单公式 + 受限表达式、输入绑定 chunk_id、单位处理 | 已实现未验证 | 48 个单元测试；未被模型实际调用过 |
-| R3.3 | 固定流程编排 | 未开始 | |
+| R3.3 | 固定流程编排 | 已实现未验证 | `app/orchestration/fixed_pipeline.py`，无计算环节；只用脚本化的假模型测过，真实模型调用返回 401 |
 | R3.4 | LangGraph Agent 编排（≤ 6 步） | 未开始 | |
 | R3.5 | 验收：两种编排在测试集上跑完，记录工具调用序列、耗时、token | 未开始 | |
 
@@ -70,7 +70,7 @@
 | R5.4 | 编排对比：固定流程 vs Agent | 未开始 | |
 | R5.5 | 验证开关对比 | 未开始 | |
 | R5.6 | ≥ 15 个失败案例分析，根因按固定分类统计 | 未开始 | |
-| R5.7 | 验收：`python eval/run_eval.py --config <id>` 一条命令出结果并写入 `eval_runs` | 未开始 | |
+| R5.7 | 验收：`python eval/run_eval.py --config <id>` 一条命令出结果并写入 `eval_runs` | 已实现未验证 | `eval/run_eval.py --config <名称>` 写入 `eval_runs`、`answers`、`citations`；没有成功的真实运行 |
 | R5.8 | 验收：README 三张表（检索、编排、失败根因） | 未开始 | |
 
 ## 服务化（A6）
@@ -82,7 +82,7 @@
 | R6.3 | Procrastinate 后台入库，重试、退避、超时 | 未开始 |
 | R6.4 | 三层去重（Idempotency-Key、sha256、排队锁） | 未开始 |
 | R6.5 | 输入校验、结构化日志、request_id 贯穿 | 未开始 |
-| R6.6 | 模型调用失败处理（超时、限流、5xx），不返回半成品 | 未开始 |
+| R6.6 | 模型调用失败处理（超时、限流、5xx），不返回半成品 | 开发中（客户端与流程已实现并有测试；服务层未做） |
 | R6.7 | 集成测试用 testcontainers 起真实 PostgreSQL | 未开始 |
 | R6.8 | CI：lint → 单元 → 集成 → 20 题评估冒烟 | 开发中（mypy、单元测试、PostgreSQL + pgvector 集成测试在 GitHub Actions 通过；评估冒烟未接） |
 | R6.9 | 验收：`docker compose up` 起全套，新机器 15 分钟内跑通 | 未开始 |

@@ -1,37 +1,44 @@
 # 当前状态与接续方式
 
-更新：2026-11-23 晚（美东）。新会话从这里读起。
+更新：2026-11-23 深夜（美东）。新会话从这里读起。
 
 ## 已有
 
-- 仓库 `jl18585/fin-research-assistant`：`main` = 阶段 0；`dev` = 开发分支，V0a 在 `4870c5b`。
-- 3 份真实 10-K（AMD、American Express、Boeing，FY2022）可以一条命令从空库解析入库并评估关键词检索：`scripts/run_v0_offline.sh`。
-- 报告：`reports/v0a-offline-ingest-and-keyword-retrieval.md`。V0 尚未验收，逐项状态在报告第 2 节。
-- CI：mypy + 195 个测试，Python 3.11 / 3.13；PostgreSQL 16 + pgvector 0.8.7 服务，集成测试在 psycopg 和 psql 两种后端各跑一遍。
-- Drive 文件夹 `fin-research-assistant`（id `1cux1MzH1n2desiXe7LDtWa5p_GV81nCR`）：`reports/`、`results/`、`backups/`。
+- 仓库 `jl18585/fin-research-assistant`，开发分支 `dev`。最近一次完整实测的代码是 `6117b43`。
+- V0 的检索以前部分在 GitHub Actions 上一条命令跑通：4 份真实文件（3 份 10-K PDF + 1 份 EDGAR 10-Q HTML）
+  → 1294 块 → pgvector → 关键词 / 向量 / 混合检索评估。
+- 固定流程（检索 → Haiku 5.5 → 验证器）与端到端评估脚本已写好、有测试。
+- 报告：`reports/v0a-offline-ingest-and-keyword-retrieval.md`、`reports/v0b-html-vector-hybrid-pipeline.md`。
+  V0 未验收，逐项状态在 V0b 报告第 2 节。
+- 运行结果在 `ci-results` 分支的 `v0/` 目录，副本在 Drive `fin-research-assistant/results/`。
 
-## 尚无
+## 受阻
 
-向量检索、混合检索、模型生成、答案验证在真实数据上的任何运行；10-Q HTML 路径；EDGAR 下载。
+**生成环节没有任何真实结果。** 仓库 secret `ANTHROPIC_API_KEY` 不是有效密钥：长度 31，不以 `sk-ant-` 开头，
+接口返回 401。需要负责人更换。
+
+## 怎么跑
+
+- 完整运行：改 `runs/v0/request.json` 并推到 `dev`，或在 Actions 页面手动运行 `v0-run`（手动运行默认带生成）。
+  一次约 12 分钟，其中向量化 8 分钟。结果自动提交到 `ci-results` 分支。
+- 开发机：`bash scripts/dev_db.sh reset`，然后
+  `EMBEDDER=none PIPELINES="" FB_CLONE=<FinanceBench 克隆> bash scripts/run_v0.sh <数据目录>`（只有关键词检索）。
+- 测试：`FRA_TEST_DATABASE_URL=postgresql://fra:fra@127.0.0.1:5432/fra python -m pytest -q`，230 个，本机跳过 1 个。
 
 ## 环境事实
 
-- 云端工作区：Python 3.13、pdfplumber、PostgreSQL 16（无 pgvector、无服务器头文件、无 Python 驱动）。
-  2026-11-23 晚复测：pypi.org、www.sec.gov、huggingface.co、raw.githubusercontent.com 仍被出口代理拒绝（403）。
-  公开 GitHub 仓库可以用 git 只读克隆，FinanceBench 的 PDF 就是这样取到的。
-- GitHub Actions 有外网，是目前唯一能装包、能跑 pgvector 的环境。下一步把完整流程放到那里运行。
-- Colab：没有连接器，只能经桌面端浏览器面板操作；本次没有使用。
-- SEC 请求的联系邮箱通过 `SEC_USER_AGENT` 提供，不写进仓库。在 Actions 里需要负责人添加为 secret。
+- 云端工作区：外网只通 GitHub（git 可只读克隆公开仓库）；没有 pgvector、没有 Python 数据库驱动、装不了包。
+  读不到 Actions 的 secrets 列表，下载不了 artifact，所以结果走 `ci-results` 分支。
+- GitHub Actions：有外网；`SEC_USER_AGENT` 可用（EDGAR 下载成功）。
+- 模型：Claude Haiku 5.5，决定与预算见 `docs/model-choice.md`。到目前为止花费 $0。
 
 ## 接续步骤
 
-1. `git clone` 仓库，切到 `dev`；`bash scripts/dev_db.sh reset`；
-   `FRA_TEST_DATABASE_URL=postgresql://fra:fra@127.0.0.1:5432/fra python -m pytest -q` 应为 195 通过。
-2. 取 FinanceBench：`git clone --filter=blob:none --no-checkout https://github.com/patronus-ai/financebench`，
-   再 `bash scripts/run_v0_offline.sh <数据目录> --financebench <克隆路径>`，应复现报告第 5 节的数字。
-3. 按报告第 7 节"下一步"继续：修表格切断与隔行底色表的瑕疵并重新抽样；在 Actions 里跑向量化与混合检索；接入固定流程与验证器。
+1. 确认密钥已更换 → 把 `runs/v0/request.json` 的 `pipelines` 设为 `["fixed-hybrid-haiku55"]` 并推送。
+2. 从 `ci-results` 取 `answers_v0_fixed-hybrid-haiku55.json`，20 题逐题人工核对，写评分文件，出 V0 验收结论。
+3. 同一次运行会测 `hybrid-rrf10`、`hybrid-c20`，据此决定混合检索的合并方式。
+4. V0 验收后按 `docs/version-plan.md` 进入 V1。
 
-## 待负责人决定
+## 待负责人处理
 
-- 生成与 Agent 使用的模型和费用上限。
-- 在仓库 Settings → Secrets and variables → Actions 添加 `SEC_USER_AGENT` 和所选模型的 API key。
+- 更换 `ANTHROPIC_API_KEY`。
