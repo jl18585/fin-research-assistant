@@ -1,15 +1,23 @@
 {
-  "note": "V3 preparation, development use: all 68 V1 questions (38 fact, 30 unanswerable; both former halves, all run before) with the V2 configuration after the three fixes of aa2bd10 and with prompt caching on. Purposes: a wrong-answer rate on V1's kind of question that can be set beside V1's 0.111; first real measurement of prompt caching (cache_read_tokens / cache_write_tokens in the answers file). One round. Spend cap 0.35 USD; expected about 0.22 USD.",
-  "label": "v3-dev-v1questions",
+  "note": "V3 first development run: the 21 development questions of eval/testset/v3.jsonl (18 that need two or more filings, 3 unanswerable), fixed pipeline and agent, one round each; same model, prompt rules (v0.5), tools, validator and prompt caching. Retrieval table on the same questions (no model cost except the query-writing calls of the -x configurations). Spend cap 0.40 USD per pipeline; expected about 0.17 (fixed) and 0.25 (agent).",
+  "label": "v3-dev",
   "corpus": "corpus/v1.json",
-  "testset": "eval/testset/v1.jsonl",
+  "testset": "eval/testset/v3.jsonl",
+  "split": "dev",
   "pipelines": [
-    "v2-calc5st-k30-haiku55-cache"
+    "v3-fixed-k20-haiku55",
+    "v3-agent-haiku55"
   ],
   "embedder": "fastembed",
-  "budget_usd": 0.35,
+  "budget_usd": 0.4,
   "repeats": 1,
   "retrieval_configs": [
-    "hybrid-bm25-rrf10-report-x-st"
+    "keyword-bm25",
+    "keyword-bm25-report",
+    "vector-report",
+    "hybrid-bm25-rrf10-report",
+    "hybrid-bm25-rrf10-report-x",
+    "hybrid-bm25-rrf10-report-x-st",
+    "hybrid-bm25-rrf10-report-x-st-multi"
   ]
 }
