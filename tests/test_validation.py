@@ -322,3 +322,5 @@ def test_programme_designations_are_names_not_quantities():
         "under the 777X program.")]
     assert "787" not in got and "737" not in got and "777" not in got
     assert {"4", "5", "38", "480"} <= set(got)
+    got = [n.raw for n in num.answer_numbers("Boeing was transitioning 787 production from 4 per month to 5 per month.")]
+    assert got == ["4", "5"]

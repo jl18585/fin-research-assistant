@@ -1,15 +1,16 @@
 {
-  "note": "eighth V1 run: development half, two repeats of the chosen configuration after the validator fix (programme designations such as '787' are names) and with answer keys for every fact question. Last run before the held-out run. Spend cap 0.15 USD per pipeline run; expected about 0.18 USD.",
-  "label": "v1",
+  "note": "V1 acceptance run on the held-out half (21 fact + 15 unanswerable questions). Run once. Chosen configuration, three generation rounds, three retrieval evaluations. Spend cap 0.20 USD per round; expected about 0.31 USD in total.",
+  "label": "v1-holdout",
   "corpus": "corpus/v1.json",
   "testset": "eval/testset/v1.jsonl",
-  "split": "dev",
+  "split": "holdout",
   "pipelines": [
     "v1-hybridreportx-k30-haiku55"
   ],
   "embedder": "fastembed",
-  "budget_usd": 0.15,
-  "repeats": 2,
+  "budget_usd": 0.2,
+  "repeats": 3,
+  "retrieval_repeats": 3,
   "retrieval_configs": [
     "hybrid-bm25-rrf10-report-x"
   ]

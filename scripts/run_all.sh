@@ -11,6 +11,7 @@
 #   TESTSET             test set (default eval/testset/v0.jsonl)
 #   RETRIEVAL_CONFIGS   retrieval configurations to compare (names in eval/configs.py); default: the V0 list
 #   WINDOWS             1: also embed sentence windows of the text chunks (needed by the "-win" configurations)
+#   RETRIEVAL_REPEATS   how many times to run the retrieval comparison (default 1)
 #   SPLIT               evaluate only this split of the test set: dev | holdout (default: all questions)
 #   EDGAR_CACHE         checkout of the corpus-raw branch; EDGAR filings are read from it instead of downloaded
 #   FRA_DATABASE_URL    PostgreSQL with an EMPTY database (default postgresql://fra:fra@127.0.0.1:5432/fra)
@@ -92,6 +93,11 @@ RETRIEVAL=()
 for c in ${RETRIEVAL_CONFIGS:-$DEFAULT_CONFIGS}; do RETRIEVAL+=(--config "$c"); done
 "$PY" "$ROOT/eval/run_retrieval_eval.py" --testset "$TESTSET" --corpus-manifest "$CORPUS" --embedder "$EMBEDDER" \
     "${SPLIT_ARGS[@]}" "${RETRIEVAL[@]}" --out-dir "$OUT"
+# Configurations that ask the model for extra queries differ from run to run: repeat to see the spread.
+for i in $(seq 2 "${RETRIEVAL_REPEATS:-1}"); do
+  "$PY" "$ROOT/eval/run_retrieval_eval.py" --testset "$TESTSET" --corpus-manifest "$CORPUS" --embedder "$EMBEDDER" \
+      "${SPLIT_ARGS[@]}" "${RETRIEVAL[@]}" --out-dir "$OUT/retrieval_r$i"
+done
 
 GENERATION="skipped: ANTHROPIC_API_KEY not set"
 GEN_RC=0

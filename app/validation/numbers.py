@@ -27,9 +27,9 @@ DEFAULT_IGNORE_PATTERNS: tuple[str, ...] = (
     r"\b(?:ASC|ASU|IFRS|IAS|SFAS|Rule|Regulation)\s+[\dA-Za-z][\w.\-()]*",
     r"\bS&P\s?500\b|\bFortune\s?\d+\b|\bRussell\s?\d+\b|\bNasdaq-100\b",
     r"\b401\(k\)|\bCOVID-19\b|\bCO2\b|\b5G\b|\b4G\b|\bWeb\s?3\b",
-    # a product or programme designation: "the 787 program", "737 MAX", "777X production system".
+    # a product or programme designation: "the 787 program", "737 MAX", "787 production from 4 to 5 per month".
     # Only before a noun that makes it a name; "480 aircraft" stays a quantity.
-    r"\b\d{3,4}[A-Za-z]?(?=\s+(?:MAX\b|programs?\b|family\b|series\b|production\s+(?:rates?|systems?|lines?)\b))",
+    r"\b\d{3,4}[A-Za-z]?(?=\s+(?:MAX\b|programs?\b|family\b|series\b|production\b))",
     r"\[[^\]\n]{0,60}\]",                       # citation markers: [1], [chunk_12]
     r"(?m)^\s*\(?\d{1,2}[.)]\s",                # list markers: "1. ", "(2) "
 )
