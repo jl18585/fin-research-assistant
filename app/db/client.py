@@ -40,6 +40,36 @@ class Database(Protocol):
     def close(self) -> None: ...
 
 
+def _split_ctes(sql: str) -> tuple[str, str]:
+    """Split "WITH a AS (...), b AS (...) SELECT ..." into its CTE list and its main statement.
+
+    The psql backend wraps a query in a CTE of its own to get the rows back as JSON, and PostgreSQL
+    only allows a data-modifying CTE at the top level, so the query's own CTEs have to be lifted
+    next to the wrapper instead of being nested inside it.  A statement without a leading WITH is
+    returned whole."""
+    if not re.match(r"\s*WITH\s", sql, re.IGNORECASE):
+        return "", sql
+    start = re.match(r"\s*WITH\s+", sql, re.IGNORECASE).end()        # type: ignore[union-attr]
+    depth, quote, i = 0, None, start
+    while i < len(sql):
+        ch = sql[i]
+        if quote:
+            if ch == quote:
+                quote = None
+        elif ch in "'\"":
+            quote = ch
+        elif ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+            if depth == 0:
+                rest = sql[i + 1:]
+                if not re.match(r"\s*,", rest):                      # the CTE list ends here
+                    return sql[start:i + 1].strip(), rest.strip()
+        i += 1
+    raise DatabaseError("could not find the main statement after the WITH clause")
+
+
 def _array_literal(items: Sequence[Any]) -> str:
     out = []
     for x in items:
@@ -97,7 +127,8 @@ class PsqlDatabase:
 
     def query(self, sql: str, params: Mapping[str, Any] | None = None) -> list[dict[str, Any]]:
         bound, variables = self._bind(sql.strip().rstrip(";"), params)
-        script = (f"WITH _q AS (\n{bound}\n) "
+        ctes, main = _split_ctes(bound)
+        script = (f"WITH {ctes + ', ' if ctes else ''}_q AS (\n{main}\n) "
                   "SELECT coalesce(json_agg(row_to_json(_q)), '[]'::json) FROM _q;\n")
         out = self._run(script, variables)
         return json.loads(out) if out.strip() else []
