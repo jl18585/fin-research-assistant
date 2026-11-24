@@ -1,0 +1,118 @@
+{
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "prompt_version": "x1",
+    "calls": 21,
+    "unusable_replies": 0,
+    "tokens_in": 7124,
+    "tokens_out": 2852,
+    "cost_usd": 0.002138
+  },
+  "queries": {
+    "Compare the 2022 operating margins of PepsiCo and 3M: which was higher, and by how many percentage points?": [
+      "operating profit as percentage of net revenue operating margin segment results consolidated statement of income",
+      "consolidated statements of income net revenue cost of sales selling general and administrative expenses operating profit total operating income",
+      "Operating margin for 2022 was X percent of net sales compared with X percent in 2021"
+    ],
+    "Whose revenue grew faster in 2022, Verizon's or PepsiCo's? Give both growth rates.": [
+      "total operating revenues year-over-year increase percentage change consolidated statements of income wireless",
+      "consolidated statements of income net revenue net sales percentage change 2022 compared to 2021 beverages snacks",
+      "Total operating revenues increased X% in 2022 compared to 2021, while net revenue increased X% in 2022"
+    ],
+    "What was the combined fiscal 2022 net income of Pfizer (attributable to Pfizer Inc. common shareholders) and Johnson & Johnson (net earnings)?": [
+      "net income attributable to Pfizer Inc. common shareholders fiscal 2022 net income total",
+      "consolidated statements of income net earnings Johnson & Johnson net earnings attributable 2022 provision for taxes on income",
+      "Pfizer net income attributable to Pfizer Inc. common shareholders was $X billion in 2022 and Johnson & Johnson net earnings were $X billion in 2022"
+    ],
+    "Compare Best Buy's fiscal 2023 net margin with Verizon's 2022 net margin (net income attributable to Verizon): what were the two margins?": [
+      "Best Buy net earnings total revenue net margin consolidated statements of earnings fiscal 2023",
+      "Verizon net income attributable to Verizon total operating revenues consolidated statements of income 2022",
+      "Best Buy fiscal 2023 net earnings were $X on revenue of $X billion; Verizon 2022 net income attributable to Verizon was $X on total operating revenues of $X billion"
+    ],
+    "Which company held more cash and cash equivalents at the end of 2022, Boeing or PepsiCo, and by how much?": [
+      "cash and cash equivalents end of period consolidated balance sheets total current assets",
+      "consolidated statements of cash flows cash and cash equivalents at end of year net increase decrease in cash",
+      "As of December 31, 2022, cash and cash equivalents totaled $X million compared with $X million at December 31, 2021"
+    ],
+    "Compare the gross margins of 3M (2022) and Adobe (fiscal 2022).": [
+      "gross profit gross margin percentage of net revenue cost of sales cost of products sold",
+      "consolidated statements of income net revenues cost of revenue gross profit operating expenses",
+      "Gross margin was X% of net sales in 2022 compared with Y% in 2021"
+    ],
+    "Compare the 2022 effective tax rates of PepsiCo and Pfizer (provision for taxes divided by pre-tax income).": [
+      "effective tax rate provision for income taxes divided by income before income taxes reconciliation statutory federal rate",
+      "consolidated statements of income provision for income taxes income before income taxes effective tax rate reconciliation",
+      "The effective tax rate for 2022 was X% compared with X% in 2021, reflecting the impact of tax provision on income before taxes"
+    ],
+    "Rank Adobe (fiscal 2022), PepsiCo (2022) and 3M (2022) by operating margin, highest first, with the margins.": [
+      "operating income as a percentage of total revenue operating margin segment results Adobe PepsiCo 3M",
+      "consolidated statements of income total revenue operating income income from operations line items net revenue cost of revenue",
+      "Operating income was $X million, or X% of total revenue, for fiscal 2022"
+    ],
+    "Rank Pfizer, Verizon and Johnson & Johnson by fiscal 2022 revenue, largest first.": [
+      "total revenues net product revenues by company consolidated statements of income fiscal 2022 Pfizer Verizon Johnson & Johnson",
+      "consolidated statements of operations revenues cost of sales selected financial data net sales total revenues",
+      "Total revenues for 2022 were $X billion, an increase of X% compared with 2021"
+    ],
+    "Among AMD (2022), Best Buy (fiscal 2023) and Boeing (2022), which had the fastest and which the slowest revenue growth over the prior fiscal year? Give the three growth rates.": [
+      "net revenue total revenue year over year change compared to prior year AMD Best Buy Boeing revenue growth percentage",
+      "consolidated statements of operations net revenue cost of sales gross margin operating income",
+      "Total net revenue for 2022 increased X% compared to 2021, while total revenue for fiscal 2023 increased X% compared to fiscal 2022"
+    ],
+    "What were the combined total assets of PepsiCo, 3M and Adobe at their fiscal 2022 year-ends, and which of the three had the most?": [
+      "total assets consolidated balance sheets total liabilities and shareholders equity fiscal 2022",
+      "consolidated balance sheet total assets current assets property plant and equipment net goodwill intangible assets fiscal year end 2022",
+      "Total assets were $X billion at fiscal year-end 2022 compared with $X billion in 2021"
+    ],
+    "How much did Pfizer's total assets change from the end of 2020 to the end of 2022, in dollars and in percent?": [
+      "total assets consolidated balance sheets total current assets property plant and equipment goodwill intangible assets total liabilities and shareholders equity",
+      "consolidated balance sheets statement of financial position total assets December 31 2022 and 2021 line items cash and cash equivalents accounts receivable",
+      "Total assets were $X billion at December 31, 2022 compared with $X billion at December 31, 2020, an increase of $X billion or X%"
+    ],
+    "What was the compound annual growth rate of AMD's net revenue from fiscal 2019 to fiscal 2022?": [
+      "net revenue Computing and Graphics Enterprise Embedded segment revenue fiscal year growth",
+      "consolidated statements of operations net revenue cost of sales gross margin selected financial data five-year",
+      "Net revenue for fiscal 2022 was $X billion, an increase of X% compared to fiscal 2019 net revenue of $X billion"
+    ],
+    "By how much did PepsiCo's total liabilities change between year-end 2020 and year-end 2022?": [
+      "total liabilities total liabilities and equity consolidated balance sheets accounts payable short-term debt obligations long-term debt obligations",
+      "consolidated balance sheet PepsiCo total liabilities current liabilities long-term debt obligations deferred income taxes other liabilities",
+      "Total liabilities were $X billion at year-end 2022 compared with $X billion at year-end 2020"
+    ],
+    "Did Verizon's operating margin improve between 2019 and 2022? Give the margin in each of the two years.": [
+      "operating income operating revenues operating margin consolidated statements of income wireless segment",
+      "consolidated statements of income operating revenues total operating expenses operating income cost of services and sales",
+      "operating income as a percentage of total operating revenues was X% in 2022 and X% in 2019"
+    ],
+    "What were Verizon's total operating revenues in the fourth quarter of 2022?": [
+      "total operating revenues quarterly results fourth quarter wireless consumer business segment",
+      "consolidated statements of income operating revenues total operating expenses quarterly financial data unaudited fourth quarter 2022",
+      "Total operating revenues for the three months ended December 31, 2022 were $X billion"
+    ],
+    "What was PepsiCo's net revenue for the part of fiscal 2022 after the 36 weeks ended September 3, 2022 (its fourth quarter)?": [
+      "fourth quarter 16 weeks net revenue fiscal year quarterly results unaudited",
+      "selected quarterly financial data unaudited net revenue cost of sales operating profit 16 weeks ended December 31",
+      "Net revenue for the fourth quarter of fiscal 2022 was $X billion, an increase of X% compared to the prior year period."
+    ],
+    "What share of Best Buy's fiscal 2023 revenue was earned in the fourth quarter?": [
+      "quarterly financial data unaudited revenue fourth quarter net sales by quarter fiscal 2023",
+      "consolidated statements of earnings net revenue comparable sales fiscal year quarterly results",
+      "Fourth quarter revenue of $X billion represented X% of total fiscal 2023 net sales"
+    ],
+    "Compare Adobe's fiscal 2022 operating margin with Microsoft's: which was higher?": [
+      "operating income as a percentage of total revenue operating margin consolidated statements of income",
+      "consolidated statements of income total revenue income from operations operating expenses research and development sales and marketing",
+      "Operating margin was X% in fiscal 2022 compared with X% in fiscal 2021, driven by revenue growth and operating expense leverage"
+    ],
+    "Rank AMD, Intel and Nvidia by 2022 net revenue.": [
+      "net revenue by reportable segment Data Center Client Computing Gaming total net revenue consolidated statements of operations",
+      "consolidated statements of operations net revenue cost of sales gross margin operating income net income per share",
+      "Net revenue for fiscal 2022 was $X billion, compared to $X billion in fiscal 2021, an increase of X%"
+    ],
+    "How many more commercial aircraft did Airbus deliver than Boeing in 2022?": [
+      "commercial aircraft deliveries number of aircraft delivered backlog units delivered",
+      "consolidated statements of operations commercial airplanes deliveries revenue unit deliveries 2022 aircraft deliveries table",
+      "During 2022 we delivered X commercial aircraft compared with X delivered in 2021"
+    ]
+  }
+}

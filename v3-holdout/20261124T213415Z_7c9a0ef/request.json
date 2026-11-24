@@ -1,0 +1,23 @@
+{
+  "note": "V3 ACCEPTANCE RUN. Held-out half of eval/testset/v3.jsonl: 21 questions (18 that need two or more filings, 3 unanswerable), none run before. System code frozen at 8e936f0; this commit changes only evaluation tooling, grades, documents and this request. Fixed pipeline and agent, three rounds each. Retrieval table on the same questions. Spend cap 0.20 USD per pipeline round (expected 0.08 and 0.11).",
+  "label": "v3-holdout",
+  "corpus": "corpus/v1.json",
+  "testset": "eval/testset/v3.jsonl",
+  "split": "holdout",
+  "pipelines": [
+    "v3-fixed-k20-haiku55",
+    "v3-agent-haiku55"
+  ],
+  "embedder": "fastembed",
+  "budget_usd": 0.2,
+  "repeats": 3,
+  "retrieval_configs": [
+    "keyword-bm25",
+    "keyword-bm25-report",
+    "vector-report",
+    "hybrid-bm25-rrf10-report",
+    "hybrid-bm25-rrf10-report-x",
+    "hybrid-bm25-rrf10-report-x-st",
+    "hybrid-bm25-rrf10-report-x-st-multi"
+  ]
+}
