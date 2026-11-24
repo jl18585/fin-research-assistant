@@ -85,6 +85,10 @@ PIPELINES: dict[str, dict[str, Any]] = {
                                "validate": True, "prompt": "v0.4", "k": 30},
     "v2-calc5st-k30-haiku55": {"retrieval": "hybrid-bm25-rrf10-report-x-st", "llm": "claude-haiku-5-5",
                                "validate": True, "prompt": "v0.5", "k": 30},
+    # the V2 configuration with prompt caching: the system prompt across questions, the excerpts
+    # across the calls of one question (code after the three fixes of aa2bd10)
+    "v2-calc5st-k30-haiku55-cache": {"retrieval": "hybrid-bm25-rrf10-report-x-st", "llm": "claude-haiku-5-5",
+                                     "validate": True, "prompt": "v0.5", "k": 30, "cache": True},
     "v1-hybridreportwinx-haiku55": {"retrieval": "hybrid-bm25-rrf10-report-win-x", "llm": "claude-haiku-5-5",
                                     "validate": True, "prompt": "v0.2"},
     "v1-hybridreportwinx-k30-haiku55": {"retrieval": "hybrid-bm25-rrf10-report-win-x", "llm": "claude-haiku-5-5",
@@ -106,4 +110,5 @@ def pipeline_config(name: str, k: int = 10) -> PipelineConfig:
     p = PIPELINES[name]
     base = RETRIEVAL[p["retrieval"]]
     return PipelineConfig(search=dataclasses.replace(base, k=p.get("k", k)), validate=p["validate"],
-                          prompt_version=p.get("prompt", DEFAULT_PROMPT_VERSION))
+                          prompt_version=p.get("prompt", DEFAULT_PROMPT_VERSION), cache_context=bool(p.get("cache")),
+                          max_context_tokens=p.get("max_context_tokens", PipelineConfig().max_context_tokens))

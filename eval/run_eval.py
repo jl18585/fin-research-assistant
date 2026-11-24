@@ -169,6 +169,7 @@ def run(db: Database, llm: LLMClient, testset_path: Path, config_name: str, corp
             "cites_gold_page": (any(covers(d, a, b, e) for d, a, b in cited for e in gold) if gold and cited else None),
             "n_context_chunks": len(res.retrieved), "retrieved": res.retrieved, "filters": res.filters,
             "tokens_in": res.tokens_in, "tokens_out": res.tokens_out, "cost_usd": res.cost_usd,
+            "cache_read_tokens": res.cache_read_tokens, "cache_write_tokens": res.cache_write_tokens,
             "latency_ms": res.latency_ms, "model_calls": res.model_calls, "answer_id": answer_id,
             "raw_model_output": res.raw_model_output,
         }
@@ -200,6 +201,8 @@ def run(db: Database, llm: LLMClient, testset_path: Path, config_name: str, corp
             "model_answered_validator_blocked": sum(1 for r in rows if r["raw_status"] == "answered" and r["status"] != "answered"),
             "model_abstained": sum(1 for r in rows if r["raw_status"] == "abstained")},
         "tokens_in": sum(r["tokens_in"] for r in rows), "tokens_out": sum(r["tokens_out"] for r in rows),
+        "cache_read_tokens": sum(r["cache_read_tokens"] for r in rows),
+        "cache_write_tokens": sum(r["cache_write_tokens"] for r in rows),
         "cost_usd": round(spent, 6),
         "median_latency_ms_total": med([r["latency_ms"].get("total", 0) for r in called]),
         "median_latency_ms_model": med([r["latency_ms"].get("model", 0) for r in called]),
@@ -227,7 +230,7 @@ def main() -> int:
     ap.add_argument("--out-dir")
     args = ap.parse_args()
     db = connect()
-    llm = AnthropicClient(PIPELINES[args.config]["llm"])
+    llm = AnthropicClient(PIPELINES[args.config]["llm"], cache=bool(PIPELINES[args.config].get("cache")))
     result = run(db, llm, Path(args.testset), args.config, corpus_version(Path(args.corpus_manifest)),
                  make_embedder(args.embedder), args.budget_usd, args.limit, args.split)
     result["split"] = args.split

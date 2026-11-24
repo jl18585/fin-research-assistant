@@ -352,6 +352,17 @@ def test_a_stray_number_in_the_answer_gets_one_rewrite_request(db, migrated):
     assert res.answer == "Yes." and "ANSWER_NUMBER_UNSUPPORTED" in {i["code"] for i in res.issues}
 
 
+def test_with_caching_on_both_calls_share_the_excerpts_as_a_prefix(db, migrated):
+    plan, table = _plan(db)
+    res, llm = _ask(db, [plan, _final(table)], question=GROWTH_Q, prompt_version="v0.5", cache_context=True)
+    assert res.status == "answered"
+    first, second = llm.parts[-2], llm.parts[-1]
+    assert len(first) == 2 and len(second) == 2 and first[0] == second[0] and first[0].startswith("Excerpts:")
+    assert "Computed results" in second[1] and "Computed results" not in first[1]
+    res, llm = _ask(db, [plan, _final(table)], question=GROWTH_Q, prompt_version="v0.5")
+    assert all(len(p) == 1 for p in llm.parts)                                   # off by default
+
+
 def test_older_prompts_do_not_enter_the_calculation_step(db, migrated):
     plan, _ = _plan(db)
     res, llm = _ask(db, [plan], question=GROWTH_Q, prompt_version="v0.2")

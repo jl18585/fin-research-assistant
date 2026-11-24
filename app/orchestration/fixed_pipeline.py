@@ -216,6 +216,7 @@ class PipelineConfig:
     search: SearchConfig = field(default_factory=SearchConfig)
     validate: bool = True
     max_output_tokens: int = 4000
+    cache_context: bool = False           # pass the excerpts as a cacheable prefix (pays off from the second call)
     max_context_tokens: int = 24000        # approximate; chunks beyond the budget are dropped from the end
     prompt_version: str = DEFAULT_PROMPT_VERSION
 
@@ -239,6 +240,8 @@ class PipelineResult:
     model_calls: int = 0
     validated: bool = False
     raw_status: str | None = None           # what the model said before validation
+    cache_read_tokens: int = 0              # prompt tokens served from the cache, and written to it
+    cache_write_tokens: int = 0
     calculations: list[dict[str, Any]] = field(default_factory=list)   # computed by the program (V2)
     raw_calc_plan: str | None = None        # the model's first reply when it asked for calculations
 
@@ -267,9 +270,14 @@ def format_chunk(h: Hit) -> str:
     return f"<chunk {' '.join(attrs)}>\n{h.text}\n</chunk>"
 
 
+def excerpts_block(hits: list[Hit]) -> str:
+    """The part of the user message that every call about one question shares."""
+    return "Excerpts:\n\n" + "\n\n".join(format_chunk(h) for h in hits)
+
+
 def build_user_message(question: str, hits: list[Hit], prompt_version: str = DEFAULT_PROMPT_VERSION,
                        computed: str | None = None) -> str:
-    text = "Excerpts:\n\n" + "\n\n".join(format_chunk(h) for h in hits) + f"\n\nQuestion: {question}"
+    text = excerpts_block(hits) + f"\n\nQuestion: {question}"
     if computed:
         text += "\n\n" + computed
     if prompt_version != "v0.1":
@@ -410,7 +418,9 @@ def answer_question(db: Database, llm: LLMClient, question: str, cfg: PipelineCo
         raise ValueError(f"unknown prompt version {cfg.prompt_version!r}")
     system = PROMPTS[cfg.prompt_version]
     user = build_user_message(question, hits, cfg.prompt_version)
-    usage = {"tokens_in": x_in, "tokens_out": x_out, "calls": x_calls, "cost": x_cost, "cost_known": True}
+    usage = {"tokens_in": x_in, "tokens_out": x_out, "calls": x_calls, "cost": x_cost, "cost_known": True,
+             "cache_read": 0, "cache_write": 0}
+    head = excerpts_block(hits)
     t1 = time.perf_counter()
 
     # a calculation plan lists every input of every calculation and is much longer than an answer
@@ -428,8 +438,13 @@ def answer_question(db: Database, llm: LLMClient, question: str, cfg: PipelineCo
                                if cut_off else
                                "\n\nYour previous reply was not a single valid JSON object. Reply again with only "
                                "the JSON object described in the instructions."))
-            resp = llm.complete(system, prompt, max_tokens=output_limit)
+            parts: str | list[str] = prompt
+            if cfg.cache_context and prompt.startswith(head):
+                parts = [head, prompt[len(head):]]
+            resp = llm.complete(system, parts, max_tokens=output_limit)
             usage["calls"] += 1
+            usage["cache_read"] += int(getattr(resp, "cache_read_tokens", 0) or 0)
+            usage["cache_write"] += int(getattr(resp, "cache_write_tokens", 0) or 0)
             usage["tokens_in"] += resp.tokens_in
             usage["tokens_out"] += resp.tokens_out
             if resp.cost_usd is None:
@@ -447,6 +462,7 @@ def answer_question(db: Database, llm: LLMClient, question: str, cfg: PipelineCo
 
     def spent() -> dict[str, Any]:
         return dict(tokens_in=usage["tokens_in"], tokens_out=usage["tokens_out"], model_calls=usage["calls"],
+                    cache_read_tokens=usage["cache_read"], cache_write_tokens=usage["cache_write"],
                     cost_usd=round(usage["cost"], 6) if usage["cost_known"] else None)
 
     def timing(**extra: int) -> dict[str, int]:

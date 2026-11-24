@@ -366,3 +366,50 @@ def test_a_coarse_rescaled_number_needs_a_claim_not_just_any_table_cell():
     assert num.supported_by_numbers(n("$11,512 million"), cell, allow_coarse_rescale=False)      # same scale
     prose = num.source_numbers("Adobe agreed to pay approximately $20 billion.", is_table=False)
     assert num.supported_by_numbers(n("$20 billion"), prose, allow_coarse_rescale=False)         # not rescaled
+
+
+# ---------------------------------------------------------------- prompt caching
+def _cached_client(usage):
+    import json as _json
+    from app.llm.client import AnthropicClient
+    sent = []
+
+    def transport(url, headers, body, timeout):
+        sent.append(_json.loads(body))
+        return 200, {}, _json.dumps({"content": [{"type": "text", "text": "ok"}], "model": "claude-haiku-5-5",
+                                     "usage": usage, "stop_reason": "end_turn"}).encode()
+    return AnthropicClient(api_key="k", transport=transport, cache=True), sent
+
+
+def test_cached_prefixes_are_marked_and_priced():
+    llm, sent = _cached_client({"input_tokens": 300, "cache_creation_input_tokens": 20000, "cache_read_input_tokens": 2000,
+                                "output_tokens": 500})
+    r = llm.complete("SYSTEM", ["EXCERPTS", "\n\nQuestion: q"], max_tokens=10)
+    body = sent[0]
+    assert body["system"] == [{"type": "text", "text": "SYSTEM", "cache_control": {"type": "ephemeral"}}]
+    content = body["messages"][0]["content"]
+    assert content[0] == {"type": "text", "text": "EXCERPTS", "cache_control": {"type": "ephemeral"}}
+    assert content[1] == {"type": "text", "text": "\n\nQuestion: q"}             # the last part is never a prefix
+    assert (r.tokens_in, r.cache_write_tokens, r.cache_read_tokens) == (22300, 20000, 2000)
+    # 300 plain + 20,000 written at 1.25x + 2,000 read at 0.1x, at $0.10 per million; 500 out at $0.50
+    assert abs(r.cost_usd - (300 * 0.10 + 20000 * 0.125 + 2000 * 0.01 + 500 * 0.50) / 1e6) < 1e-12
+    # a transcript of many parts: the three latest prefixes carry a breakpoint (four with the system prompt)
+    llm.complete("SYSTEM", ["a", "b", "c", "d", "e", "f"])
+    marks = ["cache_control" in b for b in sent[1]["messages"][0]["content"]]
+    assert marks == [False, False, True, True, True, False]
+    # a plain string is one part: nothing but the system prompt is marked
+    llm.complete("SYSTEM", "just text")
+    assert sent[2]["messages"][0]["content"] == [{"type": "text", "text": "just text"}]
+
+
+def test_without_caching_the_request_is_unchanged():
+    import json as _json
+    from app.llm.client import AnthropicClient
+    sent = []
+
+    def transport(url, headers, body, timeout):
+        sent.append(_json.loads(body))
+        return 200, {}, _json.dumps({"content": [{"type": "text", "text": "ok"}], "usage": {"input_tokens": 10, "output_tokens": 2}}).encode()
+    r = AnthropicClient(api_key="k", transport=transport).complete("SYSTEM", ["EXCERPTS", " tail"])
+    assert sent[0]["system"] == "SYSTEM" and sent[0]["messages"][0]["content"] == "EXCERPTS tail"
+    assert (r.tokens_in, r.cache_write_tokens, r.cache_read_tokens) == (10, 0, 0)

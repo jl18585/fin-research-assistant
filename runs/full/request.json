@@ -1,15 +1,14 @@
 {
-  "note": "V2 ACCEPTANCE RUN. Held-out half of eval/testset/v2.jsonl: 56 questions (26 calculation, 15 fact, 15 unanswerable), none run before; v1-fb-00585 is screened and reported outside the denominators. Code frozen at 478757f (this commit changes only the screening record, documents and this request). Configuration v2-calc5st-k30-haiku55, three rounds. Spend cap 0.37 USD per round (expected about 0.30), approved ceiling for V2 1.9 USD.",
-  "label": "v2-holdout",
+  "note": "V3 preparation, development use: all 68 V1 questions (38 fact, 30 unanswerable; both former halves, all run before) with the V2 configuration after the three fixes of aa2bd10 and with prompt caching on. Purposes: a wrong-answer rate on V1's kind of question that can be set beside V1's 0.111; first real measurement of prompt caching (cache_read_tokens / cache_write_tokens in the answers file). One round. Spend cap 0.35 USD; expected about 0.22 USD.",
+  "label": "v3-dev-v1questions",
   "corpus": "corpus/v1.json",
-  "testset": "eval/testset/v2.jsonl",
-  "split": "holdout",
+  "testset": "eval/testset/v1.jsonl",
   "pipelines": [
-    "v2-calc5st-k30-haiku55"
+    "v2-calc5st-k30-haiku55-cache"
   ],
   "embedder": "fastembed",
-  "budget_usd": 0.37,
-  "repeats": 3,
+  "budget_usd": 0.35,
+  "repeats": 1,
   "retrieval_configs": [
     "hybrid-bm25-rrf10-report-x-st"
   ]

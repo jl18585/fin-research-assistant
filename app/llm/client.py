@@ -21,24 +21,32 @@ from typing import Any, Callable, Protocol
 PRICES: dict[str, tuple[float, float]] = {
     "claude-haiku-5-5": (0.10, 0.50),        # prompts up to 100k tokens
 }
+# Prompt caching, as multiples of the input price: a 5-minute cache write costs 1.25x, a read 0.1x
+# (Claude Haiku 5.5: $0.125 and $0.01 per million tokens; platform.claude.com pricing, read 2026-11-24).
+CACHE_WRITE, CACHE_READ = 1.25, 0.10
+MAX_CACHE_BREAKPOINTS = 4
 
 
 @dataclass
 class LLMResponse:
     text: str
     model: str
-    tokens_in: int
+    tokens_in: int                  # all prompt tokens: uncached + written to the cache + read from it
     tokens_out: int
     latency_ms: int
     stop_reason: str | None = None
     attempts: int = 1
+    cache_write_tokens: int = 0
+    cache_read_tokens: int = 0
 
     @property
     def cost_usd(self) -> float | None:
         price = PRICES.get(self.model)
         if price is None:
             return None
-        return (self.tokens_in * price[0] + self.tokens_out * price[1]) / 1_000_000
+        plain = self.tokens_in - self.cache_write_tokens - self.cache_read_tokens
+        prompt = plain + self.cache_write_tokens * CACHE_WRITE + self.cache_read_tokens * CACHE_READ
+        return (prompt * price[0] + self.tokens_out * price[1]) / 1_000_000
 
 
 class LLMError(RuntimeError):
@@ -54,7 +62,14 @@ class LLMError(RuntimeError):
 class LLMClient(Protocol):
     model: str
 
-    def complete(self, system: str, user: str, *, max_tokens: int = 4000) -> LLMResponse: ...
+    def complete(self, system: str, user: str | list[str], *, max_tokens: int = 4000) -> LLMResponse:
+        """`user` is the user message, or its consecutive parts.  Parts matter only for prompt
+        caching: a client that caches marks every part but the last as a reusable prefix."""
+        ...
+
+
+def joined(user: str | list[str]) -> str:
+    return user if isinstance(user, str) else "".join(user)
 
 
 Transport = Callable[[str, dict[str, str], bytes, float], tuple[int, dict[str, str], bytes]]
@@ -74,8 +89,9 @@ class AnthropicClient:
 
     def __init__(self, model: str = "claude-haiku-5-5", *, api_key: str | None = None, effort: str | None = None,
                  timeout: float = 120.0, max_attempts: int = 4, transport: Transport = _urllib_transport,
-                 sleep: Callable[[float], None] = time.sleep):
+                 sleep: Callable[[float], None] = time.sleep, cache: bool = False):
         self.model = model
+        self.cache = cache
         key = api_key if api_key is not None else os.environ.get("ANTHROPIC_API_KEY", "")
         # a key pasted into a secrets form often carries a trailing newline or quotes
         self._key = key.strip().strip("\"'").strip()
@@ -87,11 +103,23 @@ class AnthropicClient:
         self._transport = transport
         self._sleep = sleep
 
-    def complete(self, system: str, user: str, *, max_tokens: int = 4000) -> LLMResponse:
-        payload: dict[str, Any] = {
-            "model": self.model, "max_tokens": max_tokens, "system": system,
-            "messages": [{"role": "user", "content": user}],
-        }
+    def _payload(self, system: str, user: str | list[str], max_tokens: int) -> dict[str, Any]:
+        if not self.cache:
+            return {"model": self.model, "max_tokens": max_tokens, "system": system,
+                    "messages": [{"role": "user", "content": joined(user)}]}
+        # Cached prefixes: the system prompt (the same for every question), and every part of the user
+        # message except the last (the excerpts shared by the calls of one question, or an agent's
+        # transcript so far).  At most four breakpoints per request; the latest parts get them.
+        mark = {"cache_control": {"type": "ephemeral"}}
+        parts = [p for p in ([user] if isinstance(user, str) else user) if p]
+        marked = set(range(len(parts) - 1)[-(MAX_CACHE_BREAKPOINTS - 1):])
+        content = [{"type": "text", "text": p, **(mark if i in marked else {})} for i, p in enumerate(parts)]
+        return {"model": self.model, "max_tokens": max_tokens,
+                "system": [{"type": "text", "text": system, **mark}],
+                "messages": [{"role": "user", "content": content}]}
+
+    def complete(self, system: str, user: str | list[str], *, max_tokens: int = 4000) -> LLMResponse:
+        payload = self._payload(system, user, max_tokens)
         if self.effort:
             payload["output_config"] = {"effort": self.effort}
         body = json.dumps(payload).encode("utf-8")
@@ -109,9 +137,12 @@ class AnthropicClient:
                     data = json.loads(raw)
                     text = "".join(b.get("text", "") for b in data["content"] if b.get("type") == "text")
                     usage = data["usage"]
+                    written = int(usage.get("cache_creation_input_tokens") or 0)
+                    read = int(usage.get("cache_read_input_tokens") or 0)
                     return LLMResponse(
-                        text=text, model=data.get("model", self.model), tokens_in=int(usage["input_tokens"]),
-                        tokens_out=int(usage["output_tokens"]),
+                        text=text, model=data.get("model", self.model),
+                        tokens_in=int(usage["input_tokens"]) + written + read,
+                        tokens_out=int(usage["output_tokens"]), cache_write_tokens=written, cache_read_tokens=read,
                         latency_ms=int((time.perf_counter() - t0) * 1000),
                         stop_reason=data.get("stop_reason"), attempts=attempt)
                 except (KeyError, TypeError, ValueError, AttributeError) as exc:
@@ -141,8 +172,11 @@ class ScriptedClient:
         self.model = model
         self.replies = list(replies)
         self.calls: list[tuple[str, str]] = []
+        self.parts: list[list[str]] = []          # the user message of each call as it was passed
 
-    def complete(self, system: str, user: str, *, max_tokens: int = 4000) -> LLMResponse:
+    def complete(self, system: str, user: str | list[str], *, max_tokens: int = 4000) -> LLMResponse:
+        self.parts.append([user] if isinstance(user, str) else list(user))
+        user = joined(user)
         self.calls.append((system, user))
         if not self.replies:
             raise LLMError("server", "no scripted reply left")
