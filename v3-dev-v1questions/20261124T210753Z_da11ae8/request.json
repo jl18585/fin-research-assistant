@@ -1,0 +1,15 @@
+{
+  "note": "V3 preparation, development use: all 68 V1 questions (38 fact, 30 unanswerable; both former halves, all run before) with the V2 configuration after the three fixes of aa2bd10 and with prompt caching on. Purposes: a wrong-answer rate on V1's kind of question that can be set beside V1's 0.111; first real measurement of prompt caching (cache_read_tokens / cache_write_tokens in the answers file). One round. Spend cap 0.35 USD; expected about 0.22 USD.",
+  "label": "v3-dev-v1questions",
+  "corpus": "corpus/v1.json",
+  "testset": "eval/testset/v1.jsonl",
+  "pipelines": [
+    "v2-calc5st-k30-haiku55-cache"
+  ],
+  "embedder": "fastembed",
+  "budget_usd": 0.35,
+  "repeats": 1,
+  "retrieval_configs": [
+    "hybrid-bm25-rrf10-report-x-st"
+  ]
+}

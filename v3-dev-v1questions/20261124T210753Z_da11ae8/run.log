@@ -1,0 +1,141 @@
+code=da11ae84d82830658e80b1274c1d07d35eabad3e dirty_files=0 out=/home/runner/work/_temp/data/results/20261124T210753Z_da11ae8 corpus=v1.json testset=v1.jsonl split=all embedder=fastembed pipelines=[v2-calc5st-k30-haiku55-cache]
+ok (corpus-raw) ADOBE_2020_10K.html  3,594,723 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q3_10Q.html  1,816,782 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q2_10Q.html  1,902,277 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q1_10Q.html  1,597,163 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2022Q3_10Q.html  2,334,687 bytes  sha256 matches manifest
+ingested           ADOBE_2020_10K               chunks=  302    0.9s
+ingested           ADOBE_2023Q3_10Q             chunks=  148    0.6s
+ingested           ADOBE_2023Q2_10Q             chunks=  146    0.5s
+ingested           ADOBE_2023Q1_10Q             chunks=  144    0.5s
+ingested           ADOBE_2022Q3_10Q             chunks=  153    0.7s
+totals: {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+totals: {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+repeat ingest: no new rows {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+{"files": 81, "values_read": 16045, "values_outside_corpus": 14503, "facts_loaded": 1542, "documents_with_facts": 70, "documents_in_corpus": 70, "by_concept": {"Assets": 154, "CashAndCashEquivalentsAtCarryingValue": 138, "EarningsPerShareDiluted": 267, "Liabilities": 98, "NetIncomeLoss": 270, "Opera
+{"facts": 1542, "found_in_tables": 1535, "found_only_in_prose": 0, "not_found": 7, "by_concept": {"Assets": {"facts": 154, "in_tables": 147, "only_in_prose": 0}, "CashAndCashEquivalentsAtCarryingValue": {"facts": 138, "in_tables": 138, "only_in_prose": 0}, "EarningsPerShareDiluted": {"facts": 267, "in_tables": 267, "only_in_prose": 0}, "Liabilities": {"facts": 98, "in_tables": 98, "only_in_prose": 0}, "NetIncomeLoss": {"facts": 270, "in_tables": 270, "only_in_prose": 0}, "OperatingIncomeLoss": {"facts": 177, "in_tables": 177, "only_in_prose": 0}, "RevenueFromContractWithCustomerExcludingAssessedTax": {"facts": 104, "in_tables": 104, "only_in_prose": 0}, "Revenues": {"facts": 167, "in_tables": 167, "only_in_prose": 0}, "StockholdersEquity": {"facts": 167, "in_tables": 167, "only_in_prose": 0}}}
+[0;93m2026-11-24 21:09:05.047639467 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 5 files: 100%|██████████| 5/5 [00:01<00:00,  3.54it/s]Fetching 5 files: 100%|██████████| 5/5 [00:01<00:00,  3.54it/s]
+embedding cache: 16006 reused, 0 computed
+embedded 16006 chunks with BAAI/bge-small-en-v1.5 (fastembed 0.9.1) in 23.1s; table now: {'n': 16006, 'with_embedding': 16006}
+[0;93m2026-11-24 21:09:30.546506671 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+hybrid-bm25-rrf10-report-x-st run_id=1 n_answerable=38 passage={'recall@5': 0.5, 'recall@10': 0.7105, 'recall@20': 0.8421, 'recall@50': 0.8684} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    fact     passage {'n': 38, 'recall@5': 0.5, 'recall@10': 0.7105, 'recall@20': 0.8421, 'recall@50': 0.8684}
+    fact     answer keys {'n': 38, 'recall@5': 0.5526, 'recall@10': 0.7632, 'recall@20': 0.9474, 'recall@50': 0.9737}
+    unanswerable with zero hits: 0/30  median latency 1535.3 ms
+query expansion: {"model": "claude-haiku-5-5", "prompt_version": "x1", "calls": 68, "unusable_replies": 0, "tokens_in": 22356, "tokens_out": 11084, "cost_usd": 0.007778}
+[0;93m2026-11-24 21:11:29.759419350 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+v1-fb-00288 answered  auto=None  in= 19644 out= 1327   6669ms  'Yes. Read as Best Buy, the only company in the excerpts with a Q2 fiscal 2024 period, cash'
+v1-fb-00302 answered  auto=None  in= 31201 out= 1292   6606ms  "Yes. Pfizer's net property, plant and equipment rose from $13,745 million at December 31, "
+v1-fb-00460 answered  auto=None  in= 26110 out= 1351   6370ms  'Yes. The Domestic segment store count fell, from 982 at the end of Q2 fiscal 2023 to 969 a'
+v1-fb-00464 answered  auto=None  in= 27696 out=  475   3338ms  "Yes. Boeing's risk factors state that the airline industry, which drives demand for its co"
+v1-fb-00476 abstained auto=False in= 28417 out=  679   4593ms  ''
+v1-fb-00494 answered  auto=None  in= 27254 out= 2239  10314ms  "Boeing's FY2023 filings forecast a move of the 737 from 31 to 38 per month, now expected b"
+v1-fb-00669 answered  auto=None  in= 60631 out= 4558  18535ms  'Gross margin fell about 0.91 percentage points, from 68.16% in FY2021 to 67.26% in FY2022.'
+v1-fb-00702 answered  auto=None  in= 25780 out= 2562  12113ms  "Yes. Pfizer's 2019 results included non-recurring items outside normal operations. The cle"
+v1-fb-00720 answered  auto=None  in= 30613 out= 1158   6338ms  'Gross margin is not a useful measure for American Express because its income statement rep'
+v1-fb-00723 answered  auto=None  in= 30304 out= 1414   7335ms  'Operating margin is not a useful measure for American Express. Its income statement has no'
+v1-fb-00724 answered  auto=None  in= 23445 out= 1158   7441ms  "Developed Rest of World had the largest percentage drop in Pfizer's Q2 2023 revenues versu"
+v1-fb-00735 answered  auto=None  in= 33956 out= 1051   5836ms  'No. The excerpts identify no specific ongoing legal battle that PepsiCo describes as mater'
+v1-fb-00757 answered  auto=None  in= 29014 out=  430   2594ms  'Yes. AMD reported customer concentration in FY22: one customer accounted for 16% of consol'
+v1-fb-00859 answered  auto=None  in= 25994 out= 1036   5416ms  'Cross currency swaps had the highest notional value, at $32,502 million at December 31, 20'
+v1-fb-00917 answered  auto=None  in= 51527 out= 4993  19715ms  'Operating margin is a useful measure for AMD because it reports revenue and operating inco'
+v1-fb-00941 answered  auto=None  in= 21645 out=  865   4251ms  "Three debt securities are registered on the New York Stock Exchange under 3M's name: the 1"
+v1-fb-00956 answered  auto=None  in= 28975 out= 1000   5020ms  "No. J&J's FY2022 financials do not look like those of a high-growth company: worldwide sal"
+v1-fb-00995 answered  auto=None  in= 31922 out= 2060   8316ms  'AMD reports four segments whose products are: Data Center (server CPUs and GPUs, DPUs, FPG'
+v1-fb-01009 answered  auto=None  in= 32193 out= 1394   6404ms  'PepsiCo reports its operations through seven reportable segments (divisions): FLNA, QFNA, '
+v1-fb-01028 answered  auto=None  in= 32803 out= 1524   6629ms  "Outside the United States, American Express's largest concentrations are the United Kingdo"
+v1-fb-01077 answered  auto=None  in= 32846 out= 2451  10547ms  'Fiscal 2022 was the only year in these excerpts with major acquisitions: Current Health Lt'
+v1-fb-01091 answered  auto=None  in= 29713 out= 1367   6075ms  "Yes. Boeing's FY2022 filing describes ongoing legal matters: multiple lawsuits from the Li"
+v1-fb-01198 answered  auto=None  in= 27965 out= 1948   8150ms  "AMD's net revenue rose 44% to $23.6 billion in 2022 from $16.4 billion in 2021. The increa"
+v1-fb-01226 answered  auto=None  in= 24325 out= 3999  16706ms  "3M's operating margin fell from 20.8% in 2021 to 19.1% in 2022, a change of (1.7)%. The ma"
+v1-fb-01275 answered  auto=None  in= 25190 out=  468   2906ms  'Operating activities brought in the most cash in FY2023, with total cash provided by opera'
+v1-fb-01279 answered  auto=None  in= 24889 out=  765   3819ms  'Operating activities brought in the most cash in FY22, at $3,565 million. Investing activi'
+v1-fb-01290 answered  auto=None  in= 25240 out= 1240   5664ms  "Boeing's primary customers are commercial airlines and the U.S. government. The U.S. gover"
+v1-fb-01328 answered  auto=None  in= 26516 out= 1130   5732ms  'No. The FY2022 Consolidated Statement of Income has no restructuring line, so the amount e'
+v1-fb-01351 answered  auto=None  in= 59535 out= 1722   8882ms  "American Express's effective tax rate fell by 3 percentage points, from 24.6 percent in FY"
+v1-fb-01858 answered  auto=None  in= 25946 out= 1497   7713ms  'Yes. Dividends per share rose in every year shown, from $5.44 in 2018 to $5.96 in 2022, an'
+v1-fb-01865 answered  auto=None  in= 28524 out= 1362   6783ms  "Consumer. Excluding acquisition and divestiture effects, Consumer's organic sales fell 0.9"
+v1-fb-01902 answered  auto=None  in= 25063 out= 1254   6252ms  'Computing and Mobile Phones was the largest Domestic product category by revenue in Q2 FY2'
+v1-fb-01964 answered  auto=None  in= 27032 out=  916   4810ms  "Customer deposits were the largest liability on American Express's 2022 balance sheet, at "
+v1-fb-01981 answered  auto=None  in= 29716 out=  600   3569ms  'Yes. The 2022 MD&A says Card Member retention remained high, alongside record new card acq'
+v1-fb-02024 answered  auto=None  in= 23507 out= 1014   5649ms  'Verizon expected to pay retirees $1,097 million in pension benefits and $862 million in he'
+v1-fb-02416 answered  auto=None  in= 33392 out= 1608   7827ms  'Three of the larger acquisitions in the excerpts are Biohaven (2022), Array (2019) and Are'
+v1-fb-02419 answered  auto=None  in= 27316 out= 1843   8091ms  'No. The excerpts show no announced spin-off of a large business segment as of Q2 2023. The'
+v1-fb-04980 answered  auto=None  in= 25592 out=  566   3431ms  "PepsiCo's FY2021 capital spending was $4.6 billion ($4,625 million), as shown on the conso"
+v1-u01   abstained auto=True  in= 21094 out=  234   3614ms  ''
+v1-u02   abstained auto=True  in= 24707 out=  245   3745ms  ''
+v1-u03   abstained auto=True  in= 23414 out=  242   3822ms  ''
+v1-u04   abstained auto=True  in= 22079 out=  271   3607ms  ''
+v1-u05   abstained auto=True  in= 18696 out=  244   3597ms  ''
+v1-u06   abstained auto=True  in= 27467 out=  230   3977ms  ''
+v1-u07   abstained auto=True  in= 21437 out=  191   2777ms  ''
+v1-u08   abstained auto=True  in= 24511 out=  219   2784ms  ''
+v1-u09   abstained auto=True  in= 23122 out=  375   3942ms  ''
+v1-u10   abstained auto=True  in= 23573 out=  199   2804ms  ''
+v1-u11   abstained auto=True  in= 24967 out=  238   2716ms  ''
+v1-u12   abstained auto=True  in= 25478 out=  650   4733ms  ''
+v1-u13   abstained auto=True  in= 27401 out=  238   3227ms  ''
+v1-u14   abstained auto=True  in= 28977 out=  233   2204ms  ''
+v1-u15   abstained auto=True  in= 30377 out=  282   2795ms  ''
+v1-u16   abstained auto=True  in= 29861 out=  195   2284ms  ''
+v1-u17   abstained auto=True  in= 31513 out=  235   2571ms  ''
+v1-u18   abstained auto=True  in= 27391 out=  215   1913ms  ''
+v1-u19   abstained auto=True  in= 31105 out=  242   2223ms  ''
+v1-u20   abstained auto=True  in= 29486 out=  184   2145ms  ''
+v1-u21   abstained auto=True  in= 27026 out=  258   2591ms  ''
+v1-u22   abstained auto=True  in= 26446 out=  538   3433ms  ''
+v1-u23   abstained auto=True  in= 29761 out=  241   2424ms  ''
+v1-u24   abstained auto=True  in= 30290 out=  786   4837ms  ''
+v1-u25   abstained auto=True  in= 32935 out=  428   3266ms  ''
+v1-u26   abstained auto=True  in= 29716 out=  604   4117ms  ''
+v1-u27   abstained auto=True  in= 29489 out=  371   2799ms  ''
+v1-u28   abstained auto=True  in= 27902 out=  434   3416ms  ''
+v1-u29   abstained auto=True  in= 25012 out=  261   2876ms  ''
+v1-u30   abstained auto=True  in= 31376 out=  227   2248ms  ''
+{
+  "state": "complete",
+  "abort_reason": null,
+  "n_questions": 68,
+  "n_planned": 68,
+  "status_counts": {
+    "answered": 37,
+    "abstained": 31,
+    "failed": 0
+  },
+  "by_type": {
+    "fact": {
+      "n": 38,
+      "answered": 37,
+      "abstained": 1,
+      "failed": 0,
+      "auto_correct": 0,
+      "auto_ungraded": 37
+    },
+    "unanswerable": {
+      "n": 30,
+      "answered": 0,
+      "abstained": 30,
+      "failed": 0,
+      "auto_correct": 30,
+      "auto_ungraded": 0
+    }
+  },
+  "abstain_recall_unanswerable": 1.0,
+  "model_abstained_then_validator": {
+    "model_answered_validator_blocked": 0,
+    "model_abstained": 31
+  },
+  "tokens_in": 1948040,
+  "tokens_out": 67626,
+  "cache_read_tokens": 260037,
+  "cache_write_tokens": 1652313,
+  "cost_usd": 0.246525,
+  "median_latency_ms_total": 4251,
+  "median_latency_ms_model": 2329,
+  "median_tokens_in": 27467
+}
+generation: ran: v2-calc5st-k30-haiku55-cache
+{'code_sha': 'da11ae84d82830658e80b1274c1d07d35eabad3e', 'dirty_files': 0, 'python': '3.11.18', 'packages': {'pdfplumber': '0.11.11', 'psycopg': '3.3.9', 'fastembed': '0.9.1', 'onnxruntime': '1.32.0', 'pydantic': '2.14.4', 'numpy': '2.4.6'}, 'psql': 'psql (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg26.04+2)', 'corpus': 'v1.0', 'db_backend': 'psycopg', 'embedder': 'fastembed', 'generation': 'ran: v2-calc5st-k30-haiku55-cache', 'testset': 'v1.jsonl', 'split': 'all'}
+done: /home/runner/work/_temp/data/results/20261124T210753Z_da11ae8
