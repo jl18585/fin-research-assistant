@@ -1,0 +1,16 @@
+{
+  "note": "V2 first increment: prompt v0.3 with the calculation step (model names inputs and an expression, the program computes, the model writes the answer, the validator recomputes). The 11 development questions of the calculation pool, 2 rounds, against the baseline v2-baseline/20261124T161447Z_bfc3d7a (4 answered, 2 correct, 7 abstained). Spend cap 0.15 USD per round; expected about 0.05 USD per round.",
+  "label": "v2-dev",
+  "corpus": "corpus/v1.json",
+  "testset": "eval/testset/v2_calculation_pool.jsonl",
+  "split": "dev",
+  "pipelines": [
+    "v2-calc-k30-haiku55"
+  ],
+  "embedder": "fastembed",
+  "budget_usd": 0.15,
+  "repeats": 2,
+  "retrieval_configs": [
+    "hybrid-bm25-rrf10-report-x"
+  ]
+}

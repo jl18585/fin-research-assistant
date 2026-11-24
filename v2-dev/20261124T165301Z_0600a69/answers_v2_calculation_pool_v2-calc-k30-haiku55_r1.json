@@ -1,0 +1,4463 @@
+{
+  "run_id": 2,
+  "config": "v2-calc-k30-haiku55",
+  "pipeline": {
+    "retrieval": "hybrid-bm25-rrf10-report-x",
+    "llm": "claude-haiku-5-5",
+    "validate": true,
+    "prompt": "v0.3",
+    "k": 30
+  },
+  "search": {
+    "mode": "hybrid",
+    "use_filters": true,
+    "k": 30,
+    "candidates": 50,
+    "rrf_k": 10,
+    "normalization": 0,
+    "relax_year": true,
+    "ranker": "bm25",
+    "scope": "report",
+    "dense": "chunk",
+    "expand": true,
+    "rerank": null,
+    "rerank_candidates": 50
+  },
+  "prompt_version": "v0.3",
+  "llm": "claude-haiku-5-5",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed 0.9.1)",
+  "git_sha": "0600a69f7e94d8ab36976ef72a549dce8713b066",
+  "git_dirty": false,
+  "testset": "v2_calculation_pool.jsonl",
+  "testset_sha256": "dfd0be35d6e43b5f0e8799d1c9f64170915ec8556eb1f8dbae94ace3f8b0503e",
+  "corpus_version": "v1.0",
+  "db_backend": "psycopg",
+  "summary": {
+    "state": "complete",
+    "abort_reason": null,
+    "n_questions": 11,
+    "n_planned": 11,
+    "status_counts": {
+      "answered": 11,
+      "abstained": 0,
+      "failed": 0
+    },
+    "by_type": {
+      "calculation": {
+        "n": 11,
+        "answered": 11,
+        "abstained": 0,
+        "failed": 0,
+        "auto_correct": 0,
+        "auto_ungraded": 11
+      }
+    },
+    "abstain_recall_unanswerable": null,
+    "model_abstained_then_validator": {
+      "model_answered_validator_blocked": 0,
+      "model_abstained": 0
+    },
+    "tokens_in": 320025,
+    "tokens_out": 27701,
+    "cost_usd": 0.045854,
+    "median_latency_ms_total": 10325,
+    "median_latency_ms_model": 8440,
+    "median_tokens_in": 28059
+  },
+  "per_question": [
+    {
+      "question_id": "v1-fb-00283",
+      "type": "calculation",
+      "answerable": true,
+      "question": "How much does Pfizer expect to pay to spin off Upjohn in the future in USD million?",
+      "gold_answer": "77.78",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "Pfizer expects total Upjohn separation costs of approximately $700 million, of which about 85% had been incurred through December 31, 2022. That leaves roughly $694.05 million still to be incurred.",
+      "claims": [
+        {
+          "text": "Pfizer expects to incur costs of approximately $700 million in connection with separating Upjohn.",
+          "citations": [
+            "10025"
+          ],
+          "quote": "We expect to incur costs of approximately $700 million in connection with separating Upjohn"
+        },
+        {
+          "text": "Approximately 85% of the Upjohn separation costs had been incurred since inception and through December 31, 2022.",
+          "citations": [
+            "10025"
+          ],
+          "quote": "of which approximately 85% has been incurred since inception and through December 31, 2022"
+        },
+        {
+          "text": "Pfizer expects to incur approximately $700 million in connection with separating Upjohn.",
+          "citations": [
+            "10025"
+          ],
+          "quote": "We expect to incur costs of approximately $700 million in connection with separating Upjohn"
+        },
+        {
+          "text": "As of December 31, 2022, approximately 85% of the expected Upjohn separation costs had been incurred since inception.",
+          "citations": [
+            "10025"
+          ],
+          "quote": "of which approximately 85% has been incurred since inception and through December 31, 2022"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": null,
+      "calculations": [
+        {
+          "id": "c1",
+          "label": "Expected remaining Upjohn separation costs after 2022",
+          "expression": "total_cost * (100 - pct_incurred) / 100",
+          "inputs": [
+            {
+              "name": "total_cost",
+              "value": "700",
+              "unit": "USD millions",
+              "chunk_id": "10025"
+            },
+            {
+              "name": "pct_incurred",
+              "value": "85",
+              "unit": "percent",
+              "chunk_id": "10025"
+            }
+          ],
+          "unit": "USD",
+          "value": "694050000.00",
+          "display": "$694.05 million"
+        }
+      ],
+      "raw_calc_plan": "{\"status\": \"calculate\", \"answer\": \"\", \"claims\": [{\"text\": \"Pfizer expects to incur approximately $700 million in connection with separating Upjohn.\", \"citations\": [\"10025\"], \"quote\": \"We expect to incur costs of approximately $700 million in connection with separating Upjohn\"}, {\"text\": \"As of December 31, 2022, approximately 85% of the expected Upjohn separation costs had been incurred since inception.\", \"citations\": [\"10025\"], \"quote\": \"of which approximately 85% has been incurred since inception and through December 31, 2022\"}], \"calculations\": [{\"id\": \"c1\", \"label\": \"Expected remaining Upjohn separation costs after 2022\", \"expression\": \"total_cost * (100 - pct_incurred) / 100\", \"inputs\": [{\"name\": \"total_cost\", \"value\": \"700\", \"unit\": \"USD millions\", \"chunk_id\": \"10025\"}, {\"name\": \"pct_incurred\", \"value\": \"85\", \"unit\": \"percent\", \"chunk_id\": \"10025\"}], \"unit\": \"USD millions\"}], \"abstain_reason\": null}",
+      "model_calls": 3,
+      "evidence_ranks_in_context": [
+        null
+      ],
+      "passage_ranks_in_context": [
+        null
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": false,
+      "n_context_chunks": 30,
+      "retrieved": [
+        {
+          "chunk_id": 10129,
+          "doc": "PFIZER_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.61367
+        },
+        {
+          "chunk_id": 10507,
+          "doc": "PFIZER_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.5808
+        },
+        {
+          "chunk_id": 10881,
+          "doc": "PFIZER_2020_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.56481
+        },
+        {
+          "chunk_id": 10880,
+          "doc": "PFIZER_2020_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.46478
+        },
+        {
+          "chunk_id": 10506,
+          "doc": "PFIZER_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.40954
+        },
+        {
+          "chunk_id": 10128,
+          "doc": "PFIZER_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.39778
+        },
+        {
+          "chunk_id": 10882,
+          "doc": "PFIZER_2020_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.39732
+        },
+        {
+          "chunk_id": 10857,
+          "doc": "PFIZER_2020_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.38797
+        },
+        {
+          "chunk_id": 11047,
+          "doc": "PFIZER_2020_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.32686
+        },
+        {
+          "chunk_id": 10772,
+          "doc": "PFIZER_2020_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.31687
+        },
+        {
+          "chunk_id": 10398,
+          "doc": "PFIZER_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.26618
+        },
+        {
+          "chunk_id": 10103,
+          "doc": "PFIZER_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.25363
+        },
+        {
+          "chunk_id": 10482,
+          "doc": "PFIZER_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.24786
+        },
+        {
+          "chunk_id": 10643,
+          "doc": "PFIZER_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.24675
+        },
+        {
+          "chunk_id": 10904,
+          "doc": "PFIZER_2020_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.22652
+        },
+        {
+          "chunk_id": 11621,
+          "doc": "PFIZER_2022Q3_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.22568
+        },
+        {
+          "chunk_id": 10773,
+          "doc": "PFIZER_2020_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.21497
+        },
+        {
+          "chunk_id": 10025,
+          "doc": "PFIZER_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.20408
+        },
+        {
+          "chunk_id": 11052,
+          "doc": "PFIZER_2020_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.19205
+        },
+        {
+          "chunk_id": 10508,
+          "doc": "PFIZER_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.18818
+        },
+        {
+          "chunk_id": 10886,
+          "doc": "PFIZER_2020_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.1878
+        },
+        {
+          "chunk_id": 10277,
+          "doc": "PFIZER_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.17649
+        },
+        {
+          "chunk_id": 10526,
+          "doc": "PFIZER_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.17291
+        },
+        {
+          "chunk_id": 10130,
+          "doc": "PFIZER_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.16228
+        },
+        {
+          "chunk_id": 10548,
+          "doc": "PFIZER_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.15786
+        },
+        {
+          "chunk_id": 10656,
+          "doc": "PFIZER_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.1518
+        },
+        {
+          "chunk_id": 10771,
+          "doc": "PFIZER_2020_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.14634
+        },
+        {
+          "chunk_id": 11346,
+          "doc": "PFIZER_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.14423
+        },
+        {
+          "chunk_id": 10505,
+          "doc": "PFIZER_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.14367
+        },
+        {
+          "chunk_id": 11098,
+          "doc": "PFIZER_2023Q3_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.14209
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "PFE"
+          ],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "PFIZER_2020_10K",
+            "PFIZER_2021_10K",
+            "PFIZER_2022_10K",
+            "PFIZER_2022Q3_10Q",
+            "PFIZER_2023Q1_10Q",
+            "PFIZER_2023Q2_10Q",
+            "PFIZER_2023Q3_10Q"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "Upjohn separation costs expected to be incurred future period Viatris combination one-time charges",
+          "consolidated statements of income separation-related costs Upjohn business combination note transaction costs accrued liabilities",
+          "Pfizer expects to incur approximately $X million of additional separation costs related to the Upjohn business combination with Mylan"
+        ]
+      },
+      "tokens_in": 30732,
+      "tokens_out": 1800,
+      "cost_usd": 0.003973,
+      "latency_ms": {
+        "search": 4667,
+        "model": 6306,
+        "validate": 6,
+        "total": 10981
+      },
+      "answer_id": 1,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"Pfizer expects total Upjohn separation costs of approximately $700 million, of which about 85% had been incurred through December 31, 2022. That leaves roughly $694.05 million still to be incurred.\", \"claims\": [{\"text\": \"Pfizer expects to incur costs of approximately $700 million in connection with separating Upjohn.\", \"citations\": [\"10025\"], \"quote\": \"We expect to incur costs of approximately $700 million in connection with separating Upjohn\"}, {\"text\": \"Approximately 85% of the Upjohn separation costs had been incurred since inception and through December 31, 2022.\", \"citations\": [\"10025\"], \"quote\": \"of which approximately 85% has been incurred since inception and through December 31, 2022\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v1-fb-00438",
+      "type": "calculation",
+      "answerable": true,
+      "question": "Does Adobe have an improving operating margin profile as of FY2022? If operating margin is not a useful metric for a company like this, then state that and explain why.",
+      "gold_answer": "No the operating margins of Adobe have recently declined from 36.8% in FY 2021 to 34.6% in FY2022. A drop by 2.2% in a year.",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "No. Adobe's operating margin fell in FY2022 to 34.64% from 36.76% in FY2021, so it is not improving year over year. It is still above the FY2020 level of 32.93%, so the rise is over two years, not one.",
+      "claims": [
+        {
+          "text": "Adobe's FY2022 operating income was $6,098 million on total revenue of $17,606 million.",
+          "citations": [
+            "14731"
+          ],
+          "quote": "Operating income | 6,098 | 5,802 | 4,237"
+        },
+        {
+          "text": "Adobe's FY2022 operating margin was 34.64%, computed as operating income divided by total revenue.",
+          "citations": [
+            "14731"
+          ],
+          "quote": "Total revenue | 17,606 | 15,785 | 12,868"
+        },
+        {
+          "text": "Adobe's FY2021 operating margin was 36.76%, computed from operating income of $5,802 million and total revenue of $15,785 million.",
+          "citations": [
+            "14731"
+          ],
+          "quote": "Operating income | 6,098 | 5,802 | 4,237"
+        },
+        {
+          "text": "Adobe's FY2020 operating margin was 32.93%, computed from operating income of $4,237 million and total revenue of $12,868 million.",
+          "citations": [
+            "14731"
+          ],
+          "quote": "Operating income | 6,098 | 5,802 | 4,237"
+        },
+        {
+          "text": "Adobe's FY2022 operating income was $6,098 million.",
+          "citations": [
+            "14731"
+          ],
+          "quote": "Operating income | 6,098 | 5,802 | 4,237"
+        },
+        {
+          "text": "Adobe's FY2022 total revenue was $17,606 million.",
+          "citations": [
+            "14731"
+          ],
+          "quote": "Total revenue | 17,606 | 15,785 | 12,868"
+        },
+        {
+          "text": "Adobe's FY2021 operating income was $5,802 million.",
+          "citations": [
+            "14731"
+          ],
+          "quote": "Operating income | 6,098 | 5,802 | 4,237"
+        },
+        {
+          "text": "Adobe's FY2021 total revenue was $15,785 million.",
+          "citations": [
+            "14731"
+          ],
+          "quote": "Total revenue | 17,606 | 15,785 | 12,868"
+        },
+        {
+          "text": "Adobe's FY2020 operating income was $4,237 million.",
+          "citations": [
+            "14731"
+          ],
+          "quote": "Operating income | 6,098 | 5,802 | 4,237"
+        },
+        {
+          "text": "Adobe's FY2020 total revenue was $12,868 million.",
+          "citations": [
+            "14731"
+          ],
+          "quote": "Total revenue | 17,606 | 15,785 | 12,868"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": null,
+      "calculations": [
+        {
+          "id": "c1",
+          "label": "FY2022 operating margin",
+          "expression": "operating_income / revenue",
+          "inputs": [
+            {
+              "name": "operating_income",
+              "value": "6,098",
+              "unit": "USD millions",
+              "chunk_id": "14731"
+            },
+            {
+              "name": "revenue",
+              "value": "17,606",
+              "unit": "USD millions",
+              "chunk_id": "14731"
+            }
+          ],
+          "unit": "percent",
+          "value": "0.3463591957287288424400772464",
+          "display": "34.64%"
+        },
+        {
+          "id": "c2",
+          "label": "FY2021 operating margin",
+          "expression": "operating_income / revenue",
+          "inputs": [
+            {
+              "name": "operating_income",
+              "value": "5,802",
+              "unit": "USD millions",
+              "chunk_id": "14731"
+            },
+            {
+              "name": "revenue",
+              "value": "15,785",
+              "unit": "USD millions",
+              "chunk_id": "14731"
+            }
+          ],
+          "unit": "percent",
+          "value": "0.3675641431738992714602470700",
+          "display": "36.76%"
+        },
+        {
+          "id": "c3",
+          "label": "FY2020 operating margin",
+          "expression": "operating_income / revenue",
+          "inputs": [
+            {
+              "name": "operating_income",
+              "value": "4,237",
+              "unit": "USD millions",
+              "chunk_id": "14731"
+            },
+            {
+              "name": "revenue",
+              "value": "12,868",
+              "unit": "USD millions",
+              "chunk_id": "14731"
+            }
+          ],
+          "unit": "percent",
+          "value": "0.3292663972645321728318308984",
+          "display": "32.93%"
+        }
+      ],
+      "raw_calc_plan": "{\"status\": \"calculate\", \"answer\": \"\", \"claims\": [{\"text\": \"Adobe's FY2022 operating income was $6,098 million.\", \"citations\": [\"14731\"], \"quote\": \"Operating income | 6,098 | 5,802 | 4,237\"}, {\"text\": \"Adobe's FY2022 total revenue was $17,606 million.\", \"citations\": [\"14731\"], \"quote\": \"Total revenue | 17,606 | 15,785 | 12,868\"}, {\"text\": \"Adobe's FY2021 operating income was $5,802 million.\", \"citations\": [\"14731\"], \"quote\": \"Operating income | 6,098 | 5,802 | 4,237\"}, {\"text\": \"Adobe's FY2021 total revenue was $15,785 million.\", \"citations\": [\"14731\"], \"quote\": \"Total revenue | 17,606 | 15,785 | 12,868\"}, {\"text\": \"Adobe's FY2020 operating income was $4,237 million.\", \"citations\": [\"14731\"], \"quote\": \"Operating income | 6,098 | 5,802 | 4,237\"}, {\"text\": \"Adobe's FY2020 total revenue was $12,868 million.\", \"citations\": [\"14731\"], \"quote\": \"Total revenue | 17,606 | 15,785 | 12,868\"}], \"calculations\": [{\"id\": \"c1\", \"label\": \"FY2022 operating margin\", \"expression\": \"operating_income / revenue\", \"inputs\": [{\"name\": \"operating_income\", \"value\": \"6,098\", \"unit\": \"USD millions\", \"chunk_id\": \"14731\"}, {\"name\": \"revenue\", \"value\": \"17,606\", \"unit\": \"USD millions\", \"chunk_id\": \"14731\"}], \"unit\": \"percent\"}, {\"id\": \"c2\", \"label\": \"FY2021 operating margin\", \"expression\": \"operating_income / revenue\", \"inputs\": [{\"name\": \"operating_income\", \"value\": \"5,802\", \"unit\": \"USD millions\", \"chunk_id\": \"14731\"}, {\"name\": \"revenue\", \"value\": \"15,785\", \"unit\": \"USD millions\", \"chunk_id\": \"14731\"}], \"unit\": \"percent\"}, {\"id\": \"c3\", \"label\": \"FY2020 operating margin\", \"expression\": \"operating_income / revenue\", \"inputs\": [{\"name\": \"operating_income\", \"value\": \"4,237\", \"unit\": \"USD millions\", \"chunk_id\": \"14731\"}, {\"name\": \"revenue\", \"value\": \"12,868\", \"unit\": \"USD millions\", \"chunk_id\": \"14731\"}], \"unit\": \"percent\"}], \"abstain_reason\": null}",
+      "model_calls": 3,
+      "evidence_ranks_in_context": [
+        null
+      ],
+      "passage_ranks_in_context": [
+        2
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": false,
+      "n_context_chunks": 30,
+      "retrieved": [
+        {
+          "chunk_id": 14700,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.40969
+        },
+        {
+          "chunk_id": 14731,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.3759
+        },
+        {
+          "chunk_id": 14806,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.31865
+        },
+        {
+          "chunk_id": 14708,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.30639
+        },
+        {
+          "chunk_id": 14736,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.28613
+        },
+        {
+          "chunk_id": 14750,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.27805
+        },
+        {
+          "chunk_id": 14749,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.27638
+        },
+        {
+          "chunk_id": 14676,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.25644
+        },
+        {
+          "chunk_id": 14678,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.22558
+        },
+        {
+          "chunk_id": 14685,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.20779
+        },
+        {
+          "chunk_id": 14735,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.20518
+        },
+        {
+          "chunk_id": 14743,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.17923
+        },
+        {
+          "chunk_id": 14778,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.17882
+        },
+        {
+          "chunk_id": 14695,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.1778
+        },
+        {
+          "chunk_id": 14711,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.17008
+        },
+        {
+          "chunk_id": 14774,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.16757
+        },
+        {
+          "chunk_id": 14666,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.16132
+        },
+        {
+          "chunk_id": 14824,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.15493
+        },
+        {
+          "chunk_id": 14803,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.1533
+        },
+        {
+          "chunk_id": 14684,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.15025
+        },
+        {
+          "chunk_id": 14734,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.14185
+        },
+        {
+          "chunk_id": 14683,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.14179
+        },
+        {
+          "chunk_id": 14719,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.14097
+        },
+        {
+          "chunk_id": 14703,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.1381
+        },
+        {
+          "chunk_id": 14679,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.13667
+        },
+        {
+          "chunk_id": 14729,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.13511
+        },
+        {
+          "chunk_id": 14609,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.13434
+        },
+        {
+          "chunk_id": 14682,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.1289
+        },
+        {
+          "chunk_id": 14795,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.12681
+        },
+        {
+          "chunk_id": 14804,
+          "doc": "ADOBE_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.12494
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "ADBE"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "ADOBE_2022_10K"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "operating income operating margin percentage of total revenue gross margin research and development sales and marketing",
+          "consolidated statements of income total revenue operating income total operating expenses income from operations",
+          "Operating margin was X% in fiscal 2022 compared to X% in fiscal 2021 due to revenue growth and operating expense leverage"
+        ]
+      },
+      "tokens_in": 28059,
+      "tokens_out": 2424,
+      "cost_usd": 0.004018,
+      "latency_ms": {
+        "search": 1269,
+        "model": 9043,
+        "validate": 12,
+        "total": 10325
+      },
+      "answer_id": 2,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"No. Adobe's operating margin fell in FY2022 to 34.64% from 36.76% in FY2021, so it is not improving year over year. It is still above the FY2020 level of 32.93%, so the rise is over two years, not one.\", \"claims\": [{\"text\": \"Adobe's FY2022 operating income was $6,098 million on total revenue of $17,606 million.\", \"citations\": [\"14731\"], \"quote\": \"Operating income | 6,098 | 5,802 | 4,237\"}, {\"text\": \"Adobe's FY2022 operating margin was 34.64%, computed as operating income divided by total revenue.\", \"citations\": [\"14731\"], \"quote\": \"Total revenue | 17,606 | 15,785 | 12,868\"}, {\"text\": \"Adobe's FY2021 operating margin was 36.76%, computed from operating income of $5,802 million and total revenue of $15,785 million.\", \"citations\": [\"14731\"], \"quote\": \"Operating income | 6,098 | 5,802 | 4,237\"}, {\"text\": \"Adobe's FY2020 operating margin was 32.93%, computed from operating income of $4,237 million and total revenue of $12,868 million.\", \"citations\": [\"14731\"], \"quote\": \"Operating income | 6,098 | 5,802 | 4,237\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v1-fb-00499",
+      "type": "calculation",
+      "answerable": true,
+      "question": "Is 3M a capital-intensive business based on FY2022 data?",
+      "gold_answer": "No, the company is managing its CAPEX and Fixed Assets pretty efficiently, which is evident from below key metrics:\nCAPEX/Revenue Ratio: 5.1%\nFixed assets/Total Assets: 20%\nReturn on Assets= 12.4%",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "No, not on these FY2022 measures. Net PP&E was 19.76% of total assets, and capital expenditures were 0.9552 times depreciation and amortization, so spending roughly matched depreciation. 3M does hold a meaningful PP&E base, but these figures do not show heavy capital intensity.",
+      "claims": [
+        {
+          "text": "3M's FY2022 net property, plant and equipment was $9,178 million, against total assets of $46,455 million.",
+          "citations": [
+            "6374"
+          ],
+          "quote": "Property, plant and equipment \u2014 net | 9,178 | 9,429"
+        },
+        {
+          "text": "3M's FY2022 total assets were $46,455 million.",
+          "citations": [
+            "6374"
+          ],
+          "quote": "Total assets | $46,455 | $47,072"
+        },
+        {
+          "text": "3M's FY2022 purchases of property, plant and equipment were $1,749 million.",
+          "citations": [
+            "6377"
+          ],
+          "quote": "Purchases of property, plant and equipment (PP&E) | (1,749) | (1,603) | (1,501)"
+        },
+        {
+          "text": "3M's FY2022 depreciation and amortization was $1,831 million.",
+          "citations": [
+            "6377"
+          ],
+          "quote": "Depreciation and amortization | 1,831 | 1,915 | 1,911"
+        },
+        {
+          "text": "Net property, plant and equipment was $9,178 million at December 31, 2022.",
+          "citations": [
+            "6374"
+          ],
+          "quote": "Property, plant and equipment \u2014 net | 9,178 | 9,429"
+        },
+        {
+          "text": "Total assets were $46,455 million at December 31, 2022.",
+          "citations": [
+            "6374"
+          ],
+          "quote": "Total assets | $46,455 | $47,072"
+        },
+        {
+          "text": "Purchases of property, plant and equipment were $1,749 million in 2022.",
+          "citations": [
+            "6377"
+          ],
+          "quote": "Purchases of property, plant and equipment (PP&E) | (1,749) | (1,603) | (1,501)"
+        },
+        {
+          "text": "Depreciation and amortization was $1,831 million in 2022.",
+          "citations": [
+            "6377"
+          ],
+          "quote": "Depreciation and amortization | 1,831 | 1,915 | 1,911"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": null,
+      "calculations": [
+        {
+          "id": "c1",
+          "label": "FY2022 net PP&E as a share of total assets",
+          "expression": "ppe_net / total_assets",
+          "inputs": [
+            {
+              "name": "ppe_net",
+              "value": "9,178",
+              "unit": "USD millions",
+              "chunk_id": "6374"
+            },
+            {
+              "name": "total_assets",
+              "value": "46,455",
+              "unit": "USD millions",
+              "chunk_id": "6374"
+            }
+          ],
+          "unit": "percent",
+          "value": "0.1975675384780970831987945323",
+          "display": "19.76%"
+        },
+        {
+          "id": "c2",
+          "label": "FY2022 capital expenditures relative to depreciation and amortization",
+          "expression": "capex / da",
+          "inputs": [
+            {
+              "name": "capex",
+              "value": "1,749",
+              "unit": "USD millions",
+              "chunk_id": "6377"
+            },
+            {
+              "name": "da",
+              "value": "1,831",
+              "unit": "USD millions",
+              "chunk_id": "6377"
+            }
+          ],
+          "unit": "ratio",
+          "value": "0.9552157291097760786455488804",
+          "display": "0.9552"
+        }
+      ],
+      "raw_calc_plan": "{\"status\": \"calculate\", \"answer\": \"\", \"claims\": [{\"text\": \"Net property, plant and equipment was $9,178 million at December 31, 2022.\", \"citations\": [\"6374\"], \"quote\": \"Property, plant and equipment \u2014 net | 9,178 | 9,429\"}, {\"text\": \"Total assets were $46,455 million at December 31, 2022.\", \"citations\": [\"6374\"], \"quote\": \"Total assets | $46,455 | $47,072\"}, {\"text\": \"Purchases of property, plant and equipment were $1,749 million in 2022.\", \"citations\": [\"6377\"], \"quote\": \"Purchases of property, plant and equipment (PP&E) | (1,749) | (1,603) | (1,501)\"}, {\"text\": \"Depreciation and amortization was $1,831 million in 2022.\", \"citations\": [\"6377\"], \"quote\": \"Depreciation and amortization | 1,831 | 1,915 | 1,911\"}], \"calculations\": [{\"id\": \"c1\", \"label\": \"FY2022 net PP&E as a share of total assets\", \"expression\": \"ppe_net / total_assets\", \"inputs\": [{\"name\": \"ppe_net\", \"value\": \"9,178\", \"unit\": \"USD millions\", \"chunk_id\": \"6374\"}, {\"name\": \"total_assets\", \"value\": \"46,455\", \"unit\": \"USD millions\", \"chunk_id\": \"6374\"}], \"unit\": \"percent\"}, {\"id\": \"c2\", \"label\": \"FY2022 capital expenditures relative to depreciation and amortization\", \"expression\": \"capex / da\", \"inputs\": [{\"name\": \"capex\", \"value\": \"1,749\", \"unit\": \"USD millions\", \"chunk_id\": \"6377\"}, {\"name\": \"da\", \"value\": \"1,831\", \"unit\": \"USD millions\", \"chunk_id\": \"6377\"}], \"unit\": \"ratio\"}], \"abstain_reason\": null}",
+      "model_calls": 3,
+      "evidence_ranks_in_context": [
+        null,
+        null,
+        null
+      ],
+      "passage_ranks_in_context": [
+        null,
+        14,
+        9
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": false,
+      "n_context_chunks": 30,
+      "retrieved": [
+        {
+          "chunk_id": 6382,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.38674
+        },
+        {
+          "chunk_id": 6352,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.36616
+        },
+        {
+          "chunk_id": 6388,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.36405
+        },
+        {
+          "chunk_id": 6369,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.33028
+        },
+        {
+          "chunk_id": 6348,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.30267
+        },
+        {
+          "chunk_id": 6583,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.29609
+        },
+        {
+          "chunk_id": 6582,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.29354
+        },
+        {
+          "chunk_id": 6335,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.29189
+        },
+        {
+          "chunk_id": 6377,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.27563
+        },
+        {
+          "chunk_id": 6349,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.26548
+        },
+        {
+          "chunk_id": 6350,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.2611
+        },
+        {
+          "chunk_id": 6389,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.26017
+        },
+        {
+          "chunk_id": 6428,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.23828
+        },
+        {
+          "chunk_id": 6374,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.23627
+        },
+        {
+          "chunk_id": 6356,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.23028
+        },
+        {
+          "chunk_id": 6503,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.2132
+        },
+        {
+          "chunk_id": 6370,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.21278
+        },
+        {
+          "chunk_id": 6263,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.2098
+        },
+        {
+          "chunk_id": 6351,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.20833
+        },
+        {
+          "chunk_id": 6586,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.18936
+        },
+        {
+          "chunk_id": 6355,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.18613
+        },
+        {
+          "chunk_id": 6254,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.18603
+        },
+        {
+          "chunk_id": 6344,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.1856
+        },
+        {
+          "chunk_id": 6400,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.18043
+        },
+        {
+          "chunk_id": 6341,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.17999
+        },
+        {
+          "chunk_id": 6339,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.16808
+        },
+        {
+          "chunk_id": 6346,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.16445
+        },
+        {
+          "chunk_id": 6383,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.15819
+        },
+        {
+          "chunk_id": 6410,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.15318
+        },
+        {
+          "chunk_id": 6566,
+          "doc": "3M_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.1503
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "MMM"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "3M_2022_10K"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "capital expenditures property plant and equipment depreciation and amortization asset intensity",
+          "consolidated statements of cash flows purchases of property plant and equipment net cash provided by operating activities",
+          "Capital expenditures were $X billion in 2022, representing X% of net sales, and depreciation and amortization was $X billion"
+        ]
+      },
+      "tokens_in": 29278,
+      "tokens_out": 2890,
+      "cost_usd": 0.004373,
+      "latency_ms": {
+        "search": 1279,
+        "model": 11594,
+        "validate": 14,
+        "total": 12888
+      },
+      "answer_id": 3,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"No, not on these FY2022 measures. Net PP&E was 19.76% of total assets, and capital expenditures were 0.9552 times depreciation and amortization, so spending roughly matched depreciation. 3M does hold a meaningful PP&E base, but these figures do not show heavy capital intensity.\", \"claims\": [{\"text\": \"3M's FY2022 net property, plant and equipment was $9,178 million, against total assets of $46,455 million.\", \"citations\": [\"6374\"], \"quote\": \"Property, plant and equipment \u2014 net | 9,178 | 9,429\"}, {\"text\": \"3M's FY2022 total assets were $46,455 million.\", \"citations\": [\"6374\"], \"quote\": \"Total assets | $46,455 | $47,072\"}, {\"text\": \"3M's FY2022 purchases of property, plant and equipment were $1,749 million.\", \"citations\": [\"6377\"], \"quote\": \"Purchases of property, plant and equipment (PP&E) | (1,749) | (1,603) | (1,501)\"}, {\"text\": \"3M's FY2022 depreciation and amortization was $1,831 million.\", \"citations\": [\"6377\"], \"quote\": \"Depreciation and amortization | 1,831 | 1,915 | 1,911\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v1-fb-00517",
+      "type": "calculation",
+      "answerable": true,
+      "question": "Are there any product categories / service categories that represent more than 20% of Boeing's revenue for FY2022?",
+      "gold_answer": "Yes. Boeing has product and service categories that represent more than 20% of Boeing's revenue for FY2022. These categories are Commercial Airplanes which comprises 39% of total revenue, Defence which comprises 35% of total revenue and Services which comprises 26% of total revenue.",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "Read as product and service lines, yes: sales of products were 83.91% of FY2022 revenue, while sales of services at 16.09% fall below 20%. Read as reporting segments, three exceed 20%: Commercial Airplanes (38.83%), Defense, Space & Security (34.77%), and Global Services (26.44%).",
+      "claims": [
+        {
+          "text": "FY2022 sales of products were $55,893 million, out of total revenues of $66,608 million.",
+          "citations": [
+            "3316"
+          ],
+          "quote": "Sales of products | $55,893 | $51,386 | $47,142"
+        },
+        {
+          "text": "FY2022 sales of services were $10,715 million.",
+          "citations": [
+            "3316"
+          ],
+          "quote": "Sales of services | 10,715 | 10,900 | 11,016"
+        },
+        {
+          "text": "FY2022 total revenues were $66,608 million.",
+          "citations": [
+            "3316"
+          ],
+          "quote": "Total revenues | 66,608 | 62,286 | 58,158"
+        },
+        {
+          "text": "FY2022 Commercial Airplanes revenue was $25,867 million.",
+          "citations": [
+            "3246"
+          ],
+          "quote": "Commercial Airplanes | $25,867 | $19,493 | $16,162"
+        },
+        {
+          "text": "FY2022 Defense, Space & Security revenue was 23,162 million dollars.",
+          "citations": [
+            "3246"
+          ],
+          "quote": "Defense, Space & Security | 23,162 | 26,540 | 26,257"
+        },
+        {
+          "text": "FY2022 Global Services revenue was $17,611 million.",
+          "citations": [
+            "3246"
+          ],
+          "quote": "Global Services | 17,611 | 16,328 | 15,543"
+        },
+        {
+          "text": "FY2022 total revenues by segment table were $66,608 million.",
+          "citations": [
+            "3246"
+          ],
+          "quote": "Total | $66,608 | $62,286 | $58,158"
+        },
+        {
+          "text": "Commercial Airplanes FY2022 revenue was $25,867 million.",
+          "citations": [
+            "3246"
+          ],
+          "quote": "| Commercial Airplanes | $25,867 | $19,493 | $16,162 |"
+        },
+        {
+          "text": "Defense, Space & Security FY2022 revenue was $23,162 million.",
+          "citations": [
+            "3246"
+          ],
+          "quote": "| Defense, Space & Security | 23,162 | 26,540 | 26,257 |"
+        },
+        {
+          "text": "Global Services FY2022 revenue was $17,611 million.",
+          "citations": [
+            "3246"
+          ],
+          "quote": "| Global Services | 17,611 | 16,328 | 15,543 |"
+        },
+        {
+          "text": "Total FY2022 revenues were $66,608 million.",
+          "citations": [
+            "3246"
+          ],
+          "quote": "| Total | $66,608 | $62,286 | $58,158 |"
+        },
+        {
+          "text": "Sales of products for FY2022 were $55,893 million.",
+          "citations": [
+            "3316"
+          ],
+          "quote": "| Sales of products | $55,893 | $51,386 | $47,142 |"
+        },
+        {
+          "text": "Sales of services for FY2022 were $10,715 million.",
+          "citations": [
+            "3316"
+          ],
+          "quote": "| Sales of services | 10,715 | 10,900 | 11,016 |"
+        },
+        {
+          "text": "Total revenues in the consolidated statement of operations for FY2022 were $66,608 million.",
+          "citations": [
+            "3316"
+          ],
+          "quote": "| Total revenues | 66,608 | 62,286 | 58,158 |"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": null,
+      "calculations": [
+        {
+          "id": "c1",
+          "label": "FY2022 Commercial Airplanes share of revenue (segment reading)",
+          "expression": "commercial_airplanes / total_revenues",
+          "inputs": [
+            {
+              "name": "commercial_airplanes",
+              "value": "25,867",
+              "unit": "USD millions",
+              "chunk_id": "3246"
+            },
+            {
+              "name": "total_revenues",
+              "value": "66,608",
+              "unit": "USD millions",
+              "chunk_id": "3246"
+            }
+          ],
+          "unit": "percent",
+          "value": "0.3883467451357194331011289935",
+          "display": "38.83%"
+        },
+        {
+          "id": "c2",
+          "label": "FY2022 Defense, Space & Security share of revenue (segment reading)",
+          "expression": "defense_space_security / total_revenues",
+          "inputs": [
+            {
+              "name": "defense_space_security",
+              "value": "23,162",
+              "unit": "USD millions",
+              "chunk_id": "3246"
+            },
+            {
+              "name": "total_revenues",
+              "value": "66,608",
+              "unit": "USD millions",
+              "chunk_id": "3246"
+            }
+          ],
+          "unit": "percent",
+          "value": "0.3477360076867643526303146769",
+          "display": "34.77%"
+        },
+        {
+          "id": "c3",
+          "label": "FY2022 Global Services share of revenue (segment reading)",
+          "expression": "global_services / total_revenues",
+          "inputs": [
+            {
+              "name": "global_services",
+              "value": "17,611",
+              "unit": "USD millions",
+              "chunk_id": "3246"
+            },
+            {
+              "name": "total_revenues",
+              "value": "66,608",
+              "unit": "USD millions",
+              "chunk_id": "3246"
+            }
+          ],
+          "unit": "percent",
+          "value": "0.2643976699495556089358635599",
+          "display": "26.44%"
+        },
+        {
+          "id": "c4",
+          "label": "FY2022 sales of products share of revenue (product/service line reading)",
+          "expression": "sales_of_products / total_revenues",
+          "inputs": [
+            {
+              "name": "sales_of_products",
+              "value": "55,893",
+              "unit": "USD millions",
+              "chunk_id": "3316"
+            },
+            {
+              "name": "total_revenues",
+              "value": "66,608",
+              "unit": "USD millions",
+              "chunk_id": "3316"
+            }
+          ],
+          "unit": "percent",
+          "value": "0.8391334374249339418688445832",
+          "display": "83.91%"
+        },
+        {
+          "id": "c5",
+          "label": "FY2022 sales of services share of revenue (product/service line reading)",
+          "expression": "sales_of_services / total_revenues",
+          "inputs": [
+            {
+              "name": "sales_of_services",
+              "value": "10,715",
+              "unit": "USD millions",
+              "chunk_id": "3316"
+            },
+            {
+              "name": "total_revenues",
+              "value": "66,608",
+              "unit": "USD millions",
+              "chunk_id": "3316"
+            }
+          ],
+          "unit": "percent",
+          "value": "0.1608665625750660581311554168",
+          "display": "16.09%"
+        }
+      ],
+      "raw_calc_plan": "{\"status\": \"calculate\", \"answer\": \"\", \"claims\": [{\"text\": \"Commercial Airplanes FY2022 revenue was $25,867 million.\", \"citations\": [\"3246\"], \"quote\": \"| Commercial Airplanes | $25,867 | $19,493 | $16,162 |\"}, {\"text\": \"Defense, Space & Security FY2022 revenue was $23,162 million.\", \"citations\": [\"3246\"], \"quote\": \"| Defense, Space & Security | 23,162 | 26,540 | 26,257 |\"}, {\"text\": \"Global Services FY2022 revenue was $17,611 million.\", \"citations\": [\"3246\"], \"quote\": \"| Global Services | 17,611 | 16,328 | 15,543 |\"}, {\"text\": \"Total FY2022 revenues were $66,608 million.\", \"citations\": [\"3246\"], \"quote\": \"| Total | $66,608 | $62,286 | $58,158 |\"}, {\"text\": \"Sales of products for FY2022 were $55,893 million.\", \"citations\": [\"3316\"], \"quote\": \"| Sales of products | $55,893 | $51,386 | $47,142 |\"}, {\"text\": \"Sales of services for FY2022 were $10,715 million.\", \"citations\": [\"3316\"], \"quote\": \"| Sales of services | 10,715 | 10,900 | 11,016 |\"}, {\"text\": \"Total revenues in the consolidated statement of operations for FY2022 were $66,608 million.\", \"citations\": [\"3316\"], \"quote\": \"| Total revenues | 66,608 | 62,286 | 58,158 |\"}], \"calculations\": [{\"id\": \"c1\", \"label\": \"FY2022 Commercial Airplanes share of revenue (segment reading)\", \"expression\": \"commercial_airplanes / total_revenues\", \"inputs\": [{\"name\": \"commercial_airplanes\", \"value\": \"25,867\", \"unit\": \"USD millions\", \"chunk_id\": \"3246\"}, {\"name\": \"total_revenues\", \"value\": \"66,608\", \"unit\": \"USD millions\", \"chunk_id\": \"3246\"}], \"unit\": \"percent\"}, {\"id\": \"c2\", \"label\": \"FY2022 Defense, Space & Security share of revenue (segment reading)\", \"expression\": \"defense_space_security / total_revenues\", \"inputs\": [{\"name\": \"defense_space_security\", \"value\": \"23,162\", \"unit\": \"USD millions\", \"chunk_id\": \"3246\"}, {\"name\": \"total_revenues\", \"value\": \"66,608\", \"unit\": \"USD millions\", \"chunk_id\": \"3246\"}], \"unit\": \"percent\"}, {\"id\": \"c3\", \"label\": \"FY2022 Global Services share of revenue (segment reading)\", \"expression\": \"global_services / total_revenues\", \"inputs\": [{\"name\": \"global_services\", \"value\": \"17,611\", \"unit\": \"USD millions\", \"chunk_id\": \"3246\"}, {\"name\": \"total_revenues\", \"value\": \"66,608\", \"unit\": \"USD millions\", \"chunk_id\": \"3246\"}], \"unit\": \"percent\"}, {\"id\": \"c4\", \"label\": \"FY2022 sales of products share of revenue (product/service line reading)\", \"expression\": \"sales_of_products / total_revenues\", \"inputs\": [{\"name\": \"sales_of_products\", \"value\": \"55,893\", \"unit\": \"USD millions\", \"chunk_id\": \"3316\"}, {\"name\": \"total_revenues\", \"value\": \"66,608\", \"unit\": \"USD millions\", \"chunk_id\": \"3316\"}], \"unit\": \"percent\"}, {\"id\": \"c5\", \"label\": \"FY2022 sales of services share of revenue (product/service line reading)\", \"expression\": \"sales_of_services / total_revenues\", \"inputs\": [{\"name\": \"sales_of_services\", \"value\": \"10,715\", \"unit\": \"USD millions\", \"chunk_id\": \"3316\"}, {\"name\": \"total_revenues\", \"value\": \"66,608\", \"unit\": \"USD millions\", \"chunk_id\": \"3316\"}], \"unit\": \"percent\"}], \"abstain_reason\": null}",
+      "model_calls": 3,
+      "evidence_ranks_in_context": [
+        null
+      ],
+      "passage_ranks_in_context": [
+        2
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": false,
+      "n_context_chunks": 30,
+      "retrieved": [
+        {
+          "chunk_id": 3199,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.59228
+        },
+        {
+          "chunk_id": 3246,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.57466
+        },
+        {
+          "chunk_id": 3322,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.49897
+        },
+        {
+          "chunk_id": 3241,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.45927
+        },
+        {
+          "chunk_id": 3477,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.42553
+        },
+        {
+          "chunk_id": 3323,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.41447
+        },
+        {
+          "chunk_id": 3467,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.3569
+        },
+        {
+          "chunk_id": 3479,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.34308
+        },
+        {
+          "chunk_id": 3243,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.33832
+        },
+        {
+          "chunk_id": 3481,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.33572
+        },
+        {
+          "chunk_id": 3232,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.29154
+        },
+        {
+          "chunk_id": 3287,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.28894
+        },
+        {
+          "chunk_id": 3474,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.2726
+        },
+        {
+          "chunk_id": 3316,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.26847
+        },
+        {
+          "chunk_id": 3248,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.26515
+        },
+        {
+          "chunk_id": 3258,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.25638
+        },
+        {
+          "chunk_id": 3288,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.23435
+        },
+        {
+          "chunk_id": 3469,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.21459
+        },
+        {
+          "chunk_id": 3482,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.21297
+        },
+        {
+          "chunk_id": 3284,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.20602
+        },
+        {
+          "chunk_id": 3278,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.1933
+        },
+        {
+          "chunk_id": 3247,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.18619
+        },
+        {
+          "chunk_id": 3209,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.18491
+        },
+        {
+          "chunk_id": 3260,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.17717
+        },
+        {
+          "chunk_id": 3294,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.17321
+        },
+        {
+          "chunk_id": 3242,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.1678
+        },
+        {
+          "chunk_id": 3244,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.15971
+        },
+        {
+          "chunk_id": 3282,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.15856
+        },
+        {
+          "chunk_id": 3497,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.15587
+        },
+        {
+          "chunk_id": 3215,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.1555
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "BOEING_2022_10K"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "revenue by product and service category commercial airplanes defense space and security global services percentage of total revenues",
+          "consolidated statements of operations segment revenues commercial airplanes global services defense space security disaggregation of revenue",
+          "Commercial Airplanes Global Services Defense, Space & Security Boeing Capital revenues were $X billion, or X% of total consolidated revenues for 2022"
+        ]
+      },
+      "tokens_in": 25312,
+      "tokens_out": 3848,
+      "cost_usd": 0.004455,
+      "latency_ms": {
+        "search": 1564,
+        "model": 13993,
+        "validate": 10,
+        "total": 15567
+      },
+      "answer_id": 4,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"Read as product and service lines, yes: sales of products were 83.91% of FY2022 revenue, while sales of services at 16.09% fall below 20%. Read as reporting segments, three exceed 20%: Commercial Airplanes (38.83%), Defense, Space & Security (34.77%), and Global Services (26.44%).\", \"claims\": [{\"text\": \"FY2022 sales of products were $55,893 million, out of total revenues of $66,608 million.\", \"citations\": [\"3316\"], \"quote\": \"Sales of products | $55,893 | $51,386 | $47,142\"}, {\"text\": \"FY2022 sales of services were $10,715 million.\", \"citations\": [\"3316\"], \"quote\": \"Sales of services | 10,715 | 10,900 | 11,016\"}, {\"text\": \"FY2022 total revenues were $66,608 million.\", \"citations\": [\"3316\"], \"quote\": \"Total revenues | 66,608 | 62,286 | 58,158\"}, {\"text\": \"FY2022 Commercial Airplanes revenue was $25,867 million.\", \"citations\": [\"3246\"], \"quote\": \"Commercial Airplanes | $25,867 | $19,493 | $16,162\"}, {\"text\": \"FY2022 Defense, Space & Security revenue was 23,162 million dollars.\", \"citations\": [\"3246\"], \"quote\": \"Defense, Space & Security | 23,162 | 26,540 | 26,257\"}, {\"text\": \"FY2022 Global Services revenue was $17,611 million.\", \"citations\": [\"3246\"], \"quote\": \"Global Services | 17,611 | 16,328 | 15,543\"}, {\"text\": \"FY2022 total revenues by segment table were $66,608 million.\", \"citations\": [\"3246\"], \"quote\": \"Total | $66,608 | $62,286 | $58,158\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v1-fb-00563",
+      "type": "calculation",
+      "answerable": true,
+      "question": "From FY21 to FY22, excluding Embedded, in which AMD reporting segment did sales proportionally increase the most?",
+      "gold_answer": "Data Center",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "Data Center had the largest proportional increase among the non-Embedded segments, with net revenue up 64% from 2021 to 2022. Gaming rose 21%, and Client fell 10%.",
+      "claims": [
+        {
+          "text": "Data Center net revenue increased by 64% in 2022 compared to 2021.",
+          "citations": [
+            "111"
+          ],
+          "quote": "Data Center net revenue of $6 billion in 2022 increased by 64%"
+        },
+        {
+          "text": "Gaming net revenue increased by 21% in 2022 compared to 2021.",
+          "citations": [
+            "111"
+          ],
+          "quote": "Gaming net revenue of $6.8 billion in 2022 increased by 21%"
+        },
+        {
+          "text": "Client net revenue decreased by 10% in 2022 compared to 2021.",
+          "citations": [
+            "111"
+          ],
+          "quote": "Client net revenue of $6.2 billion in 2022 decreased by 10%"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": null,
+      "calculations": [],
+      "raw_calc_plan": null,
+      "model_calls": 2,
+      "evidence_ranks_in_context": [
+        null
+      ],
+      "passage_ranks_in_context": [
+        4
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": false,
+      "n_context_chunks": 30,
+      "retrieved": [
+        {
+          "chunk_id": 99,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.53442
+        },
+        {
+          "chunk_id": 111,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.5236
+        },
+        {
+          "chunk_id": 152,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.4882
+        },
+        {
+          "chunk_id": 110,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.47504
+        },
+        {
+          "chunk_id": 376,
+          "doc": "AMD_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.45327
+        },
+        {
+          "chunk_id": 109,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.36682
+        },
+        {
+          "chunk_id": 154,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.33313
+        },
+        {
+          "chunk_id": 375,
+          "doc": "AMD_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.31759
+        },
+        {
+          "chunk_id": 378,
+          "doc": "AMD_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.29898
+        },
+        {
+          "chunk_id": 11,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.28784
+        },
+        {
+          "chunk_id": 395,
+          "doc": "AMD_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.27596
+        },
+        {
+          "chunk_id": 458,
+          "doc": "AMD_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.26324
+        },
+        {
+          "chunk_id": 459,
+          "doc": "AMD_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.24774
+        },
+        {
+          "chunk_id": 19,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.24487
+        },
+        {
+          "chunk_id": 153,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.24294
+        },
+        {
+          "chunk_id": 179,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.24287
+        },
+        {
+          "chunk_id": 293,
+          "doc": "AMD_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.22752
+        },
+        {
+          "chunk_id": 283,
+          "doc": "AMD_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.20948
+        },
+        {
+          "chunk_id": 114,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.20922
+        },
+        {
+          "chunk_id": 12,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.20529
+        },
+        {
+          "chunk_id": 8,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.20306
+        },
+        {
+          "chunk_id": 374,
+          "doc": "AMD_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.19143
+        },
+        {
+          "chunk_id": 112,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.18988
+        },
+        {
+          "chunk_id": 101,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.18924
+        },
+        {
+          "chunk_id": 367,
+          "doc": "AMD_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.16855
+        },
+        {
+          "chunk_id": 40,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.16093
+        },
+        {
+          "chunk_id": 10,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.16082
+        },
+        {
+          "chunk_id": 132,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.15372
+        },
+        {
+          "chunk_id": 98,
+          "doc": "AMD_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.14953
+        },
+        {
+          "chunk_id": 460,
+          "doc": "AMD_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.14888
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2021,
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "AMD_2021_10K",
+            "AMD_2022_10K"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "segment net revenue Data Center Client Gaming Embedded percentage change year over year",
+          "segment information note net revenue by reportable segment Data Center Client Gaming Embedded operating income table",
+          "Client segment net revenue increased X% to $X million for fiscal 2022 compared to fiscal 2021 driven by higher Ryzen processor sales"
+        ]
+      },
+      "tokens_in": 24463,
+      "tokens_out": 1341,
+      "cost_usd": 0.003117,
+      "latency_ms": {
+        "search": 3109,
+        "model": 3778,
+        "validate": 2,
+        "total": 6891
+      },
+      "answer_id": 5,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"Data Center had the largest proportional increase among the non-Embedded segments, with net revenue up 64% from 2021 to 2022. Gaming rose 21%, and Client fell 10%.\", \"claims\": [{\"text\": \"Data Center net revenue increased by 64% in 2022 compared to 2021.\", \"citations\": [\"111\"], \"quote\": \"Data Center net revenue of $6 billion in 2022 increased by 64%\"}, {\"text\": \"Gaming net revenue increased by 21% in 2022 compared to 2021.\", \"citations\": [\"111\"], \"quote\": \"Gaming net revenue of $6.8 billion in 2022 increased by 21%\"}, {\"text\": \"Client net revenue decreased by 10% in 2022 compared to 2021.\", \"citations\": [\"111\"], \"quote\": \"Client net revenue of $6.2 billion in 2022 decreased by 10%\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v1-fb-00566",
+      "type": "calculation",
+      "answerable": true,
+      "question": "Has Verizon increased its debt on balance sheet between 2022 and the 2021 fiscal period?",
+      "gold_answer": "No. Verizon's debt decreased by $229 million.",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "No. Total debt on Verizon's balance sheet fell slightly, from $150.9 billion at December 31, 2021 to $150.6 billion at December 31, 2022. Debt maturing within one year rose, while long-term debt fell.",
+      "claims": [
+        {
+          "text": "Verizon's MD&A states that total debt decreased to $150.6 billion at December 31, 2022, compared with $150.9 billion at December 31, 2021.",
+          "citations": [
+            "11884"
+          ],
+          "quote": "our total debt decreased to $150.6 billion compared to $150.9 billion"
+        },
+        {
+          "text": "The Note 7 debt table reports total debt of $150,639 million at December 31, 2022 and $150,868 million at December 31, 2021.",
+          "citations": [
+            "11983"
+          ],
+          "quote": "Total debt | $150,639 | $150,868"
+        },
+        {
+          "text": "On the consolidated balance sheet, debt maturing within one year was $9,963 million at December 31, 2022, up from $7,443 million at December 31, 2021.",
+          "citations": [
+            "11922"
+          ],
+          "quote": "Debt maturing within one year | $9,963 | $7,443"
+        },
+        {
+          "text": "On the consolidated balance sheet, long-term debt was $140,676 million at December 31, 2022, down from $143,425 million at December 31, 2021.",
+          "citations": [
+            "11922"
+          ],
+          "quote": "Long-term debt | 140,676 | 143,425"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": null,
+      "calculations": [],
+      "raw_calc_plan": null,
+      "model_calls": 2,
+      "evidence_ranks_in_context": [
+        null
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": false,
+      "n_context_chunks": 30,
+      "retrieved": [
+        {
+          "chunk_id": 11983,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.4171
+        },
+        {
+          "chunk_id": 11997,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.39145
+        },
+        {
+          "chunk_id": 12334,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.3704
+        },
+        {
+          "chunk_id": 12350,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.36849
+        },
+        {
+          "chunk_id": 11845,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.3106
+        },
+        {
+          "chunk_id": 11979,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.29773
+        },
+        {
+          "chunk_id": 12330,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.29764
+        },
+        {
+          "chunk_id": 12336,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.2726
+        },
+        {
+          "chunk_id": 12227,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.2521
+        },
+        {
+          "chunk_id": 11985,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.24333
+        },
+        {
+          "chunk_id": 12189,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.23721
+        },
+        {
+          "chunk_id": 12375,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.21427
+        },
+        {
+          "chunk_id": 12228,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.20813
+        },
+        {
+          "chunk_id": 11884,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.20471
+        },
+        {
+          "chunk_id": 12017,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.1928
+        },
+        {
+          "chunk_id": 12023,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.19209
+        },
+        {
+          "chunk_id": 11885,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.18508
+        },
+        {
+          "chunk_id": 11886,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.18158
+        },
+        {
+          "chunk_id": 11922,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.17915
+        },
+        {
+          "chunk_id": 12369,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.17517
+        },
+        {
+          "chunk_id": 12266,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.16466
+        },
+        {
+          "chunk_id": 11993,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.15598
+        },
+        {
+          "chunk_id": 11954,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.15252
+        },
+        {
+          "chunk_id": 11909,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.14956
+        },
+        {
+          "chunk_id": 12231,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.14652
+        },
+        {
+          "chunk_id": 11887,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.14428
+        },
+        {
+          "chunk_id": 12303,
+          "doc": "VERIZON_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.14174
+        },
+        {
+          "chunk_id": 11844,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.13924
+        },
+        {
+          "chunk_id": 11911,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.13575
+        },
+        {
+          "chunk_id": 11953,
+          "doc": "VERIZON_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.1345
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "VZ"
+          ],
+          "fiscal_years": [
+            2022,
+            2021
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "VERIZON_2022_10K",
+            "VERIZON_2021_10K"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "total debt long-term debt debt maturing within one year short-term borrowings balance sheet",
+          "consolidated balance sheets long-term debt debt maturing within one year total liabilities",
+          "Total debt was $X billion at December 31, 2022 compared to $X billion at December 31, 2021, an increase of $X billion"
+        ]
+      },
+      "tokens_in": 20778,
+      "tokens_out": 1246,
+      "cost_usd": 0.002701,
+      "latency_ms": {
+        "search": 1753,
+        "model": 4358,
+        "validate": 7,
+        "total": 6119
+      },
+      "answer_id": 6,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"No. Total debt on Verizon's balance sheet fell slightly, from $150.9 billion at December 31, 2021 to $150.6 billion at December 31, 2022. Debt maturing within one year rose, while long-term debt fell.\", \"claims\": [{\"text\": \"Verizon's MD&A states that total debt decreased to $150.6 billion at December 31, 2022, compared with $150.9 billion at December 31, 2021.\", \"citations\": [\"11884\"], \"quote\": \"our total debt decreased to $150.6 billion compared to $150.9 billion\"}, {\"text\": \"The Note 7 debt table reports total debt of $150,639 million at December 31, 2022 and $150,868 million at December 31, 2021.\", \"citations\": [\"11983\"], \"quote\": \"Total debt | $150,639 | $150,868\"}, {\"text\": \"On the consolidated balance sheet, debt maturing within one year was $9,963 million at December 31, 2022, up from $7,443 million at December 31, 2021.\", \"citations\": [\"11922\"], \"quote\": \"Debt maturing within one year | $9,963 | $7,443\"}, {\"text\": \"On the consolidated balance sheet, long-term debt was $140,676 million at December 31, 2022, down from $143,425 million at December 31, 2021.\", \"citations\": [\"11922\"], \"quote\": \"Long-term debt | 140,676 | 143,425\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v1-fb-00678",
+      "type": "calculation",
+      "answerable": true,
+      "question": "Does Boeing have an improving gross margin profile as of FY2022? If gross margin is not a useful metric for a company like this, then state that and explain why.",
+      "gold_answer": "Yes. Boeing has an improving gross margin profile as of FY2022. Gross profit improved from $3,017 million in FY2021 to $3,502 million in FY2022. Gross margin % improved from 4.8% in FY2021 to 5.3% in FY2022.",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "The excerpts do not report a gross margin line for Boeing, so the question cannot be answered directly on that basis. The closest measure, cost of sales as a percentage of revenues, fell slightly from 95.2% in 2021 to 94.7% in 2022, but the filing calls it largely consistent, and operating margin worsened from (4.7)% to (5.3)% as 2022 catch-up adjustments increased the loss from operations. Overall, the excerpts do not show a clear improvement.",
+      "claims": [
+        {
+          "text": "Cost of sales as a percentage of revenues was 94.7% in 2022 compared with 95.2% in 2021.",
+          "citations": [
+            "3256"
+          ],
+          "quote": "Cost of sales as a % of Revenues"
+        },
+        {
+          "text": "The filing states that cost of sales as a percentage of revenues remained largely consistent in 2022 compared to 2021.",
+          "citations": [
+            "3257"
+          ],
+          "quote": "remained largely consistent in 2022 compared to 2021"
+        },
+        {
+          "text": "The consolidated statement of operations reports total revenues and total costs and expenses, with no separately labeled gross profit line.",
+          "citations": [
+            "3316"
+          ],
+          "quote": "Total revenues | 66,608 | 62,286 | 58,158"
+        },
+        {
+          "text": "Operating margins were (5.3)% in 2022 compared with (4.7)% in 2021.",
+          "citations": [
+            "3244"
+          ],
+          "quote": "Operating margins | (5.3)% | (4.7)%"
+        },
+        {
+          "text": "Net cumulative catch-up adjustments increased Loss from operations by $5,253 million in 2022, $880 million in 2021 and $942 million in 2020.",
+          "citations": [
+            "3308"
+          ],
+          "quote": "increased Loss from operations by $5,253 million"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": null,
+      "calculations": [],
+      "raw_calc_plan": null,
+      "model_calls": 2,
+      "evidence_ranks_in_context": [
+        null
+      ],
+      "passage_ranks_in_context": [
+        5
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": false,
+      "n_context_chunks": 30,
+      "retrieved": [
+        {
+          "chunk_id": 3309,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.38427
+        },
+        {
+          "chunk_id": 3308,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.32197
+        },
+        {
+          "chunk_id": 3279,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.31354
+        },
+        {
+          "chunk_id": 3310,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.31049
+        },
+        {
+          "chunk_id": 3316,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.29783
+        },
+        {
+          "chunk_id": 3286,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.29312
+        },
+        {
+          "chunk_id": 3484,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.29121
+        },
+        {
+          "chunk_id": 3323,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.28229
+        },
+        {
+          "chunk_id": 3244,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.28121
+        },
+        {
+          "chunk_id": 3264,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.2749
+        },
+        {
+          "chunk_id": 3307,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.27384
+        },
+        {
+          "chunk_id": 3289,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.25712
+        },
+        {
+          "chunk_id": 3486,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.25113
+        },
+        {
+          "chunk_id": 3474,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.24666
+        },
+        {
+          "chunk_id": 3380,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.23272
+        },
+        {
+          "chunk_id": 3325,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.23237
+        },
+        {
+          "chunk_id": 3255,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.23038
+        },
+        {
+          "chunk_id": 3256,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.21359
+        },
+        {
+          "chunk_id": 3269,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.20601
+        },
+        {
+          "chunk_id": 3273,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.19973
+        },
+        {
+          "chunk_id": 3328,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.19549
+        },
+        {
+          "chunk_id": 3218,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.19208
+        },
+        {
+          "chunk_id": 3322,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.19171
+        },
+        {
+          "chunk_id": 3369,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.19124
+        },
+        {
+          "chunk_id": 3487,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.18671
+        },
+        {
+          "chunk_id": 3306,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.1737
+        },
+        {
+          "chunk_id": 3272,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.17101
+        },
+        {
+          "chunk_id": 3257,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.16917
+        },
+        {
+          "chunk_id": 3473,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.16829
+        },
+        {
+          "chunk_id": 3482,
+          "doc": "BOEING_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.16588
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "BOEING_2022_10K"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "gross margin cost of sales product costs service costs total revenues operating margin",
+          "consolidated statements of operations revenues product sales service revenues total costs and expenses cost of products cost of services",
+          "Total revenues were $X billion and cost of sales was $X billion, resulting in gross margin of $X billion for the year ended December 31, 2022"
+        ]
+      },
+      "tokens_in": 22533,
+      "tokens_out": 2327,
+      "cost_usd": 0.003417,
+      "latency_ms": {
+        "search": 1458,
+        "model": 9285,
+        "validate": 4,
+        "total": 10747
+      },
+      "answer_id": 7,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"The excerpts do not report a gross margin line for Boeing, so the question cannot be answered directly on that basis. The closest measure, cost of sales as a percentage of revenues, fell slightly from 95.2% in 2021 to 94.7% in 2022, but the filing calls it largely consistent, and operating margin worsened from (4.7)% to (5.3)% as 2022 catch-up adjustments increased the loss from operations. Overall, the excerpts do not show a clear improvement.\", \"claims\": [{\"text\": \"Cost of sales as a percentage of revenues was 94.7% in 2022 compared with 95.2% in 2021.\", \"citations\": [\"3256\"], \"quote\": \"Cost of sales as a % of Revenues\"}, {\"text\": \"The filing states that cost of sales as a percentage of revenues remained largely consistent in 2022 compared to 2021.\", \"citations\": [\"3257\"], \"quote\": \"remained largely consistent in 2022 compared to 2021\"}, {\"text\": \"The consolidated statement of operations reports total revenues and total costs and expenses, with no separately labeled gross profit line.\", \"citations\": [\"3316\"], \"quote\": \"Total revenues | 66,608 | 62,286 | 58,158\"}, {\"text\": \"Operating margins were (5.3)% in 2022 compared with (4.7)% in 2021.\", \"citations\": [\"3244\"], \"quote\": \"Operating margins | (5.3)% | (4.7)%\"}, {\"text\": \"Net cumulative catch-up adjustments increased Loss from operations by $5,253 million in 2022, $880 million in 2021 and $942 million in 2020.\", \"citations\": [\"3308\"], \"quote\": \"increased Loss from operations by $5,253 million\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v1-fb-00685",
+      "type": "calculation",
+      "answerable": true,
+      "question": "Are Best Buy's gross margins historically consistent (not fluctuating more than roughly 2% each year)? If gross margins are not a relevant metric for a company like this, then please state that and explain why.",
+      "gold_answer": "Yes, the margins have been consistent, there has been a minor decline of 1.1% in gross margins between FY2022 and FY2023.",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "Read literally as percentage-point changes, yes: year-over-year gross margin moved by at most 1.1 points (2023 vs 2022, -1.1 points), within roughly 2 points. Read as relative changes, no: the 2021 vs 2020 change was -2.61% and the 2023 vs 2022 change was -4.89%, both beyond 2%. Gross margin is a relevant metric here because Best Buy reports gross profit as a percentage of revenue.",
+      "claims": [
+        {
+          "text": "Best Buy reported gross profit as a percentage of revenue of 23.2% in 2019, 23.0% in 2020 and 22.4% in 2021.",
+          "citations": [
+            "14048"
+          ],
+          "quote": "Gross profit as a % of revenue(1) | 22.4% | 23.0% | 23.2%"
+        },
+        {
+          "text": "Best Buy reported gross profit as a percentage of revenue of 22.5% in 2022 and 21.4% in 2023.",
+          "citations": [
+            "13586"
+          ],
+          "quote": "Gross profit as a % of revenue(1) | 21.4% | 22.5% | 22.4%"
+        },
+        {
+          "text": "The year-over-year change in gross margin was -0.2 percentage points for 2020 vs 2019, -0.6 for 2021 vs 2020, 0.1 for 2022 vs 2021 and -1.1 for 2023 vs 2022.",
+          "citations": [
+            "14048",
+            "13586"
+          ],
+          "quote": "Gross profit as a % of revenue(1) | 22.4% | 23.0% | 23.2%"
+        },
+        {
+          "text": "The relative change in gross margin was -2.61% for 2021 vs 2020 and -4.89% for 2023 vs 2022.",
+          "citations": [
+            "14048",
+            "13586"
+          ],
+          "quote": "Gross profit as a % of revenue(1) | 21.4% | 22.5% | 22.4%"
+        },
+        {
+          "text": "Best Buy's gross profit as a % of revenue was 23.2% in 2019, 23.0% in 2020 and 22.4% in 2021.",
+          "citations": [
+            "14048"
+          ],
+          "quote": "Gross profit as a % of revenue(1) | 22.4% | 23.0% | 23.2%"
+        },
+        {
+          "text": "Best Buy's gross profit as a % of revenue was 22.5% in 2022 and 21.4% in 2023.",
+          "citations": [
+            "13586"
+          ],
+          "quote": "Gross profit as a % of revenue(1) | 21.4% | 22.5% | 22.4%"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": null,
+      "calculations": [
+        {
+          "id": "c1",
+          "label": "2020 vs 2019 gross margin change (percentage points)",
+          "expression": "gm_2020 - gm_2019",
+          "inputs": [
+            {
+              "name": "gm_2020",
+              "value": "23.0%",
+              "unit": "percent",
+              "chunk_id": "14048"
+            },
+            {
+              "name": "gm_2019",
+              "value": "23.2%",
+              "unit": "percent",
+              "chunk_id": "14048"
+            }
+          ],
+          "unit": "percent",
+          "value": "-0.002",
+          "display": "-0.2%"
+        },
+        {
+          "id": "c2",
+          "label": "2021 vs 2020 gross margin change (percentage points)",
+          "expression": "gm_2021 - gm_2020",
+          "inputs": [
+            {
+              "name": "gm_2021",
+              "value": "22.4%",
+              "unit": "percent",
+              "chunk_id": "14048"
+            },
+            {
+              "name": "gm_2020",
+              "value": "23.0%",
+              "unit": "percent",
+              "chunk_id": "14048"
+            }
+          ],
+          "unit": "percent",
+          "value": "-0.006",
+          "display": "-0.6%"
+        },
+        {
+          "id": "c3",
+          "label": "2022 vs 2021 gross margin change (percentage points)",
+          "expression": "gm_2022 - gm_2021",
+          "inputs": [
+            {
+              "name": "gm_2022",
+              "value": "22.5%",
+              "unit": "percent",
+              "chunk_id": "13586"
+            },
+            {
+              "name": "gm_2021",
+              "value": "22.4%",
+              "unit": "percent",
+              "chunk_id": "14048"
+            }
+          ],
+          "unit": "percent",
+          "value": "0.001",
+          "display": "0.1%"
+        },
+        {
+          "id": "c4",
+          "label": "2023 vs 2022 gross margin change (percentage points)",
+          "expression": "gm_2023 - gm_2022",
+          "inputs": [
+            {
+              "name": "gm_2023",
+              "value": "21.4%",
+              "unit": "percent",
+              "chunk_id": "13586"
+            },
+            {
+              "name": "gm_2022",
+              "value": "22.5%",
+              "unit": "percent",
+              "chunk_id": "13586"
+            }
+          ],
+          "unit": "percent",
+          "value": "-0.011",
+          "display": "-1.1%"
+        },
+        {
+          "id": "c5",
+          "label": "2020 vs 2019 gross margin relative change",
+          "expression": "(gm_2020 - gm_2019) / gm_2019",
+          "inputs": [
+            {
+              "name": "gm_2020",
+              "value": "23.0%",
+              "unit": "percent",
+              "chunk_id": "14048"
+            },
+            {
+              "name": "gm_2019",
+              "value": "23.2%",
+              "unit": "percent",
+              "chunk_id": "14048"
+            }
+          ],
+          "unit": "percent",
+          "value": "-0.008620689655172413793103448276",
+          "display": "-0.86%"
+        },
+        {
+          "id": "c6",
+          "label": "2021 vs 2020 gross margin relative change",
+          "expression": "(gm_2021 - gm_2020) / gm_2020",
+          "inputs": [
+            {
+              "name": "gm_2021",
+              "value": "22.4%",
+              "unit": "percent",
+              "chunk_id": "14048"
+            },
+            {
+              "name": "gm_2020",
+              "value": "23.0%",
+              "unit": "percent",
+              "chunk_id": "14048"
+            }
+          ],
+          "unit": "percent",
+          "value": "-0.02608695652173913043478260870",
+          "display": "-2.61%"
+        },
+        {
+          "id": "c7",
+          "label": "2022 vs 2021 gross margin relative change",
+          "expression": "(gm_2022 - gm_2021) / gm_2021",
+          "inputs": [
+            {
+              "name": "gm_2022",
+              "value": "22.5%",
+              "unit": "percent",
+              "chunk_id": "13586"
+            },
+            {
+              "name": "gm_2021",
+              "value": "22.4%",
+              "unit": "percent",
+              "chunk_id": "14048"
+            }
+          ],
+          "unit": "percent",
+          "value": "0.004464285714285714285714285714",
+          "display": "0.45%"
+        },
+        {
+          "id": "c8",
+          "label": "2023 vs 2022 gross margin relative change",
+          "expression": "(gm_2023 - gm_2022) / gm_2022",
+          "inputs": [
+            {
+              "name": "gm_2023",
+              "value": "21.4%",
+              "unit": "percent",
+              "chunk_id": "13586"
+            },
+            {
+              "name": "gm_2022",
+              "value": "22.5%",
+              "unit": "percent",
+              "chunk_id": "13586"
+            }
+          ],
+          "unit": "percent",
+          "value": "-0.04888888888888888888888888889",
+          "display": "-4.89%"
+        }
+      ],
+      "raw_calc_plan": "{\"status\": \"calculate\", \"answer\": \"\", \"claims\": [{\"text\": \"Best Buy's gross profit as a % of revenue was 23.2% in 2019, 23.0% in 2020 and 22.4% in 2021.\", \"citations\": [\"14048\"], \"quote\": \"Gross profit as a % of revenue(1) | 22.4% | 23.0% | 23.2%\"}, {\"text\": \"Best Buy's gross profit as a % of revenue was 22.5% in 2022 and 21.4% in 2023.\", \"citations\": [\"13586\"], \"quote\": \"Gross profit as a % of revenue(1) | 21.4% | 22.5% | 22.4%\"}], \"calculations\": [{\"id\": \"c1\", \"label\": \"2020 vs 2019 gross margin change (percentage points)\", \"expression\": \"gm_2020 - gm_2019\", \"inputs\": [{\"name\": \"gm_2020\", \"value\": \"23.0%\", \"unit\": \"percent\", \"chunk_id\": \"14048\"}, {\"name\": \"gm_2019\", \"value\": \"23.2%\", \"unit\": \"percent\", \"chunk_id\": \"14048\"}], \"unit\": \"percent\"}, {\"id\": \"c2\", \"label\": \"2021 vs 2020 gross margin change (percentage points)\", \"expression\": \"gm_2021 - gm_2020\", \"inputs\": [{\"name\": \"gm_2021\", \"value\": \"22.4%\", \"unit\": \"percent\", \"chunk_id\": \"14048\"}, {\"name\": \"gm_2020\", \"value\": \"23.0%\", \"unit\": \"percent\", \"chunk_id\": \"14048\"}], \"unit\": \"percent\"}, {\"id\": \"c3\", \"label\": \"2022 vs 2021 gross margin change (percentage points)\", \"expression\": \"gm_2022 - gm_2021\", \"inputs\": [{\"name\": \"gm_2022\", \"value\": \"22.5%\", \"unit\": \"percent\", \"chunk_id\": \"13586\"}, {\"name\": \"gm_2021\", \"value\": \"22.4%\", \"unit\": \"percent\", \"chunk_id\": \"14048\"}], \"unit\": \"percent\"}, {\"id\": \"c4\", \"label\": \"2023 vs 2022 gross margin change (percentage points)\", \"expression\": \"gm_2023 - gm_2022\", \"inputs\": [{\"name\": \"gm_2023\", \"value\": \"21.4%\", \"unit\": \"percent\", \"chunk_id\": \"13586\"}, {\"name\": \"gm_2022\", \"value\": \"22.5%\", \"unit\": \"percent\", \"chunk_id\": \"13586\"}], \"unit\": \"percent\"}, {\"id\": \"c5\", \"label\": \"2020 vs 2019 gross margin relative change\", \"expression\": \"(gm_2020 - gm_2019) / gm_2019\", \"inputs\": [{\"name\": \"gm_2020\", \"value\": \"23.0%\", \"unit\": \"percent\", \"chunk_id\": \"14048\"}, {\"name\": \"gm_2019\", \"value\": \"23.2%\", \"unit\": \"percent\", \"chunk_id\": \"14048\"}], \"unit\": \"percent\"}, {\"id\": \"c6\", \"label\": \"2021 vs 2020 gross margin relative change\", \"expression\": \"(gm_2021 - gm_2020) / gm_2020\", \"inputs\": [{\"name\": \"gm_2021\", \"value\": \"22.4%\", \"unit\": \"percent\", \"chunk_id\": \"14048\"}, {\"name\": \"gm_2020\", \"value\": \"23.0%\", \"unit\": \"percent\", \"chunk_id\": \"14048\"}], \"unit\": \"percent\"}, {\"id\": \"c7\", \"label\": \"2022 vs 2021 gross margin relative change\", \"expression\": \"(gm_2022 - gm_2021) / gm_2021\", \"inputs\": [{\"name\": \"gm_2022\", \"value\": \"22.5%\", \"unit\": \"percent\", \"chunk_id\": \"13586\"}, {\"name\": \"gm_2021\", \"value\": \"22.4%\", \"unit\": \"percent\", \"chunk_id\": \"14048\"}], \"unit\": \"percent\"}, {\"id\": \"c8\", \"label\": \"2023 vs 2022 gross margin relative change\", \"expression\": \"(gm_2023 - gm_2022) / gm_2022\", \"inputs\": [{\"name\": \"gm_2023\", \"value\": \"21.4%\", \"unit\": \"percent\", \"chunk_id\": \"13586\"}, {\"name\": \"gm_2022\", \"value\": \"22.5%\", \"unit\": \"percent\", \"chunk_id\": \"13586\"}], \"unit\": \"percent\"}], \"abstain_reason\": null}",
+      "model_calls": 4,
+      "evidence_ranks_in_context": [
+        null
+      ],
+      "passage_ranks_in_context": [
+        null
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": false,
+      "n_context_chunks": 30,
+      "retrieved": [
+        {
+          "chunk_id": 14367,
+          "doc": "BESTBUY_2024Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.43368
+        },
+        {
+          "chunk_id": 14465,
+          "doc": "BESTBUY_2024Q1_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.38107
+        },
+        {
+          "chunk_id": 14049,
+          "doc": "BESTBUY_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.37947
+        },
+        {
+          "chunk_id": 14561,
+          "doc": "BESTBUY_2023Q3_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.32984
+        },
+        {
+          "chunk_id": 13819,
+          "doc": "BESTBUY_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.32885
+        },
+        {
+          "chunk_id": 13593,
+          "doc": "BESTBUY_2023_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.32489
+        },
+        {
+          "chunk_id": 13587,
+          "doc": "BESTBUY_2023_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.29251
+        },
+        {
+          "chunk_id": 13825,
+          "doc": "BESTBUY_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.28809
+        },
+        {
+          "chunk_id": 13831,
+          "doc": "BESTBUY_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.23799
+        },
+        {
+          "chunk_id": 14373,
+          "doc": "BESTBUY_2024Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.21516
+        },
+        {
+          "chunk_id": 14061,
+          "doc": "BESTBUY_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.21053
+        },
+        {
+          "chunk_id": 14269,
+          "doc": "BESTBUY_2024Q3_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.20879
+        },
+        {
+          "chunk_id": 14360,
+          "doc": "BESTBUY_2024Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.20304
+        },
+        {
+          "chunk_id": 14458,
+          "doc": "BESTBUY_2024Q1_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.19167
+        },
+        {
+          "chunk_id": 14554,
+          "doc": "BESTBUY_2023Q3_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.18819
+        },
+        {
+          "chunk_id": 14567,
+          "doc": "BESTBUY_2023Q3_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.18394
+        },
+        {
+          "chunk_id": 14262,
+          "doc": "BESTBUY_2024Q3_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.18175
+        },
+        {
+          "chunk_id": 14471,
+          "doc": "BESTBUY_2024Q1_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.16676
+        },
+        {
+          "chunk_id": 14274,
+          "doc": "BESTBUY_2024Q3_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.16631
+        },
+        {
+          "chunk_id": 14257,
+          "doc": "BESTBUY_2024Q3_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.16604
+        },
+        {
+          "chunk_id": 14048,
+          "doc": "BESTBUY_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.16234
+        },
+        {
+          "chunk_id": 13586,
+          "doc": "BESTBUY_2023_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.16139
+        },
+        {
+          "chunk_id": 14354,
+          "doc": "BESTBUY_2024Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.15894
+        },
+        {
+          "chunk_id": 13599,
+          "doc": "BESTBUY_2023_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.15848
+        },
+        {
+          "chunk_id": 14459,
+          "doc": "BESTBUY_2024Q1_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.1542
+        },
+        {
+          "chunk_id": 13818,
+          "doc": "BESTBUY_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.15354
+        },
+        {
+          "chunk_id": 14453,
+          "doc": "BESTBUY_2024Q1_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.13425
+        },
+        {
+          "chunk_id": 13581,
+          "doc": "BESTBUY_2023_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.13393
+        },
+        {
+          "chunk_id": 14091,
+          "doc": "BESTBUY_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.12879
+        },
+        {
+          "chunk_id": 14081,
+          "doc": "BESTBUY_2021_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.12424
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "BBY"
+          ],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "BESTBUY_2021_10K",
+            "BESTBUY_2022_10K",
+            "BESTBUY_2023_10K",
+            "BESTBUY_2023Q3_10Q",
+            "BESTBUY_2024Q1_10Q",
+            "BESTBUY_2024Q2_10Q",
+            "BESTBUY_2024Q3_10Q"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "gross profit as a percentage of revenue gross margin rate comparable sales cost of sales",
+          "consolidated statements of earnings net sales cost of sales gross profit selected financial data five-year",
+          "Gross profit as a percentage of revenue was X% compared with X% in the prior year, a change of X percentage points"
+        ]
+      },
+      "tokens_in": 54174,
+      "tokens_out": 6397,
+      "cost_usd": 0.008616,
+      "latency_ms": {
+        "search": 2208,
+        "model": 24330,
+        "validate": 10,
+        "total": 26550
+      },
+      "answer_id": 8,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"Read literally as percentage-point changes, yes: year-over-year gross margin moved by at most 1.1 points (2023 vs 2022, -1.1 points), within roughly 2 points. Read as relative changes, no: the 2021 vs 2020 change was -2.61% and the 2023 vs 2022 change was -4.89%, both beyond 2%. Gross margin is a relevant metric here because Best Buy reports gross profit as a percentage of revenue.\", \"claims\": [{\"text\": \"Best Buy reported gross profit as a percentage of revenue of 23.2% in 2019, 23.0% in 2020 and 22.4% in 2021.\", \"citations\": [\"14048\"], \"quote\": \"Gross profit as a % of revenue(1) | 22.4% | 23.0% | 23.2%\"}, {\"text\": \"Best Buy reported gross profit as a percentage of revenue of 22.5% in 2022 and 21.4% in 2023.\", \"citations\": [\"13586\"], \"quote\": \"Gross profit as a % of revenue(1) | 21.4% | 22.5% | 22.4%\"}, {\"text\": \"The year-over-year change in gross margin was -0.2 percentage points for 2020 vs 2019, -0.6 for 2021 vs 2020, 0.1 for 2022 vs 2021 and -1.1 for 2023 vs 2022.\", \"citations\": [\"14048\", \"13586\"], \"quote\": \"Gross profit as a % of revenue(1) | 22.4% | 23.0% | 23.2%\"}, {\"text\": \"The relative change in gross margin was -2.61% for 2021 vs 2020 and -4.89% for 2023 vs 2022.\", \"citations\": [\"14048\", \"13586\"], \"quote\": \"Gross profit as a % of revenue(1) | 21.4% | 22.5% | 22.4%\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v1-fb-00807",
+      "type": "calculation",
+      "answerable": true,
+      "question": "Does 3M have a reasonably healthy liquidity profile based on its quick ratio for Q2 of FY2023? If the quick ratio is not relevant to measure liquidity, please state that and explain why.",
+      "gold_answer": "No. The quick ratio for 3M was 0.96 by Jun'23 close, which needs a bit of an improvement to touch the 1x mark",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "Yes, the quick ratio is a relevant liquidity measure. At 0.8468 (about 0.85) for Q2 FY2023, 3M's cash, current marketable securities and receivables cover only about 85% of its current liabilities, so on this measure its liquidity is not strongly covered. The excerpt gives no benchmark for what counts as healthy, so the ratio alone does not settle that question.",
+      "claims": [
+        {
+          "text": "3M's cash and cash equivalents were $4,258 million at June 30, 2023.",
+          "citations": [
+            "7626"
+          ],
+          "quote": "Cash and cash equivalents | $4,258 | $3,655"
+        },
+        {
+          "text": "3M's marketable securities \u2014 current were $56 million at June 30, 2023.",
+          "citations": [
+            "7626"
+          ],
+          "quote": "Marketable securities \u2014 current | 56 | 238"
+        },
+        {
+          "text": "3M's accounts receivable, net, were $4,947 million at June 30, 2023.",
+          "citations": [
+            "7626"
+          ],
+          "quote": "Accounts receivable \u2014 net of allowances of $160 and $174 | 4,947 | 4,532"
+        },
+        {
+          "text": "3M's total current liabilities were $10,936 million at June 30, 2023.",
+          "citations": [
+            "7626"
+          ],
+          "quote": "Total current liabilities | 10,936 | 9,523"
+        },
+        {
+          "text": "The Q2 FY2023 quick ratio, computed as (cash + current marketable securities + receivables) / current liabilities, is 0.8468.",
+          "citations": [
+            "7626"
+          ],
+          "quote": "Total current liabilities | 10,936 | 9,523"
+        },
+        {
+          "text": "Cash and cash equivalents were $4,258 million at June 30, 2023.",
+          "citations": [
+            "7626"
+          ],
+          "quote": "Cash and cash equivalents | $4,258 | $3,655"
+        },
+        {
+          "text": "Marketable securities (current) were $56 million at June 30, 2023.",
+          "citations": [
+            "7626"
+          ],
+          "quote": "Marketable securities \u2014 current | 56 | 238"
+        },
+        {
+          "text": "Accounts receivable, net, were $4,947 million at June 30, 2023.",
+          "citations": [
+            "7626"
+          ],
+          "quote": "Accounts receivable \u2014 net of allowances of $160 and $174 | 4,947 | 4,532"
+        },
+        {
+          "text": "Total current liabilities were $10,936 million at June 30, 2023.",
+          "citations": [
+            "7626"
+          ],
+          "quote": "Total current liabilities | 10,936 | 9,523"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": null,
+      "calculations": [
+        {
+          "id": "c1",
+          "label": "Q2 FY2023 quick ratio (cash + current marketable securities + accounts receivable) / current liabilities",
+          "expression": "(cash + marketable_securities + receivables) / current_liabilities",
+          "inputs": [
+            {
+              "name": "cash",
+              "value": "4,258",
+              "unit": "USD millions",
+              "chunk_id": "7626"
+            },
+            {
+              "name": "marketable_securities",
+              "value": "56",
+              "unit": "USD millions",
+              "chunk_id": "7626"
+            },
+            {
+              "name": "receivables",
+              "value": "4,947",
+              "unit": "USD millions",
+              "chunk_id": "7626"
+            },
+            {
+              "name": "current_liabilities",
+              "value": "10,936",
+              "unit": "USD millions",
+              "chunk_id": "7626"
+            }
+          ],
+          "unit": "ratio",
+          "value": "0.8468361375274323335771762985",
+          "display": "0.8468"
+        }
+      ],
+      "raw_calc_plan": "{\"status\": \"calculate\", \"answer\": \"\", \"claims\": [{\"text\": \"Cash and cash equivalents were $4,258 million at June 30, 2023.\", \"citations\": [\"7626\"], \"quote\": \"Cash and cash equivalents | $4,258 | $3,655\"}, {\"text\": \"Marketable securities (current) were $56 million at June 30, 2023.\", \"citations\": [\"7626\"], \"quote\": \"Marketable securities \u2014 current | 56 | 238\"}, {\"text\": \"Accounts receivable, net, were $4,947 million at June 30, 2023.\", \"citations\": [\"7626\"], \"quote\": \"Accounts receivable \u2014 net of allowances of $160 and $174 | 4,947 | 4,532\"}, {\"text\": \"Total current liabilities were $10,936 million at June 30, 2023.\", \"citations\": [\"7626\"], \"quote\": \"Total current liabilities | 10,936 | 9,523\"}], \"calculations\": [{\"id\": \"c1\", \"label\": \"Q2 FY2023 quick ratio (cash + current marketable securities + accounts receivable) / current liabilities\", \"expression\": \"(cash + marketable_securities + receivables) / current_liabilities\", \"inputs\": [{\"name\": \"cash\", \"value\": \"4,258\", \"unit\": \"USD millions\", \"chunk_id\": \"7626\"}, {\"name\": \"marketable_securities\", \"value\": \"56\", \"unit\": \"USD millions\", \"chunk_id\": \"7626\"}, {\"name\": \"receivables\", \"value\": \"4,947\", \"unit\": \"USD millions\", \"chunk_id\": \"7626\"}, {\"name\": \"current_liabilities\", \"value\": \"10,936\", \"unit\": \"USD millions\", \"chunk_id\": \"7626\"}], \"unit\": \"ratio\"}], \"abstain_reason\": null}",
+      "model_calls": 3,
+      "evidence_ranks_in_context": [
+        null
+      ],
+      "passage_ranks_in_context": [
+        3
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": false,
+      "n_context_chunks": 30,
+      "retrieved": [
+        {
+          "chunk_id": 7807,
+          "doc": "3M_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.56135
+        },
+        {
+          "chunk_id": 7809,
+          "doc": "3M_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.55215
+        },
+        {
+          "chunk_id": 7626,
+          "doc": "3M_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.42904
+        },
+        {
+          "chunk_id": 7687,
+          "doc": "3M_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.39049
+        },
+        {
+          "chunk_id": 7804,
+          "doc": "3M_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.3665
+        },
+        {
+          "chunk_id": 7627,
+          "doc": "3M_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.35058
+        },
+        {
+          "chunk_id": 7802,
+          "doc": "3M_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.3204
+        },
+        {
+          "chunk_id": 7805,
+          "doc": "3M_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.3095
+        },
+        {
+          "chunk_id": 7815,
+          "doc": "3M_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.28686
+        },
+        {
+          "chunk_id": 7619,
+          "doc": "3M_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.26051
+        },
+        {
+          "chunk_id": 7669,
+          "doc": "3M_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.23667
+        },
+        {
+          "chunk_id": 7678,
+          "doc": "3M_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.23623
+        },
+        {
+          "chunk_id": 7818,
+          "doc": "3M_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.23316
+        },
+        {
+          "chunk_id": 7661,
+          "doc": "3M_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.22092
+        },
+        {
+          "chunk_id": 7663,
+          "doc": "3M_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.21597
+        },
+        {
+          "chunk_id": 7810,
+          "doc": "3M_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.20789
+        },
+        {
+          "chunk_id": 7808,
+          "doc": "3M_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.19742
+        },
+        {
+          "chunk_id": 7668,
+          "doc": "3M_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.19185
+        },
+        {
+          "chunk_id": 7801,
+          "doc": "3M_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.18476
+        },
+        {
+          "chunk_id": 7806,
+          "doc": "3M_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.184
+        },
+        {
+          "chunk_id": 7812,
+          "doc": "3M_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.18013
+        },
+        {
+          "chunk_id": 7659,
+          "doc": "3M_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.17655
+        },
+        {
+          "chunk_id": 7686,
+          "doc": "3M_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.16924
+        },
+        {
+          "chunk_id": 7811,
+          "doc": "3M_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.16703
+        },
+        {
+          "chunk_id": 7840,
+          "doc": "3M_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.16534
+        },
+        {
+          "chunk_id": 7813,
+          "doc": "3M_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.16418
+        },
+        {
+          "chunk_id": 7685,
+          "doc": "3M_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.16347
+        },
+        {
+          "chunk_id": 7681,
+          "doc": "3M_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.163
+        },
+        {
+          "chunk_id": 7680,
+          "doc": "3M_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.15478
+        },
+        {
+          "chunk_id": 7650,
+          "doc": "3M_2023Q2_10Q",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.14125
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "MMM"
+          ],
+          "fiscal_years": [
+            2023
+          ],
+          "form_types": [
+            "10-Q"
+          ]
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "3M_2023Q2_10Q"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "quick ratio cash and cash equivalents marketable securities accounts receivable current liabilities liquidity",
+          "condensed consolidated balance sheet total current assets total current liabilities inventories cash and cash equivalents quarterly 10-Q",
+          "liquidity and capital resources current ratio quick ratio cash, cash equivalents and marketable securities totaled $X billion as of June 30, 2023"
+        ]
+      },
+      "tokens_in": 24993,
+      "tokens_out": 2186,
+      "cost_usd": 0.003592,
+      "latency_ms": {
+        "search": 1354,
+        "model": 8440,
+        "validate": 13,
+        "total": 9808
+      },
+      "answer_id": 9,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"Yes, the quick ratio is a relevant liquidity measure. At 0.8468 (about 0.85) for Q2 FY2023, 3M's cash, current marketable securities and receivables cover only about 85% of its current liabilities, so on this measure its liquidity is not strongly covered. The excerpt gives no benchmark for what counts as healthy, so the ratio alone does not settle that question.\", \"claims\": [{\"text\": \"3M's cash and cash equivalents were $4,258 million at June 30, 2023.\", \"citations\": [\"7626\"], \"quote\": \"Cash and cash equivalents | $4,258 | $3,655\"}, {\"text\": \"3M's marketable securities \u2014 current were $56 million at June 30, 2023.\", \"citations\": [\"7626\"], \"quote\": \"Marketable securities \u2014 current | 56 | 238\"}, {\"text\": \"3M's accounts receivable, net, were $4,947 million at June 30, 2023.\", \"citations\": [\"7626\"], \"quote\": \"Accounts receivable \u2014 net of allowances of $160 and $174 | 4,947 | 4,532\"}, {\"text\": \"3M's total current liabilities were $10,936 million at June 30, 2023.\", \"citations\": [\"7626\"], \"quote\": \"Total current liabilities | 10,936 | 9,523\"}, {\"text\": \"The Q2 FY2023 quick ratio, computed as (cash + current marketable securities + receivables) / current liabilities, is 0.8468.\", \"citations\": [\"7626\"], \"quote\": \"Total current liabilities | 10,936 | 9,523\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v1-fb-03620",
+      "type": "calculation",
+      "answerable": true,
+      "question": "What is the FY2022 unadjusted EBITDA less capex for PepsiCo? Define unadjusted EBITDA as unadjusted operating income + depreciation and amortization [from cash flow statement]. Answer in USD millions. Respond to the question by assuming the perspective of an investment analyst who can only use the details shown within the statement of cash flows and the income statement.",
+      "gold_answer": "$9068.00",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "FY2022 unadjusted EBITDA less capital spending for PepsiCo is $9,068 million: operating profit of $11,512 million plus depreciation and amortization of $2,763 million, less capital spending of $5,207 million.",
+      "claims": [
+        {
+          "text": "PepsiCo's FY2022 operating profit, as reported on the income statement without adjustment, was $11,512 million.",
+          "citations": [
+            "4945"
+          ],
+          "quote": "| Operating Profit | 11,512 | 11,162 | 10,080 |"
+        },
+        {
+          "text": "PepsiCo's FY2022 depreciation and amortization on the cash flow statement was $2,763 million.",
+          "citations": [
+            "4948"
+          ],
+          "quote": "| Depreciation and amortization | 2,763 | 2,710 | 2,548 |"
+        },
+        {
+          "text": "PepsiCo's FY2022 capital spending on the cash flow statement was $5,207 million.",
+          "citations": [
+            "4948"
+          ],
+          "quote": "| Capital spending | (5,207) | (4,625) | (4,240) |"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": null,
+      "calculations": [
+        {
+          "id": "c1",
+          "label": "FY2022 unadjusted EBITDA less capital spending",
+          "expression": "operating_profit + depreciation_amortization - capital_spending",
+          "inputs": [
+            {
+              "name": "operating_profit",
+              "value": "11,512",
+              "unit": "USD millions",
+              "chunk_id": "4945"
+            },
+            {
+              "name": "depreciation_amortization",
+              "value": "2,763",
+              "unit": "USD millions",
+              "chunk_id": "4948"
+            },
+            {
+              "name": "capital_spending",
+              "value": "5,207",
+              "unit": "USD millions",
+              "chunk_id": "4948"
+            }
+          ],
+          "unit": "USD",
+          "value": "9068000000",
+          "display": "$9,068 million"
+        }
+      ],
+      "raw_calc_plan": "{\"status\": \"calculate\", \"answer\": \"\", \"claims\": [], \"calculations\": [{\"id\": \"c1\", \"label\": \"FY2022 unadjusted EBITDA less capital spending\", \"expression\": \"operating_profit + depreciation_amortization - capital_spending\", \"inputs\": [{\"name\": \"operating_profit\", \"value\": \"11,512\", \"unit\": \"USD millions\", \"chunk_id\": \"4945\"}, {\"name\": \"depreciation_amortization\", \"value\": \"2,763\", \"unit\": \"USD millions\", \"chunk_id\": \"4948\"}, {\"name\": \"capital_spending\", \"value\": \"5,207\", \"unit\": \"USD millions\", \"chunk_id\": \"4948\"}], \"unit\": \"USD millions\"}], \"abstain_reason\": null}",
+      "model_calls": 3,
+      "evidence_ranks_in_context": [
+        null,
+        null
+      ],
+      "passage_ranks_in_context": [
+        6,
+        4
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": false,
+      "n_context_chunks": 30,
+      "retrieved": [
+        {
+          "chunk_id": 4925,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.4726
+        },
+        {
+          "chunk_id": 4912,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.46389
+        },
+        {
+          "chunk_id": 4924,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.43049
+        },
+        {
+          "chunk_id": 4948,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.41256
+        },
+        {
+          "chunk_id": 4922,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.35992
+        },
+        {
+          "chunk_id": 4945,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.30599
+        },
+        {
+          "chunk_id": 4979,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.30529
+        },
+        {
+          "chunk_id": 4953,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.26824
+        },
+        {
+          "chunk_id": 4951,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.26505
+        },
+        {
+          "chunk_id": 4926,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.24842
+        },
+        {
+          "chunk_id": 5069,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.2465
+        },
+        {
+          "chunk_id": 4991,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.246
+        },
+        {
+          "chunk_id": 4929,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.24349
+        },
+        {
+          "chunk_id": 4972,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.24253
+        },
+        {
+          "chunk_id": 4880,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.22056
+        },
+        {
+          "chunk_id": 5089,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.21993
+        },
+        {
+          "chunk_id": 4896,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.21882
+        },
+        {
+          "chunk_id": 5007,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.21051
+        },
+        {
+          "chunk_id": 4978,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.20625
+        },
+        {
+          "chunk_id": 5068,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.20549
+        },
+        {
+          "chunk_id": 5010,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.19061
+        },
+        {
+          "chunk_id": 4947,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.18797
+        },
+        {
+          "chunk_id": 4911,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.18646
+        },
+        {
+          "chunk_id": 5104,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.18477
+        },
+        {
+          "chunk_id": 4910,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.18306
+        },
+        {
+          "chunk_id": 4977,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.1772
+        },
+        {
+          "chunk_id": 4992,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.17131
+        },
+        {
+          "chunk_id": 5083,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.1684
+        },
+        {
+          "chunk_id": 5020,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.1678
+        },
+        {
+          "chunk_id": 4917,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.15945
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "PEP"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "PEPSICO_2022_10K"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "PepsiCo operating profit depreciation and amortization net cash provided by operating activities capital spending",
+          "consolidated statement of cash flows depreciation and amortization capital spending net cash used for investing activities PepsiCo 2022",
+          "PepsiCo 2022 capital spending of $X million depreciation and amortization of $X million operating profit"
+        ]
+      },
+      "tokens_in": 29942,
+      "tokens_out": 1523,
+      "cost_usd": 0.003756,
+      "latency_ms": {
+        "search": 1524,
+        "model": 6617,
+        "validate": 6,
+        "total": 8148
+      },
+      "answer_id": 10,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"FY2022 unadjusted EBITDA less capital spending for PepsiCo is $9,068 million: operating profit of $11,512 million plus depreciation and amortization of $2,763 million, less capital spending of $5,207 million.\", \"claims\": [{\"text\": \"PepsiCo's FY2022 operating profit, as reported on the income statement without adjustment, was $11,512 million.\", \"citations\": [\"4945\"], \"quote\": \"| Operating Profit | 11,512 | 11,162 | 10,080 |\"}, {\"text\": \"PepsiCo's FY2022 depreciation and amortization on the cash flow statement was $2,763 million.\", \"citations\": [\"4948\"], \"quote\": \"| Depreciation and amortization | 2,763 | 2,710 | 2,548 |\"}, {\"text\": \"PepsiCo's FY2022 capital spending on the cash flow statement was $5,207 million.\", \"citations\": [\"4948\"], \"quote\": \"| Capital spending | (5,207) | (4,625) | (4,240) |\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v1-fb-04481",
+      "type": "calculation",
+      "answerable": true,
+      "question": "What is the FY2022 unadjusted EBITDA % margin for PepsiCo? Calculate unadjusted EBITDA using unadjusted operating income and D&A (from cash flow statement). Give a response to the question by relying on the details shown in the statement of cash flows and the P&L statement.",
+      "gold_answer": "16.5%",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "PepsiCo's FY2022 unadjusted EBITDA margin is 16.52%, calculated as operating profit plus depreciation and amortization, divided by net revenue. The inputs are operating profit of $11,512 million, D&A of $2,763 million, and net revenue of $86,392 million.",
+      "claims": [
+        {
+          "text": "FY2022 operating profit was $11,512 million.",
+          "citations": [
+            "4945"
+          ],
+          "quote": "Operating Profit | 11,512 | 11,162 | 10,080 |"
+        },
+        {
+          "text": "FY2022 depreciation and amortization was $2,763 million.",
+          "citations": [
+            "4948"
+          ],
+          "quote": "Depreciation and amortization | 2,763 | 2,710 | 2,548 |"
+        },
+        {
+          "text": "FY2022 net revenue was $86,392 million.",
+          "citations": [
+            "4945"
+          ],
+          "quote": "Net Revenue | $86,392 | $79,474 | $70,372 |"
+        },
+        {
+          "text": "FY2022 operating profit (unadjusted) was $11,512 million.",
+          "citations": [
+            "4945"
+          ],
+          "quote": "| Operating Profit | 11,512 | 11,162 | 10,080 |"
+        },
+        {
+          "text": "FY2022 depreciation and amortization in the cash flow statement was $2,763 million.",
+          "citations": [
+            "4948"
+          ],
+          "quote": "| Depreciation and amortization | 2,763 | 2,710 | 2,548 |"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": null,
+      "calculations": [
+        {
+          "id": "c1",
+          "label": "FY2022 unadjusted EBITDA margin",
+          "expression": "(operating_profit + depreciation_amortization) / net_revenue",
+          "inputs": [
+            {
+              "name": "operating_profit",
+              "value": "11,512",
+              "unit": "USD millions",
+              "chunk_id": "4945"
+            },
+            {
+              "name": "depreciation_amortization",
+              "value": "2,763",
+              "unit": "USD millions",
+              "chunk_id": "4948"
+            },
+            {
+              "name": "net_revenue",
+              "value": "86,392",
+              "unit": "USD millions",
+              "chunk_id": "4945"
+            }
+          ],
+          "unit": "percent",
+          "value": "0.1652352069636077414575423650",
+          "display": "16.52%"
+        }
+      ],
+      "raw_calc_plan": "{\"status\": \"calculate\", \"answer\": \"\", \"claims\": [{\"text\": \"FY2022 operating profit (unadjusted) was $11,512 million.\", \"citations\": [\"4945\"], \"quote\": \"| Operating Profit | 11,512 | 11,162 | 10,080 |\"}, {\"text\": \"FY2022 depreciation and amortization in the cash flow statement was $2,763 million.\", \"citations\": [\"4948\"], \"quote\": \"| Depreciation and amortization | 2,763 | 2,710 | 2,548 |\"}, {\"text\": \"FY2022 net revenue was $86,392 million.\", \"citations\": [\"4945\"], \"quote\": \"| Net Revenue | $86,392 | $79,474 | $70,372 |\"}], \"calculations\": [{\"id\": \"c1\", \"label\": \"FY2022 unadjusted EBITDA margin\", \"expression\": \"(operating_profit + depreciation_amortization) / net_revenue\", \"inputs\": [{\"name\": \"operating_profit\", \"value\": \"11,512\", \"unit\": \"USD millions\", \"chunk_id\": \"4945\"}, {\"name\": \"depreciation_amortization\", \"value\": \"2,763\", \"unit\": \"USD millions\", \"chunk_id\": \"4948\"}, {\"name\": \"net_revenue\", \"value\": \"86,392\", \"unit\": \"USD millions\", \"chunk_id\": \"4945\"}], \"unit\": \"percent\"}], \"abstain_reason\": null}",
+      "model_calls": 3,
+      "evidence_ranks_in_context": [
+        null,
+        null
+      ],
+      "passage_ranks_in_context": [
+        3,
+        22
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": false,
+      "n_context_chunks": 30,
+      "retrieved": [
+        {
+          "chunk_id": 4925,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.42758
+        },
+        {
+          "chunk_id": 4896,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.41271
+        },
+        {
+          "chunk_id": 4945,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.32592
+        },
+        {
+          "chunk_id": 5069,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.31517
+        },
+        {
+          "chunk_id": 4953,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.31447
+        },
+        {
+          "chunk_id": 4895,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.31195
+        },
+        {
+          "chunk_id": 4910,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.30826
+        },
+        {
+          "chunk_id": 4912,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.30758
+        },
+        {
+          "chunk_id": 5083,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.29719
+        },
+        {
+          "chunk_id": 5086,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.29636
+        },
+        {
+          "chunk_id": 4911,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.28943
+        },
+        {
+          "chunk_id": 4917,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.2787
+        },
+        {
+          "chunk_id": 4880,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.275
+        },
+        {
+          "chunk_id": 4922,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.22865
+        },
+        {
+          "chunk_id": 5113,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.2264
+        },
+        {
+          "chunk_id": 5058,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.21566
+        },
+        {
+          "chunk_id": 4879,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.20977
+        },
+        {
+          "chunk_id": 4962,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.2063
+        },
+        {
+          "chunk_id": 4900,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.20383
+        },
+        {
+          "chunk_id": 4979,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.20267
+        },
+        {
+          "chunk_id": 4897,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.20038
+        },
+        {
+          "chunk_id": 4948,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.19422
+        },
+        {
+          "chunk_id": 5104,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.19341
+        },
+        {
+          "chunk_id": 4909,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.18782
+        },
+        {
+          "chunk_id": 5087,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.18442
+        },
+        {
+          "chunk_id": 4906,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.18393
+        },
+        {
+          "chunk_id": 4811,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.18214
+        },
+        {
+          "chunk_id": 4898,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.17816
+        },
+        {
+          "chunk_id": 5068,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.17114
+        },
+        {
+          "chunk_id": 5056,
+          "doc": "PEPSICO_2022_10K",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.16715
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "PEP"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "PEPSICO_2022_10K"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "PepsiCo depreciation and amortization operating profit net revenue reconciliation non-GAAP unadjusted EBITDA margin",
+          "PepsiCo consolidated statement of income net revenue operating profit consolidated statement of cash flows depreciation and amortization",
+          "PepsiCo 2022 operating profit of X and depreciation and amortization of X resulted in EBITDA margin of X% of net revenue"
+        ]
+      },
+      "tokens_in": 29761,
+      "tokens_out": 1719,
+      "cost_usd": 0.003836,
+      "latency_ms": {
+        "search": 1798,
+        "model": 6099,
+        "validate": 6,
+        "total": 7905
+      },
+      "answer_id": 11,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"PepsiCo's FY2022 unadjusted EBITDA margin is 16.52%, calculated as operating profit plus depreciation and amortization, divided by net revenue. The inputs are operating profit of $11,512 million, D&A of $2,763 million, and net revenue of $86,392 million.\", \"claims\": [{\"text\": \"FY2022 operating profit was $11,512 million.\", \"citations\": [\"4945\"], \"quote\": \"Operating Profit | 11,512 | 11,162 | 10,080 |\"}, {\"text\": \"FY2022 depreciation and amortization was $2,763 million.\", \"citations\": [\"4948\"], \"quote\": \"Depreciation and amortization | 2,763 | 2,710 | 2,548 |\"}, {\"text\": \"FY2022 net revenue was $86,392 million.\", \"citations\": [\"4945\"], \"quote\": \"Net Revenue | $86,392 | $79,474 | $70,372 |\"}], \"calculations\": [], \"abstain_reason\": null}"
+    }
+  ],
+  "split": "dev",
+  "tag": "r1"
+}

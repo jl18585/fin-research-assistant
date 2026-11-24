@@ -1,0 +1,68 @@
+{
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "prompt_version": "x1",
+    "calls": 11,
+    "unusable_replies": 0,
+    "tokens_in": 3897,
+    "tokens_out": 1599,
+    "cost_usd": 0.001189
+  },
+  "queries": {
+    "How much does Pfizer expect to pay to spin off Upjohn in the future in USD million?": [
+      "Upjohn Business separation costs expected future spin-off Viatris combination expenses",
+      "consolidated statements of income separation-related costs Upjohn Business Combination note restructuring charges",
+      "Pfizer expects to incur approximately $X million of additional separation costs related to the Upjohn separation and Viatris combination"
+    ],
+    "Does Adobe have an improving operating margin profile as of FY2022? If operating margin is not a useful metric for a company like this, then state that and explain why.": [
+      "operating income as percentage of total revenue operating margin GAAP operating expenses research and development sales and marketing",
+      "consolidated statements of income total revenue operating income total operating expenses income from operations fiscal 2022 2021 2020",
+      "Operating margin was X% in fiscal 2022 compared to X% in fiscal 2021, reflecting higher revenue and leverage in operating expenses"
+    ],
+    "Is 3M a capital-intensive business based on FY2022 data?": [
+      "capital intensity property plant and equipment capital expenditures as percentage of net sales manufacturing",
+      "consolidated statements of cash flows purchases of property plant and equipment total assets net sales depreciation",
+      "Capital expenditures were $X billion in 2022, representing X percent of net sales, and net property, plant and equipment totaled $X billion"
+    ],
+    "Are there any product categories / service categories that represent more than 20% of Boeing's revenue for FY2022?": [
+      "revenue by product category commercial airplanes defense space security global services percentage of total revenues",
+      "consolidated statements of operations segment revenues commercial airplanes global services defense space and security disaggregation of revenue",
+      "Commercial Airplanes, Global Services, and Defense, Space & Security revenues represented X% of total consolidated revenues for 2022"
+    ],
+    "From FY21 to FY22, excluding Embedded, in which AMD reporting segment did sales proportionally increase the most?": [
+      "segment net revenue Data Center Client Gaming Embedded operating income",
+      "segment information note net revenue by reportable segment Data Center Client Gaming Embedded operating income consolidated statements of operations",
+      "Data Center segment net revenue increased to $X billion from $X billion, while Client, Gaming and Embedded segment net revenue changed"
+    ],
+    "Has Verizon increased its debt on balance sheet between 2022 and the 2021 fiscal period?": [
+      "total debt long-term debt debt maturing within one year short-term borrowings balance sheet",
+      "consolidated balance sheets long-term debt debt maturing within one year total liabilities",
+      "total debt increased to $X billion as of December 31, 2022 compared to $X billion as of December 31, 2021"
+    ],
+    "Does Boeing have an improving gross margin profile as of FY2022? If gross margin is not a useful metric for a company like this, then state that and explain why.": [
+      "gross margin cost of sales product costs service costs total revenues percentage of revenue",
+      "consolidated statements of operations revenues product sales service revenues cost of sales product costs service costs core operating earnings",
+      "Total revenues increased to $X billion and cost of products and services resulted in gross margin of $X billion for 2022 compared with 2021"
+    ],
+    "Are Best Buy's gross margins historically consistent (not fluctuating more than roughly 2% each year)? If gross margins are not a relevant metric for a company like this, then please state that and explain why.": [
+      "gross profit as a percentage of revenue gross margin rate comparable sales cost of sales",
+      "consolidated statements of earnings net sales cost of sales gross profit selected financial data five-year",
+      "Gross profit as a percentage of revenue was X% compared with X% in the prior fiscal year, an increase of X basis points"
+    ],
+    "Does 3M have a reasonably healthy liquidity profile based on its quick ratio for Q2 of FY2023? If the quick ratio is not relevant to measure liquidity, please state that and explain why.": [
+      "quick ratio liquidity cash and cash equivalents marketable securities accounts receivable current liabilities",
+      "condensed consolidated balance sheet total current assets total current liabilities cash and cash equivalents accounts receivable net inventories June 30 2023",
+      "As of June 30, 2023, cash and cash equivalents, marketable securities and accounts receivable totaled $X million against total current liabilities of $X million"
+    ],
+    "What is the FY2022 unadjusted EBITDA less capex for PepsiCo? Define unadjusted EBITDA as unadjusted operating income + depreciation and amortization [from cash flow statement]. Answer in USD millions. Respond to the question by assuming the perspective of an investment analyst who can only use the details shown within the statement of cash flows and the income statement.": [
+      "operating profit depreciation and amortization capital expenditures statement of cash flows",
+      "consolidated statement of income operating profit consolidated statement of cash flows depreciation and amortization capital spending",
+      "PepsiCo fiscal 2022 operating profit of $X million, depreciation and amortization of $X million, capital spending of $X million"
+    ],
+    "What is the FY2022 unadjusted EBITDA % margin for PepsiCo? Calculate unadjusted EBITDA using unadjusted operating income and D&A (from cash flow statement). Give a response to the question by relying on the details shown in the statement of cash flows and the P&L statement.": [
+      "PepsiCo depreciation and amortization operating profit net revenue reconciliation EBITDA margin",
+      "consolidated statement of income operating profit net revenue; consolidated statement of cash flows depreciation and amortization",
+      "PepsiCo 2022 operating profit of $X and depreciation and amortization of $X resulted in EBITDA as a percentage of net revenue of X%"
+    ]
+  }
+}
