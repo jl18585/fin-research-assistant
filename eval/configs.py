@@ -30,6 +30,7 @@ PIPELINES: dict[str, dict[str, Any]] = {
     # name -> retrieval config, model, validation
     "fixed-keyword-haiku55": {"retrieval": "keyword", "llm": "claude-haiku-5-5", "validate": True},
     "fixed-hybrid-haiku55": {"retrieval": "hybrid", "llm": "claude-haiku-5-5", "validate": True},
+    "fixed-hybridrrf10-haiku55": {"retrieval": "hybrid-rrf10", "llm": "claude-haiku-5-5", "validate": True},
     "fixed-hybrid-haiku55-novalidate": {"retrieval": "hybrid", "llm": "claude-haiku-5-5", "validate": False},
 }
 

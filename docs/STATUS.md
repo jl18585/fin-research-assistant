@@ -4,7 +4,7 @@
 
 ## 已有
 
-- 仓库 `jl18585/fin-research-assistant`，开发分支 `dev`。最近一次完整实测的代码是 `6117b43`。
+- 仓库 `jl18585/fin-research-assistant`，开发分支 `dev`。最近一次完整实测的代码是 `e302a2d`。
 - V0 的检索以前部分在 GitHub Actions 上一条命令跑通：4 份真实文件（3 份 10-K PDF + 1 份 EDGAR 10-Q HTML）
   → 1294 块 → pgvector → 关键词 / 向量 / 混合检索评估。
 - 固定流程（检索 → Haiku 5.5 → 验证器）与端到端评估脚本已写好、有测试。
@@ -14,8 +14,8 @@
 
 ## 受阻
 
-**生成环节没有任何真实结果。** 仓库 secret `ANTHROPIC_API_KEY` 不是有效密钥：长度 31，不以 `sk-ant-` 开头，
-接口返回 401。需要负责人更换。
+**生成环节没有任何真实结果。** 工作流读到的 secret `ANTHROPIC_API_KEY` 不是有效密钥：长度 31，不以 `sk-ant-` 开头，
+接口返回 401。负责人 2026-11-23 晚说已更换，但之后的两次运行读到的值形状没有变。需要负责人再核对。
 
 ## 怎么跑
 
@@ -34,11 +34,14 @@
 
 ## 接续步骤
 
-1. 确认密钥已更换 → 把 `runs/v0/request.json` 的 `pipelines` 设为 `["fixed-hybrid-haiku55"]` 并推送。
-2. 从 `ci-results` 取 `answers_v0_fixed-hybrid-haiku55.json`，20 题逐题人工核对，写评分文件，出 V0 验收结论。
-3. 同一次运行会测 `hybrid-rrf10`、`hybrid-c20`，据此决定混合检索的合并方式。
-4. V0 验收后按 `docs/version-plan.md` 进入 V1。
+1. 密钥修好后：在 Actions 页面手动运行 `v0-run`（默认配置 `fixed-hybridrrf10-haiku55`），
+   或把 `runs/v0/request.json` 的 `pipelines` 改成 `["fixed-hybridrrf10-haiku55"]` 并推送。
+   运行开头的 "model access ok / FAILED" 一行约 10 秒就能看到密钥是否可用。
+2. 从 `ci-results` 取 `answers_v0_fixed-hybridrrf10-haiku55.json`，20 题逐题人工核对，写 `eval/grades/` 下的评分文件，
+   用 `eval/apply_grades.py` 算指标，出 V0 验收结论。
+3. V0 验收后按 `docs/version-plan.md` 进入 V1。
 
 ## 待负责人处理
 
-- 更换 `ANTHROPIC_API_KEY`。
+- 核对 `ANTHROPIC_API_KEY`：必须是仓库级的 Actions secret（不是 Variables、Environment、Codespaces 或 Dependabot 里的），
+  名字一字不差，值是 Anthropic Console 创建密钥时显示的那一整串（以 `sk-ant-` 开头）。

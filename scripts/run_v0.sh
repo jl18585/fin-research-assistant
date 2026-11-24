@@ -11,7 +11,7 @@
 #   FB_CLONE            local clone of the FinanceBench repository; without it files are downloaded
 #                       from raw.githubusercontent.com at the commit pinned in corpus/v0.json
 #   EMBEDDER            fastembed | none        (default fastembed; none = keyword retrieval only)
-#   PIPELINES           space-separated names from eval/configs.py (default "fixed-hybrid-haiku55");
+#   PIPELINES           space-separated names from eval/configs.py (default "fixed-hybridrrf10-haiku55");
 #                       skipped, with a message, when ANTHROPIC_API_KEY is not set
 #   BUDGET_USD          model spend cap per pipeline run (default 1.00)
 #   TABLE_SEED          seed of the 10-table inspection sample (default 7)
@@ -22,7 +22,7 @@ DATA_DIR="${1:?data directory}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PY="${PYTHON:-python3}"
 EMBEDDER="${EMBEDDER:-fastembed}"
-PIPELINES="${PIPELINES-fixed-hybrid-haiku55}"
+PIPELINES="${PIPELINES-fixed-hybridrrf10-haiku55}"
 BUDGET_USD="${BUDGET_USD:-1.00}"
 TABLE_SEED="${TABLE_SEED:-7}"
 SHA="$(git -C "$ROOT" rev-parse HEAD)"

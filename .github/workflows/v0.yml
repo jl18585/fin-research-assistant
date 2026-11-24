@@ -7,7 +7,7 @@ on:
     inputs:
       pipelines:
         description: "Pipeline configs to run (space separated; empty = none)"
-        default: "fixed-hybrid-haiku55"
+        default: "fixed-hybridrrf10-haiku55"
   push:
     branches: [dev]
     paths: ["runs/v0/request.json"]
