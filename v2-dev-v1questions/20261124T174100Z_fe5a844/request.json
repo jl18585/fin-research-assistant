@@ -1,0 +1,16 @@
+{
+  "note": "V2 regression check on V1 material: the 36 questions that were V1's held-out half (21 fact, 15 unanswerable). They were run at V1 acceptance and are development material now. Configuration v2-calc4st-k30-haiku55 (prompt v0.4, statements in front), one round, to compare with the V1 acceptance rounds (14-15 of 21 correct, 3-4 wrong of 36, 15 of 15 abstained). Spend cap 0.25 USD; expected about 0.13 USD.",
+  "label": "v2-dev-v1questions",
+  "corpus": "corpus/v1.json",
+  "testset": "eval/testset/v1.jsonl",
+  "split": "holdout",
+  "pipelines": [
+    "v2-calc4st-k30-haiku55"
+  ],
+  "embedder": "fastembed",
+  "budget_usd": 0.25,
+  "repeats": 1,
+  "retrieval_configs": [
+    "hybrid-bm25-rrf10-report-x-st"
+  ]
+}
