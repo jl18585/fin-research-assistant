@@ -312,3 +312,13 @@ def test_table_without_unit_caption_accepts_any_thousand_scale():
     wrong = {"answer": "Revenue was $1.25 billion.",
              "claims": [claim("Revenue was $1.25 billion.", ["t"], "Revenue | 12,500 | 11,600")]}
     assert validate_answer(wrong, store).status == "abstained"
+
+
+def test_programme_designations_are_names_not_quantities():
+    from app.validation import numbers as num
+
+    got = [n.raw for n in num.answer_numbers(
+        "Boeing is moving the 787 production rate from 4 to 5 per month, the 737 MAX to 38, and delivered 480 aircraft "
+        "under the 777X program.")]
+    assert "787" not in got and "737" not in got and "777" not in got
+    assert {"4", "5", "38", "480"} <= set(got)

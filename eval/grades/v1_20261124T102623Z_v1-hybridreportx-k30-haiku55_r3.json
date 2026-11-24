@@ -1,0 +1,82 @@
+{
+ "_meta": {
+  "run": "ci-results v1/20261124T102623Z_d050d4a",
+  "config": "v1-hybridreportx-k30-haiku55",
+  "repeat": 3,
+  "graded_by": "Claude (project tech lead), reading each answer against the FinanceBench reference answer; not double-checked by a second person",
+  "date": "2026-11-24",
+  "rule": "graded against the reference answer as written, also where the reference is debatable (noted). 'partial' answers count as not correct."
+ },
+ "v1-fb-00460": {
+  "correct": true,
+  "note": "982 -> 969 stores"
+ },
+ "v1-fb-00464": {
+  "correct": true,
+  "note": "yes, through the cyclical airline industry"
+ },
+ "v1-fb-00476": {
+  "correct": true,
+  "note": "no debt securities listed"
+ },
+ "v1-fb-00494": {
+  "correct": false,
+  "root_cause": "other",
+  "note": "partial: 737 (31 to 38 per month) and 777X only, no 787; claims with untraceable numbers were removed by the validator"
+ },
+ "v1-fb-00757": {
+  "correct": true,
+  "note": "one customer, 16% of net revenue"
+ },
+ "v1-fb-00859": {
+  "correct": true,
+  "note": "cross currency swaps, $32,502 million"
+ },
+ "v1-fb-00917": {
+  "correct": true,
+  "note": "operating income fell, Xilinx intangibles amortization"
+ },
+ "v1-fb-00956": {
+  "correct": true,
+  "note": "not high growth, sales +1.3%"
+ },
+ "v1-fb-00995": {
+  "correct": true,
+  "note": "product list"
+ },
+ "v1-fb-01077": {
+  "correct": true,
+  "note": "Current Health and Yardbird (fiscal 2022)"
+ },
+ "v1-fb-01328": {
+  "correct": false,
+  "root_cause": "other",
+  "note": "answers 0 (no restructuring line in the income statement); the reference says $411 million. Debatable reference."
+ },
+ "v1-fb-01865": {
+  "correct": true,
+  "note": "Consumer, organic -0.9%"
+ },
+ "v1-fb-01964": {
+  "correct": true,
+  "note": "customer deposits"
+ },
+ "v1-fb-01981": {
+  "correct": true,
+  "note": "Card Member retention remained high"
+ },
+ "v1-fb-02024": {
+  "correct": true,
+  "note": "$1,097 million and $862 million"
+ },
+ "v1-fb-02416": {
+  "correct": false,
+  "root_cause": "period_mismatch",
+  "note": "names Biohaven, Arena, GBT; the reference is Trillium, Array, Therachon (FY2021 10-K). The question names no year or document."
+ },
+ "v1-fb-02419": {
+  "correct": false,
+  "root_cause": "other",
+  "note": "says no spin-off is pending, Upjohn was completed in November 2020; the reference says yes. Debatable reference."
+ }
+}
