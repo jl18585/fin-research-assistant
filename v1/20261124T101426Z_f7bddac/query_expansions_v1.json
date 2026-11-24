@@ -1,0 +1,169 @@
+{
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "prompt_version": "x1",
+    "calls": 32,
+    "unusable_replies": 1,
+    "tokens_in": 10462,
+    "tokens_out": 4982,
+    "cost_usd": 0.003537
+  },
+  "queries": {
+    "Was there any change in the number of Best Buy stores between Q2 of FY2024 and FY2023?": [
+      "store count changes new stores opened closed relocated total stores end of period",
+      "consolidated statements of operations store count comparable sales retail store locations table",
+      "As of the end of fiscal 2024 we operated X stores compared with X stores at the end of fiscal 2023 after opening X and closing X stores"
+    ],
+    "Is Boeing's business subject to cyclicality?": [
+      "cyclical nature of business demand fluctuations economic cycles airline industry downturn commercial aircraft",
+      "risk factors cyclicality commercial airplanes backlog production rates defense spending cycles",
+      "Our business is cyclical and demand for commercial airplanes and defense products may decline during economic downturns X percent of revenues"
+    ],
+    "Which debt securities are registered to trade on a national securities exchange under American Express' name as of 2022?": [
+      "debt securities registered pursuant to Section 12(b) of the Act name of each exchange on which registered New York Stock Exchange notes",
+      "cover page securities registered pursuant to Section 12(b) title of each class trading symbol notes due exchange American Express",
+      "American Express Company 10-K 2022 securities registered under Section 12(b) medium-term notes due listed on New York Stock Exchange"
+    ],
+    "What production rate changes is Boeing forecasting for FY2023?": [
+      "production rate changes 737 787 777X monthly build rate forecast deliveries",
+      "consolidated statements of operations commercial airplanes revenues deliveries production rate outlook 2023 backlog",
+      "Boeing expects to increase the 737 production rate to X per month and the 787 production rate to X per month in 2023"
+    ],
+    "Did AMD report customer concentration in FY22?": [
+      "customer concentration significant customers percentage of net revenue one customer accounted for",
+      "concentration of credit risk major customers notes to consolidated financial statements accounts receivable net revenue percentage line items",
+      "One customer accounted for approximately X% of net revenue and X% of accounts receivable as of December 31, 2022"
+    ],
+    "Among all of the derivative instruments that Verizon used to manage the exposure to fluctuations of foreign currencies exchange rates or interest rates, which one had the highest notional value in FY 2021?": [
+      "derivative instruments notional amount foreign currency interest rate swaps cross-currency swaps fair value hedges",
+      "derivative instruments and hedging activities notional amounts table foreign currency exchange contracts interest rate swaps consolidated balance sheets fair value",
+      "Verizon derivatives notional value by instrument type cross-currency swaps interest rate swaps forward contracts were X billion as of December 31, 2021"
+    ],
+    "What drove operating margin change as of the FY22 for AMD? If operating margin is not a useful metric for a company like this, then please state that and explain why.": [
+      "operating margin change drivers gross margin operating expenses research and development selling general administrative fiscal 2022 compared to 2021",
+      "consolidated statements of operations net revenue cost of sales gross margin research and development selling general and administrative operating income",
+      "Operating income as a percentage of net revenue increased to X% in 2022 from X% in 2021 primarily due to higher revenue and gross margin partially offset by increased research and development expenses"
+    ],
+    "Are JnJ's FY2022 financials that of a high growth company?": [
+      "revenue growth percentage year over year net sales increased compared to prior year worldwide sales",
+      "consolidated statements of earnings net sales cost of products sold gross profit earnings before taxes net earnings",
+      "Net sales for 2022 increased X% to $X billion compared with 2021, reflecting growth in Pharmaceutical, MedTech and Consumer Health segments"
+    ],
+    "What are the major products and services that AMD sells as of FY22?": [
+      "principal products and services business overview Data Center Client Gaming Embedded segments processors GPUs accelerators",
+      "segment information net revenue by product category consolidated statements of operations Computing and Graphics Enterprise Embedded and Semi-Custom",
+      "The Company's principal products include x86 microprocessors, accelerated processing units, GPUs, data center accelerators and semi-custom SoC products sold to OEMs and distributors"
+    ],
+    "What are major acquisitions that Best Buy has done in FY2023, FY2022 and FY2021?": [],
+    "What is the quantity of restructuring costs directly outlined in Pepsico's income statements for FY2022? If restructuring costs are not explicitly outlined then state 0.": [
+      "restructuring and impairment charges separately presented income statement operating profit",
+      "consolidated statement of income net revenue cost of sales selling general and administrative expenses restructuring charges impairment",
+      "PepsiCo 2022 restructuring and impairment charges of $X million recorded in the consolidated statement of income"
+    ],
+    "If we exclude the impact of M&A, which segment has dragged down 3M's overall growth in 2022?": [
+      "segment operating results organic local currency growth excluding acquisitions divestitures net sales change by business segment",
+      "consolidated statements of income segment net sales operating income Safety and Industrial Transportation and Electronics Healthcare Consumer organic growth reconciliation",
+      "Excluding the impact of acquisitions and divestitures, organic local-currency sales decreased X percent in the Consumer segment, reducing overall company growth in 2022"
+    ],
+    "What was the largest liability in American Express's Balance Sheet in 2022?": [
+      "largest liability total liabilities customer deposits long-term debt accrued interest payable balance sheet",
+      "consolidated balance sheets total liabilities customer deposits card member loans long-term debt short-term borrowings",
+      "Total liabilities were $X billion, with customer deposits of $X billion representing the largest component of the balance sheet as of December 31, 2022"
+    ],
+    "Was American Express able to retain card members during 2022?": [
+      "card member retention rate attrition card member engagement churn",
+      "consolidated statements of income discount revenue card member loans provisions for losses cardmember services",
+      "American Express card member retention remained high at X percent during 2022 with attrition rates stable"
+    ],
+    "As of FY 2021, how much did Verizon expect to pay for its retirees in 2024?": [
+      "expected benefit payments retirees pension postretirement future benefit payments 2024",
+      "pension and postretirement benefits note expected benefit payments 2022 2023 2024 2025 2026 2027-2031 other postretirement benefits",
+      "Expected benefit payments to retirees in 2024 are $X million for pension and other postretirement benefit plans."
+    ],
+    "What are three main companies acquired by Pfizer mentioned in this 10K report?": [
+      "business acquisitions acquired companies purchase price allocation goodwill identifiable intangible assets",
+      "consolidated statements of cash flows acquisitions of businesses net of cash acquired business combinations note acquisitions",
+      "During the year, the Company completed the acquisitions of X, Y and Z for total consideration of $X billion"
+    ],
+    "As of Q2'2023, is Pfizer spinning off any large business segments?": [
+      "spin-off separation of business segment discontinued operations assets held for distribution pending separation",
+      "notes to condensed consolidated financial statements discontinued operations separation costs spin-off assets and liabilities held for sale",
+      "The Company is evaluating a potential spin-off of its X business into a separate publicly traded company, with the separation expected to be completed in X."
+    ],
+    "What was Microsoft's total revenue in fiscal year 2022?": [
+      "total revenue product service and other revenue net income fiscal year operating income",
+      "consolidated statements of income revenue cost of revenue gross margin operating income net income per share",
+      "Total revenue for fiscal year 2022 was $X billion, an increase of X% from fiscal year 2021"
+    ],
+    "What was Intel's gross margin percentage in fiscal 2022?": [
+      "gross margin percentage gross profit as percentage of net revenue cost of sales",
+      "consolidated statements of income net revenue cost of sales gross margin operating income provision for taxes",
+      "Gross margin percentage was X% in 2022 compared with Y% in 2021, decreased due to lower product margins"
+    ],
+    "How many postpaid phone subscribers did T-Mobile US have at the end of 2022?": [
+      "postpaid phone subscribers net additions ending customers churn ARPU",
+      "consolidated statements of operations key performance indicators postpaid phone customers total customers table",
+      "As of December 31, 2022, T-Mobile had X million postpaid phone subscribers, an increase of X million from the prior year."
+    ],
+    "What were 3M's net sales in the fourth quarter of 2023?": [
+      "net sales by quarter fourth quarter operating segments Safety and Industrial Transportation and Electronics Healthcare Consumer",
+      "consolidated statements of income net sales cost of sales selling general and administrative expenses quarterly financial data unaudited",
+      "Net sales for the fourth quarter of 2023 were $X billion, compared with $X billion in the fourth quarter of 2022."
+    ],
+    "What was Best Buy's enterprise revenue for the full fiscal year 2025?": [
+      "enterprise revenue fiscal 2025 Best Buy Best Buy Health Geek Squad Enterprise Services revenue by category",
+      "consolidated statements of earnings revenue by category enterprise revenue total net revenue",
+      "Enterprise revenue for fiscal 2025 was $X billion, compared with $X billion in fiscal 2024"
+    ],
+    "What was American Express's net income in 2013?": [
+      "net income consolidated results of operations revenues expenses provision for income taxes net income attributable to common shareholders",
+      "consolidated statements of income total revenues net of interest expense pre-tax income provision for income taxes net income",
+      "Net income for 2013 was $X billion, compared with $X billion in 2012."
+    ],
+    "How many Pfizer shares did Pfizer's chief executive officer personally own at the end of 2022?": [
+      "security ownership of certain beneficial owners and management directors executive officers shares beneficially owned percent of class",
+      "beneficial ownership table executive officers common stock owned directly stock options exercisable within 60 days proxy statement",
+      "As of December 31, 2022, Mr. Bourla beneficially owned X shares of common stock, including X shares issuable upon exercise of options exercisable within 60 days"
+    ],
+    "What was PepsiCo's customer Net Promoter Score in 2022?": [
+      "customer Net Promoter Score NPS customer satisfaction metric survey results",
+      "consolidated statements of operations customer satisfaction key performance indicators non-financial metrics",
+      "Net Promoter Score for 2022 was X, reflecting customer satisfaction across our businesses"
+    ],
+    "How many 5G cell sites did Verizon operate in the state of Texas at the end of 2022?": [
+      "5G cell sites deployed number of cell sites by state Texas wireless network",
+      "wireless network properties cell sites towers table by state consolidated operating statistics",
+      "As of December 31, 2022, we operated X 5G cell sites in Texas"
+    ],
+    "What was the average price Boeing's customers actually paid for a 737 MAX 8 in 2022?": [
+      "average selling price aircraft 737 MAX 8 list price discounts customer concessions",
+      "consolidated statements of operations commercial airplanes revenue deliveries average price per unit 737 MAX",
+      "average selling price of 737 MAX 8 in 2022 was approximately $X million per airplane"
+    ],
+    "How much did AMD pay to acquire Nvidia's data center business in 2022?": [
+      "business combinations acquisition consideration purchase price allocation goodwill data center segment",
+      "consolidated statements of cash flows cash paid for acquisitions net of cash acquired business combinations",
+      "In 2022, the Company completed the acquisition of Xilinx, Inc. for total purchase consideration of approximately $X billion in an all-stock transaction"
+    ],
+    "How much did Verizon pay to acquire T-Mobile's prepaid business in 2021?": [
+      "business acquisition purchase price consideration prepaid wireless subscribers goodwill intangible assets",
+      "consolidated statements of cash flows acquisitions net of cash acquired business combinations purchase consideration allocation",
+      "The company acquired the prepaid business for total purchase consideration of $X billion in cash, recorded as goodwill and intangible assets"
+    ],
+    "What was the revenue of Pfizer's electric vehicle battery division in 2022?": [
+      "segment revenue electric vehicle battery business net sales by segment",
+      "consolidated statements of operations net revenues by reportable segment pharmaceutical and other segments",
+      "The Company does not have an electric vehicle battery business; total revenues for 2022 were $X million, all from pharmaceutical products."
+    ],
+    "What will AMD's share price be at the end of 2025?": [
+      "market price of common stock high low sales prices Nasdaq holders of record dividends",
+      "consolidated statements of operations net income per share basic diluted; stock performance graph cumulative total return",
+      "The closing price of our common stock on the Nasdaq Global Select Market on December 31, 2025 was $X per share."
+    ],
+    "What did Adobe's employees say about the company on Glassdoor in 2022?": [
+      "human capital resources employee engagement survey satisfaction ratings culture retention",
+      "human capital management employees headcount employee engagement Glassdoor Great Place to Work recognition",
+      "We were recognized on Glassdoor as a top workplace with an employee approval rating of X% in fiscal 2022"
+    ]
+  }
+}

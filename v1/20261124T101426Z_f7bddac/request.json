@@ -1,0 +1,22 @@
+{
+  "note": "sixth V1 run: three extra search queries written by the model for each question (multi-query retrieval), with and without sentence windows; generation with 30 chunks of context; coverage check fixed for 'as of year A ... in year B' questions. Development half only. Spend cap 0.15 USD per pipeline; expected about 0.19 USD in total.",
+  "label": "v1",
+  "corpus": "corpus/v1.json",
+  "testset": "eval/testset/v1.jsonl",
+  "split": "dev",
+  "windows": true,
+  "pipelines": [
+    "v1-hybridreportx-k30-haiku55",
+    "v1-hybridreportwinx-k30-haiku55"
+  ],
+  "embedder": "fastembed",
+  "budget_usd": 0.15,
+  "repeats": 1,
+  "retrieval_configs": [
+    "hybrid-bm25-rrf10-report",
+    "keyword-bm25-report-x",
+    "hybrid-bm25-rrf10-report-x",
+    "hybrid-bm25-rrf10-report-win",
+    "hybrid-bm25-rrf10-report-win-x"
+  ]
+}
