@@ -1,0 +1,31 @@
+# `docker compose up --build` : PostgreSQL with pgvector + the application image.
+# The app container applies the migrations and runs scripts/smoke.py (ingest a small
+# filing, search three ways, validate one good and one corrupted answer), then exits.
+# The API service (plan A6) will be added to this file in V4.
+#
+# The database password below is a local development default, not a secret.
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: fra
+      POSTGRES_PASSWORD: fra
+      POSTGRES_DB: fra
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fra -d fra"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - fra-db:/var/lib/postgresql/data
+
+  app:
+    build: .
+    environment:
+      FRA_DATABASE_URL: postgresql://fra:fra@db:5432/fra
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  fra-db:

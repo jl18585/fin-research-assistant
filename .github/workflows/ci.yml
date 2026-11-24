@@ -51,3 +51,20 @@ jobs:
           assert {"embedding", "embedding_model", "tsv"} <= cols, cols
           print(db.query("SELECT extversion FROM pg_extension WHERE extname = 'vector'"))
           PY
+
+  compose:
+    # deployment feasibility: one command brings up the database and the application image
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: docker compose up (build, migrate, smoke check)
+        run: |
+          start=$(date +%s)
+          docker compose up --build --abort-on-container-exit --exit-code-from app
+          echo "docker compose up took $(( $(date +%s) - start )) s"
+      - name: second start on the same volume
+        run: docker compose up --abort-on-container-exit --exit-code-from app
+      - if: always()
+        run: docker compose down -v
+

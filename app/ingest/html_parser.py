@@ -19,11 +19,11 @@ from typing import Any
 
 from app.ingest.chunking import Block, split_sentences
 from app.ingest.pdf_parser import SECTION_UNIT_MAX_VALUE, ParsedDocument, TableInfo, item_heading
-from app.ingest.tables import (Unit, find_unit, is_layout_grid, max_abs_value, money_like, needs_unit,
+from app.ingest.tables import (Unit, clearly_money, find_unit, is_layout_grid, max_abs_value, money_like, needs_unit,
                                normalize_grid, to_markdown)
 
 PARSER_NAME = "bs4-edgar-html"
-PARSER_VERSION = "6"
+PARSER_VERSION = "7"
 
 _BLOCK_TAGS = {"p", "div", "table", "h1", "h2", "h3", "h4", "h5", "h6", "li", "ul", "ol", "tr", "td", "th",
                "section", "article", "blockquote", "center", "body", "html", "hr", "pre"}
@@ -229,7 +229,7 @@ def _extract(soup: Any, running: frozenset[str]) -> tuple[list[Block], list[Tabl
                 caption_text = "\n".join([t for t in recent_text[-2:] if len(t) <= 250] + caption)
                 unit = find_unit(caption_text, last=True) if money_like(grid.rows) else None
                 source = "caption" if unit else None
-            if unit is None and section_unit is not None and money_like(grid.rows) \
+            if unit is None and section_unit is not None and clearly_money(grid.rows) \
                     and max_abs_value(grid.rows) < SECTION_UNIT_MAX_VALUE \
                     and not _INDEXED_VALUES.search(" ".join(caption)):
                 unit, source = section_unit, "section_default"

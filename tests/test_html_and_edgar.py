@@ -159,6 +159,22 @@ def test_stock_performance_table_does_not_inherit_the_section_unit(tmp_path):
     assert recv.meta["unit"] == "millions" and recv.meta["unit_source"] == "section_default"
 
 
+def test_a_table_of_counts_does_not_inherit_the_section_unit(tmp_path):
+    doc = _doc(tmp_path, "<div>Item 2. Management's Discussion</div><div>($ in millions)</div>"
+                         "<div>The following paragraphs discuss our results in the usual amount of detail for a quarter.</div>"
+                         "<div>Our store counts changed as follows over the last two quarters of the year in each segment.</div>"
+                         "<table><tr><td></td><td>Opened</td><td>Closed</td><td>End of quarter</td></tr>"
+                         "<tr><td>Best Buy</td><td>5</td><td>(2)</td><td>907</td></tr>"
+                         "<tr><td>Outlet Centers</td><td>3</td><td>(1)</td><td>23</td></tr></table>"
+                         "<div>Selling expenses moved with revenue in both periods and are shown below for each of them.</div>"
+                         "<table><tr><td></td><td>2023</td><td>2022</td></tr>"
+                         "<tr><td>Selling expenses</td><td>$1,879</td><td>$1,882</td></tr>"
+                         "<tr><td>Restructuring</td><td>(7)</td><td>34</td></tr></table>")
+    counts, money = [b for b in doc.blocks if b.type == "table"]
+    assert counts.meta["unit"] is None
+    assert money.meta["unit"] == "millions" and money.meta["unit_source"] == "section_default"
+
+
 # ----------------------------------------------------------------------- EDGAR
 
 SUBMISSIONS = {"filings": {"recent": {

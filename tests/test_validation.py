@@ -324,3 +324,13 @@ def test_programme_designations_are_names_not_quantities():
     assert {"4", "5", "38", "480"} <= set(got)
     got = [n.raw for n in num.answer_numbers("Boeing was transitioning 787 production from 4 per month to 5 per month.")]
     assert got == ["4", "5"]
+
+
+def test_the_day_of_a_date_is_not_a_quantity():
+    from app.validation import numbers as num
+
+    got = [n.raw for n in num.answer_numbers("As of December 31, 2021, Verizon expected to pay $1,097 million in 2024; in May 12 stores closed.")]
+    assert "31" not in got and any("1,097" in g for g in got)
+    assert "2021" in got and "2024" in got
+    got = [n.raw for n in num.answer_numbers("Sales rose in March 15 percent and in May 3 million units shipped.")]
+    assert any("15" in g for g in got) and any("3" in g for g in got)          # "March 15 percent" is a quantity

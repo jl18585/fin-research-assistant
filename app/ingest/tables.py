@@ -239,6 +239,16 @@ def money_like(rows: Sequence[Sequence[str]]) -> bool:
     return any(is_numeric(c) and _MONEY_LIKE.search(c.strip()) for row in rows for c in row)
 
 
+_CURRENCY_OR_THOUSANDS = re.compile(r"[$€£¥]|\d,\d{3}")
+
+
+def clearly_money(rows: Sequence[Sequence[str]]) -> bool:
+    """Stricter than `money_like`: a currency sign or a thousands separator.
+    A parenthesised negative alone also occurs in tables of counts ("stores closed (2)"),
+    so it is not enough to hand a table a unit that was stated somewhere earlier in the section."""
+    return any(is_numeric(c) and _CURRENCY_OR_THOUSANDS.search(c.strip()) for row in rows for c in row)
+
+
 def is_layout_grid(grid: Grid) -> bool:
     """A "table" that is page layout rather than data: no numeric cell and at
     most two columns with content (bullet + text, label + text)."""
