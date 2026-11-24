@@ -1,0 +1,56 @@
+{
+  "corpus_version": "v0.2",
+  "db_backend": "psycopg",
+  "migrations": {
+    "applied": [],
+    "skipped": [],
+    "already": [
+      "0001_init.sql",
+      "0002_pgvector.sql"
+    ]
+  },
+  "results": [
+    {
+      "doc_key": "AMD_2022_10K",
+      "status": "skipped_duplicate",
+      "document_id": 1,
+      "n_chunks": 0,
+      "seconds": 0.007722139358520508,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "AMERICANEXPRESS_2022_10K",
+      "status": "skipped_duplicate",
+      "document_id": 2,
+      "n_chunks": 0,
+      "seconds": 0.003559112548828125,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "BOEING_2022_10K",
+      "status": "skipped_duplicate",
+      "document_id": 3,
+      "n_chunks": 0,
+      "seconds": 0.002392292022705078,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "AMD_2023Q1_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 4,
+      "n_chunks": 0,
+      "seconds": 0.0024154186248779297,
+      "error": null,
+      "stats": {}
+    }
+  ],
+  "totals": {
+    "documents": 4,
+    "ready": 4,
+    "failed": 0,
+    "chunks": 1294
+  }
+}
