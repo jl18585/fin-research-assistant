@@ -1,0 +1,11 @@
+{
+  "note": "V1 groundwork on the V0 corpus: parser v6, passage-level recall, prompt v0.1 vs v0.2 (two repeats each), embedding cache",
+  "pipelines": [
+    "fixed-hybridrrf10-haiku55",
+    "fixed-hybridrrf10-haiku55-p02"
+  ],
+  "embedder": "fastembed",
+  "table_seed": 31,
+  "budget_usd": 1.0,
+  "repeats": 2
+}
