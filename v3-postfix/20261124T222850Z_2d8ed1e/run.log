@@ -1,0 +1,199 @@
+code=2d8ed1eb0f4bedb480e3a00a21eb5b93a72625d0 dirty_files=0 out=/home/runner/work/_temp/data/results/20261124T222850Z_2d8ed1e corpus=v1.json testset=v3.jsonl split=all embedder=fastembed pipelines=[v3-fixed-k20-haiku55 v3-agent-haiku55]
+ok (corpus-raw) ADOBE_2020_10K.html  3,594,723 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q3_10Q.html  1,816,782 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q2_10Q.html  1,902,277 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q1_10Q.html  1,597,163 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2022Q3_10Q.html  2,334,687 bytes  sha256 matches manifest
+ingested           ADOBE_2020_10K               chunks=  302    1.6s
+ingested           ADOBE_2023Q3_10Q             chunks=  148    0.9s
+ingested           ADOBE_2023Q2_10Q             chunks=  146    0.9s
+ingested           ADOBE_2023Q1_10Q             chunks=  144    0.9s
+ingested           ADOBE_2022Q3_10Q             chunks=  153    1.0s
+totals: {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+totals: {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+repeat ingest: no new rows {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+{"files": 81, "values_read": 16045, "values_outside_corpus": 14503, "facts_loaded": 1542, "documents_with_facts": 70, "documents_in_corpus": 70, "by_concept": {"Assets": 154, "CashAndCashEquivalentsAtCarryingValue": 138, "EarningsPerShareDiluted": 267, "Liabilities": 98, "NetIncomeLoss": 270, "Opera
+{"facts": 1542, "found_in_tables": 1535, "found_only_in_prose": 0, "not_found": 7, "by_concept": {"Assets": {"facts": 154, "in_tables": 147, "only_in_prose": 0}, "CashAndCashEquivalentsAtCarryingValue": {"facts": 138, "in_tables": 138, "only_in_prose": 0}, "EarningsPerShareDiluted": {"facts": 267, "in_tables": 267, "only_in_prose": 0}, "Liabilities": {"facts": 98, "in_tables": 98, "only_in_prose": 0}, "NetIncomeLoss": {"facts": 270, "in_tables": 270, "only_in_prose": 0}, "OperatingIncomeLoss": {"facts": 177, "in_tables": 177, "only_in_prose": 0}, "RevenueFromContractWithCustomerExcludingAssessedTax": {"facts": 104, "in_tables": 104, "only_in_prose": 0}, "Revenues": {"facts": 167, "in_tables": 167, "only_in_prose": 0}, "StockholdersEquity": {"facts": 167, "in_tables": 167, "only_in_prose": 0}}}
+[0;93m2026-11-24 22:30:46.649367457 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 5 files:  20%|██        | 1/5 [00:00<00:00,  7.58it/s]Fetching 5 files: 100%|██████████| 5/5 [00:02<00:00,  1.84it/s]Fetching 5 files: 100%|██████████| 5/5 [00:02<00:00,  1.93it/s]
+embedding cache: 16006 reused, 0 computed
+embedded 16006 chunks with BAAI/bge-small-en-v1.5 (fastembed 0.9.1) in 32.8s; table now: {'n': 16006, 'with_embedding': 16006}
+[0;93m2026-11-24 22:31:23.655796144 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+hybrid-bm25-rrf10-report-x-st-multi run_id=1 n_answerable=36 passage={'recall@5': 1.0, 'recall@10': 1.0, 'recall@20': 1.0, 'recall@50': 1.0} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    multidoc passage {'n': 36, 'recall@5': 1.0, 'recall@10': 1.0, 'recall@20': 1.0, 'recall@50': 1.0}
+    unanswerable with zero hits: 0/6  median latency 2010.8 ms
+query expansion: {"model": "claude-haiku-5-5", "prompt_version": "x1", "calls": 42, "unusable_replies": 0, "tokens_in": 14241, "tokens_out": 5442, "cost_usd": 0.004145}
+[0;93m2026-11-24 22:32:48.795782763 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+v3-m01   answered  auto=True  in= 40034 out= 1790   8455ms  'Adobe had the higher net profit margin in fiscal 2022, at 27.01%, compared with 5.59% for '
+v3-m02   answered  auto=True  in= 49401 out= 1645   9048ms  "3M's 2022 operating margin was higher. It was 19.1% against PepsiCo's 13.3%, a gap of 5.8 "
+v3-m03   answered  auto=True  in= 42598 out= 1113   6627ms  'Pfizer had more total assets at its fiscal 2022 year-end: $197,205 million versus Johnson '
+v3-m04   answered  auto=True  in= 50010 out= 1877   9612ms  "PepsiCo's net revenue grew faster in 2022. PepsiCo's net revenue grew 8.7%, while Verizon'"
+v3-m05   answered  auto=True  in= 50292 out= 1987  10375ms  "Combined fiscal 2022 net income was $49,313 million: Pfizer's net income attributable to P"
+v3-m06   answered  auto=True  in= 22310 out=  937   5370ms  "3M reported higher diluted earnings per share for fiscal 2022: $10.18 versus Adobe's $10.1"
+v3-m07   answered  auto=True  in= 41450 out= 1778   8607ms  "Boeing's ratio was higher. At December 31, 2022, Boeing's total liabilities to total asset"
+v3-m08   answered  auto=True  in= 47003 out= 2286  10245ms  "Best Buy's fiscal 2023 net margin was 3.06%, and Verizon's 2022 net margin (net income att"
+v3-m09   answered  auto=True  in= 44953 out= 1220   6499ms  "Verizon's 2022 total operating revenues of $136,835 million were about 5.8 times AMD's 202"
+v3-m10   answered  auto=True  in= 39970 out= 1629   8542ms  'Boeing held more cash and cash equivalents at the end of 2022, by $9,660 million ($14,614 '
+v3-m11   answered  auto=True  in= 42447 out= 2110   9450ms  "Adobe's fiscal 2022 gross margin was much higher than 3M's 2022 gross margin: 87.7% for Ad"
+v3-m12   answered  auto=True  in= 42342 out= 2226  10721ms  "AMD generated more free cash flow in 2022: $3,115 million versus Boeing's $2,290 million, "
+v3-m13   answered  auto=True  in= 47852 out= 2466  10792ms  "PepsiCo's 2022 effective tax rate was 16.13%, higher than Pfizer's 9.58%. Both are provisi"
+v3-m14   answered  auto=True  in= 45505 out= 2151  10002ms  'AMD spent a larger share of 2022 revenue on research and development: 21.21% for AMD versu'
+v3-m15   answered  auto=True  in= 49904 out= 2631  11148ms  'Ranked by FY2022 operating margin, highest first: Adobe at 34.64%, 3M at 19.1%, and PepsiC'
+v3-m16   answered  auto=True  in= 27699 out=  937   6386ms  'Verizon ranks first, with total operating revenues of $136,835 million for 2022. Pfizer ra'
+v3-m17   answered  auto=True  in= 53887 out= 2488  12042ms  'AMD had the fastest revenue growth at 43.61%, and Best Buy had the slowest at -10.55%, a d'
+v3-m18   answered  auto=True  in= 51164 out= 1531   8717ms  'Combined fiscal 2022 year-end total assets of PepsiCo, 3M and Adobe were $165,807 million.'
+v3-m19   answered  auto=True  in= 56677 out= 2729  12635ms  'Pfizer had the highest 2022 net margin at 31.27%, ahead of Verizon at 15.53% and PepsiCo a'
+v3-m20   answered  auto=True  in= 48840 out= 2201  10493ms  'The average 2022 diluted EPS across Adobe, 3M and PepsiCo was $8.9 per share, from Adobe $'
+v3-m21   answered  auto=True  in= 48982 out= 1240   7622ms  "Pfizer's total assets rose by $42,976 million, or 27.87 percent, from $154,229 million at "
+v3-m22   answered  auto=True  in= 55537 out= 2071  10853ms  "AMD's net revenue compound annual growth rate from fiscal 2019 to fiscal 2022 was 51.92%, "
+v3-m23   answered  auto=True  in= 49077 out= 2330  12285ms  "Adobe's cash and cash equivalents were $4,478 million at the end of fiscal 2020, $3,844 mi"
+v3-m24   answered  auto=True  in= 46805 out= 1190   7008ms  "PepsiCo's total liabilities decreased by $4,452 million, from $79,366 million at year-end "
+v3-m25   answered  auto=True  in= 46961 out= 2549  11403ms  "PepsiCo's average annual net income attributable to PepsiCo over 2019 to 2022 was $7,740.5"
+v3-m26   answered  auto=True  in= 48984 out= 2839  13475ms  "No. Verizon's operating margin was lower in 2022 than in 2019: 22.27% in 2022 against 23.0"
+v3-m27   answered  auto=True  in= 50085 out= 1078   6507ms  "Boeing's total revenues in 2022 were about 13% lower than in 2019: $66,608 million in 2022"
+v3-m28   answered  auto=True  in= 39427 out= 1806   8844ms  "Best Buy's total equity fell from $4,587 million at the end of fiscal 2021 (January 30, 20"
+v3-m29   answered  auto=True  in= 49029 out= 1498   7581ms  "Verizon's total operating revenues for the fourth quarter of 2022 were $35,251 million, de"
+v3-m30   answered  auto=True  in= 45497 out= 1552   8094ms  "AMD's fourth-quarter 2022 net revenue was $5,599 million, derived as full-year 2022 net re"
+v3-m31   answered  auto=True  in= 44012 out= 1598   7933ms  "PepsiCo's fourth-quarter fiscal 2022 net revenue, the amount after the 36 weeks ended Sept"
+v3-m32   answered  auto=True  in= 49696 out= 1143   6407ms  "Adobe's nine-month fiscal 2023 revenue was about 81.57% of its full fiscal 2022 revenue. N"
+v3-m33   answered  auto=True  in= 43709 out= 1776   8843ms  "Johnson & Johnson's fourth-quarter fiscal 2022 net earnings were $3,520 million, calculate"
+v3-m34   answered  auto=True  in= 45848 out= 1731   8588ms  "About 31.83% of Best Buy's fiscal 2023 revenue was earned in the fourth quarter. This is f"
+v3-m35   answered  auto=True  in= 64614 out= 3773  15710ms  "Yes. Adobe's fiscal 2022 operating margin exceeded AMD's by 29.28 percentage points, based"
+v3-m36   answered  auto=True  in= 44056 out= 1714   8330ms  'The combined fiscal 2022 year-end cash and cash equivalents of AMD, Adobe and Boeing was $'
+v3-u01   abstained auto=True  in= 18654 out=  219   2515ms  ''
+v3-u02   abstained auto=True  in= 21064 out=  288   2895ms  ''
+v3-u03   abstained auto=True  in= 24090 out=  219   2619ms  ''
+v3-u04   abstained auto=True  in= 18339 out=  352   2754ms  ''
+v3-u05   abstained auto=True  in= 22167 out=  226   2400ms  ''
+v3-u06   abstained auto=True  in= 26657 out=  537   4446ms  ''
+{
+  "state": "complete",
+  "abort_reason": null,
+  "n_questions": 42,
+  "n_planned": 42,
+  "status_counts": {
+    "answered": 36,
+    "abstained": 6,
+    "failed": 0
+  },
+  "by_type": {
+    "multidoc": {
+      "n": 36,
+      "answered": 36,
+      "abstained": 0,
+      "failed": 0,
+      "auto_correct": 36,
+      "auto_ungraded": 0
+    },
+    "unanswerable": {
+      "n": 6,
+      "answered": 0,
+      "abstained": 6,
+      "failed": 0,
+      "auto_correct": 6,
+      "auto_ungraded": 0
+    }
+  },
+  "abstain_recall_unanswerable": 1.0,
+  "model_abstained_then_validator": {
+    "model_answered_validator_blocked": 0,
+    "model_abstained": 6
+  },
+  "tokens_in": 1797628,
+  "tokens_out": 69461,
+  "cache_read_tokens": 909165,
+  "cache_write_tokens": 850034,
+  "cost_usd": 0.153917,
+  "median_latency_ms_total": 8607,
+  "median_latency_ms_model": 6716,
+  "median_tokens_in": 45848
+}
+[0;93m2026-11-24 22:38:42.767113114 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+v3-m01   answered  auto=True  in= 51629 out= 1151   6334ms  'Adobe had the higher net profit margin in fiscal 2022: about 27.01% (net income $4,756 mil'
+v3-m02   answered  auto=True  in= 51806 out= 2342  10129ms  "3M's 2022 operating margin was higher. It was 19.1% against PepsiCo's 13.33%, a gap of 5.7"
+v3-m03   answered  auto=True  in= 50327 out= 1072   5491ms  'Pfizer had more total assets at fiscal 2022 year-end: $197,205 million versus $187,378 mil'
+v3-m04   answered  auto=True  in= 73327 out= 1441   7162ms  "PepsiCo's revenue grew faster in 2022. Verizon's total operating revenues grew 2.41% (from"
+v3-m05   answered  auto=True  in= 53103 out= 1117   5588ms  "Combined FY2022 net income was $49,313 million: Pfizer's net income attributable to Pfizer"
+v3-m06   answered  auto=True  in= 23393 out=  779   4161ms  "3M reported higher diluted earnings per share for fiscal 2022, at $10.18 versus Adobe's $1"
+v3-m07   answered  auto=True  in= 51509 out= 1785   7961ms  "Boeing's ratio of total liabilities to total assets was higher at the end of 2022: 1.12, a"
+v3-m08   answered  auto=True  in= 59630 out= 2089   9011ms  "Best Buy's fiscal 2023 net margin was 3.06%, against Verizon's 2022 net margin of 15.53% ("
+v3-m09   answered  auto=True  in= 54945 out=  840   4925ms  "Verizon's 2022 total operating revenues were about 5.8 times AMD's 2022 net revenue: $136,"
+v3-m10   answered  auto=True  in= 56999 out= 1073   5358ms  'Boeing held more cash and cash equivalents at the end of 2022: $14,614 million versus Peps'
+v3-m11   answered  auto=True  in= 47903 out= 2330   9587ms  "3M's 2022 gross margin was 43.81%, and Adobe's fiscal 2022 gross margin was 87.7%, so Adob"
+v3-m12   answered  auto=True  in= 54676 out= 2100   8746ms  'AMD generated more free cash flow in 2022: about $3,115 million, against about $2,290 mill'
+v3-m13   answered  auto=True  in= 88109 out= 2009   8807ms  "PepsiCo's 2022 effective tax rate was about 16.13%, versus about 9.58% for Pfizer, so Peps"
+v3-m14   answered  auto=True  in= 54497 out= 1605   7514ms  'AMD spent a larger share of 2022 revenue on research and development: 21.21% for AMD versu'
+v3-m15   answered  auto=True  in= 69092 out= 2963  12193ms  'Ranked by fiscal 2022 operating margin, highest first: Adobe 34.64%, 3M 19.1%, PepsiCo 13.'
+v3-m16   answered  auto=True  in= 43369 out=  948   4977ms  'Verizon ranks first with fiscal 2022 total operating revenues of $136,835 million, then Pf'
+v3-m17   answered  auto=True  in=101916 out= 1961   8879ms  'AMD had the fastest revenue growth at 43.61% in 2022, Boeing grew 6.94% in 2022, and Best '
+v3-m18   answered  auto=True  in= 67832 out= 1598   7678ms  'Combined fiscal 2022 year-end total assets of PepsiCo, 3M and Adobe were $165,807 million.'
+v3-m19   answered  auto=True  in= 75850 out= 2954  11565ms  'Pfizer had the highest 2022 net margin, at 31.27%. Verizon was second at 15.53%, and Pepsi'
+v3-m20   answered  auto=True  in= 66821 out= 2278  10439ms  'The average diluted EPS is $8.9 per share across Adobe ($10.10, fiscal 2022), 3M ($10.18, '
+v3-m21   answered  auto=True  in= 57383 out= 1409   7168ms  "Pfizer's total assets rose by $42,976 million, from $154,229 million at December 31, 2020 "
+v3-m22   answered  auto=True  in= 50528 out= 1379   7314ms  "AMD's net revenue compound annual growth rate from fiscal 2019 to fiscal 2022 was about 51"
+v3-m23   answered  auto=True  in= 67302 out= 2105   9656ms  "Adobe's cash and cash equivalents were $4,478 million at the end of fiscal 2020, $3,844 mi"
+v3-m24   answered  auto=True  in= 66170 out= 1076   5523ms  "PepsiCo's total liabilities decreased by $4,452 million, from $79,366 million at year-end "
+v3-m25   answered  auto=True  in= 55424 out= 1727   7749ms  "PepsiCo's average annual net income attributable to PepsiCo over 2019 to 2022 was $7,740.5"
+v3-m26   answered  auto=True  in= 77974 out= 2401  10578ms  "No. Verizon's operating margin did not improve: it was 23.04% in 2019 and 22.27% in 2022, "
+v3-m27   answered  auto=True  in= 52946 out= 1248   6744ms  "Boeing's total revenues in 2022 were about 13% lower than in 2019: $66,608 million in 2022"
+v3-m28   answered  auto=True  in= 85679 out= 3699  16626ms  "Best Buy's total shareholders' equity fell by $1,792 million, or 39.07% (a decline of abou"
+v3-m29   answered  auto=True  in= 47973 out= 1091   5476ms  "Verizon's total operating revenues for the fourth quarter of 2022 were $35,251 million, de"
+v3-m30   answered  auto=True  in= 50155 out=  856   4963ms  "AMD's fourth-quarter 2022 net revenue was $5,599 million, derived as fiscal 2022 net reven"
+v3-m31   answered  auto=True  in= 53940 out= 1198   6087ms  "PepsiCo's fourth-quarter fiscal 2022 net revenue was $27,996 million, computed as full-yea"
+v3-m32   answered  auto=True  in= 48271 out= 1099   5504ms  "Adobe's revenue for the first nine months of fiscal 2023 was about 81.57% of its fiscal 20"
+v3-m33   answered  auto=True  in= 52842 out= 1224   6232ms  "Johnson & Johnson's fourth-quarter fiscal 2022 net earnings were $3,520 million, computed "
+v3-m34   answered  auto=True  in= 55892 out= 1335   6682ms  "About 31.83% of Best Buy's fiscal 2023 revenue was earned in the fourth quarter. This is t"
+v3-m35   answered  auto=True  in= 52106 out= 2538  10974ms  "Adobe's fiscal 2022 operating margin was 34.64%, and AMD's was 5.36%, so Adobe's exceeded "
+v3-m36   answered  auto=True  in= 73181 out= 1442   6735ms  'The combined cash and cash equivalents at fiscal 2022 year-ends for Adobe, AMD and Boeing '
+v3-u01   abstained auto=True  in=  3832 out=  308   1885ms  ''
+v3-u02   abstained auto=True  in=  3828 out=  245   1573ms  ''
+v3-u03   abstained auto=True  in= 28325 out= 1071   6715ms  ''
+v3-u04   abstained auto=True  in=  3825 out=  251   1739ms  ''
+v3-u05   abstained auto=True  in=  3827 out=  292   1825ms  ''
+v3-u06   abstained auto=True  in= 33291 out= 1672   8586ms  ''
+{
+  "state": "complete",
+  "abort_reason": null,
+  "n_questions": 42,
+  "n_planned": 42,
+  "status_counts": {
+    "answered": 36,
+    "abstained": 6,
+    "failed": 0
+  },
+  "by_type": {
+    "multidoc": {
+      "n": 36,
+      "answered": 36,
+      "abstained": 0,
+      "failed": 0,
+      "auto_correct": 36,
+      "auto_ungraded": 0
+    },
+    "unanswerable": {
+      "n": 6,
+      "answered": 0,
+      "abstained": 6,
+      "failed": 0,
+      "auto_correct": 6,
+      "auto_ungraded": 0
+    }
+  },
+  "abstain_recall_unanswerable": 1.0,
+  "model_abstained_then_validator": {
+    "model_answered_validator_blocked": 0,
+    "model_abstained": 6
+  },
+  "tokens_in": 2221427,
+  "tokens_out": 64101,
+  "cache_read_tokens": 453845,
+  "cache_write_tokens": 824904,
+  "cost_usd": 0.233968,
+  "median_latency_ms_total": 7162,
+  "median_latency_ms_model": 0,
+  "median_tokens_in": 53940
+}
+generation: ran: v3-fixed-k20-haiku55 v3-agent-haiku55
+{'code_sha': '2d8ed1eb0f4bedb480e3a00a21eb5b93a72625d0', 'dirty_files': 0, 'python': '3.11.18', 'packages': {'pdfplumber': '0.11.11', 'psycopg': '3.3.9', 'fastembed': '0.9.1', 'onnxruntime': '1.32.0', 'pydantic': '2.14.4', 'numpy': '2.4.6'}, 'psql': 'psql (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg26.04+2)', 'corpus': 'v1.0', 'db_backend': 'psycopg', 'embedder': 'fastembed', 'generation': 'ran: v3-fixed-k20-haiku55 v3-agent-haiku55', 'testset': 'v3.jsonl', 'split': 'all'}
+done: /home/runner/work/_temp/data/results/20261124T222850Z_2d8ed1e

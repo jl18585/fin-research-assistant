@@ -1,0 +1,16 @@
+{
+  "note": "After V3 acceptance, development use: all 42 questions of eval/testset/v3.jsonl (the held-out half was used at acceptance in run v3-holdout/20261124T213415Z_7c9a0ef and is development material from here on) with the fixes for what acceptance and the regression run found: years written after each company apply to that company (scope and coverage check), a fourth quarter named by its nine-month date keeps the annual report, a repeated agent search looks further down the ranking. One round per orchestration. These results do not replace the acceptance figures. Spend cap 0.30 USD per pipeline (expected 0.15 and 0.22).",
+  "label": "v3-postfix",
+  "corpus": "corpus/v1.json",
+  "testset": "eval/testset/v3.jsonl",
+  "pipelines": [
+    "v3-fixed-k20-haiku55",
+    "v3-agent-haiku55"
+  ],
+  "embedder": "fastembed",
+  "budget_usd": 0.3,
+  "repeats": 1,
+  "retrieval_configs": [
+    "hybrid-bm25-rrf10-report-x-st-multi"
+  ]
+}
