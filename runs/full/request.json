@@ -1,16 +1,15 @@
 {
-  "note": "seventh V1 run: three repeats of the chosen configuration (hybrid retrieval, filings resolved per question, model-written extra queries) with 30 and with 10 chunks of context, to see run-to-run variation. Development half only. Spend cap 0.15 USD per pipeline run; expected about 0.40 USD in total.",
+  "note": "eighth V1 run: development half, two repeats of the chosen configuration after the validator fix (programme designations such as '787' are names) and with answer keys for every fact question. Last run before the held-out run. Spend cap 0.15 USD per pipeline run; expected about 0.18 USD.",
   "label": "v1",
   "corpus": "corpus/v1.json",
   "testset": "eval/testset/v1.jsonl",
   "split": "dev",
   "pipelines": [
-    "v1-hybridreportx-k30-haiku55",
-    "v1-hybridreportx-haiku55"
+    "v1-hybridreportx-k30-haiku55"
   ],
   "embedder": "fastembed",
   "budget_usd": 0.15,
-  "repeats": 3,
+  "repeats": 2,
   "retrieval_configs": [
     "hybrid-bm25-rrf10-report-x"
   ]

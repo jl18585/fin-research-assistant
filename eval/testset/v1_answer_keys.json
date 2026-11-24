@@ -1,5 +1,5 @@
 {
- "note": "Strings that a chunk must contain to hold the answer, for the development half only. Written from the reference answer and FinanceBench's evidence text, not from system output. A list of alternatives; every string of one alternative must be in the chunk. Used as a second yardstick next to the evidence-text match (eval.common.answer_key_rank).",
+ "note": "Strings that a chunk must contain to hold the answer. Written from the reference answer and FinanceBench's evidence text (and checked to exist in the corpus), never from system output; the held-out half was added on 2026-11-24 before any run on it. A list of alternatives; every string of one alternative must be in the chunk. By default the chunk must come from a gold-evidence filing; 'docs' lists further filings that print the same fact. Project lead's decision of 2026-11-24: V1-1 (Recall@10 >= 0.80) is judged on this yardstick; the evidence-text match is reported beside it.",
  "keys": {
   "v1-fb-00460": [
    [
@@ -111,6 +111,165 @@
     "Upjohn",
     "separat"
    ]
+  ],
+  "v1-fb-00288": [
+   [
+    "Cash and cash equivalents",
+    "1,093",
+    "1,874"
+   ]
+  ],
+  "v1-fb-00302": [
+   [
+    "Property, plant and equipment",
+    "14,882",
+    "13,745"
+   ]
+  ],
+  "v1-fb-00669": [
+   [
+    "COVID-19 vaccine manufacturing exit related costs",
+    "Currency impacts in the Pharmaceutical segment"
+   ]
+  ],
+  "v1-fb-00702": [
+   [
+    "Consumer Healthcare JV",
+    "8,107"
+   ],
+   [
+    "Consumer Healthcare JV",
+    "8,086"
+   ],
+   [
+    "Consumer Healthcare JV",
+    "8,080"
+   ]
+  ],
+  "v1-fb-00720": [
+   [
+    "Discount revenue",
+    "Net card fees",
+    "Total revenues net of interest expense",
+    "Net income"
+   ]
+  ],
+  "v1-fb-00723": [
+   [
+    "Discount revenue",
+    "Net card fees",
+    "Total revenues net of interest expense",
+    "Net income"
+   ]
+  ],
+  "v1-fb-00724": [
+   [
+    "Developed Rest of World",
+    "(74)"
+   ]
+  ],
+  "v1-fb-00735": [
+   [
+    "will not have a material adverse effect on our financial condition, results of operations or cash flows",
+    "Legal Proceedings"
+   ]
+  ],
+  "v1-fb-00941": [
+   [
+    "1.500% Notes due 2026",
+    "MMM26"
+   ]
+  ],
+  "v1-fb-01009": [
+   [
+    "Africa, Middle East and South Asia",
+    "Asia Pacific, Australia and New Zealand"
+   ]
+  ],
+  "v1-fb-01028": [
+   [
+    "United States",
+    "EMEA",
+    "APAC",
+    "LACC"
+   ]
+  ],
+  "v1-fb-01091": [
+   [
+    "Lion Air Flight 610",
+    "Ethiopian Airlines Flight 302"
+   ]
+  ],
+  "v1-fb-01198": [
+   [
+    "server processors",
+    "semi-custom product sales",
+    "Xilinx embedded product sales"
+   ]
+  ],
+  "v1-fb-01226": [
+   [
+    "Combat Arms Earplugs",
+    "exiting PFAS manufacturing",
+    "exiting Russia"
+   ]
+  ],
+  "v1-fb-01275": [
+   [
+    "provided by operating activities",
+    "1,824"
+   ]
+  ],
+  "v1-fb-01279": [
+   [
+    "provided by operating activities",
+    "3,565"
+   ]
+  ],
+  "v1-fb-01290": [
+   [
+    "limited number of commercial airlines"
+   ],
+   [
+    "40% of our revenues were earned pursuant to U.S. government contracts"
+   ]
+  ],
+  "v1-fb-01351": [
+   [
+    "Effective tax rate",
+    "21.6",
+    "24.6"
+   ]
+  ],
+  "v1-fb-01858": [
+   [
+    "consecutive year of dividend increases"
+   ]
+  ],
+  "v1-fb-01902": [
+   [
+    "Entertainment",
+    "9.0% comparable sales growth"
+   ]
+  ],
+  "v1-fb-04980": [
+   [
+    "Capital spending",
+    "4,625"
+   ]
+  ]
+ },
+ "docs": {
+  "v1-fb-00702": [
+   "PFIZER_2020_10K"
+  ],
+  "v1-fb-01858": [
+   "3M_2020_10K",
+   "3M_2021_10K",
+   "3M_2022_10K",
+   "3M_2022Q3_10Q",
+   "3M_2023Q1_10Q",
+   "3M_2023Q3_10Q"
   ]
  }
 }

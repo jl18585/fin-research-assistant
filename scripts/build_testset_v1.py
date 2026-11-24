@@ -87,6 +87,8 @@ def main() -> None:
                     help="self-written questions the corpus cannot answer")
     ap.add_argument("--answer-keys", default=str(Path(__file__).resolve().parents[1] / "eval/testset/v1_answer_keys.json"),
                     help="strings a chunk must contain to hold the answer (second retrieval yardstick)")
+    ap.add_argument("--screening", default=str(Path(__file__).resolve().parents[1] / "eval/testset/v1_screening.json"),
+                    help="questions with a disputed reference or a missing condition (rules inside the file)")
     ap.add_argument("--calc-labels", default=str(Path(__file__).resolve().parents[1] / "eval/testset/v1_calc_labels.json"),
                     help="hand labels: which questions need arithmetic (see the rule inside the file)")
     args = ap.parse_args()
@@ -96,10 +98,16 @@ def main() -> None:
     unknown = calc - {r["id"] for r in rows}
     if unknown:
         raise SystemExit(f"labels for questions that are not in the set: {sorted(unknown)}")
-    keys = json.loads(Path(args.answer_keys).read_text(encoding="utf-8"))["keys"]
+    key_file = json.loads(Path(args.answer_keys).read_text(encoding="utf-8"))
+    keys, key_docs = key_file["keys"], key_file.get("docs", {})
+    screened = json.loads(Path(args.screening).read_text(encoding="utf-8"))["screened"]
     for r in rows:
         if r["id"] in keys:
             r["answer_keys"] = keys[r["id"]]
+        if r["id"] in key_docs:
+            r["answer_key_docs"] = key_docs[r["id"]]
+        if r["id"] in screened:         # disputed reference or missing condition: reported separately
+            r["screened"] = {"rule": screened[r["id"]]["rule"], "reason": screened[r["id"]]["reason"]}
     rows += unanswerable(json.loads(Path(args.unanswerable).read_text(encoding="utf-8")), args.seed)
     # V1 is measured on fact and unanswerable questions; the calculation questions keep their
     # dev / holdout half and wait in a separate file for V2

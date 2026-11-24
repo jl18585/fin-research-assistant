@@ -46,3 +46,31 @@ def test_rank_helpers_return_first_matching_rank_per_evidence_item():
     assert evidence_ranks([r[:3] for r in ranked], [EV]) == [1]
     assert passage_ranks(ranked, [EV]) == [3]
     assert passage_ranks(ranked[:2], [EV]) == [None]
+
+
+def test_answer_key_rank_accepts_listed_extra_filings_only():
+    from eval.common import answer_key_rank
+
+    q = {"gold_evidence": [{"doc": "A_2021_10K"}], "answer_keys": [["JV transaction", "8,107"], ["JV transaction", "8,086"]]}
+    ranked = [("A_2022_10K", "JV transaction | (8,107)"), ("A_2020_10K", "| JV   transaction | (8,086) |"),
+              ("A_2021_10K", "Gain on JV transaction | (6) | (8,107)")]
+    assert answer_key_rank(ranked, q) == 3
+    assert answer_key_rank(ranked, {**q, "answer_key_docs": ["A_2020_10K"]}) == 2
+    assert answer_key_rank(ranked, {"gold_evidence": [{"doc": "A_2021_10K"}]}) is None
+
+
+def test_grades_are_also_reported_without_screened_questions():
+    from eval.apply_grades import grade
+
+    def row(qid, answerable, status, kind="fact"):
+        return {"question_id": qid, "type": kind, "answerable": answerable, "status": status, "auto_correct": None}
+    answers = {"config": "c", "git_sha": "x", "testset_sha256": "y", "per_question": [
+        row("q1", True, "answered"), row("q2", True, "answered"), row("q3", True, "abstained"),
+        row("u1", False, "abstained", "unanswerable")]}
+    grades = {"q1": {"correct": True}, "q2": {"correct": False}}
+    plain = grade(answers, grades)
+    assert plain["metrics"]["wrong_answer_rate"] == 0.25 and plain["metrics_without_screened"] is None
+    split = grade(answers, grades, frozenset({"q2"}))
+    assert split["metrics"]["wrong_answer_rate"] == 0.25                      # the headline figure does not move
+    assert split["screened_out"] == ["q2"] and split["metrics_without_screened"]["wrong_answer_rate"] == 0.0
+    assert split["fact_without_screened"] == {"n": 2, "correct": 1}

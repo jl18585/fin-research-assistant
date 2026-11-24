@@ -27,7 +27,7 @@ ROOT_CAUSES = ("retrieval_miss", "period_mismatch", "table_parsing", "unit_scale
                "model_reading", "other")
 
 
-def grade(answers: dict[str, Any], grades: dict[str, Any]) -> dict[str, Any]:
+def grade(answers: dict[str, Any], grades: dict[str, Any], screened: frozenset[str] = frozenset()) -> dict[str, Any]:
     rows = []
     for q in answers["per_question"]:
         g = grades.get(q["question_id"], {})        # keys starting with "_" (e.g. "_meta") are not questions
@@ -57,9 +57,21 @@ def grade(answers: dict[str, Any], grades: dict[str, Any]) -> dict[str, Any]:
     for r in rows:
         if r["root_cause"]:
             causes[r["root_cause"]] = causes.get(r["root_cause"], 0) + 1
+    kept = [r for r in rows if r["question_id"] not in screened]
+    without = answer_metrics([
+        Graded(answerable=r["answerable"], status=r["status"],
+               correct=(bool(r["correct"]) if r["answerable"] and r["status"] == "answered" else None))
+        for r in kept]) if kept and len(kept) < len(rows) else None
+    fact_kept = [r for r in kept if r["type"] == "fact"]
     return {
         "config": answers["config"], "git_sha": answers["git_sha"], "testset_sha256": answers["testset_sha256"],
         "metrics": metrics, "by_type": by_type, "root_causes": causes,
+        # questions with a disputed reference or a missing condition (eval/testset/v1_screening.json) left out
+        "screened_out": sorted(r["question_id"] for r in rows if r["question_id"] in screened),
+        "metrics_without_screened": without,
+        "fact_without_screened": ({"n": len(fact_kept),
+                                   "correct": sum(1 for r in fact_kept if r["status"] == "answered" and r["correct"])}
+                                  if without else None),
         "citation_support": {"graded": len(with_citation_grade),
                              "supported": sum(1 for r in with_citation_grade if r["citation_supported"])},
         "auto_vs_human": {"compared": sum(1 for r in rows if r["auto_agrees"] is not None),
@@ -74,9 +86,13 @@ def main() -> int:
     ap.add_argument("--answers", required=True)
     ap.add_argument("--grades", required=True)
     ap.add_argument("--out")
+    ap.add_argument("--screening", default=str(Path(__file__).resolve().parent / "testset/v1_screening.json"),
+                    help="questions reported separately; metrics are also given without them")
     args = ap.parse_args()
+    screened = (frozenset(json.loads(Path(args.screening).read_text(encoding="utf-8"))["screened"])
+                if args.screening and Path(args.screening).exists() else frozenset())
     result = grade(json.loads(Path(args.answers).read_text(encoding="utf-8")),
-                   json.loads(Path(args.grades).read_text(encoding="utf-8")))
+                   json.loads(Path(args.grades).read_text(encoding="utf-8")), screened)
     print(json.dumps({k: v for k, v in result.items() if k != "rows"}, indent=2))
     if args.out:
         Path(args.out).write_text(json.dumps(result, indent=2), encoding="utf-8")

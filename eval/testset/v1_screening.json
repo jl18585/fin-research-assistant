@@ -1,0 +1,32 @@
+{
+ "decided": "2026-11-24, project lead: questions with a disputed reference or a missing condition are picked out by written rules before the held-out run and reported separately (not counted in the V1-2 and V1-3 denominators).",
+ "applied": "2026-11-24, by one person, to all 38 fact questions (both halves), from the question, the reference answer, FinanceBench's evidence text and the filing itself. The three development questions were first noticed through system answers; the held-out questions were screened without running anything on them.",
+ "rules": {
+  "1": "The question points at one filing ('this 10-K', 'this report') without giving a year, a period or a document name, and the corpus holds several filings of that company.",
+  "2": "Read on its own terms (including any condition the question states), the filing gives an answer opposite to or different from the reference answer."
+ },
+ "screened": {
+  "v1-fb-02416": {
+   "rule": "1",
+   "split": "dev",
+   "reason": "'three main companies acquired by Pfizer mentioned in this 10K report': no year; the reference is taken from the FY2021 10-K, the corpus has three Pfizer 10-Ks with different acquisitions."
+  },
+  "v1-fb-02419": {
+   "rule": "2",
+   "split": "dev",
+   "reason": "reference: 'Yes, it's spinning off Upjohn' as of Q2 2023. The Q2 2023 10-Q describes the Upjohn spin-off as completed on November 16, 2020; the labelled evidence is about remaining separation costs."
+  },
+  "v1-fb-01328": {
+   "rule": "2",
+   "split": "dev",
+   "reason": "the question asks for restructuring costs 'directly outlined in the income statements', else 0. PepsiCo's income statement has no such line; the reference ($411 million) comes from Note 3."
+  }
+ },
+ "held_out_result": "No held-out fact question meets rule 1 or rule 2. Denominators on the held-out half stay 21 fact and 36 in total.",
+ "not_screened_but_noted": {
+  "v1-fb-01858": "no period in the question; the reference quotes the '65th consecutive year' of dividend increases from a 2023 filing. Grading note fixed before the run: correct when the answer says dividends are paid regularly and have been increased for N consecutive years, with the N of the filing it cites.",
+  "v1-fb-01902": "'performed the best (by top line)' could mean largest revenue or highest growth; the reference reads it as growth (Entertainment, +9.0% comparable sales). Graded against the reference as written.",
+  "v1-fb-00720": "the reference ('performance is not measured through gross margin') is a judgement the filing does not state. Neither rule applies; it stays in.",
+  "v1-fb-00723": "same as v1-fb-00720, for operating margin."
+ }
+}

@@ -122,14 +122,14 @@ def answer_key_rank(ranked: list[tuple[str, str]], question: dict[str, Any]) -> 
     """Rank of the first chunk that holds the answer itself.  ranked: (doc_key, chunk text).
 
     `answer_keys` is a list of alternatives, each a list of strings; a chunk holds the
-    answer when it comes from a gold-evidence document and contains every string of one
-    alternative (case and whitespace ignored, table pipes removed).  This complements the
+    answer when it comes from a gold-evidence document (or one listed in `answer_key_docs`,
+    another filing that prints the same fact) and contains every string of one alternative (case and whitespace ignored, table pipes removed).  This complements the
     evidence-text match, which misses a table rendered differently from FinanceBench's
     PDF text and a neighbouring chunk that carries the same figure."""
     keys = question.get("answer_keys")
     if not keys:
         return None
-    docs = {e["doc"] for e in question.get("gold_evidence", [])}
+    docs = {e["doc"] for e in question.get("gold_evidence", [])} | set(question.get("answer_key_docs", []))
     for i, (doc, text) in enumerate(ranked, start=1):
         if doc not in docs:
             continue
