@@ -1,0 +1,212 @@
+code=29db33476215b1bf238d5f5802f1acf96cc2b3f3 dirty_files=0 out=/home/runner/work/_temp/data/results/20261124T031419Z_29db334 embedder=fastembed pipelines=[fixed-hybrid-haiku55 fixed-hybridrrf10-haiku55]
+ok (fetched)   AMD_2022_10K.pdf  5,122,473 bytes
+ok (fetched)   AMERICANEXPRESS_2022_10K.pdf  2,436,166 bytes
+ok (fetched)   BOEING_2022_10K.pdf  1,366,995 bytes
+ok (edgar)     AMD_2023Q1_10Q.html  1,334,532 bytes  https://www.sec.gov/Archives/edgar/data/2488/000000248823000076/amd-20230401.htm  sha256=e8316fabf1993d63583465a4d873f8d309fb7e7a78a9df232106326e314c6768 (matches manifest)
+/home/runner/work/fin-research-assistant/fin-research-assistant/app/ingest/html_parser.py:74: XMLParsedAsHTMLWarning: It looks like you're using an HTML parser to parse an XML document.
+
+Assuming this really is an XML document, what you're doing might work, but you should know that using an XML parser will be more reliable. To parse this document as XML, make sure you have the Python package 'lxml' installed, and pass the keyword argument `features="xml"` into the BeautifulSoup constructor.
+
+If you want or need to use an HTML parser on this document, you can make this warning go away by filtering it. To do that, run this code before calling the BeautifulSoup constructor:
+
+    from bs4 import XMLParsedAsHTMLWarning
+    import warnings
+
+    warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
+
+  soup = BeautifulSoup(raw, "lxml")
+ingested           AMD_2022_10K                 chunks=  281   34.2s
+ingested           AMERICANEXPRESS_2022_10K     chunks=  506   65.4s
+ingested           BOEING_2022_10K              chunks=  371   42.4s
+ingested           AMD_2023Q1_10Q               chunks=  136    0.6s
+totals: {'documents': 4, 'ready': 4, 'failed': 0, 'chunks': 1294}
+skipped_duplicate  AMD_2022_10K                 chunks=    0    0.0s
+skipped_duplicate  AMERICANEXPRESS_2022_10K     chunks=    0    0.0s
+skipped_duplicate  BOEING_2022_10K              chunks=    0    0.0s
+skipped_duplicate  AMD_2023Q1_10Q               chunks=    0    0.0s
+totals: {'documents': 4, 'ready': 4, 'failed': 0, 'chunks': 1294}
+repeat ingest: no new rows {'documents': 4, 'ready': 4, 'failed': 0, 'chunks': 1294}
+ok (fetched)   data/financebench_open_source.jsonl  929,848 bytes
+{'n_evidence_items': 23, 'best_offset_counts': {1: 23}, 'min_score_at_plus_1': 0.962}
+[0;93m2026-11-24 03:16:51.404835827 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 5 files:  20%|██        | 1/5 [00:00<00:00,  6.60it/s]Fetching 5 files: 100%|██████████| 5/5 [00:10<00:00,  2.21s/it]Fetching 5 files: 100%|██████████| 5/5 [00:10<00:00,  2.08s/it]
+embedded 1294 chunks with BAAI/bge-small-en-v1.5 (fastembed 0.9.1) in 484.4s; table now: {'n': 1294, 'with_embedding': 1294}
+[0;93m2026-11-24 03:25:07.900239773 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+keyword-nofilter           run_id=1 n_answerable=15 any={'recall@5': 0.4667, 'recall@10': 0.6667, 'recall@20': 0.6667} all={'recall@5': 0.3333, 'recall@10': 0.4667, 'recall@20': 0.4667}
+    fact     {'n': 8, 'recall@5': 0.375, 'recall@10': 0.5, 'recall@20': 0.5}
+    table    {'n': 7, 'recall@5': 0.5714, 'recall@10': 0.8571, 'recall@20': 0.8571}
+    unanswerable with zero hits: 0/5  median latency 5.4 ms
+keyword-filtered           run_id=2 n_answerable=15 any={'recall@5': 0.5333, 'recall@10': 0.6, 'recall@20': 0.8} all={'recall@5': 0.3333, 'recall@10': 0.4, 'recall@20': 0.6}
+    fact     {'n': 8, 'recall@5': 0.375, 'recall@10': 0.375, 'recall@20': 0.625}
+    table    {'n': 7, 'recall@5': 0.7143, 'recall@10': 0.8571, 'recall@20': 1.0}
+    unanswerable with zero hits: 2/5  median latency 3.1 ms
+keyword                    run_id=3 n_answerable=15 any={'recall@5': 0.6667, 'recall@10': 0.7333, 'recall@20': 0.8667} all={'recall@5': 0.5333, 'recall@10': 0.5333, 'recall@20': 0.6667}
+    fact     {'n': 8, 'recall@5': 0.5, 'recall@10': 0.5, 'recall@20': 0.75}
+    table    {'n': 7, 'recall@5': 0.8571, 'recall@10': 1.0, 'recall@20': 1.0}
+    unanswerable with zero hits: 1/5  median latency 3.5 ms
+vector                     run_id=4 n_answerable=15 any={'recall@5': 0.6667, 'recall@10': 0.8, 'recall@20': 0.8667} all={'recall@5': 0.4667, 'recall@10': 0.6, 'recall@20': 0.6667}
+    fact     {'n': 8, 'recall@5': 0.375, 'recall@10': 0.625, 'recall@20': 0.75}
+    table    {'n': 7, 'recall@5': 1.0, 'recall@10': 1.0, 'recall@20': 1.0}
+    unanswerable with zero hits: 1/5  median latency 23.9 ms
+hybrid                     run_id=5 n_answerable=15 any={'recall@5': 0.6667, 'recall@10': 0.8, 'recall@20': 0.8} all={'recall@5': 0.4667, 'recall@10': 0.6667, 'recall@20': 0.6667}
+    fact     {'n': 8, 'recall@5': 0.375, 'recall@10': 0.625, 'recall@20': 0.625}
+    table    {'n': 7, 'recall@5': 1.0, 'recall@10': 1.0, 'recall@20': 1.0}
+    unanswerable with zero hits: 1/5  median latency 33.4 ms
+vector-nofilter            run_id=6 n_answerable=15 any={'recall@5': 0.5333, 'recall@10': 0.7333, 'recall@20': 0.8667} all={'recall@5': 0.4, 'recall@10': 0.5333, 'recall@20': 0.6667}
+    fact     {'n': 8, 'recall@5': 0.375, 'recall@10': 0.5, 'recall@20': 0.75}
+    table    {'n': 7, 'recall@5': 0.7143, 'recall@10': 1.0, 'recall@20': 1.0}
+    unanswerable with zero hits: 0/5  median latency 35.2 ms
+hybrid-nofilter            run_id=7 n_answerable=15 any={'recall@5': 0.7333, 'recall@10': 0.7333, 'recall@20': 0.8} all={'recall@5': 0.5333, 'recall@10': 0.6, 'recall@20': 0.6667}
+    fact     {'n': 8, 'recall@5': 0.5, 'recall@10': 0.5, 'recall@20': 0.625}
+    table    {'n': 7, 'recall@5': 1.0, 'recall@10': 1.0, 'recall@20': 1.0}
+    unanswerable with zero hits: 0/5  median latency 47.3 ms
+hybrid-rrf10               run_id=8 n_answerable=15 any={'recall@5': 0.7333, 'recall@10': 0.8667, 'recall@20': 0.8667} all={'recall@5': 0.5333, 'recall@10': 0.7333, 'recall@20': 0.7333}
+    fact     {'n': 8, 'recall@5': 0.5, 'recall@10': 0.75, 'recall@20': 0.75}
+    table    {'n': 7, 'recall@5': 1.0, 'recall@10': 1.0, 'recall@20': 1.0}
+    unanswerable with zero hits: 1/5  median latency 31.8 ms
+hybrid-c20                 run_id=9 n_answerable=15 any={'recall@5': 0.6, 'recall@10': 0.8667, 'recall@20': 0.8667} all={'recall@5': 0.4667, 'recall@10': 0.6667, 'recall@20': 0.7333}
+    fact     {'n': 8, 'recall@5': 0.375, 'recall@10': 0.75, 'recall@20': 0.75}
+    table    {'n': 7, 'recall@5': 0.8571, 'recall@10': 1.0, 'recall@20': 1.0}
+    unanswerable with zero hits: 1/5  median latency 28.8 ms
+[0;93m2026-11-24 03:25:13.309984353 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+v0-f01   answered  auto=None  in=  9804 out= 1549   5343ms  'As of FY2022, AMD primarily offers server CPUs and GPUs, DPUs, FPGAs and Adaptive SoC prod'
+v0-f02   answered  auto=None  in=  9725 out= 1109   4696ms  "The excerpts attribute a decline in AMD's Client segment revenue in the second half of 202"
+v0-f03   answered  auto=None  in= 10104 out=  688   3332ms  'The excerpts include a forward-looking statement that a small number of customers will con'
+v0-f04   answered  auto=None  in=  9047 out=  740   3433ms  'The FY2022 10-K cover page lists only Common Shares (par value $0.20 per Share, trading sy'
+v0-f05   answered  auto=None  in=  9058 out=  637   2690ms  'The FY2022 10-K identifies the United Kingdom, the European Union, Australia, Japan, Canad'
+v0-f06   abstained auto=False in=  8850 out=  210   1398ms  ''
+v0-f07   answered  auto=None  in=  8715 out=  741   3402ms  "Yes, in part. Boeing's risk factors say the airline industry, which drives demand for its "
+v0-f08   answered  auto=None  in=  8990 out=  844   3335ms  'For FY2023, Boeing expects to gradually increase 787 production to 5 per month and expects'
+v0-t01   answered  auto=True  in=  8564 out=  316   1596ms  "AMD's total assets as of December 31, 2022 were $67,580 million."
+v0-t02   answered  auto=True  in=  9901 out=  254   1382ms  "AMD's accrued marketing programs liability was $876 million at December 31, 2022, the end "
+v0-t03   answered  auto=True  in=  8778 out=  340   1728ms  'AMD had 1,612 million shares of common stock outstanding at the end of fiscal 2022 (Decemb'
+v0-t04   answered  auto=True  in=  8536 out=  367   1755ms  "Boeing's total revenues for 2022 were $66,608 million."
+v0-t05   answered  auto=True  in=  9170 out=  546   2500ms  "Boeing's net deferred tax assets/(liabilities) at December 31, 2022 were ($167) million, a"
+v0-t06   answered  auto=True  in=  8246 out=  426   1784ms  "American Express's total customer deposits were $110,239 million as of December 31, 2022."
+v0-t07   answered  auto=True  in=  9598 out=  410   2024ms  "American Express's net income for 2022 was $7,514 million, per the consolidated statements"
+v0-u01   abstained auto=True  in=  7738 out=  195   1194ms  "The excerpts do not contain Microsoft's fiscal year 2022 total revenue. They cover Advance"
+v0-u02   abstained auto=True  in=  8538 out=  168   1265ms  "The excerpts do not contain Boeing's total revenues for fiscal year 2024. They cover fisca"
+v0-u03   abstained auto=True  in= 10661 out=  142    999ms  'The excerpts do not state how many AMD employees were located in Germany at the end of 202'
+v0-u04   abstained auto=True  in=     0 out=    0     28ms  ''
+v0-u05   abstained auto=True  in= 10064 out=  144   1171ms  "The excerpts do not contain Boeing's Net Promoter Score for 2022."
+{
+  "state": "complete",
+  "abort_reason": null,
+  "n_questions": 20,
+  "n_planned": 20,
+  "status_counts": {
+    "answered": 14,
+    "abstained": 6,
+    "failed": 0
+  },
+  "by_type": {
+    "fact": {
+      "n": 8,
+      "answered": 7,
+      "abstained": 1,
+      "failed": 0,
+      "auto_correct": 0,
+      "auto_ungraded": 7
+    },
+    "table": {
+      "n": 7,
+      "answered": 7,
+      "abstained": 0,
+      "failed": 0,
+      "auto_correct": 7,
+      "auto_ungraded": 0
+    },
+    "unanswerable": {
+      "n": 5,
+      "answered": 0,
+      "abstained": 5,
+      "failed": 0,
+      "auto_correct": 5,
+      "auto_ungraded": 0
+    }
+  },
+  "abstain_recall_unanswerable": 1.0,
+  "model_abstained_then_validator": {
+    "model_answered_validator_blocked": 0,
+    "model_abstained": 5
+  },
+  "tokens_in": 174087,
+  "tokens_out": 9826,
+  "cost_usd": 0.022321,
+  "median_latency_ms_total": 1784,
+  "median_latency_ms_model": 1749,
+  "median_tokens_in": 9047
+}
+[0;93m2026-11-24 03:25:59.381745268 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+v0-f01   answered  auto=None  in=  9653 out= 1671   5578ms  "As of FY2022, AMD's primary offerings were server CPUs and GPUs, DPUs, FPGAs and Adaptive "
+v0-f02   abstained auto=False in=  9736 out=  710   3509ms  ''
+v0-f03   answered  auto=None  in=  9934 out=  594   2795ms  'The FY2022 10-K states, in its forward-looking statements, that a small number of customer'
+v0-f04   abstained auto=False in=  9152 out=  892   4303ms  ''
+v0-f05   answered  auto=None  in=  9051 out=  747   3117ms  'The FY2022 10-K names the United Kingdom, the European Union, Australia, Japan, Canada and'
+v0-f06   answered  auto=None  in=  8934 out= 1055   4326ms  "Yes. Boeing's FY2022 10-K discloses ongoing legal matters: multiple legal actions tied to "
+v0-f07   answered  auto=None  in=  8996 out=  725   3104ms  "The excerpts say the airline industry, which is Boeing's main customer base, has historica"
+v0-f08   answered  auto=None  in=  9032 out=  913   3409ms  "Boeing's FY2022 10-K says it expects to gradually increase 787 production to 5 per month i"
+v0-t01   answered  auto=True  in=  9096 out=  123    891ms  "AMD's total assets as of December 31, 2022 were $67,580 million."
+v0-t02   answered  auto=True  in=  9742 out=  294   1564ms  "AMD's accrued marketing programs liability was $876 million as of December 31, 2022, the e"
+v0-t03   answered  auto=True  in=  8489 out=  487   2420ms  'AMD had 1,612 million shares of common stock outstanding at the end of fiscal 2022 (Decemb'
+v0-t04   answered  auto=True  in=  8536 out=  348   1835ms  "Boeing's total revenues for 2022 were $66,608 million."
+v0-t05   abstained auto=False in=  9170 out=  646   3008ms  ''
+v0-t06   answered  auto=True  in=  8626 out=  362   1869ms  'American Express reported total customer deposits of $110,239 million as of December 31, 2'
+v0-t07   answered  auto=True  in=  9527 out=  371   1823ms  "American Express's net income for 2022 was $7,514 million."
+v0-u01   abstained auto=True  in=  7058 out=  211   1438ms  "The excerpts do not contain Microsoft's fiscal 2022 total revenue. They cover Advanced Mic"
+v0-u02   abstained auto=True  in=  8016 out=  195   1333ms  "The excerpts do not contain Boeing's total revenues for fiscal year 2024. They cover fisca"
+v0-u03   abstained auto=True  in= 10661 out=  145   1141ms  'The excerpts do not contain the number of AMD employees in Germany at the end of 2022.'
+v0-u04   abstained auto=True  in=     0 out=    0     29ms  ''
+v0-u05   abstained auto=True  in=  9355 out=  140    992ms  "The excerpts do not contain Boeing's Net Promoter Score for 2022."
+{
+  "state": "complete",
+  "abort_reason": null,
+  "n_questions": 20,
+  "n_planned": 20,
+  "status_counts": {
+    "answered": 12,
+    "abstained": 8,
+    "failed": 0
+  },
+  "by_type": {
+    "fact": {
+      "n": 8,
+      "answered": 6,
+      "abstained": 2,
+      "failed": 0,
+      "auto_correct": 0,
+      "auto_ungraded": 6
+    },
+    "table": {
+      "n": 7,
+      "answered": 6,
+      "abstained": 1,
+      "failed": 0,
+      "auto_correct": 6,
+      "auto_ungraded": 0
+    },
+    "unanswerable": {
+      "n": 5,
+      "answered": 0,
+      "abstained": 5,
+      "failed": 0,
+      "auto_correct": 5,
+      "auto_ungraded": 0
+    }
+  },
+  "abstain_recall_unanswerable": 1.0,
+  "model_abstained_then_validator": {
+    "model_answered_validator_blocked": 2,
+    "model_abstained": 5
+  },
+  "tokens_in": 172764,
+  "tokens_out": 10629,
+  "cost_usd": 0.022592,
+  "median_latency_ms_total": 2420,
+  "median_latency_ms_model": 2385,
+  "median_tokens_in": 9096
+}
+generation: ran: fixed-hybrid-haiku55 fixed-hybridrrf10-haiku55
+{'code_sha': '29db33476215b1bf238d5f5802f1acf96cc2b3f3', 'dirty_files': 0, 'python': '3.11.18', 'packages': {'pdfplumber': '0.11.11', 'psycopg': '3.3.9', 'fastembed': '0.9.1', 'onnxruntime': '1.32.0', 'pydantic': '2.14.4', 'numpy': '2.4.6'}, 'psql': 'psql (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg26.04+2)', 'corpus': 'v0.2', 'db_backend': 'psycopg', 'embedder': 'fastembed', 'generation': 'ran: fixed-hybrid-haiku55 fixed-hybridrrf10-haiku55'}
+done: /home/runner/work/_temp/data/results/20261124T031419Z_29db334

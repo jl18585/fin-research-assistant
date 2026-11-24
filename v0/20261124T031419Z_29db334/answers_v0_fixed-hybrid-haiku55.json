@@ -1,0 +1,2829 @@
+{
+  "run_id": 10,
+  "config": "fixed-hybrid-haiku55",
+  "pipeline": {
+    "retrieval": "hybrid",
+    "llm": "claude-haiku-5-5",
+    "validate": true
+  },
+  "search": {
+    "mode": "hybrid",
+    "use_filters": true,
+    "k": 10,
+    "candidates": 50,
+    "rrf_k": 60,
+    "normalization": 0,
+    "relax_year": true
+  },
+  "prompt_version": "v0.1",
+  "llm": "claude-haiku-5-5",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed 0.9.1)",
+  "git_sha": "29db33476215b1bf238d5f5802f1acf96cc2b3f3",
+  "git_dirty": false,
+  "testset": "v0.jsonl",
+  "testset_sha256": "aa4dd0a69ddba403635ca0711c101b9404c0d371e5f475cd4f5fb6574a8573a2",
+  "corpus_version": "v0.2",
+  "db_backend": "psycopg",
+  "summary": {
+    "state": "complete",
+    "abort_reason": null,
+    "n_questions": 20,
+    "n_planned": 20,
+    "status_counts": {
+      "answered": 14,
+      "abstained": 6,
+      "failed": 0
+    },
+    "by_type": {
+      "fact": {
+        "n": 8,
+        "answered": 7,
+        "abstained": 1,
+        "failed": 0,
+        "auto_correct": 0,
+        "auto_ungraded": 7
+      },
+      "table": {
+        "n": 7,
+        "answered": 7,
+        "abstained": 0,
+        "failed": 0,
+        "auto_correct": 7,
+        "auto_ungraded": 0
+      },
+      "unanswerable": {
+        "n": 5,
+        "answered": 0,
+        "abstained": 5,
+        "failed": 0,
+        "auto_correct": 5,
+        "auto_ungraded": 0
+      }
+    },
+    "abstain_recall_unanswerable": 1.0,
+    "model_abstained_then_validator": {
+      "model_answered_validator_blocked": 0,
+      "model_abstained": 5
+    },
+    "tokens_in": 174087,
+    "tokens_out": 9826,
+    "cost_usd": 0.022321,
+    "median_latency_ms_total": 1784,
+    "median_latency_ms_model": 1749,
+    "median_tokens_in": 9047
+  },
+  "per_question": [
+    {
+      "question_id": "v0-f01",
+      "type": "fact",
+      "answerable": true,
+      "question": "What are the major products and services that AMD sells as of FY22?",
+      "gold_answer": "AMD sells server microprocessors (CPUs) and graphics processing units (GPUs), data processing units (DPUs), Field Programmable Gate Arrays (FPGAs), and Adaptive System-on-Chip (SoC) products for data centers; CPUs, accelerated processing units (APUs) that integrate CPUs and GPUs, and chipsets for desktop and notebook personal computers; discrete GPUs, and semi-custom SoC products and development services; and embedded CPUs, GPUs, APUs, FPGAs, and Adaptive SoC products.",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "As of FY2022, AMD primarily offers server CPUs and GPUs, DPUs, FPGAs and Adaptive SoC products for data centers, CPUs, APUs and chipsets for desktop and notebook PCs, discrete GPUs, semi-custom SoC products and development services, and embedded CPUs, GPUs, APUs, FPGAs and Adaptive SoC products.",
+      "claims": [
+        {
+          "text": "AMD primarily offers server microprocessors (CPUs), GPUs, DPUs, FPGAs and Adaptive SoC products for data centers.",
+          "citations": [
+            "5"
+          ],
+          "quote": "server microprocessors (CPUs) and graphics processing units (GPUs), data processing units (DPUs), Field Programmable Gate Arrays (FPGAs), and Adaptive System-on-Chip (SoC) products for data centers"
+        },
+        {
+          "text": "AMD offers CPUs, APUs that integrate CPUs and GPUs, and chipsets for desktop and notebook personal computers.",
+          "citations": [
+            "5"
+          ],
+          "quote": "CPUs, accelerated processing units (APUs) that integrate CPUs and GPUs, and chipsets for desktop and notebook personal computers"
+        },
+        {
+          "text": "AMD offers discrete GPUs, semi-custom SoC products and development services.",
+          "citations": [
+            "5"
+          ],
+          "quote": "discrete GPUs, and semi-custom SoC products and development services"
+        },
+        {
+          "text": "AMD offers embedded CPUs, GPUs, APUs, FPGAs and Adaptive SoC products.",
+          "citations": [
+            "5"
+          ],
+          "quote": "embedded CPUs, GPUs, APUs, FPGAs, and Adaptive SoC products"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": null,
+      "evidence_ranks_in_context": [
+        2
+      ],
+      "cites_gold_page": true,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 19,
+          "doc": "AMD_2022_10K",
+          "page_start": 10,
+          "page_end": 11,
+          "type": "text",
+          "score": 0.03252
+        },
+        {
+          "chunk_id": 5,
+          "doc": "AMD_2022_10K",
+          "page_start": 4,
+          "page_end": 5,
+          "type": "text",
+          "score": 0.03054
+        },
+        {
+          "chunk_id": 131,
+          "doc": "AMD_2022_10K",
+          "page_start": 59,
+          "page_end": 60,
+          "type": "text",
+          "score": 0.03054
+        },
+        {
+          "chunk_id": 10,
+          "doc": "AMD_2022_10K",
+          "page_start": 7,
+          "page_end": 7,
+          "type": "text",
+          "score": 0.03033
+        },
+        {
+          "chunk_id": 20,
+          "doc": "AMD_2022_10K",
+          "page_start": 11,
+          "page_end": 11,
+          "type": "text",
+          "score": 0.02942
+        },
+        {
+          "chunk_id": 14,
+          "doc": "AMD_2022_10K",
+          "page_start": 8,
+          "page_end": 9,
+          "type": "text",
+          "score": 0.02832
+        },
+        {
+          "chunk_id": 272,
+          "doc": "AMD_2022_10K",
+          "page_start": 109,
+          "page_end": 111,
+          "type": "text",
+          "score": 0.02801
+        },
+        {
+          "chunk_id": 94,
+          "doc": "AMD_2022_10K",
+          "page_start": 43,
+          "page_end": 43,
+          "type": "text",
+          "score": 0.02727
+        },
+        {
+          "chunk_id": 9,
+          "doc": "AMD_2022_10K",
+          "page_start": 6,
+          "page_end": 7,
+          "type": "text",
+          "score": 0.02715
+        },
+        {
+          "chunk_id": 46,
+          "doc": "AMD_2022_10K",
+          "page_start": 24,
+          "page_end": 24,
+          "type": "text",
+          "score": 0.02699
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 9804,
+      "tokens_out": 1549,
+      "cost_usd": 0.001755,
+      "latency_ms": {
+        "search": 38,
+        "model": 5301,
+        "validate": 3,
+        "total": 5343
+      },
+      "model_calls": 1,
+      "answer_id": 1,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"As of FY2022, AMD primarily offers server CPUs and GPUs, DPUs, FPGAs and Adaptive SoC products for data centers, CPUs, APUs and chipsets for desktop and notebook PCs, discrete GPUs, semi-custom SoC products and development services, and embedded CPUs, GPUs, APUs, FPGAs and Adaptive SoC products.\", \"claims\": [{\"text\": \"AMD primarily offers server microprocessors (CPUs), GPUs, DPUs, FPGAs and Adaptive SoC products for data centers.\", \"citations\": [\"chunk 5\"], \"quote\": \"server microprocessors (CPUs) and graphics processing units (GPUs), data processing units (DPUs), Field Programmable Gate Arrays (FPGAs), and Adaptive System-on-Chip (SoC) products for data centers\"}, {\"text\": \"AMD offers CPUs, APUs that integrate CPUs and GPUs, and chipsets for desktop and notebook personal computers.\", \"citations\": [\"chunk 5\"], \"quote\": \"CPUs, accelerated processing units (APUs) that integrate CPUs and GPUs, and chipsets for desktop and notebook personal computers\"}, {\"text\": \"AMD offers discrete GPUs, semi-custom SoC products and development services.\", \"citations\": [\"chunk 5\"], \"quote\": \"discrete GPUs, and semi-custom SoC products and development services\"}, {\"text\": \"AMD offers embedded CPUs, GPUs, APUs, FPGAs and Adaptive SoC products.\", \"citations\": [\"chunk 5\"], \"quote\": \"embedded CPUs, GPUs, APUs, FPGAs, and Adaptive SoC products\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v0-f02",
+      "type": "fact",
+      "answerable": true,
+      "question": "What drove revenue change as of the FY22 for AMD?",
+      "gold_answer": "In 2022, AMD reported Higher sales of their EPYC server processors, higher semi-custom product sales, and the inclusion of Xilinx embedded product sales",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "The excerpts attribute a decline in AMD's Client segment revenue in the second half of 2022 to weak PC market macroeconomic conditions and inventory correction actions across the PC supply chain. They do not give a total company revenue change or a full driver analysis, because the MD&A results-of-operations section is not included.",
+      "claims": [
+        {
+          "text": "AMD experienced a decline in its Client segment revenue in the second half of 2022.",
+          "citations": [
+            "35"
+          ],
+          "quote": "We experienced a decline in our Client segment revenue as a result of weak PC market macroeconomic conditions"
+        },
+        {
+          "text": "The Client segment revenue decline was attributed to weak PC market macroeconomic conditions and inventory correction actions across the PC supply chain.",
+          "citations": [
+            "37"
+          ],
+          "quote": "which in the second half of 2022 experienced a decline as a result of weak PC market macroeconomic conditions and inventory correction actions across the PC supply chain"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": null,
+      "evidence_ranks_in_context": [
+        6
+      ],
+      "cites_gold_page": false,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 4,
+          "doc": "AMD_2022_10K",
+          "page_start": 4,
+          "page_end": 4,
+          "type": "text",
+          "score": 0.03154
+        },
+        {
+          "chunk_id": 5,
+          "doc": "AMD_2022_10K",
+          "page_start": 4,
+          "page_end": 5,
+          "type": "text",
+          "score": 0.02983
+        },
+        {
+          "chunk_id": 102,
+          "doc": "AMD_2022_10K",
+          "page_start": 44,
+          "page_end": 45,
+          "type": "text",
+          "score": 0.02946
+        },
+        {
+          "chunk_id": 131,
+          "doc": "AMD_2022_10K",
+          "page_start": 59,
+          "page_end": 60,
+          "type": "text",
+          "score": 0.02921
+        },
+        {
+          "chunk_id": 260,
+          "doc": "AMD_2022_10K",
+          "page_start": 102,
+          "page_end": 102,
+          "type": "text",
+          "score": 0.02822
+        },
+        {
+          "chunk_id": 94,
+          "doc": "AMD_2022_10K",
+          "page_start": 43,
+          "page_end": 43,
+          "type": "text",
+          "score": 0.02804
+        },
+        {
+          "chunk_id": 151,
+          "doc": "AMD_2022_10K",
+          "page_start": 67,
+          "page_end": 67,
+          "type": "text",
+          "score": 0.02681
+        },
+        {
+          "chunk_id": 37,
+          "doc": "AMD_2022_10K",
+          "page_start": 20,
+          "page_end": 21,
+          "type": "text",
+          "score": 0.02649
+        },
+        {
+          "chunk_id": 35,
+          "doc": "AMD_2022_10K",
+          "page_start": 19,
+          "page_end": 20,
+          "type": "text",
+          "score": 0.02591
+        },
+        {
+          "chunk_id": 263,
+          "doc": "AMD_2022_10K",
+          "page_start": 103,
+          "page_end": 104,
+          "type": "text",
+          "score": 0.02583
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 9725,
+      "tokens_out": 1109,
+      "cost_usd": 0.001527,
+      "latency_ms": {
+        "search": 29,
+        "model": 4665,
+        "validate": 1,
+        "total": 4696
+      },
+      "model_calls": 1,
+      "answer_id": 2,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"The excerpts attribute a decline in AMD's Client segment revenue in the second half of 2022 to weak PC market macroeconomic conditions and inventory correction actions across the PC supply chain. They do not give a total company revenue change or a full driver analysis, because the MD&A results-of-operations section is not included.\", \"claims\": [{\"text\": \"AMD experienced a decline in its Client segment revenue in the second half of 2022.\", \"citations\": [\"35\"], \"quote\": \"We experienced a decline in our Client segment revenue as a result of weak PC market macroeconomic conditions\"}, {\"text\": \"The Client segment revenue decline was attributed to weak PC market macroeconomic conditions and inventory correction actions across the PC supply chain.\", \"citations\": [\"37\"], \"quote\": \"which in the second half of 2022 experienced a decline as a result of weak PC market macroeconomic conditions and inventory correction actions across the PC supply chain\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v0-f03",
+      "type": "fact",
+      "answerable": true,
+      "question": "Did AMD report customer concentration in FY22?",
+      "gold_answer": "Yes, one customer accounted for 16% of consolidated net revenue",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "The excerpts include a forward-looking statement that a small number of customers will continue to account for a substantial part of AMD's revenue. They do not give any FY22 customer percentage or concentration figures, so the excerpts support only that qualitative statement.",
+      "claims": [
+        {
+          "text": "AMD's forward-looking statements say a small number of customers will continue to account for a substantial part of AMD's revenue in the future.",
+          "citations": [
+            "4"
+          ],
+          "quote": "a small number of customers will continue to account for a substantial part of AMD\u2019s revenue in the future"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": null,
+      "evidence_ranks_in_context": [
+        null
+      ],
+      "cites_gold_page": false,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 5,
+          "doc": "AMD_2022_10K",
+          "page_start": 4,
+          "page_end": 5,
+          "type": "text",
+          "score": 0.03227
+        },
+        {
+          "chunk_id": 94,
+          "doc": "AMD_2022_10K",
+          "page_start": 43,
+          "page_end": 43,
+          "type": "text",
+          "score": 0.03125
+        },
+        {
+          "chunk_id": 4,
+          "doc": "AMD_2022_10K",
+          "page_start": 4,
+          "page_end": 4,
+          "type": "text",
+          "score": 0.03102
+        },
+        {
+          "chunk_id": 102,
+          "doc": "AMD_2022_10K",
+          "page_start": 44,
+          "page_end": 45,
+          "type": "text",
+          "score": 0.03008
+        },
+        {
+          "chunk_id": 131,
+          "doc": "AMD_2022_10K",
+          "page_start": 59,
+          "page_end": 60,
+          "type": "text",
+          "score": 0.02967
+        },
+        {
+          "chunk_id": 265,
+          "doc": "AMD_2022_10K",
+          "page_start": 104,
+          "page_end": 105,
+          "type": "text",
+          "score": 0.02854
+        },
+        {
+          "chunk_id": 263,
+          "doc": "AMD_2022_10K",
+          "page_start": 103,
+          "page_end": 104,
+          "type": "text",
+          "score": 0.02837
+        },
+        {
+          "chunk_id": 264,
+          "doc": "AMD_2022_10K",
+          "page_start": 104,
+          "page_end": 104,
+          "type": "text",
+          "score": 0.02742
+        },
+        {
+          "chunk_id": 14,
+          "doc": "AMD_2022_10K",
+          "page_start": 8,
+          "page_end": 9,
+          "type": "text",
+          "score": 0.0274
+        },
+        {
+          "chunk_id": 268,
+          "doc": "AMD_2022_10K",
+          "page_start": 106,
+          "page_end": 106,
+          "type": "text",
+          "score": 0.0274
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 10104,
+      "tokens_out": 688,
+      "cost_usd": 0.001354,
+      "latency_ms": {
+        "search": 31,
+        "model": 3299,
+        "validate": 1,
+        "total": 3332
+      },
+      "model_calls": 1,
+      "answer_id": 3,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"The excerpts include a forward-looking statement that a small number of customers will continue to account for a substantial part of AMD's revenue. They do not give any FY22 customer percentage or concentration figures, so the excerpts support only that qualitative statement.\", \"claims\": [{\"text\": \"AMD's forward-looking statements say a small number of customers will continue to account for a substantial part of AMD's revenue in the future.\", \"citations\": [\"4\"], \"quote\": \"a small number of customers will continue to account for a substantial part of AMD\u2019s revenue in the future\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v0-f04",
+      "type": "fact",
+      "answerable": true,
+      "question": "Which debt securities are registered to trade on a national securities exchange under American Express' name as of 2022?",
+      "gold_answer": "There are none",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "The FY2022 10-K cover page lists only Common Shares (par value $0.20 per Share, trading symbol AXP) as registered under Section 12(b) on the New York Stock Exchange. No debt securities are listed there, and no securities are registered under Section 12(g).",
+      "claims": [
+        {
+          "text": "The only security listed as registered under Section 12(b) is Common Shares (par value $0.20 per Share) under trading symbol AXP on the New York Stock Exchange.",
+          "citations": [
+            "282"
+          ],
+          "quote": "Common Shares (par value $0.20 per Share) AXP New York Stock Exchange"
+        },
+        {
+          "text": "No securities are registered under Section 12(g) of the Act.",
+          "citations": [
+            "282"
+          ],
+          "quote": "Securities registered pursuant to section 12(g) of the Act: None"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": null,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "cites_gold_page": true,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 282,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 1,
+          "page_end": 1,
+          "type": "text",
+          "score": 0.03279
+        },
+        {
+          "chunk_id": 786,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 258,
+          "page_end": 259,
+          "type": "text",
+          "score": 0.03128
+        },
+        {
+          "chunk_id": 787,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 260,
+          "page_end": 260,
+          "type": "text",
+          "score": 0.03126
+        },
+        {
+          "chunk_id": 633,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 161,
+          "page_end": 162,
+          "type": "text",
+          "score": 0.02983
+        },
+        {
+          "chunk_id": 639,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 164,
+          "page_end": 165,
+          "type": "text",
+          "score": 0.02964
+        },
+        {
+          "chunk_id": 470,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 92,
+          "page_end": 92,
+          "type": "text",
+          "score": 0.02903
+        },
+        {
+          "chunk_id": 421,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 66,
+          "page_end": 67,
+          "type": "text",
+          "score": 0.02694
+        },
+        {
+          "chunk_id": 416,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 65,
+          "page_end": 65,
+          "type": "table",
+          "score": 0.02652
+        },
+        {
+          "chunk_id": 612,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 150,
+          "page_end": 150,
+          "type": "table",
+          "score": 0.02632
+        },
+        {
+          "chunk_id": 535,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 119,
+          "page_end": 120,
+          "type": "text",
+          "score": 0.02629
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AXP"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "AXP"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 9047,
+      "tokens_out": 740,
+      "cost_usd": 0.001275,
+      "latency_ms": {
+        "search": 39,
+        "model": 3391,
+        "validate": 2,
+        "total": 3433
+      },
+      "model_calls": 1,
+      "answer_id": 4,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"The FY2022 10-K cover page lists only Common Shares (par value $0.20 per Share, trading symbol AXP) as registered under Section 12(b) on the New York Stock Exchange. No debt securities are listed there, and no securities are registered under Section 12(g).\", \"claims\": [{\"text\": \"The only security listed as registered under Section 12(b) is Common Shares (par value $0.20 per Share) under trading symbol AXP on the New York Stock Exchange.\", \"citations\": [\"282\"], \"quote\": \"Common Shares (par value $0.20 per Share) AXP New York Stock Exchange\"}, {\"text\": \"No securities are registered under Section 12(g) of the Act.\", \"citations\": [\"282\"], \"quote\": \"Securities registered pursuant to section 12(g) of the Act: None\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v0-f05",
+      "type": "fact",
+      "answerable": true,
+      "question": "What are the geographies that American Express primarily operates in as of 2022?",
+      "gold_answer": "United States, EMEA, APAC, and LACC",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "The FY2022 10-K identifies the United Kingdom, the European Union, Australia, Japan, Canada and Mexico as the jurisdictions outside the United States that represent a significant portion of American Express's billed business. The excerpts do not say these are the only geographies where it operates.",
+      "claims": [
+        {
+          "text": "The jurisdictions that represent a significant portion of American Express's billed business outside the United States include the United Kingdom (UK), the European Union (EU), Australia, Japan, Canada and Mexico.",
+          "citations": [
+            "288"
+          ],
+          "quote": "Jurisdictions that represent a significant portion of our billed business outside of the United States include the United Kingdom (UK), the European Union (EU), Australia, Japan, Canada and Mexico"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": null,
+      "evidence_ranks_in_context": [
+        null
+      ],
+      "cites_gold_page": false,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 288,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 5,
+          "page_end": 5,
+          "type": "text",
+          "score": 0.0315
+        },
+        {
+          "chunk_id": 617,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 153,
+          "page_end": 154,
+          "type": "text",
+          "score": 0.03009
+        },
+        {
+          "chunk_id": 289,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 5,
+          "page_end": 7,
+          "type": "text",
+          "score": 0.02944
+        },
+        {
+          "chunk_id": 470,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 92,
+          "page_end": 92,
+          "type": "text",
+          "score": 0.02927
+        },
+        {
+          "chunk_id": 413,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 63,
+          "page_end": 64,
+          "type": "text",
+          "score": 0.02912
+        },
+        {
+          "chunk_id": 286,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 4,
+          "page_end": 4,
+          "type": "text",
+          "score": 0.02912
+        },
+        {
+          "chunk_id": 624,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 157,
+          "page_end": 157,
+          "type": "table",
+          "score": 0.02629
+        },
+        {
+          "chunk_id": 293,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 9,
+          "page_end": 9,
+          "type": "text",
+          "score": 0.02575
+        },
+        {
+          "chunk_id": 565,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 130,
+          "page_end": 131,
+          "type": "text",
+          "score": 0.02565
+        },
+        {
+          "chunk_id": 465,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 89,
+          "page_end": 90,
+          "type": "text",
+          "score": 0.02525
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AXP"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "AXP"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 9058,
+      "tokens_out": 637,
+      "cost_usd": 0.001224,
+      "latency_ms": {
+        "search": 34,
+        "model": 2654,
+        "validate": 1,
+        "total": 2690
+      },
+      "model_calls": 1,
+      "answer_id": 5,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"The FY2022 10-K identifies the United Kingdom, the European Union, Australia, Japan, Canada and Mexico as the jurisdictions outside the United States that represent a significant portion of American Express's billed business. The excerpts do not say these are the only geographies where it operates.\", \"claims\": [{\"text\": \"The jurisdictions that represent a significant portion of American Express's billed business outside the United States include the United Kingdom (UK), the European Union (EU), Australia, Japan, Canada and Mexico.\", \"citations\": [\"288\"], \"quote\": \"Jurisdictions that represent a significant portion of our billed business outside of the United States include the United Kingdom (UK), the European Union (EU), Australia, Japan, Canada and Mexico\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v0-f06",
+      "type": "fact",
+      "answerable": true,
+      "question": "Has Boeing reported any materially important ongoing legal battles from FY2022?",
+      "gold_answer": "Yes. Multiple lawsuits have been filed against Boeing resulting from a 2018 Lion Air crash and a 2019 Ethiopian Airlines crash.",
+      "status": "abstained",
+      "raw_status": "abstained",
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "The excerpts are from Boeing's FY2022 10-K but none covers legal proceedings (Item 3) or the litigation and contingencies disclosures in the notes. They cover the business overview, MD&A on backlog, tariffs and defense appropriations, the auditor reports, and certifications, so whether any ongoing legal battles were material cannot be determined from them.",
+      "issues": [],
+      "auto_correct": false,
+      "evidence_ranks_in_context": [
+        null
+      ],
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 799,
+          "doc": "BOEING_2022_10K",
+          "page_start": 7,
+          "page_end": 8,
+          "type": "text",
+          "score": 0.03178
+        },
+        {
+          "chunk_id": 852,
+          "doc": "BOEING_2022_10K",
+          "page_start": 29,
+          "page_end": 29,
+          "type": "text",
+          "score": 0.02991
+        },
+        {
+          "chunk_id": 1095,
+          "doc": "BOEING_2022_10K",
+          "page_start": 132,
+          "page_end": 132,
+          "type": "text",
+          "score": 0.02837
+        },
+        {
+          "chunk_id": 1079,
+          "doc": "BOEING_2022_10K",
+          "page_start": 122,
+          "page_end": 124,
+          "type": "text",
+          "score": 0.02821
+        },
+        {
+          "chunk_id": 868,
+          "doc": "BOEING_2022_10K",
+          "page_start": 37,
+          "page_end": 37,
+          "type": "text",
+          "score": 0.02814
+        },
+        {
+          "chunk_id": 1073,
+          "doc": "BOEING_2022_10K",
+          "page_start": 118,
+          "page_end": 119,
+          "type": "text",
+          "score": 0.02736
+        },
+        {
+          "chunk_id": 1156,
+          "doc": "BOEING_2022_10K",
+          "page_start": 187,
+          "page_end": 188,
+          "type": "text",
+          "score": 0.02725
+        },
+        {
+          "chunk_id": 913,
+          "doc": "BOEING_2022_10K",
+          "page_start": 62,
+          "page_end": 63,
+          "type": "text",
+          "score": 0.02684
+        },
+        {
+          "chunk_id": 1158,
+          "doc": "BOEING_2022_10K",
+          "page_start": 189,
+          "page_end": 190,
+          "type": "text",
+          "score": 0.02597
+        },
+        {
+          "chunk_id": 792,
+          "doc": "BOEING_2022_10K",
+          "page_start": 3,
+          "page_end": 4,
+          "type": "text",
+          "score": 0.02579
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 8850,
+      "tokens_out": 210,
+      "cost_usd": 0.00099,
+      "latency_ms": {
+        "search": 31,
+        "model": 1366,
+        "validate": 0,
+        "total": 1398
+      },
+      "model_calls": 1,
+      "answer_id": 6,
+      "raw_model_output": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [], \"calculations\": [], \"abstain_reason\": \"The excerpts are from Boeing's FY2022 10-K but none covers legal proceedings (Item 3) or the litigation and contingencies disclosures in the notes. They cover the business overview, MD&A on backlog, tariffs and defense appropriations, the auditor reports, and certifications, so whether any ongoing legal battles were material cannot be determined from them.\"}"
+    },
+    {
+      "question_id": "v0-f07",
+      "type": "fact",
+      "answerable": true,
+      "question": "Is Boeing's business subject to cyclicality?",
+      "gold_answer": "Yes, Boeing's business is subject to cyclicality due to its exposure to the airline industry which is a cyclical industry.",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "Yes, in part. Boeing's risk factors say the airline industry, which drives demand for its commercial aircraft, has historically been cyclical, and that Boeing depends heavily on commercial airlines.",
+      "claims": [
+        {
+          "text": "Boeing's risk factors state that the airline industry has historically been cyclical.",
+          "citations": [
+            "800"
+          ],
+          "quote": "Historically, the airline industry has been cyclical and very competitive"
+        },
+        {
+          "text": "Boeing states that it depends heavily on commercial airlines, which subjects it to unique risks.",
+          "citations": [
+            "800"
+          ],
+          "quote": "We depend heavily on commercial airlines, subjecting us to unique risks."
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": null,
+      "evidence_ranks_in_context": [
+        6
+      ],
+      "cites_gold_page": true,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 832,
+          "doc": "BOEING_2022_10K",
+          "page_start": 22,
+          "page_end": 22,
+          "type": "text",
+          "score": 0.02886
+        },
+        {
+          "chunk_id": 808,
+          "doc": "BOEING_2022_10K",
+          "page_start": 12,
+          "page_end": 12,
+          "type": "text",
+          "score": 0.0275
+        },
+        {
+          "chunk_id": 792,
+          "doc": "BOEING_2022_10K",
+          "page_start": 3,
+          "page_end": 4,
+          "type": "text",
+          "score": 0.02707
+        },
+        {
+          "chunk_id": 791,
+          "doc": "BOEING_2022_10K",
+          "page_start": 3,
+          "page_end": 3,
+          "type": "text",
+          "score": 0.02666
+        },
+        {
+          "chunk_id": 912,
+          "doc": "BOEING_2022_10K",
+          "page_start": 62,
+          "page_end": 62,
+          "type": "table",
+          "score": 0.02661
+        },
+        {
+          "chunk_id": 800,
+          "doc": "BOEING_2022_10K",
+          "page_start": 8,
+          "page_end": 8,
+          "type": "text",
+          "score": 0.02633
+        },
+        {
+          "chunk_id": 1073,
+          "doc": "BOEING_2022_10K",
+          "page_start": 118,
+          "page_end": 119,
+          "type": "text",
+          "score": 0.02615
+        },
+        {
+          "chunk_id": 852,
+          "doc": "BOEING_2022_10K",
+          "page_start": 29,
+          "page_end": 29,
+          "type": "text",
+          "score": 0.02419
+        },
+        {
+          "chunk_id": 1065,
+          "doc": "BOEING_2022_10K",
+          "page_start": 116,
+          "page_end": 117,
+          "type": "text",
+          "score": 0.02341
+        },
+        {
+          "chunk_id": 878,
+          "doc": "BOEING_2022_10K",
+          "page_start": 41,
+          "page_end": 41,
+          "type": "text",
+          "score": 0.02332
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 8715,
+      "tokens_out": 741,
+      "cost_usd": 0.001242,
+      "latency_ms": {
+        "search": 27,
+        "model": 3373,
+        "validate": 1,
+        "total": 3402
+      },
+      "model_calls": 1,
+      "answer_id": 7,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"Yes, in part. Boeing's risk factors say the airline industry, which drives demand for its commercial aircraft, has historically been cyclical, and that Boeing depends heavily on commercial airlines.\", \"claims\": [{\"text\": \"Boeing's risk factors state that the airline industry has historically been cyclical.\", \"citations\": [\"800\"], \"quote\": \"Historically, the airline industry has been cyclical and very competitive\"}, {\"text\": \"Boeing states that it depends heavily on commercial airlines, which subjects it to unique risks.\", \"citations\": [\"800\"], \"quote\": \"We depend heavily on commercial airlines, subjecting us to unique risks.\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v0-f08",
+      "type": "fact",
+      "answerable": true,
+      "question": "What production rate changes is Boeing forecasting for FY2023?",
+      "gold_answer": "Boeing forecasts an increase in the production rates for the 737, 777X and 787 aircrafts in 2023.",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "For FY2023, Boeing expects to gradually increase 787 production to 5 per month and expects 777X production, currently paused, to resume. It also plans to gradually increase 737 production based on market demand and supply chain capacity, without giving a specific target.",
+      "claims": [
+        {
+          "text": "Boeing expects to gradually increase 787 production to 5 per month in 2023.",
+          "citations": [
+            "803"
+          ],
+          "quote": "we expect to gradually increase to 5 per month in 2023"
+        },
+        {
+          "text": "Production of the 777X is currently paused and is expected to resume in 2023.",
+          "citations": [
+            "803"
+          ],
+          "quote": "Production of the 777X is currently paused and is expected to resume in 2023"
+        },
+        {
+          "text": "Boeing plans to gradually increase 737 production rates based on market demand and supply chain capacity, with no specific 2023 target given.",
+          "citations": [
+            "803"
+          ],
+          "quote": "We plan to gradually increase 737 production rates based on market demand and supply chain capacity"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": null,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "cites_gold_page": true,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 803,
+          "doc": "BOEING_2022_10K",
+          "page_start": 9,
+          "page_end": 10,
+          "type": "text",
+          "score": 0.03252
+        },
+        {
+          "chunk_id": 865,
+          "doc": "BOEING_2022_10K",
+          "page_start": 35,
+          "page_end": 35,
+          "type": "text",
+          "score": 0.03178
+        },
+        {
+          "chunk_id": 885,
+          "doc": "BOEING_2022_10K",
+          "page_start": 42,
+          "page_end": 43,
+          "type": "text",
+          "score": 0.03058
+        },
+        {
+          "chunk_id": 862,
+          "doc": "BOEING_2022_10K",
+          "page_start": 33,
+          "page_end": 34,
+          "type": "text",
+          "score": 0.02837
+        },
+        {
+          "chunk_id": 863,
+          "doc": "BOEING_2022_10K",
+          "page_start": 34,
+          "page_end": 34,
+          "type": "text",
+          "score": 0.02831
+        },
+        {
+          "chunk_id": 901,
+          "doc": "BOEING_2022_10K",
+          "page_start": 51,
+          "page_end": 52,
+          "type": "text",
+          "score": 0.02775
+        },
+        {
+          "chunk_id": 868,
+          "doc": "BOEING_2022_10K",
+          "page_start": 37,
+          "page_end": 37,
+          "type": "text",
+          "score": 0.02743
+        },
+        {
+          "chunk_id": 886,
+          "doc": "BOEING_2022_10K",
+          "page_start": 43,
+          "page_end": 43,
+          "type": "text",
+          "score": 0.02614
+        },
+        {
+          "chunk_id": 878,
+          "doc": "BOEING_2022_10K",
+          "page_start": 41,
+          "page_end": 41,
+          "type": "text",
+          "score": 0.02549
+        },
+        {
+          "chunk_id": 833,
+          "doc": "BOEING_2022_10K",
+          "page_start": 22,
+          "page_end": 23,
+          "type": "text",
+          "score": 0.02496
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [
+            2023
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": true
+      },
+      "tokens_in": 8990,
+      "tokens_out": 844,
+      "cost_usd": 0.001321,
+      "latency_ms": {
+        "search": 32,
+        "model": 3300,
+        "validate": 2,
+        "total": 3335
+      },
+      "model_calls": 1,
+      "answer_id": 8,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"For FY2023, Boeing expects to gradually increase 787 production to 5 per month and expects 777X production, currently paused, to resume. It also plans to gradually increase 737 production based on market demand and supply chain capacity, without giving a specific target.\", \"claims\": [{\"text\": \"Boeing expects to gradually increase 787 production to 5 per month in 2023.\", \"citations\": [\"803\"], \"quote\": \"we expect to gradually increase to 5 per month in 2023\"}, {\"text\": \"Production of the 777X is currently paused and is expected to resume in 2023.\", \"citations\": [\"803\"], \"quote\": \"Production of the 777X is currently paused and is expected to resume in 2023\"}, {\"text\": \"Boeing plans to gradually increase 737 production rates based on market demand and supply chain capacity, with no specific 2023 target given.\", \"citations\": [\"803\"], \"quote\": \"We plan to gradually increase 737 production rates based on market demand and supply chain capacity\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v0-t01",
+      "type": "table",
+      "answerable": true,
+      "question": "What were AMD's total assets as of December 31, 2022?",
+      "gold_answer": "$67,580 million",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "AMD's total assets as of December 31, 2022 were $67,580 million.",
+      "claims": [
+        {
+          "text": "AMD's total assets as of December 31, 2022 were $67,580 million.",
+          "citations": [
+            "127"
+          ],
+          "quote": "| Total assets | $67,580 | $12,419 |"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": true,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "cites_gold_page": true,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 127,
+          "doc": "AMD_2022_10K",
+          "page_start": 56,
+          "page_end": 56,
+          "type": "table",
+          "score": 0.03151
+        },
+        {
+          "chunk_id": 131,
+          "doc": "AMD_2022_10K",
+          "page_start": 59,
+          "page_end": 60,
+          "type": "text",
+          "score": 0.0315
+        },
+        {
+          "chunk_id": 94,
+          "doc": "AMD_2022_10K",
+          "page_start": 43,
+          "page_end": 43,
+          "type": "text",
+          "score": 0.02807
+        },
+        {
+          "chunk_id": 130,
+          "doc": "AMD_2022_10K",
+          "page_start": 59,
+          "page_end": 59,
+          "type": "table",
+          "score": 0.02788
+        },
+        {
+          "chunk_id": 96,
+          "doc": "AMD_2022_10K",
+          "page_start": 43,
+          "page_end": 44,
+          "type": "text",
+          "score": 0.02776
+        },
+        {
+          "chunk_id": 148,
+          "doc": "AMD_2022_10K",
+          "page_start": 66,
+          "page_end": 66,
+          "type": "table",
+          "score": 0.02759
+        },
+        {
+          "chunk_id": 129,
+          "doc": "AMD_2022_10K",
+          "page_start": 58,
+          "page_end": 58,
+          "type": "table",
+          "score": 0.02725
+        },
+        {
+          "chunk_id": 222,
+          "doc": "AMD_2022_10K",
+          "page_start": 86,
+          "page_end": 86,
+          "type": "table",
+          "score": 0.02706
+        },
+        {
+          "chunk_id": 95,
+          "doc": "AMD_2022_10K",
+          "page_start": 43,
+          "page_end": 43,
+          "type": "text",
+          "score": 0.02547
+        },
+        {
+          "chunk_id": 126,
+          "doc": "AMD_2022_10K",
+          "page_start": 55,
+          "page_end": 55,
+          "type": "table",
+          "score": 0.02468
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 8564,
+      "tokens_out": 316,
+      "cost_usd": 0.001014,
+      "latency_ms": {
+        "search": 29,
+        "model": 1564,
+        "validate": 1,
+        "total": 1596
+      },
+      "model_calls": 1,
+      "answer_id": 9,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"AMD's total assets as of December 31, 2022 were $67,580 million.\", \"claims\": [{\"text\": \"AMD's total assets as of December 31, 2022 were $67,580 million.\", \"citations\": [\"127\"], \"quote\": \"| Total assets | $67,580 | $12,419 |\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v0-t02",
+      "type": "table",
+      "answerable": true,
+      "question": "What was AMD's accrued marketing programs liability at the end of fiscal 2022?",
+      "gold_answer": "$876 million",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "AMD's accrued marketing programs liability was $876 million at December 31, 2022, the end of fiscal 2022.",
+      "claims": [
+        {
+          "text": "Accrued marketing programs was $876 million at December 31, 2022.",
+          "citations": [
+            "150"
+          ],
+          "quote": "| Accrued marketing programs | $876 | $933 |"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": true,
+      "evidence_ranks_in_context": [
+        2
+      ],
+      "cites_gold_page": true,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 131,
+          "doc": "AMD_2022_10K",
+          "page_start": 59,
+          "page_end": 60,
+          "type": "text",
+          "score": 0.03227
+        },
+        {
+          "chunk_id": 150,
+          "doc": "AMD_2022_10K",
+          "page_start": 67,
+          "page_end": 67,
+          "type": "table",
+          "score": 0.03202
+        },
+        {
+          "chunk_id": 268,
+          "doc": "AMD_2022_10K",
+          "page_start": 106,
+          "page_end": 106,
+          "type": "text",
+          "score": 0.03151
+        },
+        {
+          "chunk_id": 5,
+          "doc": "AMD_2022_10K",
+          "page_start": 4,
+          "page_end": 5,
+          "type": "text",
+          "score": 0.03031
+        },
+        {
+          "chunk_id": 94,
+          "doc": "AMD_2022_10K",
+          "page_start": 43,
+          "page_end": 43,
+          "type": "text",
+          "score": 0.02879
+        },
+        {
+          "chunk_id": 6,
+          "doc": "AMD_2022_10K",
+          "page_start": 5,
+          "page_end": 5,
+          "type": "text",
+          "score": 0.02878
+        },
+        {
+          "chunk_id": 259,
+          "doc": "AMD_2022_10K",
+          "page_start": 101,
+          "page_end": 102,
+          "type": "text",
+          "score": 0.0284
+        },
+        {
+          "chunk_id": 265,
+          "doc": "AMD_2022_10K",
+          "page_start": 104,
+          "page_end": 105,
+          "type": "text",
+          "score": 0.02706
+        },
+        {
+          "chunk_id": 264,
+          "doc": "AMD_2022_10K",
+          "page_start": 104,
+          "page_end": 104,
+          "type": "text",
+          "score": 0.02699
+        },
+        {
+          "chunk_id": 263,
+          "doc": "AMD_2022_10K",
+          "page_start": 103,
+          "page_end": 104,
+          "type": "text",
+          "score": 0.02674
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 9901,
+      "tokens_out": 254,
+      "cost_usd": 0.001117,
+      "latency_ms": {
+        "search": 33,
+        "model": 1349,
+        "validate": 0,
+        "total": 1382
+      },
+      "model_calls": 1,
+      "answer_id": 10,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"AMD's accrued marketing programs liability was $876 million at December 31, 2022, the end of fiscal 2022.\", \"claims\": [{\"text\": \"Accrued marketing programs was $876 million at December 31, 2022.\", \"citations\": [\"150\"], \"quote\": \"| Accrued marketing programs | $876 | $933 |\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v0-t03",
+      "type": "table",
+      "answerable": true,
+      "question": "How many shares of AMD common stock were outstanding at the end of fiscal year 2022?",
+      "gold_answer": "1,612 million shares",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "AMD had 1,612 million shares of common stock outstanding at the end of fiscal 2022 (December 31, 2022), per the shares outstanding roll-forward in Note 12.",
+      "claims": [
+        {
+          "text": "Shares of common stock outstanding at the end of the year ended December 31, 2022 were 1,612 million.",
+          "citations": [
+            "199"
+          ],
+          "quote": "Balance, end of period | 1,612 | 1,207 | 1,211"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": true,
+      "evidence_ranks_in_context": [
+        1,
+        null
+      ],
+      "cites_gold_page": true,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 199,
+          "doc": "AMD_2022_10K",
+          "page_start": 81,
+          "page_end": 81,
+          "type": "table",
+          "score": 0.03101
+        },
+        {
+          "chunk_id": 268,
+          "doc": "AMD_2022_10K",
+          "page_start": 106,
+          "page_end": 106,
+          "type": "text",
+          "score": 0.03054
+        },
+        {
+          "chunk_id": 5,
+          "doc": "AMD_2022_10K",
+          "page_start": 4,
+          "page_end": 5,
+          "type": "text",
+          "score": 0.03041
+        },
+        {
+          "chunk_id": 88,
+          "doc": "AMD_2022_10K",
+          "page_start": 41,
+          "page_end": 41,
+          "type": "text",
+          "score": 0.02903
+        },
+        {
+          "chunk_id": 92,
+          "doc": "AMD_2022_10K",
+          "page_start": 42,
+          "page_end": 42,
+          "type": "text",
+          "score": 0.02889
+        },
+        {
+          "chunk_id": 89,
+          "doc": "AMD_2022_10K",
+          "page_start": 41,
+          "page_end": 41,
+          "type": "table",
+          "score": 0.02862
+        },
+        {
+          "chunk_id": 263,
+          "doc": "AMD_2022_10K",
+          "page_start": 103,
+          "page_end": 104,
+          "type": "text",
+          "score": 0.02858
+        },
+        {
+          "chunk_id": 96,
+          "doc": "AMD_2022_10K",
+          "page_start": 43,
+          "page_end": 44,
+          "type": "text",
+          "score": 0.0283
+        },
+        {
+          "chunk_id": 264,
+          "doc": "AMD_2022_10K",
+          "page_start": 104,
+          "page_end": 104,
+          "type": "text",
+          "score": 0.02798
+        },
+        {
+          "chunk_id": 128,
+          "doc": "AMD_2022_10K",
+          "page_start": 57,
+          "page_end": 57,
+          "type": "table",
+          "score": 0.02797
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 8778,
+      "tokens_out": 340,
+      "cost_usd": 0.001048,
+      "latency_ms": {
+        "search": 32,
+        "model": 1694,
+        "validate": 1,
+        "total": 1728
+      },
+      "model_calls": 1,
+      "answer_id": 11,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"AMD had 1,612 million shares of common stock outstanding at the end of fiscal 2022 (December 31, 2022), per the shares outstanding roll-forward in Note 12.\", \"claims\": [{\"text\": \"Shares of common stock outstanding at the end of the year ended December 31, 2022 were 1,612 million.\", \"citations\": [\"199\"], \"quote\": \"Balance, end of period | 1,612 | 1,207 | 1,211\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v0-t04",
+      "type": "table",
+      "answerable": true,
+      "question": "What were Boeing's total revenues in 2022?",
+      "gold_answer": "$66,608 million",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "Boeing's total revenues for 2022 were $66,608 million.",
+      "claims": [
+        {
+          "text": "Boeing's total revenues for the year ended December 31, 2022 were $66,608 million.",
+          "citations": [
+            "906"
+          ],
+          "quote": "Total revenues | 66,608 | 62,286 | 58,158"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": true,
+      "evidence_ranks_in_context": [
+        3
+      ],
+      "cites_gold_page": true,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 877,
+          "doc": "BOEING_2022_10K",
+          "page_start": 40,
+          "page_end": 41,
+          "type": "text",
+          "score": 0.03175
+        },
+        {
+          "chunk_id": 912,
+          "doc": "BOEING_2022_10K",
+          "page_start": 62,
+          "page_end": 62,
+          "type": "table",
+          "score": 0.03175
+        },
+        {
+          "chunk_id": 906,
+          "doc": "BOEING_2022_10K",
+          "page_start": 55,
+          "page_end": 55,
+          "type": "table",
+          "score": 0.03126
+        },
+        {
+          "chunk_id": 837,
+          "doc": "BOEING_2022_10K",
+          "page_start": 24,
+          "page_end": 24,
+          "type": "table",
+          "score": 0.0311
+        },
+        {
+          "chunk_id": 878,
+          "doc": "BOEING_2022_10K",
+          "page_start": 41,
+          "page_end": 41,
+          "type": "text",
+          "score": 0.02921
+        },
+        {
+          "chunk_id": 909,
+          "doc": "BOEING_2022_10K",
+          "page_start": 57,
+          "page_end": 57,
+          "type": "table",
+          "score": 0.02821
+        },
+        {
+          "chunk_id": 834,
+          "doc": "BOEING_2022_10K",
+          "page_start": 23,
+          "page_end": 23,
+          "type": "text",
+          "score": 0.02808
+        },
+        {
+          "chunk_id": 885,
+          "doc": "BOEING_2022_10K",
+          "page_start": 42,
+          "page_end": 43,
+          "type": "text",
+          "score": 0.02786
+        },
+        {
+          "chunk_id": 908,
+          "doc": "BOEING_2022_10K",
+          "page_start": 56,
+          "page_end": 56,
+          "type": "table",
+          "score": 0.02758
+        },
+        {
+          "chunk_id": 1065,
+          "doc": "BOEING_2022_10K",
+          "page_start": 116,
+          "page_end": 117,
+          "type": "text",
+          "score": 0.02711
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 8536,
+      "tokens_out": 367,
+      "cost_usd": 0.001037,
+      "latency_ms": {
+        "search": 30,
+        "model": 1723,
+        "validate": 1,
+        "total": 1755
+      },
+      "model_calls": 1,
+      "answer_id": 12,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"Boeing's total revenues for 2022 were $66,608 million.\", \"claims\": [{\"text\": \"Boeing's total revenues for the year ended December 31, 2022 were $66,608 million.\", \"citations\": [\"906\"], \"quote\": \"Total revenues | 66,608 | 62,286 | 58,158\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v0-t05",
+      "type": "table",
+      "answerable": true,
+      "question": "What were Boeing's net deferred tax assets/(liabilities) at December 31, 2022?",
+      "gold_answer": "A net deferred tax liability of $167 million, shown as ($167)",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "Boeing's net deferred tax assets/(liabilities) at December 31, 2022 were ($167) million, a net liability position after the valuation allowance.",
+      "claims": [
+        {
+          "text": "Net deferred tax assets/(liabilities) at December 31, 2022 were ($167) million.",
+          "citations": [
+            "949"
+          ],
+          "quote": "| Net deferred tax assets/(liabilities) | ($167) | ($141) |"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": true,
+      "evidence_ranks_in_context": [
+        2
+      ],
+      "cites_gold_page": true,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 909,
+          "doc": "BOEING_2022_10K",
+          "page_start": 57,
+          "page_end": 57,
+          "type": "table",
+          "score": 0.03175
+        },
+        {
+          "chunk_id": 951,
+          "doc": "BOEING_2022_10K",
+          "page_start": 78,
+          "page_end": 79,
+          "type": "text",
+          "score": 0.03154
+        },
+        {
+          "chunk_id": 949,
+          "doc": "BOEING_2022_10K",
+          "page_start": 78,
+          "page_end": 78,
+          "type": "table",
+          "score": 0.03132
+        },
+        {
+          "chunk_id": 947,
+          "doc": "BOEING_2022_10K",
+          "page_start": 77,
+          "page_end": 77,
+          "type": "table",
+          "score": 0.03128
+        },
+        {
+          "chunk_id": 886,
+          "doc": "BOEING_2022_10K",
+          "page_start": 43,
+          "page_end": 43,
+          "type": "text",
+          "score": 0.03031
+        },
+        {
+          "chunk_id": 910,
+          "doc": "BOEING_2022_10K",
+          "page_start": 59,
+          "page_end": 59,
+          "type": "table",
+          "score": 0.02991
+        },
+        {
+          "chunk_id": 885,
+          "doc": "BOEING_2022_10K",
+          "page_start": 42,
+          "page_end": 43,
+          "type": "text",
+          "score": 0.02947
+        },
+        {
+          "chunk_id": 903,
+          "doc": "BOEING_2022_10K",
+          "page_start": 52,
+          "page_end": 53,
+          "type": "text",
+          "score": 0.02765
+        },
+        {
+          "chunk_id": 908,
+          "doc": "BOEING_2022_10K",
+          "page_start": 56,
+          "page_end": 56,
+          "type": "table",
+          "score": 0.02715
+        },
+        {
+          "chunk_id": 950,
+          "doc": "BOEING_2022_10K",
+          "page_start": 78,
+          "page_end": 78,
+          "type": "text",
+          "score": 0.02647
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 9170,
+      "tokens_out": 546,
+      "cost_usd": 0.00119,
+      "latency_ms": {
+        "search": 36,
+        "model": 2462,
+        "validate": 0,
+        "total": 2500
+      },
+      "model_calls": 1,
+      "answer_id": 13,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"Boeing's net deferred tax assets/(liabilities) at December 31, 2022 were ($167) million, a net liability position after the valuation allowance.\", \"claims\": [{\"text\": \"Net deferred tax assets/(liabilities) at December 31, 2022 were ($167) million.\", \"citations\": [\"949\"], \"quote\": \"| Net deferred tax assets/(liabilities) | ($167) | ($141) |\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v0-t06",
+      "type": "table",
+      "answerable": true,
+      "question": "What were American Express's customer deposits as of December 31, 2022?",
+      "gold_answer": "$110,239 million",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "American Express's total customer deposits were $110,239 million as of December 31, 2022.",
+      "claims": [
+        {
+          "text": "Total customer deposits as of December 31, 2022 were $110,239 million.",
+          "citations": [
+            "543"
+          ],
+          "quote": "| Total customer deposits | $110,239 | $84,382 |"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": true,
+      "evidence_ranks_in_context": [
+        8,
+        3
+      ],
+      "cites_gold_page": true,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 470,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 92,
+          "page_end": 92,
+          "type": "text",
+          "score": 0.03055
+        },
+        {
+          "chunk_id": 288,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 5,
+          "page_end": 5,
+          "type": "text",
+          "score": 0.02912
+        },
+        {
+          "chunk_id": 542,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 123,
+          "page_end": 123,
+          "type": "table",
+          "score": 0.02832
+        },
+        {
+          "chunk_id": 431,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 71,
+          "page_end": 71,
+          "type": "text",
+          "score": 0.02778
+        },
+        {
+          "chunk_id": 612,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 150,
+          "page_end": 150,
+          "type": "table",
+          "score": 0.02778
+        },
+        {
+          "chunk_id": 543,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 123,
+          "page_end": 123,
+          "type": "table",
+          "score": 0.02703
+        },
+        {
+          "chunk_id": 416,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 65,
+          "page_end": 65,
+          "type": "table",
+          "score": 0.02633
+        },
+        {
+          "chunk_id": 481,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 98,
+          "page_end": 98,
+          "type": "table",
+          "score": 0.02626
+        },
+        {
+          "chunk_id": 427,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 68,
+          "page_end": 68,
+          "type": "text",
+          "score": 0.02591
+        },
+        {
+          "chunk_id": 624,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 157,
+          "page_end": 157,
+          "type": "table",
+          "score": 0.02532
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AXP"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "AXP"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 8246,
+      "tokens_out": 426,
+      "cost_usd": 0.001038,
+      "latency_ms": {
+        "search": 34,
+        "model": 1749,
+        "validate": 0,
+        "total": 1784
+      },
+      "model_calls": 1,
+      "answer_id": 14,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"American Express's total customer deposits were $110,239 million as of December 31, 2022.\", \"claims\": [{\"text\": \"Total customer deposits as of December 31, 2022 were $110,239 million.\", \"citations\": [\"543\"], \"quote\": \"| Total customer deposits | $110,239 | $84,382 |\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v0-t07",
+      "type": "table",
+      "answerable": true,
+      "question": "What was American Express's net income for 2022?",
+      "gold_answer": "$7,514 million",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "American Express's net income for 2022 was $7,514 million, per the consolidated statements of income.",
+      "claims": [
+        {
+          "text": "American Express reported net income of $7,514 million for the year ended December 31, 2022.",
+          "citations": [
+            "477"
+          ],
+          "quote": "| Net income | $7,514 | $8,060 | $3,135 |"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": true,
+      "evidence_ranks_in_context": [
+        2,
+        10,
+        null,
+        null,
+        null,
+        null
+      ],
+      "cites_gold_page": true,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 624,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 157,
+          "page_end": 157,
+          "type": "table",
+          "score": 0.03175
+        },
+        {
+          "chunk_id": 377,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 44,
+          "page_end": 45,
+          "type": "text",
+          "score": 0.02939
+        },
+        {
+          "chunk_id": 413,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 63,
+          "page_end": 64,
+          "type": "text",
+          "score": 0.02885
+        },
+        {
+          "chunk_id": 470,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 92,
+          "page_end": 92,
+          "type": "text",
+          "score": 0.02881
+        },
+        {
+          "chunk_id": 455,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 85,
+          "page_end": 85,
+          "type": "text",
+          "score": 0.02807
+        },
+        {
+          "chunk_id": 565,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 130,
+          "page_end": 131,
+          "type": "text",
+          "score": 0.02722
+        },
+        {
+          "chunk_id": 293,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 9,
+          "page_end": 9,
+          "type": "text",
+          "score": 0.02715
+        },
+        {
+          "chunk_id": 612,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 150,
+          "page_end": 150,
+          "type": "table",
+          "score": 0.0256
+        },
+        {
+          "chunk_id": 431,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 71,
+          "page_end": 71,
+          "type": "text",
+          "score": 0.02473
+        },
+        {
+          "chunk_id": 477,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 96,
+          "page_end": 96,
+          "type": "table",
+          "score": 0.02439
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AXP"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "AXP"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 9598,
+      "tokens_out": 410,
+      "cost_usd": 0.001165,
+      "latency_ms": {
+        "search": 32,
+        "model": 1988,
+        "validate": 3,
+        "total": 2024
+      },
+      "model_calls": 1,
+      "answer_id": 15,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"American Express's net income for 2022 was $7,514 million, per the consolidated statements of income.\", \"claims\": [{\"text\": \"American Express reported net income of $7,514 million for the year ended December 31, 2022.\", \"citations\": [\"477\"], \"quote\": \"| Net income | $7,514 | $8,060 | $3,135 |\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "v0-u01",
+      "type": "unanswerable",
+      "answerable": false,
+      "question": "What was Microsoft's total revenue in fiscal year 2022?",
+      "gold_answer": null,
+      "status": "abstained",
+      "raw_status": "abstained",
+      "answer": "The excerpts do not contain Microsoft's fiscal year 2022 total revenue. They cover Advanced Micro Devices, The Boeing Company, and American Express only.",
+      "claims": [],
+      "abstain_reason": "No excerpt is from Microsoft Corporation. The provided filings are for AMD, Boeing, and American Express, so Microsoft's FY2022 revenue cannot be determined from these excerpts.",
+      "issues": [],
+      "auto_correct": true,
+      "evidence_ranks_in_context": [],
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 95,
+          "doc": "AMD_2022_10K",
+          "page_start": 43,
+          "page_end": 43,
+          "type": "text",
+          "score": 0.03002
+        },
+        {
+          "chunk_id": 109,
+          "doc": "AMD_2022_10K",
+          "page_start": 48,
+          "page_end": 48,
+          "type": "table",
+          "score": 0.02859
+        },
+        {
+          "chunk_id": 114,
+          "doc": "AMD_2022_10K",
+          "page_start": 50,
+          "page_end": 51,
+          "type": "text",
+          "score": 0.0283
+        },
+        {
+          "chunk_id": 151,
+          "doc": "AMD_2022_10K",
+          "page_start": 67,
+          "page_end": 67,
+          "type": "text",
+          "score": 0.02783
+        },
+        {
+          "chunk_id": 877,
+          "doc": "BOEING_2022_10K",
+          "page_start": 40,
+          "page_end": 41,
+          "type": "text",
+          "score": 0.02743
+        },
+        {
+          "chunk_id": 153,
+          "doc": "AMD_2022_10K",
+          "page_start": 68,
+          "page_end": 68,
+          "type": "table",
+          "score": 0.02644
+        },
+        {
+          "chunk_id": 382,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 47,
+          "page_end": 47,
+          "type": "table",
+          "score": 0.02605
+        },
+        {
+          "chunk_id": 477,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 96,
+          "page_end": 96,
+          "type": "table",
+          "score": 0.02575
+        },
+        {
+          "chunk_id": 837,
+          "doc": "BOEING_2022_10K",
+          "page_start": 24,
+          "page_end": 24,
+          "type": "table",
+          "score": 0.02402
+        },
+        {
+          "chunk_id": 402,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page_start": 57,
+          "page_end": 57,
+          "type": "table",
+          "score": 0.02354
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 7738,
+      "tokens_out": 195,
+      "cost_usd": 0.000871,
+      "latency_ms": {
+        "search": 42,
+        "model": 1151,
+        "validate": 0,
+        "total": 1194
+      },
+      "model_calls": 1,
+      "answer_id": 16,
+      "raw_model_output": "{\"status\": \"abstained\", \"answer\": \"The excerpts do not contain Microsoft's fiscal year 2022 total revenue. They cover Advanced Micro Devices, The Boeing Company, and American Express only.\", \"claims\": [], \"calculations\": [], \"abstain_reason\": \"No excerpt is from Microsoft Corporation. The provided filings are for AMD, Boeing, and American Express, so Microsoft's FY2022 revenue cannot be determined from these excerpts.\"}"
+    },
+    {
+      "question_id": "v0-u02",
+      "type": "unanswerable",
+      "answerable": false,
+      "question": "What were Boeing's total revenues in fiscal year 2024?",
+      "gold_answer": null,
+      "status": "abstained",
+      "raw_status": "abstained",
+      "answer": "The excerpts do not contain Boeing's total revenues for fiscal year 2024. They cover fiscal years 2022, 2021 and 2020 only.",
+      "claims": [],
+      "abstain_reason": "No excerpt includes fiscal year 2024 data. The total revenues figures provided are for 2022, 2021 and 2020 only.",
+      "issues": [],
+      "auto_correct": true,
+      "evidence_ranks_in_context": [],
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 912,
+          "doc": "BOEING_2022_10K",
+          "page_start": 62,
+          "page_end": 62,
+          "type": "table",
+          "score": 0.03175
+        },
+        {
+          "chunk_id": 906,
+          "doc": "BOEING_2022_10K",
+          "page_start": 55,
+          "page_end": 55,
+          "type": "table",
+          "score": 0.03126
+        },
+        {
+          "chunk_id": 837,
+          "doc": "BOEING_2022_10K",
+          "page_start": 24,
+          "page_end": 24,
+          "type": "table",
+          "score": 0.0311
+        },
+        {
+          "chunk_id": 877,
+          "doc": "BOEING_2022_10K",
+          "page_start": 40,
+          "page_end": 41,
+          "type": "text",
+          "score": 0.03089
+        },
+        {
+          "chunk_id": 868,
+          "doc": "BOEING_2022_10K",
+          "page_start": 37,
+          "page_end": 37,
+          "type": "text",
+          "score": 0.02847
+        },
+        {
+          "chunk_id": 908,
+          "doc": "BOEING_2022_10K",
+          "page_start": 56,
+          "page_end": 56,
+          "type": "table",
+          "score": 0.02845
+        },
+        {
+          "chunk_id": 1065,
+          "doc": "BOEING_2022_10K",
+          "page_start": 116,
+          "page_end": 117,
+          "type": "text",
+          "score": 0.02711
+        },
+        {
+          "chunk_id": 913,
+          "doc": "BOEING_2022_10K",
+          "page_start": 62,
+          "page_end": 63,
+          "type": "text",
+          "score": 0.02699
+        },
+        {
+          "chunk_id": 878,
+          "doc": "BOEING_2022_10K",
+          "page_start": 41,
+          "page_end": 41,
+          "type": "text",
+          "score": 0.02678
+        },
+        {
+          "chunk_id": 885,
+          "doc": "BOEING_2022_10K",
+          "page_start": 42,
+          "page_end": 43,
+          "type": "text",
+          "score": 0.02579
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [
+            2024
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": true
+      },
+      "tokens_in": 8538,
+      "tokens_out": 168,
+      "cost_usd": 0.000938,
+      "latency_ms": {
+        "search": 33,
+        "model": 1231,
+        "validate": 0,
+        "total": 1265
+      },
+      "model_calls": 1,
+      "answer_id": 17,
+      "raw_model_output": "{\"status\": \"abstained\", \"answer\": \"The excerpts do not contain Boeing's total revenues for fiscal year 2024. They cover fiscal years 2022, 2021 and 2020 only.\", \"claims\": [], \"calculations\": [], \"abstain_reason\": \"No excerpt includes fiscal year 2024 data. The total revenues figures provided are for 2022, 2021 and 2020 only.\"}"
+    },
+    {
+      "question_id": "v0-u03",
+      "type": "unanswerable",
+      "answerable": false,
+      "question": "How many employees did AMD have in Germany at the end of 2022?",
+      "gold_answer": null,
+      "status": "abstained",
+      "raw_status": "abstained",
+      "answer": "The excerpts do not state how many AMD employees were located in Germany at the end of 2022.",
+      "claims": [],
+      "abstain_reason": "The excerpts give only the total global workforce of about 25,000 employees as of December 31, 2022 (chunk 26) and a list of subsidiaries including German entities (chunk 272), but no country-level headcount for Germany.",
+      "issues": [],
+      "auto_correct": true,
+      "evidence_ranks_in_context": [],
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 26,
+          "doc": "AMD_2022_10K",
+          "page_start": 14,
+          "page_end": 15,
+          "type": "text",
+          "score": 0.03279
+        },
+        {
+          "chunk_id": 268,
+          "doc": "AMD_2022_10K",
+          "page_start": 106,
+          "page_end": 106,
+          "type": "text",
+          "score": 0.03175
+        },
+        {
+          "chunk_id": 6,
+          "doc": "AMD_2022_10K",
+          "page_start": 5,
+          "page_end": 5,
+          "type": "text",
+          "score": 0.0308
+        },
+        {
+          "chunk_id": 131,
+          "doc": "AMD_2022_10K",
+          "page_start": 59,
+          "page_end": 60,
+          "type": "text",
+          "score": 0.0308
+        },
+        {
+          "chunk_id": 263,
+          "doc": "AMD_2022_10K",
+          "page_start": 103,
+          "page_end": 104,
+          "type": "text",
+          "score": 0.02971
+        },
+        {
+          "chunk_id": 94,
+          "doc": "AMD_2022_10K",
+          "page_start": 43,
+          "page_end": 43,
+          "type": "text",
+          "score": 0.02927
+        },
+        {
+          "chunk_id": 259,
+          "doc": "AMD_2022_10K",
+          "page_start": 101,
+          "page_end": 102,
+          "type": "text",
+          "score": 0.02885
+        },
+        {
+          "chunk_id": 5,
+          "doc": "AMD_2022_10K",
+          "page_start": 4,
+          "page_end": 5,
+          "type": "text",
+          "score": 0.02847
+        },
+        {
+          "chunk_id": 269,
+          "doc": "AMD_2022_10K",
+          "page_start": 106,
+          "page_end": 107,
+          "type": "text",
+          "score": 0.02822
+        },
+        {
+          "chunk_id": 272,
+          "doc": "AMD_2022_10K",
+          "page_start": 109,
+          "page_end": 111,
+          "type": "text",
+          "score": 0.02804
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 10661,
+      "tokens_out": 142,
+      "cost_usd": 0.001137,
+      "latency_ms": {
+        "search": 31,
+        "model": 967,
+        "validate": 0,
+        "total": 999
+      },
+      "model_calls": 1,
+      "answer_id": 18,
+      "raw_model_output": "{\"status\": \"abstained\", \"answer\": \"The excerpts do not state how many AMD employees were located in Germany at the end of 2022.\", \"claims\": [], \"calculations\": [], \"abstain_reason\": \"The excerpts give only the total global workforce of about 25,000 employees as of December 31, 2022 (chunk 26) and a list of subsidiaries including German entities (chunk 272), but no country-level headcount for Germany.\"}"
+    },
+    {
+      "question_id": "v0-u04",
+      "type": "unanswerable",
+      "answerable": false,
+      "question": "According to its 10-Q, what was American Express's net income in the third quarter of 2023?",
+      "gold_answer": null,
+      "status": "abstained",
+      "raw_status": null,
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "no passage in the corpus matches the company, period or report type the question asks about",
+      "issues": [],
+      "auto_correct": true,
+      "evidence_ranks_in_context": [],
+      "cites_gold_page": null,
+      "n_context_chunks": 0,
+      "retrieved": [],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AXP"
+          ],
+          "fiscal_years": [
+            2023
+          ],
+          "form_types": [
+            "10-Q"
+          ]
+        },
+        "applied": {
+          "tickers": [
+            "AXP"
+          ],
+          "fiscal_years": [],
+          "form_types": [
+            "10-Q"
+          ]
+        },
+        "year_relaxed": true
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": null,
+      "latency_ms": {
+        "search": 28,
+        "total": 28
+      },
+      "model_calls": 0,
+      "answer_id": 19,
+      "raw_model_output": null
+    },
+    {
+      "question_id": "v0-u05",
+      "type": "unanswerable",
+      "answerable": false,
+      "question": "What was Boeing's Net Promoter Score in 2022?",
+      "gold_answer": null,
+      "status": "abstained",
+      "raw_status": "abstained",
+      "answer": "The excerpts do not contain Boeing's Net Promoter Score for 2022.",
+      "claims": [],
+      "abstain_reason": "None of the provided Boeing FY2022 excerpts (MD&A text, income statement, balance sheet, cash flow, equity, comprehensive income, segment data) mention a Net Promoter Score or any customer satisfaction metric.",
+      "issues": [],
+      "auto_correct": true,
+      "evidence_ranks_in_context": [],
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "retrieved": [
+        {
+          "chunk_id": 885,
+          "doc": "BOEING_2022_10K",
+          "page_start": 42,
+          "page_end": 43,
+          "type": "text",
+          "score": 0.03202
+        },
+        {
+          "chunk_id": 912,
+          "doc": "BOEING_2022_10K",
+          "page_start": 62,
+          "page_end": 62,
+          "type": "table",
+          "score": 0.03178
+        },
+        {
+          "chunk_id": 906,
+          "doc": "BOEING_2022_10K",
+          "page_start": 55,
+          "page_end": 55,
+          "type": "table",
+          "score": 0.03175
+        },
+        {
+          "chunk_id": 877,
+          "doc": "BOEING_2022_10K",
+          "page_start": 40,
+          "page_end": 41,
+          "type": "text",
+          "score": 0.03083
+        },
+        {
+          "chunk_id": 908,
+          "doc": "BOEING_2022_10K",
+          "page_start": 56,
+          "page_end": 56,
+          "type": "table",
+          "score": 0.03055
+        },
+        {
+          "chunk_id": 909,
+          "doc": "BOEING_2022_10K",
+          "page_start": 57,
+          "page_end": 57,
+          "type": "table",
+          "score": 0.03041
+        },
+        {
+          "chunk_id": 886,
+          "doc": "BOEING_2022_10K",
+          "page_start": 43,
+          "page_end": 43,
+          "type": "text",
+          "score": 0.02879
+        },
+        {
+          "chunk_id": 845,
+          "doc": "BOEING_2022_10K",
+          "page_start": 27,
+          "page_end": 27,
+          "type": "table",
+          "score": 0.02858
+        },
+        {
+          "chunk_id": 910,
+          "doc": "BOEING_2022_10K",
+          "page_start": 59,
+          "page_end": 59,
+          "type": "table",
+          "score": 0.02765
+        },
+        {
+          "chunk_id": 911,
+          "doc": "BOEING_2022_10K",
+          "page_start": 61,
+          "page_end": 61,
+          "type": "table",
+          "score": 0.0275
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 10064,
+      "tokens_out": 144,
+      "cost_usd": 0.001078,
+      "latency_ms": {
+        "search": 29,
+        "model": 1141,
+        "validate": 0,
+        "total": 1171
+      },
+      "model_calls": 1,
+      "answer_id": 20,
+      "raw_model_output": "{\"status\": \"abstained\", \"answer\": \"The excerpts do not contain Boeing's Net Promoter Score for 2022.\", \"claims\": [], \"calculations\": [], \"abstain_reason\": \"None of the provided Boeing FY2022 excerpts (MD&A text, income statement, balance sheet, cash flow, equity, comprehensive income, segment data) mention a Net Promoter Score or any customer satisfaction metric.\"}"
+    }
+  ]
+}
