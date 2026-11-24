@@ -1,0 +1,4491 @@
+{
+  "run_id": 2,
+  "config": "hybrid-bm25-rrf10-report-x",
+  "settings": {
+    "mode": "hybrid",
+    "use_filters": true,
+    "k": 50,
+    "candidates": 50,
+    "rrf_k": 10,
+    "normalization": 0,
+    "relax_year": true,
+    "ranker": "bm25",
+    "scope": "report",
+    "dense": "chunk",
+    "expand": true,
+    "rerank": null,
+    "rerank_candidates": 50
+  },
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed 0.9.1)",
+  "git_sha": "fbb31b37e900ac743a613bd70f4e9ecbaf72f037",
+  "git_dirty": false,
+  "testset": "v1.jsonl",
+  "testset_sha256": "2d81f0f2b38756f0d92b1e4800535b35b27f1992223f5099708e011e9c2642eb",
+  "corpus_version": "v1.0",
+  "db_backend": "psycopg",
+  "summary": {
+    "n_questions": 36,
+    "n_answerable": 21,
+    "passage": {
+      "recall@5": 0.619,
+      "recall@10": 0.7143,
+      "recall@20": 0.8095,
+      "recall@50": 0.8095
+    },
+    "any": {
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "recall@20": 0.0,
+      "recall@50": 0.0
+    },
+    "all": {
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "recall@20": 0.0,
+      "recall@50": 0.0
+    },
+    "by_type_passage": {
+      "fact": {
+        "n": 21,
+        "recall@5": 0.619,
+        "recall@10": 0.7143,
+        "recall@20": 0.8095,
+        "recall@50": 0.8095
+      }
+    },
+    "by_type_any": {
+      "fact": {
+        "n": 21,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "recall@20": 0.0,
+        "recall@50": 0.0
+      }
+    },
+    "answer_keys": {
+      "n": 21,
+      "recall@5": 0.7143,
+      "recall@10": 0.8095,
+      "recall@20": 0.9048,
+      "recall@50": 0.9524
+    },
+    "by_type_answer_keys": {
+      "fact": {
+        "n": 21,
+        "recall@5": 0.7143,
+        "recall@10": 0.8095,
+        "recall@20": 0.9048,
+        "recall@50": 0.9524
+      }
+    },
+    "answer_keys_without_screened": {
+      "n": 21,
+      "recall@5": 0.7143,
+      "recall@10": 0.8095,
+      "recall@20": 0.9048,
+      "recall@50": 0.9524
+    },
+    "passage_without_screened": {
+      "n": 21,
+      "recall@5": 0.619,
+      "recall@10": 0.7143,
+      "recall@20": 0.8095,
+      "recall@50": 0.8095
+    },
+    "unanswerable_with_zero_hits": 0,
+    "n_unanswerable": 15,
+    "median_latency_ms": 2110.0
+  },
+  "per_question": [
+    {
+      "question_id": "v1-fb-00288",
+      "type": "fact",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null
+      ],
+      "passage_ranks": [
+        null
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": null,
+      "has_answer_keys": true,
+      "screened": false,
+      "answer_key_rank": 1,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [
+          "3M_2023Q2_10Q",
+          "ADOBE_2023Q2_10Q",
+          "AMD_2023Q2_10Q",
+          "AMERICANEXPRESS_2023Q2_10Q",
+          "BESTBUY_2024Q2_10Q",
+          "BOEING_2023Q2_10Q",
+          "JOHNSON_JOHNSON_2023Q2_10Q",
+          "PEPSICO_2023Q2_10Q",
+          "PFIZER_2023Q2_10Q",
+          "VERIZON_2023Q2_10Q"
+        ],
+        "year_relaxed": false
+      },
+      "latency_ms": 2860.5,
+      "top": [
+        {
+          "chunk_id": 14323,
+          "doc": "BESTBUY_2024Q2_10Q",
+          "page": null,
+          "type": "table",
+          "score": 0.4514
+        },
+        {
+          "chunk_id": 13012,
+          "doc": "VERIZON_2023Q2_10Q",
+          "page": null,
+          "type": "table",
+          "score": 0.4469
+        },
+        {
+          "chunk_id": 2735,
+          "doc": "AMERICANEXPRESS_2023Q2_10Q",
+          "page": null,
+          "type": "table",
+          "score": 0.37347
+        },
+        {
+          "chunk_id": 15589,
+          "doc": "ADOBE_2023Q2_10Q",
+          "page": null,
+          "type": "table",
+          "score": 0.36567
+        },
+        {
+          "chunk_id": 13011,
+          "doc": "VERIZON_2023Q2_10Q",
+          "page": null,
+          "type": "text",
+          "score": 0.33575
+        }
+      ],
+      "top_ids": [
+        14323,
+        13012,
+        2735,
+        15589,
+        13011,
+        14378,
+        15661,
+        7809,
+        14377,
+        4491,
+        13149,
+        14390,
+        15590,
+        11269,
+        5975,
+        945,
+        14386,
+        5909,
+        14379,
+        7807,
+        9574,
+        7626,
+        7811,
+        9583,
+        947,
+        7783,
+        9582,
+        9488,
+        11273,
+        14368,
+        14319,
+        7627,
+        14380,
+        5865,
+        7687,
+        4493,
+        15659,
+        15660,
+        14333,
+        15588,
+        9462,
+        9569,
+        14391,
+        4384,
+        13009,
+        11291,
+        13008,
+        972,
+        14322,
+        2795
+      ],
+      "extra_queries": [
+        "cash and cash equivalents decrease net change in cash balance sheet",
+        "consolidated balance sheets cash and cash equivalents total current assets short-term investments marketable securities",
+        "Cash and cash equivalents decreased from $X million at fiscal year end 2023 to $X million as of the end of the second quarter of fiscal 2024"
+      ]
+    },
+    {
+      "question_id": "v1-fb-00302",
+      "type": "fact",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null
+      ],
+      "passage_ranks": [
+        5
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 5,
+      "has_answer_keys": true,
+      "screened": false,
+      "answer_key_rank": 2,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [
+          "PFIZER_2020_10K",
+          "PFIZER_2021_10K"
+        ],
+        "year_relaxed": false
+      },
+      "latency_ms": 2110.0,
+      "top": [
+        {
+          "chunk_id": 10962,
+          "doc": "PFIZER_2020_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.49592
+        },
+        {
+          "chunk_id": 10578,
+          "doc": "PFIZER_2021_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.47944
+        },
+        {
+          "chunk_id": 10511,
+          "doc": "PFIZER_2021_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.32386
+        },
+        {
+          "chunk_id": 10579,
+          "doc": "PFIZER_2021_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.30356
+        },
+        {
+          "chunk_id": 10475,
+          "doc": "PFIZER_2021_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.29251
+        }
+      ],
+      "top_ids": [
+        10962,
+        10578,
+        10511,
+        10579,
+        10475,
+        10871,
+        10963,
+        10496,
+        10850,
+        10885,
+        10543,
+        10497,
+        10872,
+        10462,
+        10926,
+        10479,
+        10886,
+        10838,
+        10512,
+        10854,
+        10387,
+        10532,
+        10617,
+        10728,
+        10760,
+        10910,
+        11011,
+        10727,
+        10839,
+        10698,
+        10648,
+        10349,
+        10318,
+        10436,
+        10577,
+        10717,
+        10431,
+        10509,
+        10571,
+        10883,
+        10621,
+        10485,
+        10352,
+        10441,
+        11015,
+        10448,
+        10457,
+        10338,
+        10438,
+        10650
+      ],
+      "extra_queries": [
+        "property plant and equipment net accumulated depreciation capital expenditures",
+        "consolidated balance sheets property, plant and equipment, less accumulated depreciation; total assets; net property and equipment note",
+        "Property, plant and equipment, net was $X billion at December 31, 2021 compared with $X billion at December 31, 2020"
+      ]
+    },
+    {
+      "question_id": "v1-fb-00669",
+      "type": "fact",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null
+      ],
+      "passage_ranks": [
+        2
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 2,
+      "has_answer_keys": true,
+      "screened": false,
+      "answer_key_rank": 2,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [
+          "JOHNSON_JOHNSON_2022_10K"
+        ],
+        "year_relaxed": false
+      },
+      "latency_ms": 2753.4,
+      "top": [
+        {
+          "chunk_id": 8405,
+          "doc": "JOHNSON_JOHNSON_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.35978
+        },
+        {
+          "chunk_id": 8399,
+          "doc": "JOHNSON_JOHNSON_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.34563
+        },
+        {
+          "chunk_id": 8419,
+          "doc": "JOHNSON_JOHNSON_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.34469
+        },
+        {
+          "chunk_id": 8428,
+          "doc": "JOHNSON_JOHNSON_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.28788
+        },
+        {
+          "chunk_id": 8447,
+          "doc": "JOHNSON_JOHNSON_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.28682
+        }
+      ],
+      "top_ids": [
+        8405,
+        8399,
+        8419,
+        8428,
+        8447,
+        8544,
+        8446,
+        8406,
+        8437,
+        8418,
+        8550,
+        8390,
+        8443,
+        8429,
+        8391,
+        8539,
+        8403,
+        8356,
+        8545,
+        8324,
+        8451,
+        8388,
+        8325,
+        8393,
+        8351,
+        8445,
+        8481,
+        8386,
+        8400,
+        8603,
+        8352,
+        8464,
+        8469,
+        8387,
+        8420,
+        8450,
+        8402,
+        8401,
+        8500,
+        8417,
+        8416,
+        8398,
+        8463,
+        8394,
+        8345,
+        8468,
+        8427,
+        8349,
+        8465,
+        8470
+      ],
+      "extra_queries": [
+        "gross margin cost of products sold change drivers pharmaceutical medical devices consumer sales",
+        "consolidated statements of earnings cost of products sold gross profit selling marketing and administrative expense",
+        "Gross margin as a percentage of sales was X% in 2022 compared to X% in 2021, primarily due to changes in product mix, pricing and manufacturing costs"
+      ]
+    },
+    {
+      "question_id": "v1-fb-00702",
+      "type": "fact",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null
+      ],
+      "passage_ranks": [
+        null
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": null,
+      "has_answer_keys": true,
+      "screened": false,
+      "answer_key_rank": 47,
+      "filters": {
+        "tickers": [
+          "PFE"
+        ],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [],
+        "year_relaxed": true
+      },
+      "latency_ms": 5209.2,
+      "top": [
+        {
+          "chunk_id": 11314,
+          "doc": "PFIZER_2023Q2_10Q",
+          "page": null,
+          "type": "text",
+          "score": 0.24502
+        },
+        {
+          "chunk_id": 11135,
+          "doc": "PFIZER_2023Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 0.21379
+        },
+        {
+          "chunk_id": 10830,
+          "doc": "PFIZER_2020_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.21365
+        },
+        {
+          "chunk_id": 10957,
+          "doc": "PFIZER_2020_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.19135
+        },
+        {
+          "chunk_id": 10449,
+          "doc": "PFIZER_2021_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.1552
+        }
+      ],
+      "top_ids": [
+        11314,
+        11135,
+        10830,
+        10957,
+        10449,
+        10886,
+        10910,
+        10828,
+        10914,
+        11465,
+        11489,
+        11205,
+        10155,
+        10436,
+        10132,
+        11707,
+        10448,
+        10573,
+        10772,
+        10532,
+        11633,
+        10825,
+        11288,
+        10911,
+        10829,
+        11622,
+        11658,
+        10510,
+        10827,
+        10457,
+        10568,
+        10819,
+        10072,
+        10813,
+        10649,
+        10817,
+        10431,
+        10514,
+        11218,
+        10463,
+        11052,
+        10446,
+        10447,
+        10818,
+        10071,
+        11398,
+        10775,
+        11565,
+        11216,
+        11725
+      ],
+      "extra_queries": [
+        "gain on divestiture sale of business nonrecurring one-time items net income impact",
+        "consolidated statements of income other (income)/deductions gains on disposal of businesses and equity investments",
+        "In 2019, the Company recognized a pre-tax gain of $X million from the sale of an investment, which increased net income by $X million"
+      ]
+    },
+    {
+      "question_id": "v1-fb-00720",
+      "type": "fact",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null
+      ],
+      "passage_ranks": [
+        8
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 8,
+      "has_answer_keys": true,
+      "screened": false,
+      "answer_key_rank": 8,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [
+          "AMERICANEXPRESS_2022_10K"
+        ],
+        "year_relaxed": false
+      },
+      "latency_ms": 2219.9,
+      "top": [
+        {
+          "chunk_id": 1662,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.4806
+        },
+        {
+          "chunk_id": 1451,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.41301
+        },
+        {
+          "chunk_id": 1444,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.41289
+        },
+        {
+          "chunk_id": 1446,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.40963
+        },
+        {
+          "chunk_id": 1505,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.40204
+        }
+      ],
+      "top_ids": [
+        1662,
+        1451,
+        1444,
+        1446,
+        1505,
+        1504,
+        1431,
+        1523,
+        1457,
+        1456,
+        1502,
+        1443,
+        1535,
+        1534,
+        1427,
+        1461,
+        1430,
+        1435,
+        1428,
+        1423,
+        1536,
+        1332,
+        1537,
+        1429,
+        1452,
+        1498,
+        1481,
+        1503,
+        1455,
+        1508,
+        1463,
+        1569,
+        1380,
+        1378,
+        1516,
+        1533,
+        1330,
+        1422,
+        1655,
+        1598,
+        1441,
+        1544,
+        1401,
+        1678,
+        1532,
+        1697,
+        1447,
+        1426,
+        1661,
+        1450
+      ],
+      "extra_queries": [
+        "gross margin drivers discount revenue net interest income card member services provisions for losses operating expenses",
+        "consolidated statements of income discount revenue net card fees card member rewards marketing and promotion expenses total revenues net of interest expense",
+        "Total revenues net of interest expense increased X percent driven by higher discount revenue and net card fees, while card member rewards and provisions for losses increased, partially offset by lower operating expenses"
+      ]
+    },
+    {
+      "question_id": "v1-fb-00723",
+      "type": "fact",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null
+      ],
+      "passage_ranks": [
+        1
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 1,
+      "has_answer_keys": true,
+      "screened": false,
+      "answer_key_rank": 1,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [
+          "AMERICANEXPRESS_2022_10K"
+        ],
+        "year_relaxed": false
+      },
+      "latency_ms": 2816.6,
+      "top": [
+        {
+          "chunk_id": 1523,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.43374
+        },
+        {
+          "chunk_id": 1662,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.38264
+        },
+        {
+          "chunk_id": 1430,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.338
+        },
+        {
+          "chunk_id": 1661,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.315
+        },
+        {
+          "chunk_id": 1450,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.30235
+        }
+      ],
+      "top_ids": [
+        1523,
+        1662,
+        1430,
+        1661,
+        1450,
+        1451,
+        1571,
+        1455,
+        1429,
+        1665,
+        1461,
+        1460,
+        1443,
+        1456,
+        1445,
+        1444,
+        1425,
+        1505,
+        1457,
+        1663,
+        1525,
+        1532,
+        1649,
+        1621,
+        1446,
+        1502,
+        1645,
+        1431,
+        1435,
+        1539,
+        1538,
+        1427,
+        1659,
+        1452,
+        1424,
+        1585,
+        1533,
+        1492,
+        1528,
+        1650,
+        1481,
+        1423,
+        1619,
+        1622,
+        1652,
+        1697,
+        1569,
+        1426,
+        1504,
+        1689
+      ],
+      "extra_queries": [
+        "operating margin pretax income total revenues net of interest expense provision for credit losses",
+        "consolidated statements of income total revenues net of interest expense provision for credit losses pretax income income tax provision",
+        "Pretax income as a percentage of total revenues net of interest expense was X% for 2022 compared with X% for 2021"
+      ]
+    },
+    {
+      "question_id": "v1-fb-00724",
+      "type": "fact",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null
+      ],
+      "passage_ranks": [
+        5
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 5,
+      "has_answer_keys": true,
+      "screened": false,
+      "answer_key_rank": 5,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [
+          "PFIZER_2020_10K",
+          "PFIZER_2021_10K",
+          "PFIZER_2022_10K",
+          "PFIZER_2022Q3_10Q",
+          "PFIZER_2023Q1_10Q",
+          "PFIZER_2023Q2_10Q",
+          "PFIZER_2023Q3_10Q"
+        ],
+        "year_relaxed": false
+      },
+      "latency_ms": 5410.4,
+      "top": [
+        {
+          "chunk_id": 11523,
+          "doc": "PFIZER_2023Q1_10Q",
+          "page": null,
+          "type": "table",
+          "score": 0.46813
+        },
+        {
+          "chunk_id": 10271,
+          "doc": "PFIZER_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.39774
+        },
+        {
+          "chunk_id": 11698,
+          "doc": "PFIZER_2022Q3_10Q",
+          "page": null,
+          "type": "table",
+          "score": 0.35569
+        },
+        {
+          "chunk_id": 10650,
+          "doc": "PFIZER_2021_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.34282
+        },
+        {
+          "chunk_id": 11351,
+          "doc": "PFIZER_2023Q2_10Q",
+          "page": null,
+          "type": "table",
+          "score": 0.33983
+        }
+      ],
+      "top_ids": [
+        11523,
+        10271,
+        11698,
+        10650,
+        11351,
+        11171,
+        11041,
+        11717,
+        11370,
+        9949,
+        10797,
+        11716,
+        11360,
+        10047,
+        10049,
+        10707,
+        10799,
+        10422,
+        11369,
+        10327,
+        11718,
+        11167,
+        11190,
+        10796,
+        11368,
+        10423,
+        11191,
+        11194,
+        10868,
+        10425,
+        11192,
+        11693,
+        11539,
+        10201,
+        10112,
+        11372,
+        10053,
+        11541,
+        10493,
+        11619,
+        11347,
+        11544,
+        10431,
+        10027,
+        10579,
+        11042,
+        11720,
+        11181,
+        10424,
+        11519
+      ],
+      "extra_queries": [
+        "revenues by geographic region United States Developed Europe Emerging Markets percent change operational growth Q2 2023 three months ended",
+        "consolidated statements of income revenues by geographic area U.S. developed markets emerging markets total revenues percentage change operational",
+        "Revenues in the United States decreased X% and revenues in Developed Europe decreased X% compared to the second quarter of 2022"
+      ]
+    },
+    {
+      "question_id": "v1-fb-00735",
+      "type": "fact",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null
+      ],
+      "passage_ranks": [
+        1
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 1,
+      "has_answer_keys": true,
+      "screened": false,
+      "answer_key_rank": 1,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [
+          "PEPSICO_2022_10K",
+          "PEPSICO_2021_10K"
+        ],
+        "year_relaxed": false
+      },
+      "latency_ms": 1747.0,
+      "top": [
+        {
+          "chunk_id": 4865,
+          "doc": "PEPSICO_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.51062
+        },
+        {
+          "chunk_id": 5171,
+          "doc": "PEPSICO_2021_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.47393
+        },
+        {
+          "chunk_id": 4860,
+          "doc": "PEPSICO_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.44753
+        },
+        {
+          "chunk_id": 5166,
+          "doc": "PEPSICO_2021_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.41834
+        },
+        {
+          "chunk_id": 4859,
+          "doc": "PEPSICO_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.29432
+        }
+      ],
+      "top_ids": [
+        4865,
+        5171,
+        4860,
+        5166,
+        4859,
+        5165,
+        5154,
+        4922,
+        4880,
+        5184,
+        4891,
+        4830,
+        5042,
+        4858,
+        4846,
+        5223,
+        5338,
+        5163,
+        5140,
+        4883,
+        4849,
+        5085,
+        5157,
+        4856,
+        4920,
+        5382,
+        5121,
+        5255,
+        4812,
+        5222,
+        5275,
+        5193,
+        5146,
+        4848,
+        5083,
+        4953,
+        4977,
+        4847,
+        5380,
+        4836,
+        4840,
+        5164,
+        5190,
+        5150,
+        4829,
+        5366,
+        5156,
+        5187,
+        5155,
+        5411
+      ],
+      "extra_queries": [
+        "legal proceedings material pending litigation contingencies lawsuits class action",
+        "commitments and contingencies note legal proceedings accrual loss contingencies litigation reserves",
+        "PepsiCo is subject to various legal proceedings and claims that arise in the ordinary course of business; management does not believe the outcome of pending litigation will have a material adverse effect"
+      ]
+    },
+    {
+      "question_id": "v1-fb-00941",
+      "type": "fact",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null
+      ],
+      "passage_ranks": [
+        1
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 1,
+      "has_answer_keys": true,
+      "screened": false,
+      "answer_key_rank": 1,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [
+          "3M_2023Q2_10Q"
+        ],
+        "year_relaxed": false
+      },
+      "latency_ms": 1763.2,
+      "top": [
+        {
+          "chunk_id": 7615,
+          "doc": "3M_2023Q2_10Q",
+          "page": null,
+          "type": "table",
+          "score": 0.58705
+        },
+        {
+          "chunk_id": 7803,
+          "doc": "3M_2023Q2_10Q",
+          "page": null,
+          "type": "text",
+          "score": 0.57336
+        },
+        {
+          "chunk_id": 7614,
+          "doc": "3M_2023Q2_10Q",
+          "page": null,
+          "type": "text",
+          "score": 0.48192
+        },
+        {
+          "chunk_id": 7751,
+          "doc": "3M_2023Q2_10Q",
+          "page": null,
+          "type": "text",
+          "score": 0.41279
+        },
+        {
+          "chunk_id": 7815,
+          "doc": "3M_2023Q2_10Q",
+          "page": null,
+          "type": "text",
+          "score": 0.40963
+        }
+      ],
+      "top_ids": [
+        7615,
+        7803,
+        7614,
+        7751,
+        7815,
+        7616,
+        7663,
+        7619,
+        7851,
+        7818,
+        7804,
+        7849,
+        7805,
+        7802,
+        7845,
+        7618,
+        7668,
+        7844,
+        7687,
+        7807,
+        7754,
+        7713,
+        7821,
+        7779,
+        7852,
+        7853,
+        7620,
+        7626,
+        7635,
+        7806,
+        7809,
+        7813,
+        7689,
+        7671,
+        7752,
+        7627,
+        7825,
+        7848,
+        7814,
+        7686,
+        7662,
+        7650,
+        7669,
+        7679,
+        7628,
+        7822,
+        7789,
+        7715,
+        7762,
+        7730
+      ],
+      "extra_queries": [
+        "securities registered pursuant to Section 12(b) of the Act debt securities title of each class trading symbol name of each exchange on which registered New York Stock Exchange",
+        "cover page 10-Q registered debt securities notes due trading symbol exchange listing 3M Company",
+        "The following debt securities of 3M Company are registered under Section 12(b) of the Securities Exchange Act and listed on the New York Stock Exchange: X% Notes due X"
+      ]
+    },
+    {
+      "question_id": "v1-fb-01009",
+      "type": "fact",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null,
+        null
+      ],
+      "passage_ranks": [
+        null,
+        1
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 1,
+      "has_answer_keys": true,
+      "screened": false,
+      "answer_key_rank": 1,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [
+          "PEPSICO_2022_10K"
+        ],
+        "year_relaxed": false
+      },
+      "latency_ms": 1860.8,
+      "top": [
+        {
+          "chunk_id": 4956,
+          "doc": "PEPSICO_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.43908
+        },
+        {
+          "chunk_id": 4815,
+          "doc": "PEPSICO_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.41315
+        },
+        {
+          "chunk_id": 4973,
+          "doc": "PEPSICO_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.33371
+        },
+        {
+          "chunk_id": 4871,
+          "doc": "PEPSICO_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.30823
+        },
+        {
+          "chunk_id": 4896,
+          "doc": "PEPSICO_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.26906
+        }
+      ],
+      "top_ids": [
+        4956,
+        4815,
+        4973,
+        4871,
+        4896,
+        4870,
+        4906,
+        4872,
+        4880,
+        4883,
+        4824,
+        4905,
+        4907,
+        4869,
+        4868,
+        4953,
+        4885,
+        4959,
+        4908,
+        4873,
+        4817,
+        4892,
+        4879,
+        5004,
+        5087,
+        5083,
+        4974,
+        4863,
+        4891,
+        4826,
+        4960,
+        5069,
+        4911,
+        4837,
+        4807,
+        5007,
+        5089,
+        4962,
+        4898,
+        5060,
+        5068,
+        4900,
+        4890,
+        4867,
+        4991,
+        4821,
+        5038,
+        4978,
+        4924,
+        4992
+      ],
+      "extra_queries": [
+        "geographic areas principal operations net revenue long-lived assets by geographic region United States International segment",
+        "segment reporting disaggregation of net revenue by geographic area consolidated statements of income United States Mexico United Kingdom Canada Europe Asia Pacific",
+        "PepsiCo operates in more than 200 countries and territories with principal markets in North America Latin America Europe Asia Pacific Africa and Middle East"
+      ]
+    },
+    {
+      "question_id": "v1-fb-01028",
+      "type": "fact",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null
+      ],
+      "passage_ranks": [
+        null
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": null,
+      "has_answer_keys": true,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [
+          "AMERICANEXPRESS_2022_10K"
+        ],
+        "year_relaxed": false
+      },
+      "latency_ms": 1918.9,
+      "top": [
+        {
+          "chunk_id": 1662,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.48377
+        },
+        {
+          "chunk_id": 1659,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.44834
+        },
+        {
+          "chunk_id": 1422,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.3908
+        },
+        {
+          "chunk_id": 1660,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.35897
+        },
+        {
+          "chunk_id": 1332,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.30795
+        }
+      ],
+      "top_ids": [
+        1662,
+        1659,
+        1422,
+        1660,
+        1332,
+        1443,
+        1334,
+        1335,
+        1461,
+        1664,
+        1412,
+        1456,
+        1444,
+        1516,
+        1535,
+        1341,
+        1504,
+        1423,
+        1358,
+        1661,
+        1337,
+        1455,
+        1361,
+        1363,
+        1667,
+        1359,
+        1417,
+        1502,
+        1610,
+        1532,
+        1427,
+        1678,
+        1382,
+        1650,
+        1537,
+        1538,
+        1336,
+        1428,
+        1339,
+        1370,
+        1342,
+        1510,
+        1446,
+        1512,
+        1460,
+        1469,
+        1534,
+        1466,
+        1451,
+        1523
+      ],
+      "extra_queries": [
+        "geographic areas operations United States International Card Services segment revenues by geography",
+        "segment information geographic region revenues net income long-lived assets consolidated financial statements notes United States Europe Asia Pacific",
+        "American Express operates primarily in the United States with international operations in Europe, Asia Pacific, Latin America and Canada, with revenues by geographic region of $X billion"
+      ]
+    },
+    {
+      "question_id": "v1-fb-01091",
+      "type": "fact",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null
+      ],
+      "passage_ranks": [
+        3
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 3,
+      "has_answer_keys": true,
+      "screened": false,
+      "answer_key_rank": 3,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [
+          "BOEING_2022_10K"
+        ],
+        "year_relaxed": false
+      },
+      "latency_ms": 1495.6,
+      "top": [
+        {
+          "chunk_id": 3224,
+          "doc": "BOEING_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.51685
+        },
+        {
+          "chunk_id": 3234,
+          "doc": "BOEING_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.47157
+        },
+        {
+          "chunk_id": 3466,
+          "doc": "BOEING_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.41695
+        },
+        {
+          "chunk_id": 3304,
+          "doc": "BOEING_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.36833
+        },
+        {
+          "chunk_id": 3465,
+          "doc": "BOEING_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.33853
+        }
+      ],
+      "top_ids": [
+        3224,
+        3234,
+        3466,
+        3304,
+        3465,
+        3333,
+        3228,
+        3205,
+        3207,
+        3213,
+        3220,
+        3223,
+        3225,
+        3214,
+        3408,
+        3216,
+        3409,
+        3301,
+        3197,
+        3278,
+        3262,
+        3261,
+        3392,
+        3342,
+        3407,
+        3484,
+        3284,
+        3315,
+        3200,
+        3206,
+        3488,
+        3323,
+        3483,
+        3219,
+        3243,
+        3340,
+        3221,
+        3489,
+        3324,
+        3335,
+        3217,
+        3401,
+        3302,
+        3337,
+        3395,
+        3204,
+        3509,
+        3303,
+        3329,
+        3485
+      ],
+      "extra_queries": [
+        "legal proceedings material pending litigation contingencies lawsuits government investigations",
+        "commitments and contingencies note legal proceedings accrual reasonably possible loss litigation class action",
+        "The company is subject to various pending legal proceedings and investigations; management believes the outcome of certain matters could have a material adverse effect on results of operations"
+      ]
+    },
+    {
+      "question_id": "v1-fb-01198",
+      "type": "fact",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null
+      ],
+      "passage_ranks": [
+        1
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 1,
+      "has_answer_keys": true,
+      "screened": false,
+      "answer_key_rank": 1,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [
+          "AMD_2022_10K"
+        ],
+        "year_relaxed": false
+      },
+      "latency_ms": 1619.1,
+      "top": [
+        {
+          "chunk_id": 99,
+          "doc": "AMD_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.52925
+        },
+        {
+          "chunk_id": 111,
+          "doc": "AMD_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.48503
+        },
+        {
+          "chunk_id": 152,
+          "doc": "AMD_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.45179
+        },
+        {
+          "chunk_id": 114,
+          "doc": "AMD_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.39101
+        },
+        {
+          "chunk_id": 110,
+          "doc": "AMD_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.34795
+        }
+      ],
+      "top_ids": [
+        99,
+        111,
+        152,
+        114,
+        110,
+        112,
+        8,
+        153,
+        109,
+        113,
+        40,
+        132,
+        44,
+        98,
+        145,
+        7,
+        119,
+        125,
+        115,
+        154,
+        38,
+        171,
+        130,
+        172,
+        158,
+        105,
+        102,
+        24,
+        22,
+        19,
+        127,
+        25,
+        68,
+        82,
+        39,
+        18,
+        133,
+        45,
+        16,
+        262,
+        173,
+        103,
+        60,
+        101,
+        9,
+        179,
+        37,
+        166,
+        134,
+        131
+      ],
+      "extra_queries": [
+        "revenue increase decrease drivers net revenue compared to prior year Computing and Graphics Enterprise Embedded segment",
+        "consolidated statements of operations net revenue cost of sales gross margin segment net revenue results of operations discussion",
+        "Net revenue increased X% in 2022 compared to 2021 primarily due to higher Computing and Graphics segment revenue driven by higher average selling prices and unit volumes"
+      ]
+    },
+    {
+      "question_id": "v1-fb-01226",
+      "type": "fact",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null
+      ],
+      "passage_ranks": [
+        11
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 11,
+      "has_answer_keys": true,
+      "screened": false,
+      "answer_key_rank": 11,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [
+          "3M_2022_10K"
+        ],
+        "year_relaxed": false
+      },
+      "latency_ms": 1771.0,
+      "top": [
+        {
+          "chunk_id": 6313,
+          "doc": "3M_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.51288
+        },
+        {
+          "chunk_id": 6328,
+          "doc": "3M_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.38164
+        },
+        {
+          "chunk_id": 6579,
+          "doc": "3M_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.37341
+        },
+        {
+          "chunk_id": 6298,
+          "doc": "3M_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.36311
+        },
+        {
+          "chunk_id": 6326,
+          "doc": "3M_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.33254
+        }
+      ],
+      "top_ids": [
+        6313,
+        6328,
+        6579,
+        6298,
+        6326,
+        6330,
+        6422,
+        6325,
+        6412,
+        6416,
+        6314,
+        6419,
+        6378,
+        6332,
+        6299,
+        6322,
+        6294,
+        6296,
+        6503,
+        6323,
+        6301,
+        6465,
+        6386,
+        6570,
+        6331,
+        6350,
+        6413,
+        6321,
+        6335,
+        6371,
+        6327,
+        6388,
+        6423,
+        6581,
+        6258,
+        6578,
+        6315,
+        6329,
+        6293,
+        6349,
+        6324,
+        6304,
+        6339,
+        6340,
+        6348,
+        6262,
+        6333,
+        6583,
+        6517,
+        6391
+      ],
+      "extra_queries": [
+        "operating margin change drivers segment operating income net sales cost of sales selling general administrative expenses",
+        "consolidated statement of income operating income net sales cost of sales research development selling general administrative expenses 3M",
+        "Operating margin was X percent in 2022 compared with X percent in 2021, primarily due to higher raw material costs, pricing actions and lower volume"
+      ]
+    },
+    {
+      "question_id": "v1-fb-01275",
+      "type": "fact",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null
+      ],
+      "passage_ranks": [
+        3
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 3,
+      "has_answer_keys": true,
+      "screened": false,
+      "answer_key_rank": 3,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [
+          "BESTBUY_2023_10K"
+        ],
+        "year_relaxed": false
+      },
+      "latency_ms": 1349.0,
+      "top": [
+        {
+          "chunk_id": 13605,
+          "doc": "BESTBUY_2023_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.65457
+        },
+        {
+          "chunk_id": 13606,
+          "doc": "BESTBUY_2023_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.64519
+        },
+        {
+          "chunk_id": 13635,
+          "doc": "BESTBUY_2023_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.61909
+        },
+        {
+          "chunk_id": 13680,
+          "doc": "BESTBUY_2023_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.37787
+        },
+        {
+          "chunk_id": 13611,
+          "doc": "BESTBUY_2023_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.33713
+        }
+      ],
+      "top_ids": [
+        13605,
+        13606,
+        13635,
+        13680,
+        13611,
+        13604,
+        13621,
+        13554,
+        13644,
+        13642,
+        13640,
+        13631,
+        13602,
+        13671,
+        13639,
+        13609,
+        13634,
+        13555,
+        13646,
+        13524,
+        13673,
+        13721,
+        13649,
+        13645,
+        13586,
+        13641,
+        13633,
+        13617,
+        13636,
+        13676,
+        13714,
+        13652,
+        13643,
+        13627,
+        13532,
+        13637,
+        13601,
+        13580,
+        13662,
+        13623,
+        13612,
+        13624,
+        13658,
+        13600,
+        13581,
+        13522,
+        13526,
+        13610,
+        13593,
+        13569
+      ],
+      "extra_queries": [
+        "net cash provided by operating activities investing activities financing activities total cash flows",
+        "consolidated statements of cash flows operating activities investing activities financing activities net change in cash",
+        "Net cash provided by operating activities was $X billion, net cash used in investing activities was $X million, and net cash used in financing activities was $X billion in fiscal 2023"
+      ]
+    },
+    {
+      "question_id": "v1-fb-01279",
+      "type": "fact",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null
+      ],
+      "passage_ranks": [
+        2
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 2,
+      "has_answer_keys": true,
+      "screened": false,
+      "answer_key_rank": 2,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [
+          "AMD_2022_10K"
+        ],
+        "year_relaxed": false
+      },
+      "latency_ms": 1431.0,
+      "top": [
+        {
+          "chunk_id": 117,
+          "doc": "AMD_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.7197
+        },
+        {
+          "chunk_id": 130,
+          "doc": "AMD_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.60444
+        },
+        {
+          "chunk_id": 120,
+          "doc": "AMD_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.59565
+        },
+        {
+          "chunk_id": 131,
+          "doc": "AMD_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.46264
+        },
+        {
+          "chunk_id": 119,
+          "doc": "AMD_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.38416
+        }
+      ],
+      "top_ids": [
+        117,
+        130,
+        120,
+        131,
+        119,
+        82,
+        194,
+        228,
+        145,
+        189,
+        81,
+        110,
+        116,
+        7,
+        167,
+        128,
+        121,
+        138,
+        140,
+        115,
+        227,
+        259,
+        127,
+        114,
+        107,
+        99,
+        118,
+        42,
+        155,
+        141,
+        193,
+        113,
+        36,
+        187,
+        220,
+        195,
+        223,
+        240,
+        204,
+        38,
+        171,
+        153,
+        126,
+        154,
+        180,
+        191,
+        35,
+        239,
+        8,
+        132
+      ],
+      "extra_queries": [
+        "net cash provided by operating activities investing activities financing activities cash flows summary",
+        "consolidated statements of cash flows net cash provided by (used in) operating activities investing activities financing activities net change in cash",
+        "Net cash provided by operating activities was $X million, net cash used in investing activities was $X million, and net cash used in financing activities was $X million for the year ended December 31, 2022"
+      ]
+    },
+    {
+      "question_id": "v1-fb-01290",
+      "type": "fact",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null,
+        null,
+        null
+      ],
+      "passage_ranks": [
+        12,
+        29,
+        null
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 12,
+      "has_answer_keys": true,
+      "screened": false,
+      "answer_key_rank": 12,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [
+          "BOEING_2022_10K"
+        ],
+        "year_relaxed": false
+      },
+      "latency_ms": 1463.6,
+      "top": [
+        {
+          "chunk_id": 3199,
+          "doc": "BOEING_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.52578
+        },
+        {
+          "chunk_id": 3241,
+          "doc": "BOEING_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.46645
+        },
+        {
+          "chunk_id": 3323,
+          "doc": "BOEING_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.39383
+        },
+        {
+          "chunk_id": 3467,
+          "doc": "BOEING_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.36763
+        },
+        {
+          "chunk_id": 3243,
+          "doc": "BOEING_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.35188
+        }
+      ],
+      "top_ids": [
+        3199,
+        3241,
+        3323,
+        3467,
+        3243,
+        3482,
+        3228,
+        3322,
+        3262,
+        3288,
+        3469,
+        3209,
+        3287,
+        3263,
+        3473,
+        3208,
+        3471,
+        3246,
+        3203,
+        3497,
+        3327,
+        3284,
+        3204,
+        3474,
+        3242,
+        3377,
+        3498,
+        3477,
+        3212,
+        3223,
+        3285,
+        3261,
+        3215,
+        3316,
+        3232,
+        3481,
+        3200,
+        3315,
+        3222,
+        3468,
+        3466,
+        3328,
+        3364,
+        3202,
+        3275,
+        3244,
+        3233,
+        3487,
+        3278,
+        3379
+      ],
+      "extra_queries": [
+        "principal customers airlines governments commercial airplanes defense space security customer concentration",
+        "consolidated statements of operations revenues by customer type commercial airplanes government customers segment information",
+        "The Company's primary customers are commercial airlines and the U.S. government, which together accounted for approximately X% of total revenues in 2022."
+      ]
+    },
+    {
+      "question_id": "v1-fb-01351",
+      "type": "fact",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null
+      ],
+      "passage_ranks": [
+        null
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": null,
+      "has_answer_keys": true,
+      "screened": false,
+      "answer_key_rank": 9,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [
+          "AMERICANEXPRESS_2021_10K",
+          "AMERICANEXPRESS_2022_10K"
+        ],
+        "year_relaxed": false
+      },
+      "latency_ms": 2048.5,
+      "top": [
+        {
+          "chunk_id": 1646,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.50112
+        },
+        {
+          "chunk_id": 2021,
+          "doc": "AMERICANEXPRESS_2021_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.49121
+        },
+        {
+          "chunk_id": 1652,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.40247
+        },
+        {
+          "chunk_id": 1501,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.3594
+        },
+        {
+          "chunk_id": 2027,
+          "doc": "AMERICANEXPRESS_2021_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.34955
+        }
+      ],
+      "top_ids": [
+        1646,
+        2021,
+        1652,
+        1501,
+        2027,
+        1811,
+        1647,
+        1876,
+        1435,
+        1693,
+        2022,
+        1915,
+        1875,
+        1404,
+        2026,
+        2024,
+        1651,
+        1645,
+        2020,
+        1525,
+        1650,
+        1579,
+        1902,
+        1649,
+        1955,
+        1907,
+        1801,
+        1806,
+        2025,
+        1641,
+        1598,
+        1516,
+        1899,
+        1890,
+        1571,
+        1523,
+        1528,
+        1830,
+        1510,
+        1974,
+        1427,
+        1897,
+        1972,
+        1850,
+        1685,
+        1822,
+        1492,
+        1533,
+        1803,
+        1493
+      ],
+      "extra_queries": [
+        "effective tax rate reconciliation statutory federal income tax rate state taxes income tax provision",
+        "consolidated statements of income provision for income taxes effective tax rate income before taxes reconciliation of effective tax rate",
+        "The effective tax rate was X percent for 2022 compared with X percent for 2021, an increase of X percentage points primarily due to"
+      ]
+    },
+    {
+      "question_id": "v1-fb-01858",
+      "type": "fact",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null
+      ],
+      "passage_ranks": [
+        3
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 3,
+      "has_answer_keys": true,
+      "screened": false,
+      "answer_key_rank": 1,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [
+          "3M_2020_10K",
+          "3M_2021_10K",
+          "3M_2022_10K",
+          "3M_2022Q3_10Q",
+          "3M_2023Q1_10Q",
+          "3M_2023Q2_10Q",
+          "3M_2023Q3_10Q"
+        ],
+        "year_relaxed": false
+      },
+      "latency_ms": 2914.3,
+      "top": [
+        {
+          "chunk_id": 7096,
+          "doc": "3M_2020_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.52991
+        },
+        {
+          "chunk_id": 7573,
+          "doc": "3M_2023Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 0.4927
+        },
+        {
+          "chunk_id": 7815,
+          "doc": "3M_2023Q2_10Q",
+          "page": null,
+          "type": "text",
+          "score": 0.42022
+        },
+        {
+          "chunk_id": 6793,
+          "doc": "3M_2021_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.41564
+        },
+        {
+          "chunk_id": 6289,
+          "doc": "3M_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.35868
+        }
+      ],
+      "top_ids": [
+        7096,
+        7573,
+        7815,
+        6793,
+        6289,
+        7182,
+        6642,
+        8036,
+        7007,
+        6355,
+        8246,
+        8280,
+        6429,
+        7537,
+        6711,
+        7779,
+        8267,
+        6576,
+        6375,
+        8223,
+        6729,
+        6310,
+        7079,
+        7117,
+        7035,
+        8003,
+        8090,
+        8089,
+        6939,
+        7330,
+        7331,
+        8281,
+        6751,
+        7648,
+        7011,
+        8022,
+        7021,
+        7887,
+        6666,
+        8112,
+        7869,
+        8079,
+        6697,
+        6940,
+        7402,
+        6342,
+        6390,
+        7019,
+        7384,
+        7859
+      ],
+      "extra_queries": [
+        "dividends declared per share quarterly dividend paid common stock history increase",
+        "consolidated statements of stockholders equity dividends declared per share cash dividends paid common stock",
+        "3M declared dividends totaling $X per share in each quarter and has paid dividends every year since"
+      ]
+    },
+    {
+      "question_id": "v1-fb-01902",
+      "type": "fact",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null
+      ],
+      "passage_ranks": [
+        2
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 2,
+      "has_answer_keys": true,
+      "screened": false,
+      "answer_key_rank": 2,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [
+          "BESTBUY_2024Q2_10Q"
+        ],
+        "year_relaxed": false
+      },
+      "latency_ms": 2006.3,
+      "top": [
+        {
+          "chunk_id": 14350,
+          "doc": "BESTBUY_2024Q2_10Q",
+          "page": null,
+          "type": "table",
+          "score": 0.59548
+        },
+        {
+          "chunk_id": 14367,
+          "doc": "BESTBUY_2024Q2_10Q",
+          "page": null,
+          "type": "text",
+          "score": 0.52247
+        },
+        {
+          "chunk_id": 14366,
+          "doc": "BESTBUY_2024Q2_10Q",
+          "page": null,
+          "type": "table",
+          "score": 0.51611
+        },
+        {
+          "chunk_id": 14373,
+          "doc": "BESTBUY_2024Q2_10Q",
+          "page": null,
+          "type": "text",
+          "score": 0.49782
+        },
+        {
+          "chunk_id": 14372,
+          "doc": "BESTBUY_2024Q2_10Q",
+          "page": null,
+          "type": "table",
+          "score": 0.4135
+        }
+      ],
+      "top_ids": [
+        14350,
+        14367,
+        14366,
+        14373,
+        14372,
+        14363,
+        14353,
+        14362,
+        14364,
+        14360,
+        14354,
+        14371,
+        14345,
+        14321,
+        14357,
+        14356,
+        14358,
+        14351,
+        14311,
+        14369,
+        14341,
+        14388,
+        14352,
+        14383,
+        14316,
+        14391,
+        14359,
+        14324,
+        14374,
+        14365,
+        14325,
+        14343,
+        14310,
+        14375,
+        14368,
+        14401,
+        14346,
+        14314,
+        14399,
+        14387,
+        14396,
+        14349,
+        14318,
+        14386,
+        14319,
+        14342,
+        14370,
+        14355,
+        14389,
+        14376
+      ],
+      "extra_queries": [
+        "domestic revenue by product category computing and mobile phones consumer electronics appliances entertainment services",
+        "disaggregated revenue domestic segment product category table net sales thirteen weeks ended consolidated statements of earnings",
+        "Domestic segment net sales for the second quarter of fiscal 2024 by product category: Computing and Mobile Phones $X, Consumer Electronics $X, Appliances $X, Entertainment $X, Services $X"
+      ]
+    },
+    {
+      "question_id": "v1-fb-04980",
+      "type": "fact",
+      "answerable": true,
+      "n_hits": 50,
+      "evidence_ranks": [
+        null
+      ],
+      "passage_ranks": [
+        6
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": 6,
+      "has_answer_keys": true,
+      "screened": false,
+      "answer_key_rank": 4,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [
+          "PEPSICO_2021_10K"
+        ],
+        "year_relaxed": false
+      },
+      "latency_ms": 1523.2,
+      "top": [
+        {
+          "chunk_id": 5226,
+          "doc": "PEPSICO_2021_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.61078
+        },
+        {
+          "chunk_id": 5214,
+          "doc": "PEPSICO_2021_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.50158
+        },
+        {
+          "chunk_id": 5227,
+          "doc": "PEPSICO_2021_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.43049
+        },
+        {
+          "chunk_id": 5228,
+          "doc": "PEPSICO_2021_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.3796
+        },
+        {
+          "chunk_id": 5222,
+          "doc": "PEPSICO_2021_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.35495
+        }
+      ],
+      "top_ids": [
+        5226,
+        5214,
+        5227,
+        5228,
+        5222,
+        5250,
+        5253,
+        5230,
+        5277,
+        5269,
+        5225,
+        5229,
+        5224,
+        5386,
+        5255,
+        5233,
+        5252,
+        5223,
+        5275,
+        5272,
+        5350,
+        5139,
+        5304,
+        5184,
+        5345,
+        5268,
+        5221,
+        5170,
+        5215,
+        5140,
+        5247,
+        5183,
+        5276,
+        5352,
+        5362,
+        5238,
+        5335,
+        5298,
+        5289,
+        5120,
+        5401,
+        5249,
+        5380,
+        5121,
+        5331,
+        5368,
+        5195,
+        5213,
+        5211,
+        5317
+      ],
+      "extra_queries": [
+        "capital spending purchases of property plant and equipment capital expenditures investing activities",
+        "consolidated statement of cash flows investing activities capital spending purchases of property, plant and equipment net cash used for investing",
+        "PepsiCo capital spending in 2021 was $X billion cash flows used for investing activities"
+      ]
+    },
+    {
+      "question_id": "v1-u02",
+      "type": "unanswerable",
+      "answerable": false,
+      "n_hits": 50,
+      "evidence_ranks": [],
+      "passage_ranks": [],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": null,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [
+          "3M_2022_10K",
+          "ADOBE_2022_10K",
+          "AMD_2022_10K",
+          "AMERICANEXPRESS_2022_10K",
+          "BESTBUY_2022_10K",
+          "BOEING_2022_10K",
+          "JOHNSON_JOHNSON_2022_10K",
+          "PEPSICO_2022_10K",
+          "PFIZER_2022_10K",
+          "VERIZON_2022_10K"
+        ],
+        "year_relaxed": false
+      },
+      "latency_ms": 3225.5,
+      "top": [
+        {
+          "chunk_id": 3274,
+          "doc": "BOEING_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.31988
+        },
+        {
+          "chunk_id": 4819,
+          "doc": "PEPSICO_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.25758
+        },
+        {
+          "chunk_id": 6328,
+          "doc": "3M_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.25117
+        },
+        {
+          "chunk_id": 6259,
+          "doc": "3M_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.23164
+        },
+        {
+          "chunk_id": 3269,
+          "doc": "BOEING_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.23018
+        }
+      ],
+      "top_ids": [
+        3274,
+        4819,
+        6328,
+        6259,
+        3269,
+        3281,
+        3214,
+        3272,
+        4820,
+        6580,
+        3301,
+        3467,
+        3211,
+        3344,
+        13950,
+        3487,
+        6325,
+        6326,
+        3244,
+        3404,
+        16,
+        6585,
+        6398,
+        14781,
+        3266,
+        8516,
+        3322,
+        19,
+        3334,
+        17,
+        3468,
+        1661,
+        8543,
+        3474,
+        13820,
+        3315,
+        99,
+        3246,
+        14607,
+        3271,
+        3323,
+        3372,
+        14682,
+        11850,
+        1429,
+        113,
+        110,
+        8398,
+        6271,
+        11824
+      ],
+      "extra_queries": [
+        "vehicle deliveries production total vehicles delivered automotive segment",
+        "consolidated statements of operations automotive revenues deliveries key business metrics table",
+        "During 2022, we produced X vehicles and delivered X vehicles to customers."
+      ]
+    },
+    {
+      "question_id": "v1-u04",
+      "type": "unanswerable",
+      "answerable": false,
+      "n_hits": 50,
+      "evidence_ranks": [],
+      "passage_ranks": [],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": null,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [
+          "3M_2022_10K",
+          "ADOBE_2022_10K",
+          "AMD_2022_10K",
+          "AMERICANEXPRESS_2022_10K",
+          "BESTBUY_2022_10K",
+          "BOEING_2022_10K",
+          "JOHNSON_JOHNSON_2022_10K",
+          "PEPSICO_2022_10K",
+          "PFIZER_2022_10K",
+          "VERIZON_2022_10K"
+        ],
+        "year_relaxed": false
+      },
+      "latency_ms": 4226.9,
+      "top": [
+        {
+          "chunk_id": 3268,
+          "doc": "BOEING_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.56908
+        },
+        {
+          "chunk_id": 3474,
+          "doc": "BOEING_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.55773
+        },
+        {
+          "chunk_id": 3260,
+          "doc": "BOEING_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.48298
+        },
+        {
+          "chunk_id": 3261,
+          "doc": "BOEING_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.39304
+        },
+        {
+          "chunk_id": 3288,
+          "doc": "BOEING_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.36573
+        }
+      ],
+      "top_ids": [
+        3268,
+        3474,
+        3260,
+        3261,
+        3288,
+        1585,
+        3287,
+        3278,
+        3400,
+        8507,
+        3283,
+        8508,
+        3323,
+        232,
+        8518,
+        14756,
+        3280,
+        3382,
+        3374,
+        152,
+        3481,
+        10278,
+        3479,
+        3226,
+        110,
+        3203,
+        3244,
+        3381,
+        153,
+        14761,
+        165,
+        5033,
+        3267,
+        1608,
+        175,
+        6446,
+        3509,
+        3258,
+        10100,
+        3367,
+        1429,
+        13818,
+        6459,
+        3246,
+        12000,
+        155,
+        3263,
+        100,
+        13819,
+        3322
+      ],
+      "extra_queries": [
+        "backlog total remaining performance obligations funded unfunded backlog december 31 2022",
+        "consolidated statements of operations net sales cost of sales backlog table net sales by segment remaining performance obligations",
+        "Total backlog at December 31, 2022 was $X billion, of which funded backlog was $X billion and unfunded backlog was $X billion"
+      ]
+    },
+    {
+      "question_id": "v1-u05",
+      "type": "unanswerable",
+      "answerable": false,
+      "n_hits": 50,
+      "evidence_ranks": [],
+      "passage_ranks": [],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": null,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [
+          "3M_2022_10K",
+          "ADOBE_2022_10K",
+          "AMD_2022_10K",
+          "AMERICANEXPRESS_2022_10K",
+          "BESTBUY_2022_10K",
+          "BOEING_2022_10K",
+          "JOHNSON_JOHNSON_2022_10K",
+          "PEPSICO_2022_10K",
+          "PFIZER_2022_10K",
+          "VERIZON_2022_10K"
+        ],
+        "year_relaxed": false
+      },
+      "latency_ms": 4039.6,
+      "top": [
+        {
+          "chunk_id": 11871,
+          "doc": "VERIZON_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.2651
+        },
+        {
+          "chunk_id": 145,
+          "doc": "AMD_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.21952
+        },
+        {
+          "chunk_id": 171,
+          "doc": "AMD_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.21772
+        },
+        {
+          "chunk_id": 3289,
+          "doc": "BOEING_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.1818
+        },
+        {
+          "chunk_id": 113,
+          "doc": "AMD_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.1817
+        }
+      ],
+      "top_ids": [
+        11871,
+        145,
+        171,
+        3289,
+        113,
+        12082,
+        10027,
+        112,
+        3279,
+        3294,
+        3286,
+        11837,
+        11850,
+        11843,
+        3264,
+        3255,
+        14700,
+        13818,
+        11847,
+        12081,
+        4962,
+        13952,
+        4824,
+        11941,
+        111,
+        6350,
+        8489,
+        173,
+        4895,
+        99,
+        4879,
+        1429,
+        8500,
+        10058,
+        11839,
+        110,
+        6349,
+        3244,
+        4880,
+        14774,
+        218,
+        114,
+        6412,
+        6422,
+        12080,
+        11838,
+        4885,
+        12078,
+        4896,
+        13831
+      ],
+      "extra_queries": [
+        "operating income income from operations consolidated statements of income net operating revenues cost of goods sold",
+        "consolidated statements of income operating income total operating expenses other operating charges line items",
+        "Operating income for 2022 was $X billion, compared with $X billion in 2021."
+      ]
+    },
+    {
+      "question_id": "v1-u07",
+      "type": "unanswerable",
+      "answerable": false,
+      "n_hits": 50,
+      "evidence_ranks": [],
+      "passage_ranks": [],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": null,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [
+          "BA"
+        ],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [],
+        "year_relaxed": true
+      },
+      "latency_ms": 2376.0,
+      "top": [
+        {
+          "chunk_id": 3580,
+          "doc": "BOEING_2021_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.31791
+        },
+        {
+          "chunk_id": 3927,
+          "doc": "BOEING_2020_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.31517
+        },
+        {
+          "chunk_id": 3246,
+          "doc": "BOEING_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.30761
+        },
+        {
+          "chunk_id": 4747,
+          "doc": "BOEING_2022Q3_10Q",
+          "page": null,
+          "type": "table",
+          "score": 0.24659
+        },
+        {
+          "chunk_id": 4597,
+          "doc": "BOEING_2023Q1_10Q",
+          "page": null,
+          "type": "table",
+          "score": 0.2204
+        }
+      ],
+      "top_ids": [
+        3580,
+        3927,
+        3246,
+        4747,
+        4597,
+        3823,
+        4312,
+        4300,
+        4604,
+        4184,
+        4444,
+        4733,
+        4008,
+        3657,
+        4586,
+        4464,
+        4456,
+        3663,
+        4523,
+        3473,
+        4014,
+        3316,
+        4760,
+        3937,
+        3822,
+        4183,
+        4324,
+        4319,
+        4469,
+        3590,
+        3498,
+        4609,
+        3672,
+        4529,
+        3920,
+        3260,
+        3322,
+        3595,
+        4211,
+        3889,
+        3942,
+        4755,
+        3328,
+        4439,
+        3925,
+        3578,
+        4235,
+        4024,
+        4732,
+        4781
+      ],
+      "extra_queries": [
+        "total revenues commercial airplanes defense space security backlog operating revenues",
+        "consolidated statements of operations sales of products service revenues total revenues cost of products",
+        "Total revenues for 2012 were $X billion, consisting of product sales of $X billion and service revenues of $X billion"
+      ]
+    },
+    {
+      "question_id": "v1-u08",
+      "type": "unanswerable",
+      "answerable": false,
+      "n_hits": 50,
+      "evidence_ranks": [],
+      "passage_ranks": [],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": null,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [
+          "JNJ"
+        ],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [],
+        "year_relaxed": true
+      },
+      "latency_ms": 2618.9,
+      "top": [
+        {
+          "chunk_id": 8710,
+          "doc": "JOHNSON_JOHNSON_2021_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.29052
+        },
+        {
+          "chunk_id": 9873,
+          "doc": "JOHNSON_JOHNSON_2022Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 0.25655
+        },
+        {
+          "chunk_id": 8388,
+          "doc": "JOHNSON_JOHNSON_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.2192
+        },
+        {
+          "chunk_id": 9551,
+          "doc": "JOHNSON_JOHNSON_2023Q2_10Q",
+          "page": null,
+          "type": "text",
+          "score": 0.21909
+        },
+        {
+          "chunk_id": 9390,
+          "doc": "JOHNSON_JOHNSON_2023Q3_10Q",
+          "page": null,
+          "type": "text",
+          "score": 0.21774
+        }
+      ],
+      "top_ids": [
+        8710,
+        9873,
+        8388,
+        9551,
+        9390,
+        9027,
+        9710,
+        9038,
+        8721,
+        8718,
+        9085,
+        8709,
+        9391,
+        9552,
+        9014,
+        8713,
+        8767,
+        9874,
+        8387,
+        8391,
+        9558,
+        8868,
+        9189,
+        9891,
+        8443,
+        9714,
+        9882,
+        8697,
+        9763,
+        9035,
+        9026,
+        9869,
+        8375,
+        9392,
+        9617,
+        9555,
+        9030,
+        9196,
+        9762,
+        8386,
+        9888,
+        9659,
+        9016,
+        9254,
+        8771,
+        8689,
+        8973,
+        8652,
+        8874,
+        8955
+      ],
+      "extra_queries": [
+        "worldwide sales net sales by segment consumer pharmaceutical medical devices and diagnostics total revenues",
+        "consolidated statements of earnings net sales cost of products sold segment sales table worldwide",
+        "Net sales worldwide for fiscal 2010 were $X billion, an increase of X% over fiscal 2009"
+      ]
+    },
+    {
+      "question_id": "v1-u10",
+      "type": "unanswerable",
+      "answerable": false,
+      "n_hits": 50,
+      "evidence_ranks": [],
+      "passage_ranks": [],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": null,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [
+          "VZ"
+        ],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [],
+        "year_relaxed": true
+      },
+      "latency_ms": 3107.2,
+      "top": [
+        {
+          "chunk_id": 11838,
+          "doc": "VERIZON_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.3452
+        },
+        {
+          "chunk_id": 12177,
+          "doc": "VERIZON_2021_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.24586
+        },
+        {
+          "chunk_id": 12534,
+          "doc": "VERIZON_2020_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.2076
+        },
+        {
+          "chunk_id": 13286,
+          "doc": "VERIZON_2023Q1_10Q",
+          "page": null,
+          "type": "text",
+          "score": 0.20074
+        },
+        {
+          "chunk_id": 13179,
+          "doc": "VERIZON_2023Q1_10Q",
+          "page": null,
+          "type": "table",
+          "score": 0.18651
+        }
+      ],
+      "top_ids": [
+        11838,
+        12177,
+        12534,
+        13286,
+        13179,
+        12206,
+        13446,
+        12263,
+        11919,
+        12778,
+        12620,
+        12079,
+        12428,
+        12183,
+        13288,
+        11839,
+        13441,
+        12554,
+        12946,
+        12563,
+        12562,
+        13099,
+        12922,
+        12199,
+        12205,
+        11834,
+        11853,
+        12654,
+        11861,
+        12944,
+        12184,
+        11833,
+        13120,
+        13341,
+        11837,
+        13462,
+        13122,
+        11949,
+        12081,
+        12078,
+        12947,
+        12440,
+        12781,
+        13131,
+        13123,
+        12955,
+        12832,
+        13267,
+        12431,
+        12827
+      ],
+      "extra_queries": [
+        "total operating revenues wireless service consumer business segment revenues full year",
+        "consolidated statements of income total operating revenues cost of services and sales wireless equipment operating income",
+        "Total operating revenues for the year ended December 31, 2024 were $X billion, an increase of X% compared to 2023"
+      ]
+    },
+    {
+      "question_id": "v1-u11",
+      "type": "unanswerable",
+      "answerable": false,
+      "n_hits": 50,
+      "evidence_ranks": [],
+      "passage_ranks": [],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": null,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [
+          "ADBE"
+        ],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [],
+        "year_relaxed": true
+      },
+      "latency_ms": 2217.3,
+      "top": [
+        {
+          "chunk_id": 15275,
+          "doc": "ADOBE_2020_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.37549
+        },
+        {
+          "chunk_id": 14992,
+          "doc": "ADOBE_2021_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.34135
+        },
+        {
+          "chunk_id": 15718,
+          "doc": "ADOBE_2023Q1_10Q",
+          "page": null,
+          "type": "table",
+          "score": 0.34106
+        },
+        {
+          "chunk_id": 14731,
+          "doc": "ADOBE_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.29955
+        },
+        {
+          "chunk_id": 15572,
+          "doc": "ADOBE_2023Q2_10Q",
+          "page": null,
+          "type": "table",
+          "score": 0.24743
+        }
+      ],
+      "top_ids": [
+        15275,
+        14992,
+        15718,
+        14731,
+        15572,
+        15424,
+        14736,
+        15862,
+        14997,
+        14750,
+        15070,
+        15755,
+        14684,
+        14806,
+        15282,
+        15366,
+        15281,
+        14682,
+        15517,
+        14786,
+        15664,
+        15011,
+        15077,
+        15775,
+        14685,
+        15300,
+        14813,
+        15283,
+        15847,
+        14946,
+        15373,
+        15279,
+        15297,
+        15726,
+        14738,
+        15771,
+        14719,
+        15221,
+        14999,
+        14695,
+        15050,
+        15456,
+        15959,
+        15218,
+        15784,
+        15014,
+        15346,
+        15604,
+        15747,
+        15922
+      ],
+      "extra_queries": [
+        "total revenue subscription revenue product revenue services and other consolidated statements of income",
+        "consolidated statements of income total revenue cost of revenue gross profit operating income net income",
+        "Total revenue for fiscal 2024 was $X billion, an increase of X% from fiscal 2023"
+      ]
+    },
+    {
+      "question_id": "v1-u14",
+      "type": "unanswerable",
+      "answerable": false,
+      "n_hits": 50,
+      "evidence_ranks": [],
+      "passage_ranks": [],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": null,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [
+          "AMD_2022_10K"
+        ],
+        "year_relaxed": false
+      },
+      "latency_ms": 1435.4,
+      "top": [
+        {
+          "chunk_id": 253,
+          "doc": "AMD_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.49337
+        },
+        {
+          "chunk_id": 273,
+          "doc": "AMD_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.44057
+        },
+        {
+          "chunk_id": 271,
+          "doc": "AMD_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.34667
+        },
+        {
+          "chunk_id": 267,
+          "doc": "AMD_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.34057
+        },
+        {
+          "chunk_id": 264,
+          "doc": "AMD_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.31974
+        }
+      ],
+      "top_ids": [
+        253,
+        273,
+        271,
+        267,
+        264,
+        265,
+        4,
+        247,
+        110,
+        30,
+        254,
+        155,
+        218,
+        85,
+        200,
+        173,
+        252,
+        152,
+        263,
+        8,
+        225,
+        197,
+        153,
+        9,
+        5,
+        205,
+        266,
+        195,
+        127,
+        1,
+        199,
+        262,
+        94,
+        129,
+        130,
+        188,
+        113,
+        109,
+        249,
+        101,
+        207,
+        274,
+        185,
+        210,
+        132,
+        10,
+        171,
+        174,
+        93,
+        220
+      ],
+      "extra_queries": [
+        "chief executive officer base salary summary compensation table executive officers fiscal 2022 salary bonus stock awards",
+        "summary compensation table named executive officers salary non-equity incentive plan compensation all other compensation",
+        "Lisa Su base salary was $X for fiscal 2022 as chief executive officer"
+      ]
+    },
+    {
+      "question_id": "v1-u17",
+      "type": "unanswerable",
+      "answerable": false,
+      "n_hits": 50,
+      "evidence_ranks": [],
+      "passage_ranks": [],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": null,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [
+          "BESTBUY_2023_10K"
+        ],
+        "year_relaxed": false
+      },
+      "latency_ms": 1193.3,
+      "top": [
+        {
+          "chunk_id": 13581,
+          "doc": "BESTBUY_2023_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.59022
+        },
+        {
+          "chunk_id": 13590,
+          "doc": "BESTBUY_2023_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.43626
+        },
+        {
+          "chunk_id": 13593,
+          "doc": "BESTBUY_2023_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.42473
+        },
+        {
+          "chunk_id": 13652,
+          "doc": "BESTBUY_2023_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.4094
+        },
+        {
+          "chunk_id": 13524,
+          "doc": "BESTBUY_2023_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.3839
+        }
+      ],
+      "top_ids": [
+        13581,
+        13590,
+        13593,
+        13652,
+        13524,
+        13587,
+        13584,
+        13561,
+        13618,
+        13596,
+        13649,
+        13559,
+        13523,
+        13522,
+        13620,
+        13723,
+        13640,
+        13637,
+        13599,
+        13642,
+        13554,
+        13591,
+        13582,
+        13633,
+        13521,
+        13588,
+        13622,
+        13589,
+        13536,
+        13657,
+        13718,
+        13563,
+        13586,
+        13651,
+        13617,
+        13719,
+        13631,
+        13611,
+        13634,
+        13592,
+        13570,
+        13560,
+        13564,
+        13525,
+        13655,
+        13635,
+        13638,
+        13598,
+        13616,
+        13653
+      ],
+      "extra_queries": [
+        "store-level revenue single location Mall of America flagship store net sales",
+        "consolidated statements of earnings revenue by geographic region domestic stores net sales",
+        "The Mall of America store generated net sales of $X million in fiscal 2023."
+      ]
+    },
+    {
+      "question_id": "v1-u18",
+      "type": "unanswerable",
+      "answerable": false,
+      "n_hits": 50,
+      "evidence_ranks": [],
+      "passage_ranks": [],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": null,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [
+          "ADOBE_2022_10K"
+        ],
+        "year_relaxed": false
+      },
+      "latency_ms": 1423.4,
+      "top": [
+        {
+          "chunk_id": 14681,
+          "doc": "ADOBE_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.54946
+        },
+        {
+          "chunk_id": 14682,
+          "doc": "ADOBE_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.52849
+        },
+        {
+          "chunk_id": 14680,
+          "doc": "ADOBE_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.51384
+        },
+        {
+          "chunk_id": 14693,
+          "doc": "ADOBE_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.48895
+        },
+        {
+          "chunk_id": 14684,
+          "doc": "ADOBE_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.47338
+        }
+      ],
+      "top_ids": [
+        14681,
+        14682,
+        14680,
+        14693,
+        14684,
+        14604,
+        14612,
+        14752,
+        14605,
+        14603,
+        14601,
+        14692,
+        14737,
+        14677,
+        14828,
+        14687,
+        14739,
+        14736,
+        14738,
+        14755,
+        14688,
+        14731,
+        14658,
+        14753,
+        14685,
+        14610,
+        14602,
+        14827,
+        14683,
+        14756,
+        14686,
+        14750,
+        14757,
+        14616,
+        14608,
+        14803,
+        14773,
+        14758,
+        14613,
+        14784,
+        14696,
+        14698,
+        14599,
+        14697,
+        14615,
+        14734,
+        14747,
+        14798,
+        14600,
+        14712
+      ],
+      "extra_queries": [
+        "monthly churn rate Creative Cloud paid members subscription retention net new paid members",
+        "consolidated statements of operations subscription revenue Creative Cloud annualized recurring revenue ARR key metrics",
+        "Creative Cloud monthly net churn rate averaged approximately X% during fiscal 2022"
+      ]
+    },
+    {
+      "question_id": "v1-u20",
+      "type": "unanswerable",
+      "answerable": false,
+      "n_hits": 50,
+      "evidence_ranks": [],
+      "passage_ranks": [],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": null,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [
+          "3M_2022_10K"
+        ],
+        "year_relaxed": false
+      },
+      "latency_ms": 1205.5,
+      "top": [
+        {
+          "chunk_id": 6262,
+          "doc": "3M_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.68788
+        },
+        {
+          "chunk_id": 6590,
+          "doc": "3M_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.59244
+        },
+        {
+          "chunk_id": 6388,
+          "doc": "3M_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.34472
+        },
+        {
+          "chunk_id": 6295,
+          "doc": "3M_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.31654
+        },
+        {
+          "chunk_id": 6506,
+          "doc": "3M_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.30037
+        }
+      ],
+      "top_ids": [
+        6262,
+        6590,
+        6388,
+        6295,
+        6506,
+        6519,
+        6258,
+        6518,
+        6275,
+        6559,
+        6530,
+        6561,
+        6536,
+        6542,
+        6535,
+        6285,
+        6343,
+        6252,
+        6525,
+        6383,
+        6538,
+        6557,
+        6408,
+        6512,
+        6520,
+        6396,
+        6592,
+        6541,
+        6407,
+        6354,
+        6523,
+        6569,
+        6553,
+        6524,
+        6259,
+        6272,
+        6558,
+        6540,
+        6556,
+        6552,
+        6384,
+        6400,
+        6562,
+        6260,
+        6279,
+        6511,
+        6534,
+        6378,
+        6585,
+        6253
+      ],
+      "extra_queries": [
+        "patent applications filed Germany number of patents pending intellectual property",
+        "intellectual property patents by country table Germany patent applications filed consolidated properties",
+        "In 2022, the Company filed X patent applications in Germany."
+      ]
+    },
+    {
+      "question_id": "v1-u23",
+      "type": "unanswerable",
+      "answerable": false,
+      "n_hits": 50,
+      "evidence_ranks": [],
+      "passage_ranks": [],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": null,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [
+          "AMERICANEXPRESS_2022_10K"
+        ],
+        "year_relaxed": false
+      },
+      "latency_ms": 1585.0,
+      "top": [
+        {
+          "chunk_id": 1523,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.3407
+        },
+        {
+          "chunk_id": 1429,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.32857
+        },
+        {
+          "chunk_id": 1443,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.32259
+        },
+        {
+          "chunk_id": 1662,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.32071
+        },
+        {
+          "chunk_id": 1444,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.31502
+        }
+      ],
+      "top_ids": [
+        1523,
+        1429,
+        1443,
+        1662,
+        1444,
+        1446,
+        1456,
+        1502,
+        1661,
+        1461,
+        1425,
+        1504,
+        1505,
+        1430,
+        1579,
+        1460,
+        1445,
+        1451,
+        1450,
+        1431,
+        1427,
+        1455,
+        1534,
+        1535,
+        1423,
+        1665,
+        1571,
+        1696,
+        1442,
+        1478,
+        1595,
+        1663,
+        1543,
+        1574,
+        1548,
+        1503,
+        1453,
+        1528,
+        1458,
+        1532,
+        1525,
+        1585,
+        1469,
+        1336,
+        1584,
+        1527,
+        1659,
+        1417,
+        1690,
+        1698
+      ],
+      "extra_queries": [
+        "residential mortgage lending revenue interest income loans net discount revenue segment",
+        "consolidated statements of income interest income loans mortgage loans total revenues net of interest expense segment results",
+        "In 2022, residential mortgage revenue was $X million, compared to $X million in 2021."
+      ]
+    },
+    {
+      "question_id": "v1-u26",
+      "type": "unanswerable",
+      "answerable": false,
+      "n_hits": 50,
+      "evidence_ranks": [],
+      "passage_ranks": [],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": null,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [
+          "PEPSICO_2021_10K"
+        ],
+        "year_relaxed": false
+      },
+      "latency_ms": 3049.9,
+      "top": [
+        {
+          "chunk_id": 5289,
+          "doc": "PEPSICO_2021_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.52968
+        },
+        {
+          "chunk_id": 5238,
+          "doc": "PEPSICO_2021_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.52874
+        },
+        {
+          "chunk_id": 5369,
+          "doc": "PEPSICO_2021_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.51778
+        },
+        {
+          "chunk_id": 5276,
+          "doc": "PEPSICO_2021_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.45587
+        },
+        {
+          "chunk_id": 5239,
+          "doc": "PEPSICO_2021_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.44907
+        }
+      ],
+      "top_ids": [
+        5289,
+        5238,
+        5369,
+        5276,
+        5239,
+        5383,
+        5368,
+        5272,
+        5198,
+        5183,
+        5255,
+        5213,
+        5264,
+        5159,
+        5211,
+        5291,
+        5370,
+        5219,
+        5184,
+        5409,
+        5287,
+        5217,
+        5384,
+        5367,
+        5286,
+        5131,
+        5371,
+        5372,
+        5221,
+        5277,
+        5187,
+        5408,
+        5250,
+        5133,
+        5253,
+        5366,
+        5237,
+        5223,
+        5121,
+        5203,
+        5290,
+        5125,
+        5373,
+        5132,
+        5200,
+        5209,
+        5317,
+        5124,
+        5385,
+        5380
+      ],
+      "extra_queries": [
+        "goodwill impairment acquisition of bottling operations franchise territories PepsiCo",
+        "business combinations acquired bottlers goodwill impairment charge intangible assets franchise rights",
+        "consolidated statements of income impairment charges acquisition of bottling operations goodwill and other intangible assets note"
+      ]
+    },
+    {
+      "question_id": "v1-u27",
+      "type": "unanswerable",
+      "answerable": false,
+      "n_hits": 50,
+      "evidence_ranks": [],
+      "passage_ranks": [],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": null,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [
+          "JOHNSON_JOHNSON_2022_10K"
+        ],
+        "year_relaxed": false
+      },
+      "latency_ms": 2175.7,
+      "top": [
+        {
+          "chunk_id": 8399,
+          "doc": "JOHNSON_JOHNSON_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.49987
+        },
+        {
+          "chunk_id": 8550,
+          "doc": "JOHNSON_JOHNSON_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.32624
+        },
+        {
+          "chunk_id": 8406,
+          "doc": "JOHNSON_JOHNSON_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.28343
+        },
+        {
+          "chunk_id": 8447,
+          "doc": "JOHNSON_JOHNSON_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.27861
+        },
+        {
+          "chunk_id": 8398,
+          "doc": "JOHNSON_JOHNSON_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.27739
+        }
+      ],
+      "top_ids": [
+        8399,
+        8550,
+        8406,
+        8447,
+        8398,
+        8377,
+        8450,
+        8387,
+        8332,
+        8443,
+        8543,
+        8478,
+        8391,
+        8428,
+        8469,
+        8603,
+        8437,
+        8419,
+        8378,
+        8388,
+        8500,
+        8354,
+        8322,
+        8418,
+        8485,
+        8430,
+        8531,
+        8546,
+        8464,
+        8355,
+        8394,
+        8384,
+        8382,
+        8405,
+        8459,
+        8471,
+        8445,
+        8329,
+        8585,
+        8636,
+        8605,
+        8542,
+        8374,
+        8544,
+        8328,
+        8633,
+        8518,
+        8530,
+        8570,
+        8479
+      ],
+      "extra_queries": [
+        "commercial aircraft engines units sold deliveries shipments",
+        "consolidated statements of earnings net sales by segment product line items commercial aerospace",
+        "During 2022, the Company sold X commercial aircraft engines."
+      ]
+    },
+    {
+      "question_id": "v1-u28",
+      "type": "unanswerable",
+      "answerable": false,
+      "n_hits": 50,
+      "evidence_ranks": [],
+      "passage_ranks": [],
+      "best_rank": null,
+      "worst_rank": null,
+      "best_passage_rank": null,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [
+          "3M_2022_10K"
+        ],
+        "year_relaxed": false
+      },
+      "latency_ms": 2367.9,
+      "top": [
+        {
+          "chunk_id": 6289,
+          "doc": "3M_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.55037
+        },
+        {
+          "chunk_id": 6253,
+          "doc": "3M_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.47144
+        },
+        {
+          "chunk_id": 6252,
+          "doc": "3M_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.39504
+        },
+        {
+          "chunk_id": 6254,
+          "doc": "3M_2022_10K",
+          "page": null,
+          "type": "table",
+          "score": 0.35665
+        },
+        {
+          "chunk_id": 6569,
+          "doc": "3M_2022_10K",
+          "page": null,
+          "type": "text",
+          "score": 0.35114
+        }
+      ],
+      "top_ids": [
+        6289,
+        6253,
+        6252,
+        6254,
+        6569,
+        6576,
+        6429,
+        6375,
+        6473,
+        6354,
+        6596,
+        6310,
+        6577,
+        6364,
+        6389,
+        6374,
+        6578,
+        6391,
+        6503,
+        6572,
+        6371,
+        6390,
+        6575,
+        6343,
+        6477,
+        6342,
+        6344,
+        6470,
+        6251,
+        6290,
+        6570,
+        6380,
+        6400,
+        6301,
+        6377,
+        6571,
+        6597,
+        6497,
+        6605,
+        6256,
+        6403,
+        6378,
+        6480,
+        6266,
+        6297,
+        6483,
+        6352,
+        6300,
+        6258,
+        6314
+      ],
+      "extra_queries": [
+        "securities analysts coverage buy hold sell ratings common stock market for registrant's common equity",
+        "market for registrant's common equity stock performance holders of record dividends consolidated statements",
+        "As of December 31, 2022, X sell-side analysts rated the Company's common stock as buy, X as hold and X as sell"
+      ]
+    }
+  ],
+  "split": "holdout"
+}

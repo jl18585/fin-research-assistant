@@ -1,0 +1,193 @@
+{
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "prompt_version": "x1",
+    "calls": 36,
+    "unusable_replies": 0,
+    "tokens_in": 11894,
+    "tokens_out": 5857,
+    "cost_usd": 0.004118
+  },
+  "queries": {
+    "Was there any drop in Cash & Cash equivalents between FY 2023 and Q2 of FY2024?": [
+      "cash and cash equivalents decrease net change in cash balance sheet",
+      "consolidated balance sheets cash and cash equivalents total current assets short-term investments marketable securities",
+      "Cash and cash equivalents decreased from $X million at fiscal year-end 2023 to $X million at the end of the second quarter of fiscal 2024"
+    ],
+    "Did Pfizer grow its PPNE between FY20 and FY21?": [
+      "property plant and equipment net land buildings machinery and equipment construction in progress accumulated depreciation",
+      "consolidated balance sheets property plant and equipment net total assets; property plant and equipment note land buildings machinery equipment construction in progress",
+      "Property, plant and equipment, net was $X million at December 31 and $X million at December 31, an increase from the prior year primarily due to capital expenditures"
+    ],
+    "What drove gross margin change as of FY2022 for JnJ? If gross margin is not a useful metric for a company like this, then please state that and explain why.": [
+      "gross margin change drivers cost of products sold pricing foreign currency mix manufacturing costs",
+      "consolidated statements of earnings cost of products sold gross profit results of operations segment gross margin",
+      "Cost of products sold as a percentage of sales decreased to X% in 2022 primarily due to favorable product mix and pricing partially offset by higher manufacturing costs"
+    ],
+    "Were there any potential events that are not in Pfizer's standard business operations that substantially increased net income in 2019?": [
+      "gains on divestiture of businesses non-recurring items net income increase",
+      "consolidated statements of income other (income)/deductions gains on sales of equity investments divestitures of businesses",
+      "In 2019, we recognized a gain of $X million on the sale of a business, which increased net income and is not part of our ongoing operations."
+    ],
+    "What drove gross margin change as of the FY2022 for American Express? If gross margin is not a useful metric for a company like this, then please state that and explain why.": [
+      "revenues net of interest expense discount revenue net card fees provisions for losses card member services operating expenses",
+      "consolidated statements of income discount revenue net card fees service fees and other revenues interest expense provisions for card member loans",
+      "Revenues net of interest expense increased X percent to $X billion in 2022, driven by higher discount revenue and net card fees, partially offset by higher provisions for credit losses."
+    ],
+    "Does AMEX have an improving operating margin profile as of 2022? If operating margin is not a useful metric for a company like this, then state that and explain why.": [
+      "operating margin pretax income total revenues net of interest expense provision for credit losses",
+      "consolidated statements of income total revenues net of interest expense provision for credit losses pretax income income tax expense",
+      "Pretax income as a percentage of revenues net of interest expense was X percent in 2022 compared with X percent in 2021"
+    ],
+    "For Pfizer, which geographic region had the biggest drop in Q22023 year over year revenues (on a percentage basis)?": [
+      "revenues by geographic region United States Developed Europe Emerging markets percentage change operational growth second quarter 2023",
+      "consolidated statements of operations revenues by geographic area U.S. developed markets emerging markets Rest of world three months ended June 30 2023 2022",
+      "Revenues for the three months ended June 30, 2023 decreased X% in the U.S. and X% in developed Europe compared to the prior-year period"
+    ],
+    "Has Pepsico reported any materially important ongoing legal battles from FY2022 and FY2021?": [
+      "legal proceedings material pending litigation contingencies lawsuits class action PepsiCo",
+      "commitments and contingencies note litigation accruals loss contingencies legal proceedings reserves",
+      "PepsiCo is subject to various legal proceedings and claims; management believes the outcome of pending litigation will not have a material adverse effect on consolidated financial statements"
+    ],
+    "Which debt securities are registered to trade on a national securities exchange under 3M's name as of Q2 of 2023?": [
+      "securities registered pursuant to Section 12(b) of the Act debt securities title of each class trading symbol name of each exchange on which registered",
+      "cover page 10-Q registered debt securities notes due New York Stock Exchange 3M Company",
+      "3M Company securities registered pursuant to Section 12(b) notes due 2023 New York Stock Exchange Title of each class Trading Symbol(s)"
+    ],
+    "What are the geographies that Pepsico primarily operates in as of FY2022?": [
+      "geographic areas principal markets operations North America Latin America Europe Africa Asia Middle East segment information net revenue",
+      "segment reporting disaggregation of net revenue by geographic area long-lived assets United States Mexico United Kingdom Canada other international",
+      "PepsiCo operates in more than 200 countries and territories primarily in North America Europe Latin America Africa Asia Middle East and Asia Pacific"
+    ],
+    "What are the geographies that American Express primarily operates in as of 2022?": [
+      "geographic areas operations United States International segments revenues by geography long-lived assets",
+      "segment information geographic information total revenues net of interest expense United States Europe Asia Pacific Latin America Canada consolidated statements of income",
+      "American Express operates primarily in the United States with international operations in Europe, Asia Pacific, Latin America and Canada, with revenues by geographic region of $X billion"
+    ],
+    "Has Boeing reported any materially important ongoing legal battles from FY2022?": [
+      "legal proceedings material pending litigation contingencies government investigations class action lawsuits",
+      "commitments and contingencies note legal proceedings accrual for litigation loss contingencies reasonably possible loss",
+      "Legal proceedings: the company is subject to ongoing lawsuits and investigations; management does not expect a material adverse effect; accrued liability of $X million for litigation"
+    ],
+    "What drove revenue change as of the FY22 for AMD?": [
+      "revenue increase decrease drivers net revenue change compared to prior year primarily due to higher Computing and Graphics segment sales Enterprise Embedded and Semi-Custom",
+      "consolidated statements of operations net revenue cost of sales gross margin segment information Computing and Graphics Enterprise Embedded Semi-Custom Gaming",
+      "Net revenue for 2022 was $X billion, an increase of X% compared to 2021, primarily driven by higher revenue from our Data Center and Client segments"
+    ],
+    "What drove operating margin change as of FY2022 for 3M? If operating margin is not a useful metric for a company like this, then please state that and explain why.": [
+      "operating margin change drivers segment operating income net sales cost of sales selling general administrative expenses",
+      "consolidated statements of income operating income net sales cost of sales selling development and related expenses restructuring charges",
+      "Operating income as a percentage of net sales increased to X percent in 2022 primarily due to higher pricing and lower restructuring charges partially offset by unfavorable foreign currency"
+    ],
+    "Among operations, investing, and financing activities, which brought in the most (or lost the least) cash flow for Best Buy in FY2023?": [
+      "net cash provided by operating activities investing activities financing activities total cash flows",
+      "consolidated statements of cash flows operating activities investing activities financing activities net change in cash",
+      "Net cash provided by operating activities was $X billion, net cash used in investing activities was $X million and net cash used in financing activities was $X billion in fiscal 2023"
+    ],
+    "Among operations, investing, and financing activities, which brought in the most (or lost the least) cash flow for AMD in FY22?": [
+      "net cash provided by operating activities investing activities financing activities cash flows summary",
+      "consolidated statements of cash flows net cash from operating activities net cash used in investing activities net cash used in financing activities",
+      "Net cash provided by operating activities was $X billion, net cash used in investing activities was $X billion, and net cash used in financing activities was $X billion for the year ended December 31, 2022."
+    ],
+    "Who are the primary customers of Boeing as of FY2022?": [
+      "principal customers airlines governments customer concentration commercial airplanes defense space security",
+      "segment information revenues by customer type commercial airplanes defense space and security global services U.S. government non-U.S. customers",
+      "Our principal customers are commercial airlines, the U.S. government and foreign governments, which together accounted for X% of total revenues in 2022."
+    ],
+    "How much has the effective tax rate of American Express changed between FY2021 and FY2022?": [
+      "effective tax rate reconciliation statutory federal income tax rate state taxes foreign operations income tax provision",
+      "consolidated statements of income provision for income taxes effective tax rate income tax note reconciliation of tax provision",
+      "The effective tax rate was X percent for 2022 compared with X percent for 2021, reflecting changes in discrete items and tax benefits"
+    ],
+    "Does 3M maintain a stable trend of dividend distribution?": [
+      "dividends declared per share common stock dividend payments history consecutive years increase",
+      "consolidated statements of cash flows dividends paid to shareholders cash dividends declared per share selected financial data",
+      "The company paid cash dividends of $X per share in each quarter and has increased its dividend for X consecutive years"
+    ],
+    "Which Best Buy product category performed the best (by top line) in the domestic (USA) Market during Q2 of FY2024?": [
+      "Best Buy domestic segment revenue by product category computing and mobile phones consumer electronics appliances entertainment services",
+      "consolidated statements of revenue disaggregation domestic segment product category net sales computing mobile phones consumer electronics appliances gaming",
+      "In the domestic segment, computing and mobile phones was the largest category by revenue, with net sales of $X billion for the thirteen weeks ended July 29, 2023"
+    ],
+    "What is the FY2021 capital expenditure amount (in USD billions) for PepsiCo? Respond to the question by assuming the perspective of an investment analyst who can only use the details shown within the statement of cash flows.": [
+      "capital spending purchases of property plant and equipment investing activities",
+      "consolidated statement of cash flows capital expenditures net cash used for investing activities",
+      "PepsiCo 2021 capital expenditures of $X billion cash used for investing activities"
+    ],
+    "How many vehicles did Tesla deliver in 2022?": [
+      "vehicle deliveries production total vehicles delivered automotive revenue units",
+      "consolidated statements of operations automotive sales revenue regulatory credits vehicle deliveries table",
+      "During 2022 we delivered X vehicles, compared to X vehicles delivered in 2021"
+    ],
+    "What was Lockheed Martin's backlog at the end of 2022?": [
+      "backlog total funded unfunded remaining performance obligations net sales expected to be recognized",
+      "consolidated statements of operations net sales cost of sales backlog remaining performance obligations note revenue recognition",
+      "Total backlog at December 31, 2022 was $X billion, of which funded backlog was $X billion and unfunded backlog was $X billion"
+    ],
+    "What was The Coca-Cola Company's operating income in 2022?": [
+      "operating income loss from operations consolidated statements of income net operating revenues cost of goods sold selling general administrative expenses",
+      "consolidated statements of income operating income income before income taxes equity income net income attributable to shareholders",
+      "Operating income was $X billion in 2022, compared with $X billion in 2021, an increase of X percent."
+    ],
+    "What were Boeing's total revenues in 2012?": [
+      "total revenues commercial airplanes defense space security backlog deliveries",
+      "consolidated statements of operations revenues product sales service revenues total revenues cost of revenues",
+      "Total revenues for 2012 were $X billion, compared with $X billion in 2011."
+    ],
+    "What were Johnson & Johnson's worldwide sales in fiscal 2010?": [
+      "worldwide sales net sales by segment consumer pharmaceutical medical devices and diagnostics total revenues",
+      "consolidated statements of earnings net sales cost of products sold total sales line items",
+      "Worldwide sales for fiscal 2010 were $X billion, an increase of X% over fiscal 2009"
+    ],
+    "What were Verizon's total operating revenues for full-year 2024?": [
+      "total operating revenues wireless service consumer business segment operating revenues",
+      "consolidated statements of income total operating revenues cost of services and sales wireless equipment operating income",
+      "Total operating revenues for the year ended December 31, 2024 were $X billion, an increase of X% compared to 2023"
+    ],
+    "What was Adobe's total revenue in fiscal year 2024?": [
+      "total revenue subscription revenue product revenue services and other consolidated statements of income",
+      "consolidated statements of income total revenue cost of revenue gross profit operating income net income",
+      "Total revenue for fiscal 2024 was $X billion, an increase of X% from fiscal 2023"
+    ],
+    "What was the base salary of AMD's chief executive officer in fiscal 2022?": [
+      "chief executive officer base salary summary compensation table executive compensation fiscal 2022 named executive officers",
+      "summary compensation table salary bonus stock awards non-equity incentive plan compensation all other compensation",
+      "Dr. Lisa Su base salary for fiscal 2022 was $X, unchanged from prior year"
+    ],
+    "How much revenue did Best Buy's store at the Mall of America generate in fiscal 2023?": [
+      "store-level revenue single retail location Mall of America flagship store net sales",
+      "consolidated statements of earnings net sales by geographic segment domestic revenue store count",
+      "Best Buy Mall of America store generated net sales of approximately $X million in fiscal 2023"
+    ],
+    "What was the monthly customer churn rate of Adobe Creative Cloud in fiscal 2022?": [
+      "monthly churn rate Creative Cloud paid members average monthly net churn subscription",
+      "key metrics Digital Media annualized recurring revenue net new paid subscriptions consolidated statements of operations Creative Cloud",
+      "Creative Cloud average monthly net churn rate was X% for fiscal 2022 compared to X% in fiscal 2021"
+    ],
+    "How many patent applications did 3M file in Germany in 2022?": [
+      "patent applications filed by country Germany number of patents filed intellectual property",
+      "intellectual property patents trademarks properties table geographic location Germany patent filings consolidated",
+      "In 2022 the Company filed X patent applications in Germany."
+    ],
+    "How much revenue did American Express earn from its residential mortgage lending business in 2022?": [
+      "residential mortgage lending revenue discount revenue net interest income mortgage loans segment",
+      "consolidated statements of income discount revenue net interest income card member services; segment results residential mortgage loans total revenues net of interest expense",
+      "In 2022, residential mortgage lending generated total revenues net of interest expense of $X million compared with $X million in 2021."
+    ],
+    "What goodwill impairment did PepsiCo record on its 2021 acquisition of Dr Pepper's bottling operations?": [
+      "goodwill impairment charge acquisition reporting unit fair value bottling operations",
+      "consolidated statements of income impairment charges goodwill and intangible assets acquisitions divestitures",
+      "In 2021, we recorded a goodwill impairment charge of $X million related to our bottling operations acquired in the acquisition"
+    ],
+    "How many commercial aircraft engines did Johnson & Johnson sell in 2022?": [
+      "commercial aircraft engines units sold product sales volume aerospace",
+      "consolidated statements of operations net sales by product line segment revenue table",
+      "During 2022 the company sold X commercial aircraft engines compared with X in 2021"
+    ],
+    "Which sell-side analyst firms rated 3M stock a buy in 2022?": [
+      "analyst coverage buy hold sell ratings equity research firms common stock recommendations",
+      "market for registrant's common equity stock performance graph holders of record dividends analyst ratings",
+      "Our common stock is covered by sell-side equity research analysts, X of whom rated the stock buy as of December 31, 2022"
+    ]
+  }
+}
