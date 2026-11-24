@@ -1,0 +1,569 @@
++ docker compose up -d --wait --build
+ Image pgvector/pgvector:pg16 Pulling 
+ dd051e1b8c92 Pulling fs layer 0B
+ 85320d1bc048 Pulling fs layer 0B
+ c8474e93cf43 Pulling fs layer 0B
+ eee1703e0e36 Pulling fs layer 0B
+ dacdcfbc697e Pulling fs layer 0B
+ 03a9acd43566 Pulling fs layer 0B
+ 705db54eb6f9 Pulling fs layer 0B
+ bbc81ca93e43 Pulling fs layer 0B
+ 40a1c034d098 Pulling fs layer 0B
+ a0c21698d159 Pulling fs layer 0B
+ d66fa994cd3b Pulling fs layer 0B
+ 53b079a925c4 Pulling fs layer 0B
+ 88d6e4059ddb Pulling fs layer 0B
+ 02082338f6fc Pulling fs layer 0B
+ 85a95895b814 Pulling fs layer 0B
+ ae3b39dd856e Pulling fs layer 0B
+ 03a9acd43566 Downloading 4.534MB
+ c8474e93cf43 Downloading 950.3kB
+ 40a1c034d098 Download complete 0B
+ 53b079a925c4 Download complete 0B
+ eee1703e0e36 Download complete 0B
+ bbc81ca93e43 Download complete 0B
+ 88d6e4059ddb Download complete 0B
+ 02082338f6fc Download complete 0B
+ c8474e93cf43 Download complete 0B
+ a0c21698d159 Download complete 0B
+ dd051e1b8c92 Downloading 13.63MB
+ 03a9acd43566 Download complete 0B
+ 85a95895b814 Download complete 0B
+ ae3b39dd856e Download complete 0B
+ dacdcfbc697e Downloading 8.066MB
+ dd051e1b8c92 Downloading 25.17MB
+ 705db54eb6f9 Download complete 0B
+ d66fa994cd3b Downloading 9.437MB
+ 85320d1bc048 Download complete 0B
+ dacdcfbc697e Downloading 8.066MB
+ dd051e1b8c92 Downloading 28.25MB
+ 837ceb5aa9a0 Downloading 2.038kB
+ d66fa994cd3b Downloading 27.26MB
+ dacdcfbc697e Downloading 8.066MB
+ dd051e1b8c92 Downloading 28.25MB
+ 837ceb5aa9a0 Downloading 2.038kB
+ d66fa994cd3b Downloading 30.41MB
+ 837ceb5aa9a0 Downloading 2.038kB
+ d66fa994cd3b Downloading 30.41MB
+ dacdcfbc697e Downloading 8.066MB
+ dd051e1b8c92 Downloading 28.25MB
+ dd051e1b8c92 Download complete 0B
+ 837ceb5aa9a0 Download complete 0B
+ d66fa994cd3b Downloading 42.99MB
+ dacdcfbc697e Download complete 0B
+ dd051e1b8c92 Extracting 1B
+ d66fa994cd3b Downloading 63.96MB
+ dd051e1b8c92 Extracting 1B
+ d66fa994cd3b Downloading 83.89MB
+ dd051e1b8c92 Extracting 1B
+ d66fa994cd3b Downloading 108MB
+ dd051e1b8c92 Extracting 1B
+ d66fa994cd3b Downloading 118MB
+ dd051e1b8c92 Extracting 1B
+ d66fa994cd3b Downloading 118MB
+ dd051e1b8c92 Extracting 1B
+ d66fa994cd3b Downloading 118MB
+ dd051e1b8c92 Extracting 1B
+ d66fa994cd3b Downloading 118MB
+ dd051e1b8c92 Extracting 1B
+ d66fa994cd3b Downloading 118MB
+ dd051e1b8c92 Extracting 1B
+ d66fa994cd3b Downloading 118MB
+ dd051e1b8c92 Extracting 1B
+ d66fa994cd3b Downloading 118MB
+ dd051e1b8c92 Extracting 1B
+ d66fa994cd3b Downloading 118MB
+ dd051e1b8c92 Extracting 2B
+ d66fa994cd3b Downloading 118MB
+ dd051e1b8c92 Extracting 2B
+ d66fa994cd3b Downloading 118MB
+ dd051e1b8c92 Extracting 2B
+ d66fa994cd3b Downloading 118MB
+ dd051e1b8c92 Extracting 2B
+ d66fa994cd3b Downloading 118MB
+ dd051e1b8c92 Extracting 2B
+ d66fa994cd3b Downloading 118MB
+ dd051e1b8c92 Extracting 2B
+ d66fa994cd3b Downloading 118MB
+ dd051e1b8c92 Extracting 2B
+ d66fa994cd3b Downloading 118MB
+ d66fa994cd3b Download complete 0B
+ eee1703e0e36 Pull complete 0B
+ 03a9acd43566 Pull complete 0B
+ 85320d1bc048 Extracting 1B
+ dd051e1b8c92 Pull complete 0B
+ 85320d1bc048 Pull complete 0B
+ dacdcfbc697e Extracting 1B
+ 705db54eb6f9 Extracting 1B
+ dacdcfbc697e Pull complete 0B
+ 40a1c034d098 Pull complete 0B
+ a0c21698d159 Pull complete 0B
+ 705db54eb6f9 Pull complete 0B
+ d66fa994cd3b Extracting 1B
+ d66fa994cd3b Extracting 1B
+ d66fa994cd3b Extracting 1B
+ d66fa994cd3b Extracting 1B
+ d66fa994cd3b Extracting 1B
+ d66fa994cd3b Extracting 1B
+ d66fa994cd3b Extracting 1B
+ d66fa994cd3b Extracting 1B
+ d66fa994cd3b Extracting 1B
+ d66fa994cd3b Extracting 1B
+ d66fa994cd3b Extracting 1B
+ d66fa994cd3b Extracting 2B
+ d66fa994cd3b Extracting 2B
+ d66fa994cd3b Extracting 2B
+ d66fa994cd3b Extracting 2B
+ d66fa994cd3b Extracting 2B
+ d66fa994cd3b Extracting 2B
+ d66fa994cd3b Extracting 2B
+ d66fa994cd3b Extracting 2B
+ 53b079a925c4 Pull complete 0B
+ bbc81ca93e43 Pull complete 0B
+ 88d6e4059ddb Pull complete 0B
+ 02082338f6fc Pull complete 0B
+ c8474e93cf43 Pull complete 0B
+ 85a95895b814 Pull complete 0B
+ ae3b39dd856e Pull complete 0B
+ d66fa994cd3b Pull complete 0B
+ Image pgvector/pgvector:pg16 Pulled 
+ Image fin-research-assistant-api Building 
+ Image fin-research-assistant-worker Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.12kB done
+#1 DONE 0.0s
+
+#2 [worker internal] load build definition from Dockerfile
+#2 transferring dockerfile: 857B done
+#2 DONE 0.0s
+
+#3 [api internal] load metadata for docker.io/library/python:3.11-slim
+#3 ...
+
+#4 [auth] library/python:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [api internal] load metadata for docker.io/library/python:3.11-slim
+#3 DONE 0.8s
+
+#5 [worker internal] load .dockerignore
+#5 transferring context: 124B done
+#5 DONE 0.0s
+
+#6 [api internal] load build context
+#6 transferring context: 1.22MB 0.0s done
+#6 DONE 0.0s
+
+#7 [api 1/9] FROM docker.io/library/python:3.11-slim@sha256:61e01f72680f86a5279ad510818ab7b2ee9f049822589d4e34e33e044360356c
+#7 resolve docker.io/library/python:3.11-slim@sha256:61e01f72680f86a5279ad510818ab7b2ee9f049822589d4e34e33e044360356c 0.0s done
+#7 sha256:7cb68d39cd284bb0f746ee037b6c487e5cb431f600487f124bca7f6b433851ea 248B / 248B 0.1s done
+#7 sha256:7cb68d39cd284bb0f746ee037b6c487e5cb431f600487f124bca7f6b433851ea 248B / 248B 0.1s done
+#7 sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 14.47MB / 14.47MB 0.3s
+#7 sha256:ac4f3e55c8492b4403bd1889a560387dc9a1fadff3bfc48a7b085e0738a5fcb4 0B / 1.29MB 0.2s
+#7 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0B / 29.84MB 0.2s
+#7 sha256:ac4f3e55c8492b4403bd1889a560387dc9a1fadff3bfc48a7b085e0738a5fcb4 1.29MB / 1.29MB 0.3s
+#7 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 3.15MB / 29.84MB 0.3s
+#7 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.5s
+#7 sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 14.47MB / 14.47MB 0.7s done
+#7 sha256:ac4f3e55c8492b4403bd1889a560387dc9a1fadff3bfc48a7b085e0738a5fcb4 1.29MB / 1.29MB 0.7s done
+#7 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.7s done
+#7 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+#7 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0.6s done
+#7 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0.6s done
+#7 extracting sha256:ac4f3e55c8492b4403bd1889a560387dc9a1fadff3bfc48a7b085e0738a5fcb4 0.1s done
+#7 extracting sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808
+#7 extracting sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 0.5s done
+#7 extracting sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 0.5s done
+#7 extracting sha256:7cb68d39cd284bb0f746ee037b6c487e5cb431f600487f124bca7f6b433851ea done
+#7 DONE 1.9s
+
+#8 [api 2/9] RUN apt-get update  && apt-get install -y --no-install-recommends postgresql-client  && rm -rf /var/lib/apt/lists/*
+#8 0.208 Hit:1 http://deb.debian.org/debian trixie InRelease
+#8 0.208 Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+#8 0.217 Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+#8 0.227 Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9679 kB]
+#8 0.293 Get:5 http://deb.debian.org/debian trixie-updates/main amd64 Packages [1108 B]
+#8 0.293 Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [310 kB]
+#8 0.836 Fetched 10.1 MB in 1s (14.9 MB/s)
+#8 0.836 Reading package lists...
+#8 1.246 Reading package lists...
+#8 1.648 Building dependency tree...
+#8 1.776 Reading state information...
+#8 1.893 The following additional packages will be installed:
+#8 1.893   libcom-err2 libgdbm-compat4t64 libgssapi-krb5-2 libk5crypto3 libkeyutils1
+#8 1.893   libkrb5-3 libkrb5support0 libldap2 libperl5.40 libpq5 libsasl2-2
+#8 1.893   libsasl2-modules-db perl perl-modules-5.40 postgresql-client-17
+#8 1.894   postgresql-client-common sensible-utils
+#8 1.894 Suggested packages:
+#8 1.894   krb5-doc krb5-user perl-doc libterm-readline-gnu-perl
+#8 1.894   | libterm-readline-perl-perl make libtap-harness-archive-perl postgresql-17
+#8 1.894   postgresql-doc-17
+#8 1.894 Recommended packages:
+#8 1.894   krb5-locales libldap-common libsasl2-modules
+#8 1.959 The following NEW packages will be installed:
+#8 1.959   libcom-err2 libgdbm-compat4t64 libgssapi-krb5-2 libk5crypto3 libkeyutils1
+#8 1.960   libkrb5-3 libkrb5support0 libldap2 libperl5.40 libpq5 libsasl2-2
+#8 1.960   libsasl2-modules-db perl perl-modules-5.40 postgresql-client
+#8 1.960   postgresql-client-17 postgresql-client-common sensible-utils
+#8 2.022 0 upgraded, 18 newly installed, 0 to remove and 1 not upgraded.
+#8 2.022 Need to get 10.9 MB of archives.
+#8 2.022 After this operation, 66.7 MB of additional disk space will be used.
+#8 2.022 Get:1 http://deb.debian.org/debian trixie/main amd64 sensible-utils all 0.0.25 [25.0 kB]
+#8 2.028 Get:2 http://deb.debian.org/debian trixie/main amd64 perl-modules-5.40 all 5.40.1-6+deb13u1 [3014 kB]
+#8 2.061 Get:3 http://deb.debian.org/debian trixie/main amd64 libgdbm-compat4t64 amd64 1.24-2 [50.3 kB]
+#8 2.061 Get:4 http://deb.debian.org/debian trixie/main amd64 libperl5.40 amd64 5.40.1-6+deb13u1 [4326 kB]
+#8 2.072 Get:5 http://deb.debian.org/debian trixie/main amd64 perl amd64 5.40.1-6+deb13u1 [268 kB]
+#8 2.073 Get:6 http://deb.debian.org/debian trixie/main amd64 libcom-err2 amd64 1.47.2-3+b12 [25.0 kB]
+#8 2.074 Get:7 http://deb.debian.org/debian-security trixie-security/main amd64 libkrb5support0 amd64 1.21.3-5+deb13u2 [34.0 kB]
+#8 2.129 Get:8 http://deb.debian.org/debian-security trixie-security/main amd64 libk5crypto3 amd64 1.21.3-5+deb13u2 [82.0 kB]
+#8 2.129 Get:9 http://deb.debian.org/debian trixie/main amd64 libkeyutils1 amd64 1.6.3-6 [9456 B]
+#8 2.129 Get:10 http://deb.debian.org/debian-security trixie-security/main amd64 libkrb5-3 amd64 1.21.3-5+deb13u2 [328 kB]
+#8 2.130 Get:11 http://deb.debian.org/debian-security trixie-security/main amd64 libgssapi-krb5-2 amd64 1.21.3-5+deb13u2 [139 kB]
+#8 2.130 Get:12 http://deb.debian.org/debian trixie/main amd64 libsasl2-modules-db amd64 2.1.28+dfsg1-9 [19.8 kB]
+#8 2.134 Get:13 http://deb.debian.org/debian trixie/main amd64 libsasl2-2 amd64 2.1.28+dfsg1-9 [57.5 kB]
+#8 2.134 Get:14 http://deb.debian.org/debian trixie/main amd64 libldap2 amd64 2.6.10+dfsg-1 [194 kB]
+#8 2.134 Get:15 http://deb.debian.org/debian trixie/main amd64 libpq5 amd64 17.12-0+deb13u1 [236 kB]
+#8 2.134 Get:16 http://deb.debian.org/debian trixie/main amd64 postgresql-client-common all 278+deb13u1 [47.2 kB]
+#8 2.139 Get:17 http://deb.debian.org/debian trixie/main amd64 postgresql-client-17 amd64 17.12-0+deb13u1 [2067 kB]
+#8 2.156 Get:18 http://deb.debian.org/debian trixie/main amd64 postgresql-client all 17+278+deb13u1 [14.1 kB]
+#8 2.620 debconf: unable to initialize frontend: Dialog
+#8 2.620 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#8 2.620 debconf: falling back to frontend: Readline
+#8 2.621 debconf: unable to initialize frontend: Readline
+#8 2.621 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 18.)
+#8 2.621 debconf: falling back to frontend: Teletype
+#8 2.625 debconf: unable to initialize frontend: Teletype
+#8 2.625 debconf: (This frontend requires a controlling tty.)
+#8 2.626 debconf: falling back to frontend: Noninteractive
+#8 3.331 Fetched 10.9 MB in 0s (58.8 MB/s)
+#8 3.365 Selecting previously unselected package sensible-utils.
+#8 3.365 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5657 files and directories currently installed.)
+#8 3.373 Preparing to unpack .../00-sensible-utils_0.0.25_all.deb ...
+#8 3.374 Unpacking sensible-utils (0.0.25) ...
+#8 3.504 Selecting previously unselected package perl-modules-5.40.
+#8 3.507 Preparing to unpack .../01-perl-modules-5.40_5.40.1-6+deb13u1_all.deb ...
+#8 3.514 Unpacking perl-modules-5.40 (5.40.1-6+deb13u1) ...
+#8 3.994 Selecting previously unselected package libgdbm-compat4t64:amd64.
+#8 3.995 Preparing to unpack .../02-libgdbm-compat4t64_1.24-2_amd64.deb ...
+#8 4.122 Unpacking libgdbm-compat4t64:amd64 (1.24-2) ...
+#8 4.463 Selecting previously unselected package libperl5.40:amd64.
+#8 4.465 Preparing to unpack .../03-libperl5.40_5.40.1-6+deb13u1_amd64.deb ...
+#8 4.513 Unpacking libperl5.40:amd64 (5.40.1-6+deb13u1) ...
+#8 5.984 Selecting previously unselected package perl.
+#8 5.985 Preparing to unpack .../04-perl_5.40.1-6+deb13u1_amd64.deb ...
+#8 6.143 Unpacking perl (5.40.1-6+deb13u1) ...
+#8 6.454 Selecting previously unselected package libcom-err2:amd64.
+#8 6.455 Preparing to unpack .../05-libcom-err2_1.47.2-3+b12_amd64.deb ...
+#8 6.503 Unpacking libcom-err2:amd64 (1.47.2-3+b12) ...
+#8 6.683 Selecting previously unselected package libkrb5support0:amd64.
+#8 6.685 Preparing to unpack .../06-libkrb5support0_1.21.3-5+deb13u2_amd64.deb ...
+#8 6.693 Unpacking libkrb5support0:amd64 (1.21.3-5+deb13u2) ...
+#8 6.784 Selecting previously unselected package libk5crypto3:amd64.
+#8 6.785 Preparing to unpack .../07-libk5crypto3_1.21.3-5+deb13u2_amd64.deb ...
+#8 6.803 Unpacking libk5crypto3:amd64 (1.21.3-5+deb13u2) ...
+#8 6.852 Selecting previously unselected package libkeyutils1:amd64.
+#8 6.854 Preparing to unpack .../08-libkeyutils1_1.6.3-6_amd64.deb ...
+#8 6.855 Unpacking libkeyutils1:amd64 (1.6.3-6) ...
+#8 6.868 Selecting previously unselected package libkrb5-3:amd64.
+#8 6.870 Preparing to unpack .../09-libkrb5-3_1.21.3-5+deb13u2_amd64.deb ...
+#8 6.871 Unpacking libkrb5-3:amd64 (1.21.3-5+deb13u2) ...
+#8 6.896 Selecting previously unselected package libgssapi-krb5-2:amd64.
+#8 6.898 Preparing to unpack .../10-libgssapi-krb5-2_1.21.3-5+deb13u2_amd64.deb ...
+#8 6.899 Unpacking libgssapi-krb5-2:amd64 (1.21.3-5+deb13u2) ...
+#8 6.916 Selecting previously unselected package libsasl2-modules-db:amd64.
+#8 6.918 Preparing to unpack .../11-libsasl2-modules-db_2.1.28+dfsg1-9_amd64.deb ...
+#8 6.918 Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg1-9) ...
+#8 6.931 Selecting previously unselected package libsasl2-2:amd64.
+#8 6.932 Preparing to unpack .../12-libsasl2-2_2.1.28+dfsg1-9_amd64.deb ...
+#8 6.933 Unpacking libsasl2-2:amd64 (2.1.28+dfsg1-9) ...
+#8 6.948 Selecting previously unselected package libldap2:amd64.
+#8 6.949 Preparing to unpack .../13-libldap2_2.6.10+dfsg-1_amd64.deb ...
+#8 6.950 Unpacking libldap2:amd64 (2.6.10+dfsg-1) ...
+#8 6.969 Selecting previously unselected package libpq5:amd64.
+#8 6.970 Preparing to unpack .../14-libpq5_17.12-0+deb13u1_amd64.deb ...
+#8 6.971 Unpacking libpq5:amd64 (17.12-0+deb13u1) ...
+#8 6.993 Selecting previously unselected package postgresql-client-common.
+#8 6.994 Preparing to unpack .../15-postgresql-client-common_278+deb13u1_all.deb ...
+#8 6.999 Unpacking postgresql-client-common (278+deb13u1) ...
+#8 7.016 Selecting previously unselected package postgresql-client-17.
+#8 7.017 Preparing to unpack .../16-postgresql-client-17_17.12-0+deb13u1_amd64.deb ...
+#8 7.018 Unpacking postgresql-client-17 (17.12-0+deb13u1) ...
+#8 7.116 Selecting previously unselected package postgresql-client.
+#8 7.118 Preparing to unpack .../17-postgresql-client_17+278+deb13u1_all.deb ...
+#8 7.119 Unpacking postgresql-client (17+278+deb13u1) ...
+#8 7.143 Setting up libkeyutils1:amd64 (1.6.3-6) ...
+#8 7.145 Setting up libgdbm-compat4t64:amd64 (1.24-2) ...
+#8 7.147 Setting up libcom-err2:amd64 (1.47.2-3+b12) ...
+#8 7.150 Setting up libkrb5support0:amd64 (1.21.3-5+deb13u2) ...
+#8 7.152 Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg1-9) ...
+#8 7.156 Setting up libk5crypto3:amd64 (1.21.3-5+deb13u2) ...
+#8 7.158 Setting up libsasl2-2:amd64 (2.1.28+dfsg1-9) ...
+#8 7.160 Setting up perl-modules-5.40 (5.40.1-6+deb13u1) ...
+#8 7.163 Setting up sensible-utils (0.0.25) ...
+#8 7.167 Setting up libkrb5-3:amd64 (1.21.3-5+deb13u2) ...
+#8 7.169 Setting up libldap2:amd64 (2.6.10+dfsg-1) ...
+#8 7.172 Setting up libperl5.40:amd64 (5.40.1-6+deb13u1) ...
+#8 7.174 Setting up perl (5.40.1-6+deb13u1) ...
+#8 7.180 Setting up libgssapi-krb5-2:amd64 (1.21.3-5+deb13u2) ...
+#8 7.183 Setting up postgresql-client-common (278+deb13u1) ...
+#8 7.191 Setting up libpq5:amd64 (17.12-0+deb13u1) ...
+#8 7.193 Setting up postgresql-client-17 (17.12-0+deb13u1) ...
+#8 7.501 update-alternatives: using /usr/share/postgresql/17/man/man1/psql.1.gz to provide /usr/share/man/man1/psql.1.gz (psql.1.gz) in auto mode
+#8 7.533 Setting up postgresql-client (17+278+deb13u1) ...
+#8 7.536 Processing triggers for libc-bin (2.41-12+deb13u5) ...
+#8 DONE 10.9s
+
+#9 [api 3/9] WORKDIR /srv/fra
+#9 DONE 0.0s
+
+#10 [api 4/9] COPY pyproject.toml ./
+#10 DONE 0.0s
+
+#11 [worker 5/9] RUN pip install --no-cache-dir "pydantic>=2.6" "numpy>=1.26" "psycopg[binary]>=3.1" "pdfplumber>=0.11"         "beautifulsoup4>=4.12" "lxml>=5" "fastapi>=0.110" "uvicorn>=0.29" "python-multipart>=0.0.9"
+#11 1.265 Collecting pydantic>=2.6
+#11 1.306   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#11 1.318      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.0/144.0 kB 14.0 MB/s eta 0:00:00
+#11 1.471 Collecting numpy>=1.26
+#11 1.480   Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+#11 1.525 Collecting psycopg>=3.1 (from psycopg[binary]>=3.1)
+#11 1.533   Downloading psycopg-3.3.9-py3-none-any.whl.metadata (4.4 kB)
+#11 1.551 Collecting pdfplumber>=0.11
+#11 1.558   Downloading pdfplumber-0.11.11-py3-none-any.whl.metadata (43 kB)
+#11 1.560      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.7/43.7 kB 417.0 MB/s eta 0:00:00
+#11 1.582 Collecting beautifulsoup4>=4.12
+#11 1.589   Downloading beautifulsoup4-4.15.0-py3-none-any.whl.metadata (3.8 kB)
+#11 1.767 Collecting lxml>=5
+#11 1.776   Downloading lxml-6.1.3-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (3.3 kB)
+#11 1.838 Collecting fastapi>=0.110
+#11 1.845   Downloading fastapi-0.165.0-py3-none-any.whl.metadata (27 kB)
+#11 1.874 Collecting uvicorn>=0.29
+#11 1.881   Downloading uvicorn-0.54.0-py3-none-any.whl.metadata (6.6 kB)
+#11 1.898 Collecting python-multipart>=0.0.9
+#11 1.904   Downloading python_multipart-0.0.34-py3-none-any.whl.metadata (6.3 kB)
+#11 1.923 Collecting annotated-types>=0.6.0 (from pydantic>=2.6)
+#11 1.930   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#11 2.504 Collecting pydantic-core==2.50.5 (from pydantic>=2.6)
+#11 2.511   Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#11 2.530 Collecting typing-extensions>=4.16.0 (from pydantic>=2.6)
+#11 2.537   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#11 2.552 Collecting typing-inspection>=0.4.4 (from pydantic>=2.6)
+#11 2.559   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#11 2.672 Collecting pdfminer.six==20260107 (from pdfplumber>=0.11)
+#11 2.679   Downloading pdfminer_six-20260107-py3-none-any.whl.metadata (4.3 kB)
+#11 2.806 Collecting Pillow>=13.0.0 (from pdfplumber>=0.11)
+#11 2.814   Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+#11 2.903 Collecting pypdfium2>=5.15.2 (from pdfplumber>=0.11)
+#11 2.910   Downloading pypdfium2-5.15.2-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (64 kB)
+#11 2.913      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 64.2/64.2 kB 356.3 MB/s eta 0:00:00
+#11 3.024 Collecting charset-normalizer>=2.0.0 (from pdfminer.six==20260107->pdfplumber>=0.11)
+#11 3.031   Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+#11 3.033      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.3/43.3 kB 260.6 MB/s eta 0:00:00
+#11 3.288 Collecting cryptography>=36.0.0 (from pdfminer.six==20260107->pdfplumber>=0.11)
+#11 3.300   Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.4 kB)
+#11 3.326 Collecting soupsieve>=1.6.1 (from beautifulsoup4>=4.12)
+#11 3.335   Downloading soupsieve-4.1.3-py3-none-any.whl.metadata (4.4 kB)
+#11 3.388 Collecting starlette>=1.6.0 (from fastapi>=0.110)
+#11 3.396   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#11 3.421 Collecting anyio>=4.1.0 (from fastapi>=0.110)
+#11 3.430   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#11 3.454 Collecting annotated-doc>=0.0.2 (from fastapi>=0.110)
+#11 3.462   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#11 3.486 Collecting opentelemetry-api>=1.44.0 (from fastapi>=0.110)
+#11 3.493   Downloading opentelemetry_api-1.45.2-py3-none-any.whl.metadata (1.4 kB)
+#11 3.519 Collecting click>=7.0 (from uvicorn>=0.29)
+#11 3.526   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#11 3.541 Collecting h11>=0.8 (from uvicorn>=0.29)
+#11 3.550   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#11 3.684 Collecting psycopg-binary==3.3.9 (from psycopg[binary]>=3.1)
+#11 3.692   Downloading psycopg_binary-3.3.9-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.7 kB)
+#11 3.718 Collecting idna>=2.8 (from anyio>=4.1.0->fastapi>=0.110)
+#11 3.726   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#11 3.966 Collecting cffi>=2.0.0 (from cryptography>=36.0.0->pdfminer.six==20260107->pdfplumber>=0.11)
+#11 3.974   Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+#11 3.996 Collecting pycparser (from cffi>=2.0.0->cryptography>=36.0.0->pdfminer.six==20260107->pdfplumber>=0.11)
+#11 4.004   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+#11 4.016 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#11 4.024    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 kB 74.0 MB/s eta 0:00:00
+#11 4.032 Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#11 4.045    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 182.7 MB/s eta 0:00:00
+#11 4.056 Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+#11 4.131    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 307.0 MB/s eta 0:00:00
+#11 4.139 Downloading psycopg-3.3.9-py3-none-any.whl (219 kB)
+#11 4.141    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 219.0/219.0 kB 547.9 MB/s eta 0:00:00
+#11 4.148 Downloading pdfplumber-0.11.11-py3-none-any.whl (60 kB)
+#11 4.149    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.5/60.5 kB 401.6 MB/s eta 0:00:00
+#11 4.157 Downloading pdfminer_six-20260107-py3-none-any.whl (6.6 MB)
+#11 4.186    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.6/6.6 MB 239.5 MB/s eta 0:00:00
+#11 4.195 Downloading beautifulsoup4-4.15.0-py3-none-any.whl (109 kB)
+#11 4.197    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 109.9/109.9 kB 466.9 MB/s eta 0:00:00
+#11 4.205 Downloading lxml-6.1.3-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.2 MB)
+#11 4.220    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.2/5.2 MB 414.1 MB/s eta 0:00:00
+#11 4.227 Downloading fastapi-0.165.0-py3-none-any.whl (159 kB)
+#11 4.229    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 159.5/159.5 kB 523.1 MB/s eta 0:00:00
+#11 4.236 Downloading uvicorn-0.54.0-py3-none-any.whl (87 kB)
+#11 4.238    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 87.4/87.4 kB 388.5 MB/s eta 0:00:00
+#11 4.247 Downloading python_multipart-0.0.34-py3-none-any.whl (32 kB)
+#11 4.254 Downloading psycopg_binary-3.3.9-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.9 MB)
+#11 4.264    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 427.8 MB/s eta 0:00:00
+#11 4.272 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#11 4.281 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#11 4.290 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#11 4.292    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 173.4 MB/s eta 0:00:00
+#11 4.302 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#11 4.303    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 529.0 MB/s eta 0:00:00
+#11 4.311 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#11 4.317 Downloading opentelemetry_api-1.45.2-py3-none-any.whl (60 kB)
+#11 4.319    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.3/60.3 kB 341.0 MB/s eta 0:00:00
+#11 4.326 Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+#11 4.342    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 473.5 MB/s eta 0:00:00
+#11 4.349 Downloading pypdfium2-5.15.2-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (4.0 MB)
+#11 4.363    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.0/4.0 MB 316.0 MB/s eta 0:00:00
+#11 4.370 Downloading soupsieve-4.1.3-py3-none-any.whl (59 kB)
+#11 4.372    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 59.8/59.8 kB 411.0 MB/s eta 0:00:00
+#11 4.379 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#11 4.381    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.6/80.6 kB 411.3 MB/s eta 0:00:00
+#11 4.387 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#11 4.389    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 272.1 MB/s eta 0:00:00
+#11 4.396 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#11 4.403 Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+#11 4.405    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 263.4/263.4 kB 540.8 MB/s eta 0:00:00
+#11 4.413 Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl (4.8 MB)
+#11 4.426    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 412.3 MB/s eta 0:00:00
+#11 4.434 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#11 4.436    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 494.4 MB/s eta 0:00:00
+#11 4.443 Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (217 kB)
+#11 4.446    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 217.8/217.8 kB 453.1 MB/s eta 0:00:00
+#11 4.453 Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+#11 4.454    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.6/62.6 kB 445.2 MB/s eta 0:00:00
+#11 4.615 Installing collected packages: typing-extensions, soupsieve, python-multipart, pypdfium2, pycparser, psycopg-binary, Pillow, numpy, lxml, idna, h11, click, charset-normalizer, annotated-types, annotated-doc, uvicorn, typing-inspection, pydantic-core, psycopg, opentelemetry-api, cffi, beautifulsoup4, anyio, starlette, pydantic, cryptography, pdfminer.six, fastapi, pdfplumber
+#11 7.416 Successfully installed Pillow-13.0.0 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 beautifulsoup4-4.15.0 cffi-2.1.1 charset-normalizer-3.5.3 click-8.5.1 cryptography-50.0.2 fastapi-0.165.0 h11-0.16.0 idna-3.20 lxml-6.1.3 numpy-2.4.6 opentelemetry-api-1.45.2 pdfminer.six-20260107 pdfplumber-0.11.11 psycopg-3.3.9 psycopg-binary-3.3.9 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pypdfium2-5.15.2 python-multipart-0.0.34 soupsieve-4.1.3 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.54.0
+#11 7.417 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#11 7.480 
+#11 7.480 [notice] A new release of pip is available: 24.0 -> 26.3
+#11 7.480 [notice] To update, run: pip install --upgrade pip
+#11 DONE 10.2s
+
+#12 [worker 6/9] COPY app ./app
+#12 DONE 0.1s
+
+#13 [worker 7/9] COPY eval ./eval
+#13 DONE 0.0s
+
+#14 [api 8/9] COPY scripts ./scripts
+#14 DONE 0.0s
+
+#15 [worker 9/9] COPY corpus ./corpus
+#15 DONE 0.0s
+
+#16 [worker] exporting to image
+#16 exporting layers
+#16 exporting layers 5.8s done
+#16 exporting manifest sha256:db65a1131d753d75ad35d37bead10d50c43c3625953da5ffda9f1cc0f91c04d5 done
+#16 exporting config sha256:a9365bcabca60df3a93c74f762d04e6bc3210a53549156b300ca52f3c2661f47 done
+#16 exporting attestation manifest sha256:9628a6f382b61ce5dd2f1153097418c7113b277b61260881081fdbb95ffd1a72 done
+#16 exporting manifest list sha256:bcdb902ab2fd8c45ef7aed9b64a5f7dc06995604881ce682cfcb86e25d56288b done
+#16 naming to docker.io/library/fin-research-assistant-worker:latest done
+#16 unpacking to docker.io/library/fin-research-assistant-worker:latest
+#16 unpacking to docker.io/library/fin-research-assistant-worker:latest 2.5s done
+#16 DONE 8.4s
+
+#17 [api] exporting to image
+#17 exporting layers 5.8s done
+#17 exporting manifest sha256:f41883eee83ab89c392f55052e64c8dd400f71191b983016b885eabc6b8a0cbe done
+#17 exporting config sha256:bf35f9d6c55a7710e026bc58427b9793b136b79de5dbe5c1f11eceadbbabec36 done
+#17 exporting attestation manifest sha256:f7bfb729489d6b656fa2d5ecc64d95e6794d98ebeea4087a70cebf41a7196a63 done
+#17 exporting manifest list sha256:65bdde844352a69c2e5499cc6187fd9a433be50b60b7160f1ccb36c798152d64 done
+#17 naming to docker.io/library/fin-research-assistant-api:latest done
+#17 unpacking to docker.io/library/fin-research-assistant-api:latest 2.5s done
+#17 DONE 8.4s
+
+#18 [api] resolving provenance for metadata file
+#18 DONE 0.0s
+
+#19 [worker] resolving provenance for metadata file
+#19 DONE 0.0s
+ Image fin-research-assistant-api Built 
+ Image fin-research-assistant-worker Built 
+ Network fin-research-assistant_default Creating 
+ Network fin-research-assistant_default Created 
+ Volume fin-research-assistant_fra-db Creating 
+ Volume fin-research-assistant_fra-db Created 
+ Volume fin-research-assistant_fra-uploads Creating 
+ Volume fin-research-assistant_fra-uploads Created 
+ Container fin-research-assistant-db-1 Creating 
+ Container fin-research-assistant-db-1 Created 
+ Container fin-research-assistant-api-1 Creating 
+ Container fin-research-assistant-api-1 Created 
+ Container fin-research-assistant-worker-1 Creating 
+ Container fin-research-assistant-worker-1 Created 
+ Container fin-research-assistant-db-1 Starting 
+ Container fin-research-assistant-db-1 Started 
+ Container fin-research-assistant-db-1 Waiting 
+ Container fin-research-assistant-db-1 Healthy 
+ Container fin-research-assistant-api-1 Starting 
+ Container fin-research-assistant-api-1 Started 
+ Container fin-research-assistant-api-1 Waiting 
+ Container fin-research-assistant-api-1 Healthy 
+ Container fin-research-assistant-worker-1 Starting 
+ Container fin-research-assistant-worker-1 Started 
+ Container fin-research-assistant-api-1 Waiting 
+ Container fin-research-assistant-worker-1 Waiting 
+ Container fin-research-assistant-db-1 Waiting 
+ Container fin-research-assistant-api-1 Healthy 
+ Container fin-research-assistant-db-1 Healthy 
+ Container fin-research-assistant-worker-1 Healthy 
++ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python loadtest/seed.py --base http://127.0.0.1:8000 --key local-dev-key --raw /home/runner/work/_temp/corpus-raw --tickers PEP VZ AMD --out /home/runner/work/_temp/out/20261124T232408Z_6a60e48/seed.json
+{"documents": 21, "succeeded": 21, "failed": 0, "not_finished": 0, "megabytes": 64.0, "seconds": 21.4}
++ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python loadtest/run_load.py --base http://127.0.0.1:8000 --key local-dev-key --tickers PEP VZ AMD --levels 1 5 10 20 50 --seconds 120 --label web1 --out /home/runner/work/_temp/out/20261124T232408Z_6a60e48/load_web1.json
+users    req     ok   err%     rps   p50 s   p95 s   max s  segments (mean ms)
+    1    137    137   0.00    1.14    0.87    0.92    0.95  {'model': 802.4, 'parse': 0.0, 'retrieve': 59.1, 'total': 864.3, 'validate': 1.2}
+    5    659    659   0.00    5.49    0.90    1.03    1.13  {'model': 803.2, 'parse': 0.0, 'retrieve': 88.7, 'total': 895.6, 'validate': 1.5}
+   10   1267   1267   0.00   10.56    0.93    1.13    1.54  {'model': 804.0, 'parse': 0.0, 'retrieve': 118.1, 'total': 927.2, 'validate': 1.9}
+   20   1794   1794   0.00   14.95    1.24    2.04    2.40  {'model': 806.0, 'parse': 0.0, 'retrieve': 473.0, 'total': 1294.6, 'validate': 3.1}
+   50   1826   1826   0.00   15.22    3.22    5.04    6.65  {'model': 806.4, 'parse': 0.0, 'retrieve': 1692.0, 'total': 2543.1, 'validate': 3.7}
++ docker compose up -d --wait
+ Container fin-research-assistant-db-1 Running 
+ Container fin-research-assistant-api-1 Recreate 
+ Container fin-research-assistant-api-1 Recreated 
+ Container fin-research-assistant-worker-1 Recreate 
+ Container fin-research-assistant-worker-1 Recreated 
+ Container fin-research-assistant-db-1 Waiting 
+ Container fin-research-assistant-db-1 Healthy 
+ Container fin-research-assistant-api-1 Starting 
+ Container fin-research-assistant-api-1 Started 
+ Container fin-research-assistant-api-1 Waiting 
+ Container fin-research-assistant-api-1 Healthy 
+ Container fin-research-assistant-worker-1 Starting 
+ Container fin-research-assistant-worker-1 Started 
+ Container fin-research-assistant-api-1 Waiting 
+ Container fin-research-assistant-worker-1 Waiting 
+ Container fin-research-assistant-db-1 Waiting 
+ Container fin-research-assistant-db-1 Healthy 
+ Container fin-research-assistant-api-1 Healthy 
+ Container fin-research-assistant-worker-1 Healthy 
++ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python loadtest/run_load.py --base http://127.0.0.1:8000 --key local-dev-key --tickers PEP VZ AMD --levels 1 5 10 20 50 --seconds 120 --label web4 --out /home/runner/work/_temp/out/20261124T232408Z_6a60e48/load_web4.json
+users    req     ok   err%     rps   p50 s   p95 s   max s  segments (mean ms)
+    1    138    138   0.00    1.15    0.87    0.93    0.98  {'model': 802.3, 'parse': 0.1, 'retrieve': 57.9, 'total': 862.9, 'validate': 1.2}
+    5    654    654   0.00    5.45    0.91    1.04    1.13  {'model': 803.5, 'parse': 0.0, 'retrieve': 94.5, 'total': 902.4, 'validate': 1.7}
+   10   1286   1286   0.00   10.72    0.92    1.10    1.41  {'model': 803.9, 'parse': 0.0, 'retrieve': 107.2, 'total': 916.1, 'validate': 1.9}
+   20   1771   1771   0.00   14.76    1.25    2.06    2.38  {'model': 806.5, 'parse': 0.0, 'retrieve': 492.6, 'total': 1315.1, 'validate': 3.4}
+   50   1870   1870   0.00   15.58    3.05    5.28    6.97  {'model': 806.9, 'parse': 0.0, 'retrieve': 2215.1, 'total': 3074.5, 'validate': 3.6}
++ docker compose down -v
+ Container fin-research-assistant-worker-1 Stopping 
+ Container fin-research-assistant-worker-1 Stopped 
+ Container fin-research-assistant-worker-1 Removing 
+ Container fin-research-assistant-worker-1 Removed 
+ Container fin-research-assistant-api-1 Stopping 
+ Container fin-research-assistant-api-1 Stopped 
+ Container fin-research-assistant-api-1 Removing 
+ Container fin-research-assistant-api-1 Removed 
+ Container fin-research-assistant-db-1 Stopping 
+ Container fin-research-assistant-db-1 Stopped 
+ Container fin-research-assistant-db-1 Removing 
+ Container fin-research-assistant-db-1 Removed 
+ Volume fin-research-assistant_fra-db Removing 
+ Network fin-research-assistant_default Removing 
+ Volume fin-research-assistant_fra-uploads Removing 
+ Network fin-research-assistant_default Removed 
+ Volume fin-research-assistant_fra-db Removed 
+ Volume fin-research-assistant_fra-uploads Removed 

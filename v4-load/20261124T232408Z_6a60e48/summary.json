@@ -1,0 +1,326 @@
+{
+ "request": {
+  "note": "V4a load test, first measurement (plan A7). Stub model with a fixed 800 ms latency, answer cache off, keyword retrieval. Seeded through the API with the 21 filings of PepsiCo, Verizon and AMD from the V1 corpus. 30 test-set questions about those companies, closed loop, concurrency 1 / 5 / 10 / 20 / 50, 120 s per level. Two variants on the same machine and data: one API process, and four API processes. No model spend.",
+  "label": "v4-load",
+  "tickers": [
+   "PEP",
+   "VZ",
+   "AMD"
+  ],
+  "levels": [
+   1,
+   5,
+   10,
+   20,
+   50
+  ],
+  "seconds": 120,
+  "env": {
+   "FRA_STUB_DELAY_MS": "800",
+   "FRA_CACHE": "0"
+  },
+  "variants": [
+   {
+    "name": "web1",
+    "env": {
+     "FRA_WEB_WORKERS": "1"
+    }
+   },
+   {
+    "name": "web4",
+    "env": {
+     "FRA_WEB_WORKERS": "4"
+    }
+   }
+  ]
+ },
+ "machine": {
+  "cpus": 2,
+  "meminfo": "MemTotal:        8122092 kB",
+  "docker": "Docker version 29.4.2, build 055a478"
+ },
+ "variants": [
+  {
+   "name": "web1",
+   "env": {
+    "FRA_STUB_DELAY_MS": "800",
+    "FRA_CACHE": "0",
+    "FRA_WEB_WORKERS": "1"
+   },
+   "compose_up_seconds": 52.4,
+   "levels": [
+    {
+     "users": 1,
+     "seconds": 120.2,
+     "requests": 137,
+     "ok": 137,
+     "error_rate": 0.0,
+     "errors": {},
+     "throughput_rps": 1.142,
+     "statuses": {
+      "answered": 137
+     },
+     "latency_s": {
+      "p50": 0.8729691505432129,
+      "p95": 0.9224449634552001,
+      "p99": 0.950737247467041,
+      "max": 0.9527883529663086,
+      "mean": 0.8770162763386747
+     },
+     "segments_mean_ms": {
+      "model": 802.4,
+      "parse": 0.0,
+      "retrieve": 59.1,
+      "total": 864.3,
+      "validate": 1.2
+     }
+    },
+    {
+     "users": 5,
+     "seconds": 120.7,
+     "requests": 659,
+     "ok": 659,
+     "error_rate": 0.0,
+     "errors": {},
+     "throughput_rps": 5.492,
+     "statuses": {
+      "answered": 659
+     },
+     "latency_s": {
+      "p50": 0.9014949798583984,
+      "p95": 1.0300916194915772,
+      "p99": 1.0745849847793578,
+      "max": 1.128880500793457,
+      "mean": 0.9127646491089794
+     },
+     "segments_mean_ms": {
+      "model": 803.2,
+      "parse": 0.0,
+      "retrieve": 88.7,
+      "total": 895.6,
+      "validate": 1.5
+     }
+    },
+    {
+     "users": 10,
+     "seconds": 120.5,
+     "requests": 1267,
+     "ok": 1267,
+     "error_rate": 0.0,
+     "errors": {},
+     "throughput_rps": 10.558,
+     "statuses": {
+      "answered": 1267
+     },
+     "latency_s": {
+      "p50": 0.9250521659851074,
+      "p95": 1.1288193225860597,
+      "p99": 1.2977369022369378,
+      "max": 1.5425326824188232,
+      "mean": 0.9491928525110258
+     },
+     "segments_mean_ms": {
+      "model": 804.0,
+      "parse": 0.0,
+      "retrieve": 118.1,
+      "total": 927.2,
+      "validate": 1.9
+     }
+    },
+    {
+     "users": 20,
+     "seconds": 121.4,
+     "requests": 1794,
+     "ok": 1794,
+     "error_rate": 0.0,
+     "errors": {},
+     "throughput_rps": 14.95,
+     "statuses": {
+      "answered": 1794
+     },
+     "latency_s": {
+      "p50": 1.2367228269577026,
+      "p95": 2.040111696720123,
+      "p99": 2.188424763679504,
+      "max": 2.40470290184021,
+      "mean": 1.3471612757530764
+     },
+     "segments_mean_ms": {
+      "model": 806.0,
+      "parse": 0.0,
+      "retrieve": 473.0,
+      "total": 1294.6,
+      "validate": 3.1
+     }
+    },
+    {
+     "users": 50,
+     "seconds": 122.5,
+     "requests": 1826,
+     "ok": 1826,
+     "error_rate": 0.0,
+     "errors": {},
+     "throughput_rps": 15.217,
+     "statuses": {
+      "answered": 1826
+     },
+     "latency_s": {
+      "p50": 3.218930244445801,
+      "p95": 5.0421706438064575,
+      "p99": 5.875706493854523,
+      "max": 6.649423122406006,
+      "mean": 3.32329087881504
+     },
+     "segments_mean_ms": {
+      "model": 806.4,
+      "parse": 0.0,
+      "retrieve": 1692.0,
+      "total": 2543.1,
+      "validate": 3.7
+     }
+    }
+   ]
+  },
+  {
+   "name": "web4",
+   "env": {
+    "FRA_STUB_DELAY_MS": "800",
+    "FRA_CACHE": "0",
+    "FRA_WEB_WORKERS": "4"
+   },
+   "compose_up_seconds": 8.5,
+   "levels": [
+    {
+     "users": 1,
+     "seconds": 120.9,
+     "requests": 138,
+     "ok": 138,
+     "error_rate": 0.0,
+     "errors": {},
+     "throughput_rps": 1.15,
+     "statuses": {
+      "answered": 138
+     },
+     "latency_s": {
+      "p50": 0.8713287115097046,
+      "p95": 0.9311926126480103,
+      "p99": 0.9489124584197998,
+      "max": 0.9790835380554199,
+      "mean": 0.8761169824047365
+     },
+     "segments_mean_ms": {
+      "model": 802.3,
+      "parse": 0.1,
+      "retrieve": 57.9,
+      "total": 862.9,
+      "validate": 1.2
+     }
+    },
+    {
+     "users": 5,
+     "seconds": 120.8,
+     "requests": 654,
+     "ok": 654,
+     "error_rate": 0.0,
+     "errors": {},
+     "throughput_rps": 5.45,
+     "statuses": {
+      "answered": 654
+     },
+     "latency_s": {
+      "p50": 0.9089466333389282,
+      "p95": 1.0442133784294128,
+      "p99": 1.1096346688270569,
+      "max": 1.1293754577636719,
+      "mean": 0.9202253858612948
+     },
+     "segments_mean_ms": {
+      "model": 803.5,
+      "parse": 0.0,
+      "retrieve": 94.5,
+      "total": 902.4,
+      "validate": 1.7
+     }
+    },
+    {
+     "users": 10,
+     "seconds": 120.9,
+     "requests": 1286,
+     "ok": 1286,
+     "error_rate": 0.0,
+     "errors": {},
+     "throughput_rps": 10.717,
+     "statuses": {
+      "answered": 1286
+     },
+     "latency_s": {
+      "p50": 0.918057918548584,
+      "p95": 1.097700297832489,
+      "p99": 1.2502824902534486,
+      "max": 1.4080250263214111,
+      "mean": 0.9367180997809949
+     },
+     "segments_mean_ms": {
+      "model": 803.9,
+      "parse": 0.0,
+      "retrieve": 107.2,
+      "total": 916.1,
+      "validate": 1.9
+     }
+    },
+    {
+     "users": 20,
+     "seconds": 121.2,
+     "requests": 1771,
+     "ok": 1771,
+     "error_rate": 0.0,
+     "errors": {},
+     "throughput_rps": 14.758,
+     "statuses": {
+      "answered": 1771
+     },
+     "latency_s": {
+      "p50": 1.2524569034576416,
+      "p95": 2.0608609914779663,
+      "p99": 2.172858953475952,
+      "max": 2.3768179416656494,
+      "mean": 1.364838902388906
+     },
+     "segments_mean_ms": {
+      "model": 806.5,
+      "parse": 0.0,
+      "retrieve": 492.6,
+      "total": 1315.1,
+      "validate": 3.4
+     }
+    },
+    {
+     "users": 50,
+     "seconds": 122.3,
+     "requests": 1870,
+     "ok": 1870,
+     "error_rate": 0.0,
+     "errors": {},
+     "throughput_rps": 15.583,
+     "statuses": {
+      "answered": 1870
+     },
+     "latency_s": {
+      "p50": 3.053962469100952,
+      "p95": 5.284887647628784,
+      "p99": 6.255369050502777,
+      "max": 6.965338468551636,
+      "mean": 3.248073006441249
+     },
+     "segments_mean_ms": {
+      "model": 806.9,
+      "parse": 0.0,
+      "retrieve": 2215.1,
+      "total": 3074.5,
+      "validate": 3.6
+     }
+    }
+   ]
+  }
+ ]
+}

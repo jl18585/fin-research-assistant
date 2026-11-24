@@ -1,0 +1,241 @@
+{
+ "documents": 21,
+ "succeeded": 21,
+ "failed": 0,
+ "not_finished": 0,
+ "megabytes": 64.0,
+ "seconds": 21.4,
+ "jobs": [
+  {
+   "doc_key": "AMD_2022_10K",
+   "bytes": 2648358,
+   "created": true,
+   "uploaded_at": 0.0,
+   "job_id": 1,
+   "status": "succeeded",
+   "attempts": 1,
+   "error": null,
+   "done_at": 1.9
+  },
+  {
+   "doc_key": "AMD_2021_10K",
+   "bytes": 2224445,
+   "created": true,
+   "uploaded_at": 0.1,
+   "job_id": 2,
+   "status": "succeeded",
+   "attempts": 1,
+   "error": null,
+   "done_at": 3.2
+  },
+  {
+   "doc_key": "AMD_2020_10K",
+   "bytes": 2403947,
+   "created": true,
+   "uploaded_at": 0.1,
+   "job_id": 3,
+   "status": "succeeded",
+   "attempts": 1,
+   "error": null,
+   "done_at": 3.2
+  },
+  {
+   "doc_key": "AMD_2023Q3_10Q",
+   "bytes": 1251762,
+   "created": true,
+   "uploaded_at": 0.1,
+   "job_id": 4,
+   "status": "succeeded",
+   "attempts": 1,
+   "error": null,
+   "done_at": 4.5
+  },
+  {
+   "doc_key": "AMD_2023Q2_10Q",
+   "bytes": 1220456,
+   "created": true,
+   "uploaded_at": 0.1,
+   "job_id": 5,
+   "status": "succeeded",
+   "attempts": 1,
+   "error": null,
+   "done_at": 4.5
+  },
+  {
+   "doc_key": "AMD_2023Q1_10Q",
+   "bytes": 1334532,
+   "created": true,
+   "uploaded_at": 0.1,
+   "job_id": 6,
+   "status": "succeeded",
+   "attempts": 1,
+   "error": null,
+   "done_at": 4.5
+  },
+  {
+   "doc_key": "AMD_2022Q3_10Q",
+   "bytes": 1788845,
+   "created": true,
+   "uploaded_at": 0.2,
+   "job_id": 7,
+   "status": "succeeded",
+   "attempts": 1,
+   "error": null,
+   "done_at": 5.7
+  },
+  {
+   "doc_key": "PEPSICO_2022_10K",
+   "bytes": 4988212,
+   "created": true,
+   "uploaded_at": 0.2,
+   "job_id": 8,
+   "status": "succeeded",
+   "attempts": 1,
+   "error": null,
+   "done_at": 6.9
+  },
+  {
+   "doc_key": "PEPSICO_2021_10K",
+   "bytes": 4833146,
+   "created": true,
+   "uploaded_at": 0.2,
+   "job_id": 9,
+   "status": "succeeded",
+   "attempts": 1,
+   "error": null,
+   "done_at": 8.2
+  },
+  {
+   "doc_key": "PEPSICO_2020_10K",
+   "bytes": 4943967,
+   "created": true,
+   "uploaded_at": 0.3,
+   "job_id": 10,
+   "status": "succeeded",
+   "attempts": 1,
+   "error": null,
+   "done_at": 9.4
+  },
+  {
+   "doc_key": "PEPSICO_2023Q3_10Q",
+   "bytes": 2570228,
+   "created": true,
+   "uploaded_at": 0.3,
+   "job_id": 11,
+   "status": "succeeded",
+   "attempts": 1,
+   "error": null,
+   "done_at": 10.6
+  },
+  {
+   "doc_key": "PEPSICO_2023Q2_10Q",
+   "bytes": 2474739,
+   "created": true,
+   "uploaded_at": 0.3,
+   "job_id": 12,
+   "status": "succeeded",
+   "attempts": 1,
+   "error": null,
+   "done_at": 10.6
+  },
+  {
+   "doc_key": "PEPSICO_2023Q1_10Q",
+   "bytes": 2090972,
+   "created": true,
+   "uploaded_at": 0.3,
+   "job_id": 13,
+   "status": "succeeded",
+   "attempts": 1,
+   "error": null,
+   "done_at": 11.7
+  },
+  {
+   "doc_key": "PEPSICO_2022Q3_10Q",
+   "bytes": 3329289,
+   "created": true,
+   "uploaded_at": 0.4,
+   "job_id": 14,
+   "status": "succeeded",
+   "attempts": 1,
+   "error": null,
+   "done_at": 12.8
+  },
+  {
+   "doc_key": "VERIZON_2022_10K",
+   "bytes": 5033843,
+   "created": true,
+   "uploaded_at": 0.4,
+   "job_id": 15,
+   "status": "succeeded",
+   "attempts": 1,
+   "error": null,
+   "done_at": 14.0
+  },
+  {
+   "doc_key": "VERIZON_2021_10K",
+   "bytes": 5031777,
+   "created": true,
+   "uploaded_at": 0.5,
+   "job_id": 16,
+   "status": "succeeded",
+   "attempts": 1,
+   "error": null,
+   "done_at": 15.1
+  },
+  {
+   "doc_key": "VERIZON_2020_10K",
+   "bytes": 5086102,
+   "created": true,
+   "uploaded_at": 0.5,
+   "job_id": 17,
+   "status": "succeeded",
+   "attempts": 1,
+   "error": null,
+   "done_at": 17.2
+  },
+  {
+   "doc_key": "VERIZON_2023Q3_10Q",
+   "bytes": 2560304,
+   "created": true,
+   "uploaded_at": 0.5,
+   "job_id": 18,
+   "status": "succeeded",
+   "attempts": 1,
+   "error": null,
+   "done_at": 17.3
+  },
+  {
+   "doc_key": "VERIZON_2023Q2_10Q",
+   "bytes": 2508722,
+   "created": true,
+   "uploaded_at": 0.5,
+   "job_id": 19,
+   "status": "succeeded",
+   "attempts": 1,
+   "error": null,
+   "done_at": 18.3
+  },
+  {
+   "doc_key": "VERIZON_2023Q1_10Q",
+   "bytes": 2353455,
+   "created": true,
+   "uploaded_at": 0.6,
+   "job_id": 20,
+   "status": "succeeded",
+   "attempts": 1,
+   "error": null,
+   "done_at": 19.4
+  },
+  {
+   "doc_key": "VERIZON_2022Q3_10Q",
+   "bytes": 3282835,
+   "created": true,
+   "uploaded_at": 0.6,
+   "job_id": 21,
+   "status": "succeeded",
+   "attempts": 1,
+   "error": null,
+   "done_at": 20.4
+  }
+ ]
+}

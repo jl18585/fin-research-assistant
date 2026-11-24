@@ -1,0 +1,12 @@
+{
+  "note": "V4a load test, first measurement (plan A7). Stub model with a fixed 800 ms latency, answer cache off, keyword retrieval. Seeded through the API with the 21 filings of PepsiCo, Verizon and AMD from the V1 corpus. 30 test-set questions about those companies, closed loop, concurrency 1 / 5 / 10 / 20 / 50, 120 s per level. Two variants on the same machine and data: one API process, and four API processes. No model spend.",
+  "label": "v4-load",
+  "tickers": ["PEP", "VZ", "AMD"],
+  "levels": [1, 5, 10, 20, 50],
+  "seconds": 120,
+  "env": {"FRA_STUB_DELAY_MS": "800", "FRA_CACHE": "0"},
+  "variants": [
+    {"name": "web1", "env": {"FRA_WEB_WORKERS": "1"}},
+    {"name": "web4", "env": {"FRA_WEB_WORKERS": "4"}}
+  ]
+}
