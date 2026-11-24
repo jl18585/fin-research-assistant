@@ -1,0 +1,72 @@
+code=8de1a110e69d2f7ca7b89576c20db719296143c7 dirty_files=0 out=/home/runner/work/_temp/data/results/20261124T071105Z_8de1a11 corpus=v1.json testset=v1.jsonl split=dev embedder=fastembed pipelines=[]
+ok (corpus-raw) ADOBE_2020_10K.html  3,594,723 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q3_10Q.html  1,816,782 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q2_10Q.html  1,902,277 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q1_10Q.html  1,597,163 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2022Q3_10Q.html  2,334,687 bytes  sha256 matches manifest
+ingested           ADOBE_2020_10K               chunks=  302    1.4s
+ingested           ADOBE_2023Q3_10Q             chunks=  148    0.9s
+ingested           ADOBE_2023Q2_10Q             chunks=  146    0.8s
+ingested           ADOBE_2023Q1_10Q             chunks=  144    0.8s
+ingested           ADOBE_2022Q3_10Q             chunks=  153    0.9s
+totals: {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+totals: {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+repeat ingest: no new rows {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+[0;93m2026-11-24 07:12:48.390551828 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 5 files: 100%|██████████| 5/5 [00:01<00:00,  3.47it/s]Fetching 5 files: 100%|██████████| 5/5 [00:01<00:00,  3.47it/s]
+embedding cache: 16000 reused, 6 computed
+embedded 16006 chunks with BAAI/bge-small-en-v1.5 (fastembed 0.9.1) in 32.7s; table now: {'n': 16006, 'with_embedding': 16006}
+[0;93m2026-11-24 07:13:23.882697942 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+keyword-bm25               run_id=1 n_answerable=17 passage={'recall@5': 0.2353, 'recall@10': 0.3529, 'recall@20': 0.5882, 'recall@50': 0.6471} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    fact     passage {'n': 17, 'recall@5': 0.2353, 'recall@10': 0.3529, 'recall@20': 0.5882, 'recall@50': 0.6471}
+    fact     answer keys {'n': 17, 'recall@5': 0.3529, 'recall@10': 0.4706, 'recall@20': 0.5882, 'recall@50': 0.6471}
+    unanswerable with zero hits: 0/15  median latency 118.6 ms
+keyword-bm25-report        run_id=2 n_answerable=17 passage={'recall@5': 0.3529, 'recall@10': 0.5294, 'recall@20': 0.6471, 'recall@50': 0.7059} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    fact     passage {'n': 17, 'recall@5': 0.3529, 'recall@10': 0.5294, 'recall@20': 0.6471, 'recall@50': 0.7059}
+    fact     answer keys {'n': 17, 'recall@5': 0.4706, 'recall@10': 0.6471, 'recall@20': 0.6471, 'recall@50': 0.7059}
+    unanswerable with zero hits: 0/15  median latency 90.5 ms
+vector                     run_id=3 n_answerable=17 passage={'recall@5': 0.0588, 'recall@10': 0.2353, 'recall@20': 0.2941, 'recall@50': 0.3529} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    fact     passage {'n': 17, 'recall@5': 0.0588, 'recall@10': 0.2353, 'recall@20': 0.2941, 'recall@50': 0.3529}
+    fact     answer keys {'n': 17, 'recall@5': 0.1765, 'recall@10': 0.3529, 'recall@20': 0.4118, 'recall@50': 0.4706}
+    unanswerable with zero hits: 0/15  median latency 23.8 ms
+vector-report              run_id=4 n_answerable=17 passage={'recall@5': 0.1765, 'recall@10': 0.3529, 'recall@20': 0.4118, 'recall@50': 0.5882} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    fact     passage {'n': 17, 'recall@5': 0.1765, 'recall@10': 0.3529, 'recall@20': 0.4118, 'recall@50': 0.5882}
+    fact     answer keys {'n': 17, 'recall@5': 0.2941, 'recall@10': 0.4706, 'recall@20': 0.5294, 'recall@50': 0.7059}
+    unanswerable with zero hits: 0/15  median latency 23.7 ms
+hybrid-bm25-rrf10          run_id=5 n_answerable=17 passage={'recall@5': 0.1765, 'recall@10': 0.3529, 'recall@20': 0.4706, 'recall@50': 0.6471} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    fact     passage {'n': 17, 'recall@5': 0.1765, 'recall@10': 0.3529, 'recall@20': 0.4706, 'recall@50': 0.6471}
+    fact     answer keys {'n': 17, 'recall@5': 0.2941, 'recall@10': 0.4706, 'recall@20': 0.5882, 'recall@50': 0.6471}
+    unanswerable with zero hits: 0/15  median latency 141.1 ms
+hybrid-bm25-rrf10-report   run_id=6 n_answerable=17 passage={'recall@5': 0.3529, 'recall@10': 0.4706, 'recall@20': 0.5294, 'recall@50': 0.7647} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    fact     passage {'n': 17, 'recall@5': 0.3529, 'recall@10': 0.4706, 'recall@20': 0.5294, 'recall@50': 0.7647}
+    fact     answer keys {'n': 17, 'recall@5': 0.4706, 'recall@10': 0.5882, 'recall@20': 0.6471, 'recall@50': 0.7647}
+    unanswerable with zero hits: 0/15  median latency 117.7 ms
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 5 files:  60%|██████    | 3/5 [00:00<00:00, 29.31it/s]Fetching 5 files: 100%|██████████| 5/5 [00:02<00:00,  2.15it/s]
+hybrid-bm25-report-rr-minilm6 run_id=7 n_answerable=17 passage={'recall@5': 0.2353, 'recall@10': 0.4118, 'recall@20': 0.5294, 'recall@50': 0.7647} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    fact     passage {'n': 17, 'recall@5': 0.2353, 'recall@10': 0.4118, 'recall@20': 0.5294, 'recall@50': 0.7647}
+    fact     answer keys {'n': 17, 'recall@5': 0.2941, 'recall@10': 0.4706, 'recall@20': 0.5882, 'recall@50': 0.7647}
+    unanswerable with zero hits: 0/15  median latency 8286.0 ms
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files:  80%|████████  | 4/5 [00:00<00:00, 38.75it/s]Fetching 5 files: 100%|██████████| 5/5 [00:02<00:00,  1.71it/s]
+hybrid-bm25-report-rr-minilm12 run_id=8 n_answerable=17 passage={'recall@5': 0.1765, 'recall@10': 0.3529, 'recall@20': 0.5882, 'recall@50': 0.7647} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    fact     passage {'n': 17, 'recall@5': 0.1765, 'recall@10': 0.3529, 'recall@20': 0.5882, 'recall@50': 0.7647}
+    fact     answer keys {'n': 17, 'recall@5': 0.2941, 'recall@10': 0.4118, 'recall@20': 0.5882, 'recall@50': 0.7647}
+    unanswerable with zero hits: 0/15  median latency 16174.4 ms
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files:  80%|████████  | 4/5 [00:00<00:00, 37.31it/s]Fetching 5 files: 100%|██████████| 5/5 [00:01<00:00,  2.97it/s]
+hybrid-bm25-report-rr-jina run_id=9 n_answerable=17 passage={'recall@5': 0.2941, 'recall@10': 0.4706, 'recall@20': 0.5882, 'recall@50': 0.7647} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    fact     passage {'n': 17, 'recall@5': 0.2941, 'recall@10': 0.4706, 'recall@20': 0.5882, 'recall@50': 0.7647}
+    fact     answer keys {'n': 17, 'recall@5': 0.4118, 'recall@10': 0.5294, 'recall@20': 0.5882, 'recall@50': 0.7647}
+    unanswerable with zero hits: 0/15  median latency 12235.5 ms
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files:  80%|████████  | 4/5 [00:01<00:00,  3.76it/s]Fetching 5 files: 100%|██████████| 5/5 [00:05<00:00,  1.44s/it]Fetching 5 files: 100%|██████████| 5/5 [00:05<00:00,  1.17s/it]
+hybrid-bm25-report-rr-bge  run_id=10 n_answerable=17 passage={'recall@5': 0.2941, 'recall@10': 0.5294, 'recall@20': 0.6471, 'recall@50': 0.7647} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    fact     passage {'n': 17, 'recall@5': 0.2941, 'recall@10': 0.5294, 'recall@20': 0.6471, 'recall@50': 0.7647}
+    fact     answer keys {'n': 17, 'recall@5': 0.3529, 'recall@10': 0.5294, 'recall@20': 0.6471, 'recall@50': 0.7647}
+    unanswerable with zero hits: 0/15  median latency 47266.3 ms
+hybrid-bm25-rr-minilm12    run_id=11 n_answerable=17 passage={'recall@5': 0.0588, 'recall@10': 0.1765, 'recall@20': 0.4706, 'recall@50': 0.6471} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    fact     passage {'n': 17, 'recall@5': 0.0588, 'recall@10': 0.1765, 'recall@20': 0.4706, 'recall@50': 0.6471}
+    fact     answer keys {'n': 17, 'recall@5': 0.1765, 'recall@10': 0.2353, 'recall@20': 0.4706, 'recall@50': 0.6471}
+    unanswerable with zero hits: 0/15  median latency 16829.1 ms
+generation: skipped: no pipeline requested
+{'code_sha': '8de1a110e69d2f7ca7b89576c20db719296143c7', 'dirty_files': 0, 'python': '3.11.18', 'packages': {'pdfplumber': '0.11.11', 'psycopg': '3.3.9', 'fastembed': '0.9.1', 'onnxruntime': '1.32.0', 'pydantic': '2.14.4', 'numpy': '2.4.6'}, 'psql': 'psql (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg26.04+2)', 'corpus': 'v1.0', 'db_backend': 'psycopg', 'embedder': 'fastembed', 'generation': 'skipped: no pipeline requested', 'testset': 'v1.jsonl', 'split': 'dev'}
+done: /home/runner/work/_temp/data/results/20261124T071105Z_8de1a11
