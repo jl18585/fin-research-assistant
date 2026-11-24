@@ -168,8 +168,46 @@ Rules:
 
 When the user message contains "Computed results", the calculations are done: reply with "status": "answered" (or "abstained" if the results do not answer the question), use the computed numbers exactly as given, cite the chunks the inputs came from, and leave "calculations" empty."""
 
-PROMPTS: dict[str, str] = {"v0.1": _SYSTEM_V01, "v0.2": _SYSTEM_V02, "v0.3": _SYSTEM_V03, "v0.4": _SYSTEM_V04}
-CALC_PROMPTS = frozenset({"v0.3", "v0.4"})  # prompt versions that may reply with "status": "calculate"
+def _amended(text: str, changes: list[tuple[str, str]]) -> str:
+    """A prompt version written as its differences from the previous one; every `old` must be there."""
+    for old, new in changes:
+        if text.count(old) != 1:
+            raise ValueError(f"prompt amendment does not apply exactly once: {old[:60]!r}")
+        text = text.replace(old, new)
+    return text
+
+
+# v0.5 (V2, after running v0.4 on the 36 questions that were V1's held-out half, results
+# v2-dev-v1questions/20261124T174100Z_fe5a844: 16 of 21 fact questions correct, 5 wrong answers of 36):
+# - a false-premise question was answered "no impairment was recorded" instead of abstained;
+# - "is operating margin improving, or say so if it is not a useful metric" for a card company was answered
+#   with a pretax-margin "proxy"; the same question about gross margin was abstained with the right explanation;
+# - "performed the best" was read as the largest amount only; "where does it operate" as a list of countries;
+# - answers to "by what percentage" questions began with "Yes,".
+_SYSTEM_V05 = _amended(_SYSTEM_V04, [
+    ("Say that a metric cannot be formed only when a line it needs is missing from the excerpts, and name that line.",
+     "Say that a metric cannot be formed only when a line it needs is missing from the excerpts, and name that line. "
+     "Do not put a different metric in its place (no \"proxy\"). If the question itself asks you to say so when the metric "
+     "is not useful or relevant for the company, and the company's statements have no line that the metric needs (a bank "
+     "or card company reports no cost of sales and no operating income), then that is the answer: \"status\": \"answered\", "
+     "say that the metric is not a useful measure for this company because its statements do not report those lines, and "
+     "cite the statement rows that show how it reports instead. Do not answer the other half of the question with another measure."),
+    ("do not report that something \"is not disclosed\" merely because it is absent from these excerpts. Do not answer from memory.",
+     "do not report that something \"is not disclosed\" merely because it is absent from these excerpts. A question may take "
+     "for granted something the excerpts do not show: an acquisition, a business line, a segment, a product, an event. Then "
+     "abstain and name the premise that is not found; do not answer \"none\", \"no\" or \"zero\" for it. Do not answer from memory."),
+    ("including a plain yes or no when the question is a yes/no question; then the evidence.",
+     "with a plain yes or no when (and only when) the question is a yes/no question; then the evidence."),
+    ("answer both in one sentence each, the more literal reading first.",
+     "answer both in one sentence each, the more literal reading first. \"Performed best\" or \"strongest\" can mean the "
+     "largest amount or the fastest growth: give both. When a question asks where a company operates, or about its "
+     "businesses or categories, answer with the company's own reporting structure (its segments, regions or categories) "
+     "when the excerpts show it, and only then add individual countries or products."),
+])
+
+PROMPTS: dict[str, str] = {"v0.1": _SYSTEM_V01, "v0.2": _SYSTEM_V02, "v0.3": _SYSTEM_V03, "v0.4": _SYSTEM_V04,
+                           "v0.5": _SYSTEM_V05}
+CALC_PROMPTS = frozenset({"v0.3", "v0.4", "v0.5"})  # prompt versions that may reply with "status": "calculate"
 SYSTEM_PROMPT = _SYSTEM_V01
 
 

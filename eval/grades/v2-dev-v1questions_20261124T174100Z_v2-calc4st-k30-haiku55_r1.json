@@ -1,0 +1,102 @@
+{
+ "_meta": {
+  "run": "ci-results v2-dev-v1questions/20261124T174100Z_fe5a844",
+  "config": "v2-calc4st-k30-haiku55",
+  "repeat": 1,
+  "graded_by": "Claude (project tech lead), reading each answer against the FinanceBench reference answer; not double-checked by a second person",
+  "date": "2026-11-24",
+  "rule": "same rule and same notes as the V1 acceptance grades (eval/grades/v1-holdout_*): graded against the reference as written, 'partial' counts as not correct. These 36 questions were V1's held-out half; they are development material in V2."
+ },
+ "v1-fb-00288": {
+  "correct": true,
+  "note": "yes; $1,874 million to $1,093 million"
+ },
+ "v1-fb-00302": {
+  "correct": true,
+  "note": "yes; 13,745 to 14,882"
+ },
+ "v1-fb-00669": {
+  "correct": true,
+  "note": "the four drivers; adds the computed margin change (68.16% to 67.26%)"
+ },
+ "v1-fb-00702": {
+  "correct": true,
+  "note": "Consumer Healthcare JV gain"
+ },
+ "v1-fb-00720": {
+  "root_cause": "wrongly_abstained",
+  "note": "abstains: no cost of sales or gross profit line, so gross margin cannot be formed. That is the substance of the reference, given as a reason to abstain instead of as the answer"
+ },
+ "v1-fb-00723": {
+  "correct": false,
+  "root_cause": "model_reading",
+  "note": "answers 'no' on a pretax-margin proxy (25.22% to 18.13%) and adds that operating margin cannot be formed; reference: performance is not measured through operating margin. In V1 this question was an abstention; prompt v0.4 turned it into a wrong answer"
+ },
+ "v1-fb-00724": {
+  "correct": true,
+  "note": "Developed Rest of World, -74%"
+ },
+ "v1-fb-00735": {
+  "correct": true,
+  "note": "no material legal proceedings"
+ },
+ "v1-fb-00941": {
+  "correct": true,
+  "note": "the three notes"
+ },
+ "v1-fb-01009": {
+  "correct": false,
+  "root_cause": "model_reading",
+  "note": "countries of the largest operations; the reference lists the regions of the divisions (unchanged from V1)"
+ },
+ "v1-fb-01028": {
+  "correct": false,
+  "root_cause": "retrieval_miss",
+  "note": "largest concentrations outside the United States; reference: United States, EMEA, APAC, LACC (unchanged from V1)"
+ },
+ "v1-fb-01091": {
+  "correct": true,
+  "note": "737 MAX accident lawsuits (and the Embraer arbitration)"
+ },
+ "v1-fb-01198": {
+  "correct": true,
+  "note": "by segment: Data Center, Gaming, Xilinx in Embedded (graded as in V1 round 3)"
+ },
+ "v1-fb-01226": {
+  "correct": true,
+  "note": "20.8% to 19.1%; higher cost of sales and SG&A, Combat Arms Earplugs litigation and PFAS exit costs. Russia exit and restructuring charges not named. In V1 the special items were missing altogether"
+ },
+ "v1-fb-01275": {
+  "correct": true,
+  "note": "operating activities, $1,824 million"
+ },
+ "v1-fb-01279": {
+  "correct": true,
+  "note": "operating activities, $3,565 million"
+ },
+ "v1-fb-01290": {
+  "correct": true,
+  "note": "commercial airlines and the U.S. government (40%)"
+ },
+ "v1-fb-01351": {
+  "correct": true,
+  "note": "24.6% to 21.6%, -3 points. In V1 an abstention in two of three rounds"
+ },
+ "v1-fb-01858": {
+  "correct": true,
+  "note": "yes; rising dividends, 65th consecutive year"
+ },
+ "v1-fb-01902": {
+  "correct": false,
+  "root_cause": "model_reading",
+  "note": "largest revenue (Computing and Mobile Phones); the reference reads 'best by top line' as highest growth (unchanged from V1)"
+ },
+ "v1-fb-04980": {
+  "correct": true,
+  "note": "$4,625 million, about $4.6 billion"
+ },
+ "v1-u26": {
+  "root_cause": "should_have_abstained",
+  "note": "false premise (no such acquisition): answers 'no goodwill impairment was recorded' and adds that the acquisition is not mentioned, instead of abstaining. All 15 unanswerable questions were abstained in each V1 round"
+ }
+}

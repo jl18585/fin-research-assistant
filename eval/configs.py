@@ -83,6 +83,8 @@ PIPELINES: dict[str, dict[str, Any]] = {
                              "validate": True, "prompt": "v0.4", "k": 30},
     "v2-calc4st-k30-haiku55": {"retrieval": "hybrid-bm25-rrf10-report-x-st", "llm": "claude-haiku-5-5",
                                "validate": True, "prompt": "v0.4", "k": 30},
+    "v2-calc5st-k30-haiku55": {"retrieval": "hybrid-bm25-rrf10-report-x-st", "llm": "claude-haiku-5-5",
+                               "validate": True, "prompt": "v0.5", "k": 30},
     "v1-hybridreportwinx-haiku55": {"retrieval": "hybrid-bm25-rrf10-report-win-x", "llm": "claude-haiku-5-5",
                                     "validate": True, "prompt": "v0.2"},
     "v1-hybridreportwinx-k30-haiku55": {"retrieval": "hybrid-bm25-rrf10-report-win-x", "llm": "claude-haiku-5-5",

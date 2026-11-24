@@ -1,14 +1,14 @@
 {
-  "note": "V2 regression check on V1 material: the 36 questions that were V1's held-out half (21 fact, 15 unanswerable). They were run at V1 acceptance and are development material now. Configuration v2-calc4st-k30-haiku55 (prompt v0.4, statements in front), one round, to compare with the V1 acceptance rounds (14-15 of 21 correct, 3-4 wrong of 36, 15 of 15 abstained). Spend cap 0.25 USD; expected about 0.13 USD.",
-  "label": "v2-dev-v1questions",
+  "note": "Check of prompt v0.5 (four amendments to v0.4: false premises, no proxy metrics, both readings of 'performed best', the company's own reporting structure) on 32 development questions that have all been run before: 8 V1 fact questions, 8 V1 unanswerable questions, 16 development calculation questions. One round. Spend cap 0.20 USD; expected about 0.12 USD.",
+  "label": "v2-dev-check",
   "corpus": "corpus/v1.json",
-  "testset": "eval/testset/v1.jsonl",
-  "split": "holdout",
+  "testset": "eval/testset/v2_dev_check.jsonl",
+  "split": "dev",
   "pipelines": [
-    "v2-calc4st-k30-haiku55"
+    "v2-calc5st-k30-haiku55"
   ],
   "embedder": "fastembed",
-  "budget_usd": 0.25,
+  "budget_usd": 0.2,
   "repeats": 1,
   "retrieval_configs": [
     "hybrid-bm25-rrf10-report-x-st"

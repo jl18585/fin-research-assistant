@@ -163,7 +163,7 @@ def test_chunk_id_forms_seen_in_real_model_output(written, expected):
 
 def test_prompt_versions_are_frozen_text_and_v02_lists_valid_ids():
     from app.orchestration.fixed_pipeline import PROMPTS, build_user_message
-    assert set(PROMPTS) == {"v0.1", "v0.2", "v0.3", "v0.4"} and PROMPTS["v0.1"] != PROMPTS["v0.2"]
+    assert set(PROMPTS) == {"v0.1", "v0.2", "v0.3", "v0.4", "v0.5"} and PROMPTS["v0.1"] != PROMPTS["v0.2"]
     assert '"citations": ["812"]' in PROMPTS["v0.2"] and "plain yes or no" in PROMPTS["v0.2"]
     h = Hit(7, 0.5, "D", "T", "Co", 2022, "FY", "10-K", None, "", 1, 1, "text", "body", {})
     assert "Valid chunk ids" not in build_user_message("q?", [h], "v0.1")
@@ -314,3 +314,14 @@ def test_input_check_matches_reference_inputs_by_base_value():
     assert (res["matched"], res["total"], res["questions"], res["questions_all_inputs_right"]) == (2, 3, 2, 1)
     assert res["without_calculation"] == [{"question_id": "q3", "status": "abstained"}]
     assert res["per_question"][1]["missing"] == ["cash"]
+
+
+def test_prompt_v05_is_v04_with_four_amendments():
+    from app.orchestration.fixed_pipeline import PROMPTS, _amended
+    v4, v5 = PROMPTS["v0.4"], PROMPTS["v0.5"]
+    assert len(v5) > len(v4) and v5[:200] == v4[:200]
+    for phrase in ('no "proxy"', "name the premise that is not found", "(and only when)", "fastest growth: give both"):
+        assert phrase in v5 and phrase not in v4
+    import pytest
+    with pytest.raises(ValueError):
+        _amended(v4, [("text that is not in the prompt", "x")])

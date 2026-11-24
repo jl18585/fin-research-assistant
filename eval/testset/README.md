@@ -108,3 +108,11 @@ retrieval on the dev half is reported for information.
   metrics on primary statements, named in plain terms; they are easier than the FinanceBench
   calculation questions, which ask for a judgement on top of the number, and results are reported
   for the two sources separately. No self-written question uses segment tables or notes.
+
+## v2_dev_check.jsonl - 32 questions, all development
+
+A small set for checking a prompt change cheaply before the V2 acceptance run: the eight V1
+fact questions that were wrong, abstained or newly fixed when prompt v0.4 was run on V1's
+former held-out half, eight V1 unanswerable questions (the six false-premise ones and two
+"not disclosed"), the twelve FinanceBench development calculation questions and four
+self-written ones. Every question in it has been run before; none is held-out.
