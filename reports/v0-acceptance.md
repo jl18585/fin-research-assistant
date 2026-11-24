@@ -178,3 +178,5 @@ python eval/replay_validation.py --answers <结果目录>/answers_v0_<配置>.js
 - 选项 B：让工作流直接写 Drive。需要你创建一个 Google 服务账号并把凭据加到仓库 secrets，我来接。多一套凭据要维护。
 
 在你回复之前我按选项 A 继续，不影响 V1 的工作。
+
+**决定（2026-11-23）**：负责人选择选项 A。`docs/version-plan.md` 已按此修改。

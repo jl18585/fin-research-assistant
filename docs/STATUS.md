@@ -5,7 +5,7 @@
 ## 已有
 
 - 仓库 `jl18585/fin-research-assistant`，开发分支 `dev`。
-- **V0 已验收**（`reports/v0-acceptance.md`），其中"结果保存到 Drive"一条以 `ci-results` 分支的方式满足，待负责人认可。
+- **V0 已验收**（`reports/v0-acceptance.md`）。
 - 一条命令（`scripts/run_v0.sh`，工作流 `v0-run`）从空库跑完：下载 → 解析 → 入库 → 向量化 → 检索评估 → Haiku 5.5 生成 → 验证 → 答案入库。
 - 3 轮 × 20 题的真实结果与逐题人工评分：`ci-results` 分支 `v0/`，`eval/grades/`。
 - 基线（20 题开发集，不代表整体准确率）：可回答题正确 9–11 / 15，其中事实题 3–4 / 8、表格取数 6–7 / 7；不可回答题拒答 5 / 5。
@@ -26,21 +26,30 @@
 - 重放验证（不调用模型）：`python eval/replay_validation.py --answers <answers_*.json>`。
 - 开发机：`bash scripts/dev_db.sh reset`，
   `EMBEDDER=none PIPELINES="" FB_CLONE=<FinanceBench 克隆> bash scripts/run_v0.sh <数据目录>`（只有关键词检索）。
-- 测试：`FRA_TEST_DATABASE_URL=postgresql://fra:fra@127.0.0.1:5432/fra python -m pytest -q`，248 个，本机跳过 1 个。
+- 测试：`FRA_TEST_DATABASE_URL=postgresql://fra:fra@127.0.0.1:5432/fra python -m pytest -q`，258 个，本机跳过 1 个。
 
 ## 环境事实
 
 - 云端工作区：外网只通 GitHub；没有 pgvector、没有 Python 数据库驱动、装不了包；读不到 Actions secrets，下载不了 artifact。
 - GitHub Actions：有外网；`ANTHROPIC_API_KEY`、`SEC_USER_AGENT` 可用。
-- 模型：Claude Haiku 5.5，已花费 $0.067，预算约 $6，见 `docs/model-choice.md`。
+- 模型：Claude Haiku 5.5，已花费 $0.156，预算约 $6，见 `docs/model-choice.md`。
 
-## 接续步骤（V1 事实问答）
+## V1 进展（`reports/v1a-groundwork.md`）
 
-1. 检索评估改为段落级（用证据原文判命中）。
-2. 依据 V0 基线把 V1 的数值门槛写进 `docs/version-plan.md`，在跑保留测试集之前。
-3. 语料扩到 8–10 家公司；测试集划出保留集。
-4. 引用改结构化输出；处理"该拒答未拒答"；修两个解析缺陷。
+- 已做：段落级检索评估；解析器第 6 版；提示词 v0.2；重复运行；向量缓存；V1 计划与门槛（`docs/version-plan.md`）；
+  `corpus/v1.json` 草稿（31 份 FinanceBench PDF）。
+- 关键发现：31 份 PDF 里有 9 份（Pfizer、Verizon 2021/2022、Adobe）表格基本识别不出来，原因是 PDF 生成工具不同。
+- V0 测试集上最好的配置：混合检索 RRF 常数 10，段落级 Recall@10 = 12 / 15；可回答题正确 11–12 / 15。
+
+## 接续步骤
+
+1. EDGAR 元数据解析：CIK、财年、报告期（companyfacts 接口），10-Q 下载；这一步两种路线都需要。
+2. XBRL 财务数据入库（R1.8）。
+3. V1 测试集：FinanceBench 里落在语料内、不需要计算的题 + 自写题；分层对半分出保留集。
+4. 核对表格抽样种子 31；确认向量缓存在第二次运行时被复用。
+5. 语料路线定下来之后：全量入库、向量化、检索对比、验证开关对比。
 
 ## 待负责人决定
 
-- V0-1 的结果保存位置：认可 `ci-results` 分支（建议），还是提供 Google 服务账号让工作流直接写 Drive。
+- V1 语料用 EDGAR 的 HTML 原件（建议），还是继续用 PDF 并更换表格识别方法。见 `reports/v1a-groundwork.md` 第 7 节。
+- （已决定，2026-11-23）运行结果自动保存到 `ci-results` 分支，阶段性结果在 Drive 留副本。

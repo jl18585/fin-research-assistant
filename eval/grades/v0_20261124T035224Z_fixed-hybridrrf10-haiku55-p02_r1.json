@@ -1,0 +1,75 @@
+{
+ "_meta": {
+  "run": "ci-results v0/20261124T035224Z_7989194",
+  "config": "fixed-hybridrrf10-haiku55-p02",
+  "tag": "r1",
+  "graded_by": "Claude (project tech lead); single grader, not double-checked",
+  "date": "2026-11-23"
+ },
+ "v0-f01": {
+  "correct": true,
+  "citation_supported": true
+ },
+ "v0-f02": {
+  "root_cause": "retrieval_miss",
+  "note": "revenue-driver passage not in context; model abstained"
+ },
+ "v0-f04": {
+  "correct": true,
+  "citation_supported": true
+ },
+ "v0-f05": {
+  "correct": false,
+  "citation_supported": true,
+  "root_cause": "retrieval_miss",
+  "note": "gold: US, EMEA, APAC, LACC; answer lists significant jurisdictions from the business section"
+ },
+ "v0-f06": {
+  "correct": true,
+  "citation_supported": true,
+  "note": "Lion Air / Ethiopian Airlines legal actions"
+ },
+ "v0-f08": {
+  "correct": true,
+  "citation_supported": true
+ },
+ "v0-t01": {
+  "correct": true,
+  "citation_supported": true
+ },
+ "v0-t02": {
+  "correct": true,
+  "citation_supported": true
+ },
+ "v0-t03": {
+  "correct": true,
+  "citation_supported": true
+ },
+ "v0-t04": {
+  "correct": true,
+  "citation_supported": true
+ },
+ "v0-t05": {
+  "correct": true,
+  "citation_supported": true
+ },
+ "v0-t06": {
+  "correct": true,
+  "citation_supported": true
+ },
+ "v0-t07": {
+  "correct": true,
+  "citation_supported": true
+ },
+ "v0-f03": {
+  "correct": false,
+  "citation_supported": true,
+  "root_cause": "retrieval_miss",
+  "note": "'Yes, in part' but on the forward-looking sentence only; the 16% disclosure was not retrieved. Graded wrong"
+ },
+ "v0-f07": {
+  "correct": true,
+  "citation_supported": true,
+  "note": "'Yes, indirectly'"
+ }
+}
