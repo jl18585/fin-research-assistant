@@ -1,0 +1,95 @@
+{
+ "_meta": {
+  "run": "ci-results v2-dev-check/20261124T175224Z_b37153b",
+  "config": "v2-calc5st-k30-haiku55",
+  "repeat": 1,
+  "graded_by": "Claude (project tech lead), reading each answer against its reference; the four self-written questions by eval.run_eval.numeric_answer_correct; not double-checked by a second person",
+  "date": "2026-11-24",
+  "rule": "graded against the reference as written, 'partial' counts as not correct; numbers within 1% of the reference or equal after rounding. v1-fb-00283 is screened."
+ },
+ "v1-fb-00720": {
+  "correct": true,
+  "note": "gross margin is not a useful metric: no cost of sales or gross profit line (the reference's point). Was an abstention under v0.4"
+ },
+ "v1-fb-00723": {
+  "correct": true,
+  "note": "operating margin is not a useful measure: no operating income line. Opens with 'No.', which reads as 'not improving'; the substance is the reference's. Was a wrong answer under v0.4"
+ },
+ "v1-fb-01009": {
+  "correct": true,
+  "note": "the seven divisions with their regions, then the largest countries. Was wrong under v0.4 and in V1"
+ },
+ "v1-fb-01028": {
+  "correct": false,
+  "root_cause": "retrieval_miss",
+  "note": "segments and 'United States / outside the United States'; reference: United States, EMEA, APAC, LACC. The table with those regions was not in the context"
+ },
+ "v1-fb-01902": {
+  "correct": true,
+  "note": "both readings; Entertainment +9.0% on the growth reading (the reference). Was wrong under v0.4 and in V1"
+ },
+ "v1-fb-01226": {
+  "correct": true,
+  "note": "20.8% to 19.1%; special items, PFAS and Russia charges, higher raw material and logistics costs. Combat Arms Earplugs not named"
+ },
+ "v1-fb-01351": {
+  "correct": true,
+  "note": "24.6% to 21.6%, -3 points"
+ },
+ "v1-fb-00669": {
+  "correct": false,
+  "root_cause": "other",
+  "note": "margins computed (68.16% to 67.26%) but 'the excerpts do not give management's reasons': the answer step was shown only the chunks the calculation plan cited, and the MD&A paragraph with the four drivers was not among them. Correct under v0.4, where the plan happened to cite it"
+ },
+ "v1-fb-00215": {
+  "correct": true,
+  "note": "yes; 2.77"
+ },
+ "v1-fb-00283": {
+  "correct": false,
+  "root_cause": "other",
+  "note": "$105 million; screened"
+ },
+ "v1-fb-00438": {
+  "correct": false,
+  "root_cause": "calculation",
+  "note": "'No.' without the margins: the model wrote a difference it had subtracted itself (2.1 points), and the validator removed the sentence, which also carried 36.76% and 34.64%"
+ },
+ "v1-fb-00499": {
+  "correct": true,
+  "note": "not especially capital-intensive; 5.11%, 19.76%"
+ },
+ "v1-fb-00517": {
+  "correct": true,
+  "note": "three segments above 20%"
+ },
+ "v1-fb-00563": {
+  "correct": true,
+  "note": "Data Center, +64%"
+ },
+ "v1-fb-00566": {
+  "correct": true,
+  "note": "no; $150,868 million to $150,639 million"
+ },
+ "v1-fb-00678": {
+  "correct": false,
+  "root_cause": "calculation",
+  "note": "yes, improving, 4.9% to 5.3%; the reference has 4.8% for FY2021. The model took cost of products plus cost of services and left out Boeing Capital interest expense, which the filing counts in cost of sales (59,269). Off by more than 1%"
+ },
+ "v1-fb-00685": {
+  "correct": true,
+  "note": "yes; 22.37%, 22.49%, 21.41%"
+ },
+ "v1-fb-00807": {
+  "correct": true,
+  "note": "no; 0.9578"
+ },
+ "v1-fb-03620": {
+  "correct": true,
+  "note": "$9,068 million"
+ },
+ "v1-fb-04481": {
+  "correct": true,
+  "note": "16.52%"
+ }
+}

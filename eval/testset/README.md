@@ -116,3 +116,6 @@ fact questions that were wrong, abstained or newly fixed when prompt v0.4 was ru
 former held-out half, eight V1 unanswerable questions (the six false-premise ones and two
 "not disclosed"), the twelve FinanceBench development calculation questions and four
 self-written ones. Every question in it has been run before; none is held-out.
+
+`v2_dev_check_small.jsonl`: ten of those questions, for the last check before acceptance (the
+answer step now sees the full context, and a stray number in the answer gets one rewrite request).

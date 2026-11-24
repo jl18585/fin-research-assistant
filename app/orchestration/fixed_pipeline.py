@@ -451,9 +451,30 @@ def answer_question(db: Database, llm: LLMClient, question: str, cfg: PipelineCo
     raw_plan: str | None = None
     computed: list[Computed] = []
     plan_claims: list[dict[str, Any]] = []
+    message = user
+
+    def assemble(obj: dict[str, Any]) -> dict[str, Any]:
+        """The model's final reply as the answer to validate: with the program's calculations and the
+        figure claims of the plan attached, harmless shape differences coerced."""
+        final = dict(obj)
+        calcs: list[dict[str, Any]] = []
+        if computed:
+            own = [c for c in (final.get("claims") or []) if isinstance(c, dict)]
+            texts = {str(c.get("text", "")).strip() for c in own}
+            # the figures the calculation used stay on record as claims with their quotes
+            final["claims"] = own + [c for c in plan_claims if str(c.get("text", "")).strip() not in texts]
+            calcs = [c.as_schema() for c in computed]
+        final = _normalise(final)
+        final["calculations"] = calcs
+        if str(final.get("status")) == "calculate":   # a prompt without the calculation step
+            final["status"] = "abstained"
+            final["abstain_reason"] = final.get("abstain_reason") or "the answer needs a calculation that was not carried out"
+            final["claims"], final["calculations"], final["answer"] = [], [], ""      # a plan is not an answer
+        return final
+
     try:
         parsed, raw_text = ask(user)
-        shown, message, rounds = hits, user, 0
+        rounds = 0
         while (parsed is not None and str(parsed.get("status")) == "calculate"
                and cfg.prompt_version in CALC_PROMPTS and rounds < MAX_ROUNDS):
             # the model asked for arithmetic: compute, then let it write the answer from the results
@@ -481,61 +502,72 @@ def answer_question(db: Database, llm: LLMClient, question: str, cfg: PipelineCo
                               latency_ms=timing(), **spent())
             known = {str(c.get("text", "")).strip() for c in plan_claims}
             plan_claims += [c for c in plan["claims"] if isinstance(c, dict) and str(c.get("text", "")).strip() not in known]
-            wanted = {str(i["chunk_id"]) for c in computed for i in c.inputs} | {
-                cid for c in plan_claims for cid in c.get("citations", [])}
-            shown = [h for h in shown if str(h.chunk_id) in wanted] or shown
-            message = build_user_message(question, shown, cfg.prompt_version,
+            # The answer is written from the same excerpts as the plan, not only the chunks the plan cited:
+            # a question that asks for a margin and what drove it needs the text as well as the table.
+            message = build_user_message(question, hits, cfg.prompt_version,
                                          results_message(computed, may_recalculate=rounds < MAX_ROUNDS))
             parsed, raw_text = ask(message)
-        if parsed is not None and computed:
-            final = dict(parsed)
-            own = [c for c in (final.get("claims") or []) if isinstance(c, dict)]
-            texts = {str(c.get("text", "")).strip() for c in own}
-            # the figures the calculation used stay on record as claims with their quotes
-            final["claims"] = own + [c for c in plan_claims if str(c.get("text", "")).strip() not in texts]
-            final["calculations"] = [c.as_schema() for c in computed]
-            if str(final.get("status")) == "calculate":
-                final["status"] = "abstained"
-                final["abstain_reason"] = "the model kept asking for calculations instead of answering"
-                final["claims"], final["calculations"], final["answer"] = [], [], ""
-                computed = []
-            parsed = final
+        if parsed is not None and computed and str(parsed.get("status")) == "calculate":
+            parsed = {"status": "abstained", "answer": "", "claims": [], "calculations": [],
+                      "abstain_reason": "the model kept asking for calculations instead of answering"}
+            computed = []
     except LLMError as exc:
         return result("failed", abstain_reason=f"model call failed ({exc.kind})",
                       issues=[{"code": "MODEL_CALL_FAILED", "message": str(exc)}], raw_calc_plan=raw_plan, **spent())
-    calc_records = [c.as_record() for c in computed]
-    common: dict[str, Any] = dict(raw_model_output=raw_text, raw_calc_plan=raw_plan, calculations=calc_records,
-                                  **spent())
     if parsed is None:
         return result("failed", abstain_reason="model reply was not valid JSON",
                       issues=[{"code": "OUTPUT_NOT_JSON", "message": "no JSON object in the model reply"}],
-                      latency_ms=timing(), **common)
-    if not computed:
-        parsed = _normalise(parsed)
-    else:
-        kept_calcs = parsed["calculations"]
-        parsed = _normalise(parsed)
-        parsed["calculations"] = kept_calcs
-    if str(parsed.get("status")) == "calculate":      # a prompt without the calculation step, or nothing computed
-        parsed["status"] = "abstained"
-        parsed["abstain_reason"] = parsed.get("abstain_reason") or "the answer needs a calculation that was not carried out"
-        parsed["claims"], parsed["calculations"], parsed["answer"] = [], [], ""      # a plan is not an answer
+                      latency_ms=timing(), raw_model_output=raw_text, raw_calc_plan=raw_plan,
+                      calculations=[c.as_record() for c in computed], **spent())
+    parsed = assemble(parsed)
     raw_status = str(parsed.get("status"))            # the model's final word, before validation
+
+    def run_validation(obj: dict[str, Any]) -> ValidationResult:
+        records = {str(h.chunk_id): to_record(h) for h in hits}      # only what the model was shown
+        return validate_answer(obj, records.get, question=question,
+                               requested=Requested(tickers=tuple(found.parsed.tickers),
+                                                   fiscal_years=tuple(found.parsed.fiscal_years)),
+                               retrieved=list(records.values()))
+
+    def stray_numbers(v: ValidationResult) -> list[str]:
+        return [i.message.split(" in the answer text")[0] for i in v.issues
+                if i.code in ("ANSWER_NUMBER_UNSUPPORTED", "ANSWER_YEAR_UNSUPPORTED")]
+
+    repair_issues: list[dict[str, Any]] = []
+    if cfg.validate:
+        v = run_validation(parsed)
+        stray = stray_numbers(v)
+        if v.status == "answered" and stray and cfg.prompt_version in CALC_PROMPTS:
+            # The summary has a number that is neither in a cited chunk nor computed (usually arithmetic the
+            # model did in its head).  The validator has already taken its sentence out; ask once for a
+            # rewrite, so the traceable figures that shared the sentence are not lost with it.
+            try:
+                again, again_text = ask(
+                    message + "\n\nYour reply was:\n" + json.dumps({k: parsed[k] for k in ("status", "answer", "claims")})
+                    + "\n\nA checker found numbers in \"answer\" that are neither written in a cited chunk nor among "
+                      "the computed results: " + ", ".join(stray) + ". Reply with the same JSON object, changing only "
+                      "\"answer\": take those numbers out, or use a computed result listed above in their place. "
+                      "Add no other number. Keep \"calculations\" empty.")
+            except LLMError:
+                again = None
+            if again is not None and str(again.get("status")) == "answered":
+                candidate = assemble(again)
+                v2 = run_validation(candidate)
+                if v2.status == "answered" and not stray_numbers(v2) and len(v2.claims) >= len(v.claims):
+                    repair_issues = [{"code": "ANSWER_REWRITTEN_ON_REQUEST", "claim_index": None, "calc_index": None,
+                                      "message": "untraceable numbers in the first answer: " + ", ".join(stray)}]
+                    parsed, v, raw_text = candidate, v2, again_text
     t_model = int((time.perf_counter() - t1) * 1000)
+    common: dict[str, Any] = dict(raw_model_output=raw_text, raw_calc_plan=raw_plan,
+                                  calculations=[c.as_record() for c in computed], **spent())
 
     t2 = time.perf_counter()
     if cfg.validate:
-        records = {str(h.chunk_id): to_record(h) for h in hits}      # only what the model was shown
-        v: ValidationResult = validate_answer(
-            parsed, records.get, question=question,
-            requested=Requested(tickers=tuple(found.parsed.tickers),
-                                fiscal_years=tuple(found.parsed.fiscal_years)),
-            retrieved=list(records.values()))
         status: str = v.status
         answer, claims = v.answer, v.claims
         reason = v.abstain_reason
-        issues = [{"code": i.code, "message": i.message, "claim_index": i.claim_index, "calc_index": i.calc_index}
-                  for i in v.issues]
+        issues = repair_issues + [{"code": i.code, "message": i.message, "claim_index": i.claim_index,
+                                   "calc_index": i.calc_index} for i in v.issues]
     else:                                             # validation switched off (comparison runs only)
         status = raw_status if raw_status in ("answered", "abstained") else "failed"
         answer, claims = str(parsed.get("answer", "")), list(parsed.get("claims", []))

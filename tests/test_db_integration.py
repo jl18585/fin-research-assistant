@@ -329,6 +329,29 @@ def test_a_reply_cut_off_mid_object_is_asked_again_not_mistaken_for_an_answer(db
     assert "not a single valid JSON object" in llm.calls[1][1]
 
 
+def test_the_answer_step_sees_the_same_excerpts_as_the_plan(db, migrated):
+    plan, table = _plan(db)
+    res, llm = _ask(db, [plan, _final(table)], question=GROWTH_Q, prompt_version="v0.5")
+    first, second = llm.calls[0][1], llm.calls[1][1]
+    assert first.count("<chunk id=") > 1 and second.count("<chunk id=") == first.count("<chunk id=")
+    assert "Computed results" in second and res.status == "answered"
+
+
+def test_a_stray_number_in_the_answer_gets_one_rewrite_request(db, migrated):
+    plan, table = _plan(db)
+    first = _final(table, "Revenue grew 7.76% from 2021 to 2022.")
+    first["answer"] = "Yes. Revenue grew 7.76%, or roughly $0.9 billion more than the 3.5% the industry managed."
+    rewritten = dict(first, answer="Yes. Revenue grew 7.76% from 2021 to 2022.")
+    res, llm = _ask(db, [plan, first, rewritten], question=GROWTH_Q, prompt_version="v0.5")
+    assert res.status == "answered" and res.answer == rewritten["answer"] and res.model_calls == 3
+    assert [i["code"] for i in res.issues] == ["ANSWER_REWRITTEN_ON_REQUEST"]
+    assert "A checker found numbers" in llm.calls[2][1] and "3.5%" in llm.calls[2][1]
+    # a rewrite that is no better is not used: the first answer stands, without the sentence
+    worse = dict(first, answer="Revenue grew 7.76%, against 4.1% for the industry.")
+    res, _ = _ask(db, [plan, first, worse], question=GROWTH_Q, prompt_version="v0.5")
+    assert res.answer == "Yes." and "ANSWER_NUMBER_UNSUPPORTED" in {i["code"] for i in res.issues}
+
+
 def test_older_prompts_do_not_enter_the_calculation_step(db, migrated):
     plan, _ = _plan(db)
     res, llm = _ask(db, [plan], question=GROWTH_Q, prompt_version="v0.2")
