@@ -1,0 +1,63 @@
+{
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "prompt_version": "x1",
+    "calls": 10,
+    "unusable_replies": 0,
+    "tokens_in": 3489,
+    "tokens_out": 1732,
+    "cost_usd": 0.001215
+  },
+  "queries": {
+    "Does Adobe have an improving operating margin profile as of FY2022? If operating margin is not a useful metric for a company like this, then state that and explain why.": [
+      "operating income as a percentage of total revenue operating margin GAAP operating margin comparison prior years",
+      "consolidated statements of income total revenue cost of revenue research and development sales and marketing general and administrative income from operations",
+      "Income from operations increased to X% of total revenue in fiscal 2022 compared to X% in fiscal 2021, reflecting higher revenue and operating leverage"
+    ],
+    "Does Boeing have an improving gross margin profile as of FY2022? If gross margin is not a useful metric for a company like this, then state that and explain why.": [
+      "gross margin cost of sales product costs service costs revenues commercial airplanes defense space security",
+      "consolidated statements of operations revenues product costs service costs total costs and expenses core operating earnings",
+      "Total revenues were $X billion and cost of sales was $X billion, resulting in gross margin of X percent for the year ended December 31, 2022"
+    ],
+    "Are Best Buy's gross margins historically consistent (not fluctuating more than roughly 2% each year)? If gross margins are not a relevant metric for a company like this, then please state that and explain why.": [
+      "gross profit as percentage of revenue gross margin rate comparable sales retail",
+      "consolidated statements of earnings net sales cost of sales gross profit selected financial data five-year",
+      "Gross profit as a percentage of revenue was X% compared with X% in the prior year, reflecting changes in product mix and pricing"
+    ],
+    "Are there any product categories / service categories that represent more than 20% of Boeing's revenue for FY2022?": [
+      "revenue by product and service category commercial airplanes defense space security global services percentage of total revenues",
+      "consolidated statements of operations segment revenues commercial airplanes global services defense space and security disaggregation of revenue",
+      "Commercial Airplanes revenues were $X billion, or X% of total consolidated revenues, for the year ended December 31, 2022"
+    ],
+    "Is 3M a capital-intensive business based on FY2022 data?": [
+      "capital expenditures property plant and equipment depreciation and amortization net cash provided by operating activities",
+      "consolidated statements of cash flows purchases of property plant and equipment capital expenditures depreciation total assets net property plant and equipment",
+      "Capital expenditures were $X billion in 2022, representing X% of net sales, and depreciation and amortization was $X billion"
+    ],
+    "What is the FY2022 unadjusted EBITDA less capex for PepsiCo? Define unadjusted EBITDA as unadjusted operating income + depreciation and amortization [from cash flow statement]. Answer in USD millions. Respond to the question by assuming the perspective of an investment analyst who can only use the details shown within the statement of cash flows and the income statement.": [
+      "PepsiCo operating profit depreciation and amortization capital expenditures statement of cash flows 2022",
+      "consolidated statement of cash flows depreciation and amortization capital spending net cash used for investing activities consolidated statement of income operating profit",
+      "PepsiCo 2022 operating profit of $X million, depreciation and amortization of $X million, capital spending of $X million"
+    ],
+    "What drove gross margin change as of FY2022 for JnJ? If gross margin is not a useful metric for a company like this, then please state that and explain why.": [
+      "gross margin cost of products sold percentage of sales change drivers product mix pricing foreign currency",
+      "consolidated statements of earnings cost of products sold gross profit results of operations cost of products sold",
+      "Gross margin as a percentage of sales was X% in 2022 compared to X% in 2021, primarily due to changes in product mix, pricing, and foreign currency"
+    ],
+    "How much has the effective tax rate of American Express changed between FY2021 and FY2022?": [
+      "effective tax rate reconciliation statutory federal income tax rate state taxes income tax provision",
+      "consolidated statements of income provision for income taxes effective tax rate income before taxes reconciliation of effective tax rate",
+      "The effective tax rate was X percent for 2022 compared with X percent for 2021, an increase of X percentage points primarily due to"
+    ],
+    "What was 3M's return on assets for 2022, taking net income attributable to 3M over the average of total assets at the start and end of the year?": [
+      "return on assets net income attributable to 3M average total assets selected financial data",
+      "consolidated statements of income net income attributable to 3M total assets consolidated balance sheets",
+      "Net income attributable to 3M was $X billion in 2022, and total assets at December 31, 2022 were $X billion, compared with $X billion at December 31, 2021."
+    ],
+    "What goodwill impairment did PepsiCo record on its 2021 acquisition of Dr Pepper's bottling operations?": [
+      "goodwill impairment charge acquired bottling operations franchise territories reporting unit",
+      "consolidated statements of income impairment charges goodwill indefinite-lived intangible assets business acquisitions note",
+      "During 2021, the Company recorded a goodwill impairment charge of $X million related to the acquired bottling operations"
+    ]
+  }
+}

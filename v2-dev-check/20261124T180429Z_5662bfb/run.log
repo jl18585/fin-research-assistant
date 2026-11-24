@@ -1,0 +1,91 @@
+code=5662bfbea0de00039bd0dbb5a9740038fcec45eb dirty_files=0 out=/home/runner/work/_temp/data/results/20261124T180429Z_5662bfb corpus=v1.json testset=v2_dev_check_small.jsonl split=dev embedder=fastembed pipelines=[v2-calc5st-k30-haiku55]
+ok (corpus-raw) ADOBE_2020_10K.html  3,594,723 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q3_10Q.html  1,816,782 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q2_10Q.html  1,902,277 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q1_10Q.html  1,597,163 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2022Q3_10Q.html  2,334,687 bytes  sha256 matches manifest
+ingested           ADOBE_2020_10K               chunks=  302    1.5s
+ingested           ADOBE_2023Q3_10Q             chunks=  148    0.9s
+ingested           ADOBE_2023Q2_10Q             chunks=  146    0.8s
+ingested           ADOBE_2023Q1_10Q             chunks=  144    0.8s
+ingested           ADOBE_2022Q3_10Q             chunks=  153    1.1s
+totals: {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+totals: {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+repeat ingest: no new rows {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+{"files": 81, "values_read": 16045, "values_outside_corpus": 14503, "facts_loaded": 1542, "documents_with_facts": 70, "documents_in_corpus": 70, "by_concept": {"Assets": 154, "CashAndCashEquivalentsAtCarryingValue": 138, "EarningsPerShareDiluted": 267, "Liabilities": 98, "NetIncomeLoss": 270, "Opera
+{"facts": 1542, "found_in_tables": 1535, "found_only_in_prose": 0, "not_found": 7, "by_concept": {"Assets": {"facts": 154, "in_tables": 147, "only_in_prose": 0}, "CashAndCashEquivalentsAtCarryingValue": {"facts": 138, "in_tables": 138, "only_in_prose": 0}, "EarningsPerShareDiluted": {"facts": 267, "in_tables": 267, "only_in_prose": 0}, "Liabilities": {"facts": 98, "in_tables": 98, "only_in_prose": 0}, "NetIncomeLoss": {"facts": 270, "in_tables": 270, "only_in_prose": 0}, "OperatingIncomeLoss": {"facts": 177, "in_tables": 177, "only_in_prose": 0}, "RevenueFromContractWithCustomerExcludingAssessedTax": {"facts": 104, "in_tables": 104, "only_in_prose": 0}, "Revenues": {"facts": 167, "in_tables": 167, "only_in_prose": 0}, "StockholdersEquity": {"facts": 167, "in_tables": 167, "only_in_prose": 0}}}
+[0;93m2026-11-24 18:06:20.512541350 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 5 files:  20%|██        | 1/5 [00:00<00:00,  9.41it/s]Fetching 5 files: 100%|██████████| 5/5 [00:01<00:00,  4.04it/s]Fetching 5 files: 100%|██████████| 5/5 [00:01<00:00,  4.18it/s]
+embedding cache: 16006 reused, 0 computed
+embedded 16006 chunks with BAAI/bge-small-en-v1.5 (fastembed 0.9.1) in 34.0s; table now: {'n': 16006, 'with_embedding': 16006}
+[0;93m2026-11-24 18:06:57.378737252 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+hybrid-bm25-rrf10-report-x-st run_id=1 n_answerable=9 passage={'recall@5': 0.6667, 'recall@10': 0.7778, 'recall@20': 0.7778, 'recall@50': 0.7778} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    calculation passage {'n': 7, 'recall@5': 0.8571, 'recall@10': 0.8571, 'recall@20': 0.8571, 'recall@50': 0.8571}
+    fact     passage {'n': 2, 'recall@5': 0.0, 'recall@10': 0.5, 'recall@20': 0.5, 'recall@50': 0.5}
+    calculation answer keys {'n': 1, 'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    fact     answer keys {'n': 2, 'recall@5': 0.0, 'recall@10': 0.5, 'recall@20': 1.0, 'recall@50': 1.0}
+    unanswerable with zero hits: 0/1  median latency 1785.6 ms
+query expansion: {"model": "claude-haiku-5-5", "prompt_version": "x1", "calls": 10, "unusable_replies": 0, "tokens_in": 3489, "tokens_out": 1732, "cost_usd": 0.001215}
+[0;93m2026-11-24 18:07:18.481761414 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+v1-fb-00438 answered  auto=None  in= 47758 out= 2527  11591ms  "No. Adobe's operating margin declined in FY2022: it was 34.64% versus 36.76% in FY2021, a "
+v1-fb-00678 answered  auto=None  in= 54094 out= 3341  14495ms  'Yes, modestly. Boeing does not print a gross profit line, but computing gross margin as (r'
+v1-fb-00685 answered  auto=None  in= 54081 out= 3890  18001ms  'Yes. Gross margin is a meaningful metric for Best Buy because its statements report revenu'
+v1-fb-00517 answered  auto=None  in= 49328 out= 3285  14068ms  'Read as product and service lines, only sales of products exceeds 20%: it is 83.91% of FY2'
+v1-fb-00499 answered  auto=None  in= 53496 out= 2743  12619ms  'The excerpts do not give an industry benchmark or a definition of capital-intensive, so th'
+v1-fb-03620 answered  auto=None  in= 53535 out= 1789   8562ms  'Using the income statement and cash flow statement only, FY2022 unadjusted EBITDA less cap'
+v1-fb-00669 answered  auto=None  in= 86242 out= 6357  26569ms  'Gross margin is a useful metric for JnJ because it reports a gross profit line. Gross marg'
+v1-fb-01351 answered  auto=None  in= 59535 out= 1448   7994ms  "American Express's effective tax rate decreased by 3 percentage points, from 24.6 percent "
+v2-c18   answered  auto=True  in= 73900 out= 1960  10068ms  "3M's 2022 return on assets, using net income attributable to 3M over the average of openin"
+v1-u26   abstained auto=True  in= 29774 out=  605   4571ms  ''
+{
+  "state": "complete",
+  "abort_reason": null,
+  "n_questions": 10,
+  "n_planned": 10,
+  "status_counts": {
+    "answered": 9,
+    "abstained": 1,
+    "failed": 0
+  },
+  "by_type": {
+    "calculation": {
+      "n": 7,
+      "answered": 7,
+      "abstained": 0,
+      "failed": 0,
+      "auto_correct": 1,
+      "auto_ungraded": 6
+    },
+    "fact": {
+      "n": 2,
+      "answered": 2,
+      "abstained": 0,
+      "failed": 0,
+      "auto_correct": 0,
+      "auto_ungraded": 2
+    },
+    "unanswerable": {
+      "n": 1,
+      "answered": 0,
+      "abstained": 1,
+      "failed": 0,
+      "auto_correct": 1,
+      "auto_ungraded": 0
+    }
+  },
+  "abstain_recall_unanswerable": 1.0,
+  "model_abstained_then_validator": {
+    "model_answered_validator_blocked": 0,
+    "model_abstained": 1
+  },
+  "tokens_in": 561743,
+  "tokens_out": 27945,
+  "cost_usd": 0.070147,
+  "median_latency_ms_total": 12619,
+  "median_latency_ms_model": 11051,
+  "median_tokens_in": 54081
+}
+generation: ran: v2-calc5st-k30-haiku55
+{'code_sha': '5662bfbea0de00039bd0dbb5a9740038fcec45eb', 'dirty_files': 0, 'python': '3.11.18', 'packages': {'pdfplumber': '0.11.11', 'psycopg': '3.3.9', 'fastembed': '0.9.1', 'onnxruntime': '1.32.0', 'pydantic': '2.14.4', 'numpy': '2.4.6'}, 'psql': 'psql (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg26.04+2)', 'corpus': 'v1.0', 'db_backend': 'psycopg', 'embedder': 'fastembed', 'generation': 'ran: v2-calc5st-k30-haiku55', 'testset': 'v2_dev_check_small.jsonl', 'split': 'dev'}
+done: /home/runner/work/_temp/data/results/20261124T180429Z_5662bfb

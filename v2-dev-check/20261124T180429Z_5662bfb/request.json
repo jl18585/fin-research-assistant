@@ -1,0 +1,16 @@
+{
+  "note": "Last check before V2 acceptance, on ten development questions that have all been run before: the answer step of a calculation now gets the same excerpts as the plan (v1-fb-00669 lost its drivers when it only got the cited chunks), and an answer with an untraceable number gets one rewrite request (v1-fb-00438 lost its figures to sentence removal). One round. Spend cap 0.08 USD; expected about 0.05 USD.",
+  "label": "v2-dev-check",
+  "corpus": "corpus/v1.json",
+  "testset": "eval/testset/v2_dev_check_small.jsonl",
+  "split": "dev",
+  "pipelines": [
+    "v2-calc5st-k30-haiku55"
+  ],
+  "embedder": "fastembed",
+  "budget_usd": 0.08,
+  "repeats": 1,
+  "retrieval_configs": [
+    "hybrid-bm25-rrf10-report-x-st"
+  ]
+}
