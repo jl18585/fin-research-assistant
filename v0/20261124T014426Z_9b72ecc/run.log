@@ -1,0 +1,119 @@
+code=9b72eccd34308c66e619c70d9133b28243406e8e dirty_files=0 out=/home/runner/work/_temp/data/results/20261124T014426Z_9b72ecc embedder=fastembed pipelines=[fixed-hybrid-haiku55]
+ok (fetched)   AMD_2022_10K.pdf  5,122,473 bytes
+ok (fetched)   AMERICANEXPRESS_2022_10K.pdf  2,436,166 bytes
+ok (fetched)   BOEING_2022_10K.pdf  1,366,995 bytes
+ingested           AMD_2022_10K                 chunks=  281   33.4s
+ingested           AMERICANEXPRESS_2022_10K     chunks=  506   63.8s
+ingested           BOEING_2022_10K              chunks=  371   40.8s
+totals: {'documents': 3, 'ready': 3, 'failed': 0, 'chunks': 1158}
+skipped_duplicate  AMD_2022_10K                 chunks=    0    0.0s
+skipped_duplicate  AMERICANEXPRESS_2022_10K     chunks=    0    0.0s
+skipped_duplicate  BOEING_2022_10K              chunks=    0    0.0s
+totals: {'documents': 3, 'ready': 3, 'failed': 0, 'chunks': 1158}
+repeat ingest: no new rows {'documents': 3, 'ready': 3, 'failed': 0, 'chunks': 1158}
+ok (fetched)   data/financebench_open_source.jsonl  929,848 bytes
+{'n_evidence_items': 23, 'best_offset_counts': {1: 23}, 'min_score_at_plus_1': 0.962}
+[0;93m2026-11-24 01:46:53.128148181 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 5 files:  40%|████      | 2/5 [00:00<00:00, 18.89it/s]Fetching 5 files: 100%|██████████| 5/5 [00:01<00:00,  4.33it/s]Fetching 5 files: 100%|██████████| 5/5 [00:01<00:00,  4.77it/s]
+embedded 1158 chunks with BAAI/bge-small-en-v1.5 (fastembed 0.9.1) in 426.6s; table now: {'n': 1158, 'with_embedding': 1158}
+[0;93m2026-11-24 01:54:02.194043857 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+keyword-nofilter           run_id=1 n_answerable=15 any={'recall@5': 0.5333, 'recall@10': 0.6667, 'recall@20': 0.6667} all={'recall@5': 0.4, 'recall@10': 0.4667, 'recall@20': 0.4667}
+    fact     {'n': 8, 'recall@5': 0.5, 'recall@10': 0.5, 'recall@20': 0.5}
+    table    {'n': 7, 'recall@5': 0.5714, 'recall@10': 0.8571, 'recall@20': 0.8571}
+    unanswerable with zero hits: 0/5  median latency 4.7 ms
+keyword-filtered           run_id=2 n_answerable=15 any={'recall@5': 0.5333, 'recall@10': 0.6, 'recall@20': 0.8} all={'recall@5': 0.3333, 'recall@10': 0.4, 'recall@20': 0.6}
+    fact     {'n': 8, 'recall@5': 0.375, 'recall@10': 0.375, 'recall@20': 0.625}
+    table    {'n': 7, 'recall@5': 0.7143, 'recall@10': 0.8571, 'recall@20': 1.0}
+    unanswerable with zero hits: 2/5  median latency 2.8 ms
+keyword                    run_id=3 n_answerable=15 any={'recall@5': 0.6667, 'recall@10': 0.7333, 'recall@20': 0.8667} all={'recall@5': 0.5333, 'recall@10': 0.5333, 'recall@20': 0.6667}
+    fact     {'n': 8, 'recall@5': 0.5, 'recall@10': 0.5, 'recall@20': 0.75}
+    table    {'n': 7, 'recall@5': 0.8571, 'recall@10': 1.0, 'recall@20': 1.0}
+    unanswerable with zero hits: 1/5  median latency 3.2 ms
+vector                     run_id=4 n_answerable=15 any={'recall@5': 0.6667, 'recall@10': 0.8, 'recall@20': 0.8667} all={'recall@5': 0.4667, 'recall@10': 0.6, 'recall@20': 0.6667}
+    fact     {'n': 8, 'recall@5': 0.375, 'recall@10': 0.625, 'recall@20': 0.75}
+    table    {'n': 7, 'recall@5': 1.0, 'recall@10': 1.0, 'recall@20': 1.0}
+    unanswerable with zero hits: 1/5  median latency 22.4 ms
+hybrid                     run_id=5 n_answerable=15 any={'recall@5': 0.6667, 'recall@10': 0.8, 'recall@20': 0.8} all={'recall@5': 0.4667, 'recall@10': 0.6667, 'recall@20': 0.6667}
+    fact     {'n': 8, 'recall@5': 0.375, 'recall@10': 0.625, 'recall@20': 0.625}
+    table    {'n': 7, 'recall@5': 1.0, 'recall@10': 1.0, 'recall@20': 1.0}
+    unanswerable with zero hits: 1/5  median latency 31.2 ms
+vector-nofilter            run_id=6 n_answerable=15 any={'recall@5': 0.6667, 'recall@10': 0.8, 'recall@20': 0.8667} all={'recall@5': 0.4667, 'recall@10': 0.6, 'recall@20': 0.6667}
+    fact     {'n': 8, 'recall@5': 0.375, 'recall@10': 0.625, 'recall@20': 0.75}
+    table    {'n': 7, 'recall@5': 1.0, 'recall@10': 1.0, 'recall@20': 1.0}
+    unanswerable with zero hits: 0/5  median latency 33.8 ms
+hybrid-nofilter            run_id=7 n_answerable=15 any={'recall@5': 0.7333, 'recall@10': 0.8, 'recall@20': 0.8667} all={'recall@5': 0.5333, 'recall@10': 0.6667, 'recall@20': 0.7333}
+    fact     {'n': 8, 'recall@5': 0.5, 'recall@10': 0.625, 'recall@20': 0.75}
+    table    {'n': 7, 'recall@5': 1.0, 'recall@10': 1.0, 'recall@20': 1.0}
+    unanswerable with zero hits: 0/5  median latency 42.3 ms
+[0;93m2026-11-24 01:54:06.088612877 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+v0-f01   failed    auto=False in=     0 out=    0    139ms  ''
+v0-f02   failed    auto=False in=     0 out=    0    135ms  ''
+v0-f03   failed    auto=False in=     0 out=    0    114ms  ''
+v0-f04   failed    auto=False in=     0 out=    0    136ms  ''
+v0-f05   failed    auto=False in=     0 out=    0    122ms  ''
+v0-f06   failed    auto=False in=     0 out=    0    128ms  ''
+v0-f07   failed    auto=False in=     0 out=    0    125ms  ''
+v0-f08   failed    auto=False in=     0 out=    0    137ms  ''
+v0-t01   failed    auto=False in=     0 out=    0    135ms  ''
+v0-t02   failed    auto=False in=     0 out=    0    138ms  ''
+v0-t03   failed    auto=False in=     0 out=    0    268ms  ''
+v0-t04   failed    auto=False in=     0 out=    0    128ms  ''
+v0-t05   failed    auto=False in=     0 out=    0    172ms  ''
+v0-t06   failed    auto=False in=     0 out=    0    155ms  ''
+v0-t07   failed    auto=False in=     0 out=    0    127ms  ''
+v0-u01   failed    auto=False in=     0 out=    0    135ms  ''
+v0-u02   failed    auto=False in=     0 out=    0    126ms  ''
+v0-u03   failed    auto=False in=     0 out=    0    131ms  ''
+v0-u04   abstained auto=True  in=     0 out=    0     63ms  ''
+v0-u05   failed    auto=False in=     0 out=    0    180ms  ''
+{
+  "state": "complete",
+  "n_questions": 20,
+  "n_planned": 20,
+  "status_counts": {
+    "answered": 0,
+    "abstained": 1,
+    "failed": 19
+  },
+  "by_type": {
+    "fact": {
+      "n": 8,
+      "answered": 0,
+      "abstained": 0,
+      "failed": 8,
+      "auto_correct": 0,
+      "auto_ungraded": 0
+    },
+    "table": {
+      "n": 7,
+      "answered": 0,
+      "abstained": 0,
+      "failed": 7,
+      "auto_correct": 0,
+      "auto_ungraded": 0
+    },
+    "unanswerable": {
+      "n": 5,
+      "answered": 0,
+      "abstained": 1,
+      "failed": 4,
+      "auto_correct": 1,
+      "auto_ungraded": 0
+    }
+  },
+  "abstain_recall_unanswerable": 0.2,
+  "model_abstained_then_validator": {
+    "model_answered_validator_blocked": 0,
+    "model_abstained": 0
+  },
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "cost_usd": 0.0,
+  "median_latency_ms_total": null,
+  "median_latency_ms_model": null,
+  "median_tokens_in": null
+}
+generation: ran: fixed-hybrid-haiku55
+{'code_sha': '9b72eccd34308c66e619c70d9133b28243406e8e', 'dirty_files': 0, 'python': '3.11.18', 'packages': {'pdfplumber': '0.11.11', 'psycopg': '3.3.9', 'fastembed': '0.9.1', 'onnxruntime': '1.32.0', 'pydantic': '2.14.4', 'numpy': '2.4.6'}, 'psql': 'psql (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg26.04+2)', 'corpus': 'v0.1', 'db_backend': 'psycopg', 'embedder': 'fastembed', 'generation': 'ran: fixed-hybrid-haiku55'}
+done: /home/runner/work/_temp/data/results/20261124T014426Z_9b72ecc

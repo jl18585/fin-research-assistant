@@ -1,0 +1,1150 @@
+{
+  "run_id": 1,
+  "config": "keyword-nofilter",
+  "settings": {
+    "mode": "keyword",
+    "use_filters": false,
+    "k": 10,
+    "candidates": 50,
+    "rrf_k": 60,
+    "normalization": 1,
+    "relax_year": false
+  },
+  "embedding_model": null,
+  "git_sha": "9b72eccd34308c66e619c70d9133b28243406e8e",
+  "git_dirty": false,
+  "testset": "v0.jsonl",
+  "testset_sha256": "aa4dd0a69ddba403635ca0711c101b9404c0d371e5f475cd4f5fb6574a8573a2",
+  "corpus_version": "v0.1",
+  "db_backend": "psycopg",
+  "summary": {
+    "n_questions": 20,
+    "n_answerable": 15,
+    "any": {
+      "recall@5": 0.5333,
+      "recall@10": 0.6667,
+      "recall@20": 0.6667
+    },
+    "all": {
+      "recall@5": 0.4,
+      "recall@10": 0.4667,
+      "recall@20": 0.4667
+    },
+    "by_type_any": {
+      "fact": {
+        "n": 8,
+        "recall@5": 0.5,
+        "recall@10": 0.5,
+        "recall@20": 0.5
+      },
+      "table": {
+        "n": 7,
+        "recall@5": 0.5714,
+        "recall@10": 0.8571,
+        "recall@20": 0.8571
+      }
+    },
+    "unanswerable_with_zero_hits": 0,
+    "n_unanswerable": 5,
+    "median_latency_ms": 4.7
+  },
+  "per_question": [
+    {
+      "question_id": "v0-f01",
+      "type": "fact",
+      "answerable": true,
+      "n_hits": 20,
+      "evidence_ranks": [
+        5
+      ],
+      "best_rank": 5,
+      "worst_rank": 5,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 10.5,
+      "top": [
+        {
+          "chunk_id": 9,
+          "doc": "AMD_2022_10K",
+          "page": 6,
+          "type": "text",
+          "score": 0.00831
+        },
+        {
+          "chunk_id": 19,
+          "doc": "AMD_2022_10K",
+          "page": 10,
+          "type": "text",
+          "score": 0.00695
+        },
+        {
+          "chunk_id": 132,
+          "doc": "AMD_2022_10K",
+          "page": 60,
+          "type": "text",
+          "score": 0.00633
+        },
+        {
+          "chunk_id": 46,
+          "doc": "AMD_2022_10K",
+          "page": 24,
+          "type": "text",
+          "score": 0.00628
+        },
+        {
+          "chunk_id": 5,
+          "doc": "AMD_2022_10K",
+          "page": 4,
+          "type": "text",
+          "score": 0.00611
+        }
+      ]
+    },
+    {
+      "question_id": "v0-f02",
+      "type": "fact",
+      "answerable": true,
+      "n_hits": 20,
+      "evidence_ranks": [
+        null
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 3.8,
+      "top": [
+        {
+          "chunk_id": 4,
+          "doc": "AMD_2022_10K",
+          "page": 4,
+          "type": "text",
+          "score": 0.00584
+        },
+        {
+          "chunk_id": 102,
+          "doc": "AMD_2022_10K",
+          "page": 44,
+          "type": "text",
+          "score": 0.0057
+        },
+        {
+          "chunk_id": 847,
+          "doc": "BOEING_2022_10K",
+          "page": 28,
+          "type": "table",
+          "score": 0.00511
+        },
+        {
+          "chunk_id": 65,
+          "doc": "AMD_2022_10K",
+          "page": 31,
+          "type": "text",
+          "score": 0.00494
+        },
+        {
+          "chunk_id": 382,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": 47,
+          "type": "table",
+          "score": 0.00458
+        }
+      ]
+    },
+    {
+      "question_id": "v0-f03",
+      "type": "fact",
+      "answerable": true,
+      "n_hits": 20,
+      "evidence_ranks": [
+        null
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 3.8,
+      "top": [
+        {
+          "chunk_id": 616,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": 152,
+          "type": "text",
+          "score": 0.00625
+        },
+        {
+          "chunk_id": 9,
+          "doc": "AMD_2022_10K",
+          "page": 6,
+          "type": "text",
+          "score": 0.00602
+        },
+        {
+          "chunk_id": 8,
+          "doc": "AMD_2022_10K",
+          "page": 6,
+          "type": "text",
+          "score": 0.00601
+        },
+        {
+          "chunk_id": 5,
+          "doc": "AMD_2022_10K",
+          "page": 4,
+          "type": "text",
+          "score": 0.00588
+        },
+        {
+          "chunk_id": 94,
+          "doc": "AMD_2022_10K",
+          "page": 43,
+          "type": "text",
+          "score": 0.0057
+        }
+      ]
+    },
+    {
+      "question_id": "v0-f04",
+      "type": "fact",
+      "answerable": true,
+      "n_hits": 20,
+      "evidence_ranks": [
+        1
+      ],
+      "best_rank": 1,
+      "worst_rank": 1,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 5.7,
+      "top": [
+        {
+          "chunk_id": 282,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": 1,
+          "type": "text",
+          "score": 0.00729
+        },
+        {
+          "chunk_id": 633,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": 161,
+          "type": "text",
+          "score": 0.00654
+        },
+        {
+          "chunk_id": 1,
+          "doc": "AMD_2022_10K",
+          "page": 1,
+          "type": "text",
+          "score": 0.00597
+        },
+        {
+          "chunk_id": 470,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": 92,
+          "type": "text",
+          "score": 0.00588
+        },
+        {
+          "chunk_id": 828,
+          "doc": "BOEING_2022_10K",
+          "page": 21,
+          "type": "text",
+          "score": 0.00587
+        }
+      ]
+    },
+    {
+      "question_id": "v0-f05",
+      "type": "fact",
+      "answerable": true,
+      "n_hits": 20,
+      "evidence_ranks": [
+        null
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 5.0,
+      "top": [
+        {
+          "chunk_id": 624,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": 157,
+          "type": "table",
+          "score": 0.00808
+        },
+        {
+          "chunk_id": 289,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": 5,
+          "type": "text",
+          "score": 0.00692
+        },
+        {
+          "chunk_id": 413,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": 63,
+          "type": "text",
+          "score": 0.00682
+        },
+        {
+          "chunk_id": 416,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": 65,
+          "type": "table",
+          "score": 0.00672
+        },
+        {
+          "chunk_id": 482,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": 99,
+          "type": "table",
+          "score": 0.00665
+        }
+      ]
+    },
+    {
+      "question_id": "v0-f06",
+      "type": "fact",
+      "answerable": true,
+      "n_hits": 20,
+      "evidence_ranks": [
+        null
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 4.5,
+      "top": [
+        {
+          "chunk_id": 799,
+          "doc": "BOEING_2022_10K",
+          "page": 7,
+          "type": "text",
+          "score": 0.00463
+        },
+        {
+          "chunk_id": 298,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": 12,
+          "type": "text",
+          "score": 0.00445
+        },
+        {
+          "chunk_id": 1155,
+          "doc": "BOEING_2022_10K",
+          "page": 187,
+          "type": "text",
+          "score": 0.00402
+        },
+        {
+          "chunk_id": 1156,
+          "doc": "BOEING_2022_10K",
+          "page": 187,
+          "type": "text",
+          "score": 0.00402
+        },
+        {
+          "chunk_id": 440,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": 75,
+          "type": "text",
+          "score": 0.00401
+        }
+      ]
+    },
+    {
+      "question_id": "v0-f07",
+      "type": "fact",
+      "answerable": true,
+      "n_hits": 20,
+      "evidence_ranks": [
+        4
+      ],
+      "best_rank": 4,
+      "worst_rank": 4,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 3.7,
+      "top": [
+        {
+          "chunk_id": 807,
+          "doc": "BOEING_2022_10K",
+          "page": 11,
+          "type": "text",
+          "score": 0.00716
+        },
+        {
+          "chunk_id": 30,
+          "doc": "AMD_2022_10K",
+          "page": 17,
+          "type": "text",
+          "score": 0.00708
+        },
+        {
+          "chunk_id": 808,
+          "doc": "BOEING_2022_10K",
+          "page": 12,
+          "type": "text",
+          "score": 0.00679
+        },
+        {
+          "chunk_id": 800,
+          "doc": "BOEING_2022_10K",
+          "page": 8,
+          "type": "text",
+          "score": 0.00656
+        },
+        {
+          "chunk_id": 1152,
+          "doc": "BOEING_2022_10K",
+          "page": 182,
+          "type": "text",
+          "score": 0.00635
+        }
+      ]
+    },
+    {
+      "question_id": "v0-f08",
+      "type": "fact",
+      "answerable": true,
+      "n_hits": 20,
+      "evidence_ranks": [
+        1
+      ],
+      "best_rank": 1,
+      "worst_rank": 1,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 4.5,
+      "top": [
+        {
+          "chunk_id": 803,
+          "doc": "BOEING_2022_10K",
+          "page": 9,
+          "type": "text",
+          "score": 0.00688
+        },
+        {
+          "chunk_id": 904,
+          "doc": "BOEING_2022_10K",
+          "page": 53,
+          "type": "text",
+          "score": 0.00636
+        },
+        {
+          "chunk_id": 522,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": 116,
+          "type": "text",
+          "score": 0.00619
+        },
+        {
+          "chunk_id": 244,
+          "doc": "AMD_2022_10K",
+          "page": 94,
+          "type": "text",
+          "score": 0.006
+        },
+        {
+          "chunk_id": 450,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": 81,
+          "type": "text",
+          "score": 0.00593
+        }
+      ]
+    },
+    {
+      "question_id": "v0-t01",
+      "type": "table",
+      "answerable": true,
+      "n_hits": 20,
+      "evidence_ranks": [
+        null
+      ],
+      "best_rank": null,
+      "worst_rank": null,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 4.7,
+      "top": [
+        {
+          "chunk_id": 979,
+          "doc": "BOEING_2022_10K",
+          "page": 85,
+          "type": "text",
+          "score": 0.01091
+        },
+        {
+          "chunk_id": 537,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": 121,
+          "type": "table",
+          "score": 0.01086
+        },
+        {
+          "chunk_id": 148,
+          "doc": "AMD_2022_10K",
+          "page": 66,
+          "type": "table",
+          "score": 0.01062
+        },
+        {
+          "chunk_id": 178,
+          "doc": "AMD_2022_10K",
+          "page": 74,
+          "type": "text",
+          "score": 0.01005
+        },
+        {
+          "chunk_id": 970,
+          "doc": "BOEING_2022_10K",
+          "page": 83,
+          "type": "table",
+          "score": 0.00993
+        }
+      ]
+    },
+    {
+      "question_id": "v0-t02",
+      "type": "table",
+      "answerable": true,
+      "n_hits": 20,
+      "evidence_ranks": [
+        1
+      ],
+      "best_rank": 1,
+      "worst_rank": 1,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 5.4,
+      "top": [
+        {
+          "chunk_id": 150,
+          "doc": "AMD_2022_10K",
+          "page": 67,
+          "type": "table",
+          "score": 0.00895
+        },
+        {
+          "chunk_id": 923,
+          "doc": "BOEING_2022_10K",
+          "page": 68,
+          "type": "text",
+          "score": 0.00639
+        },
+        {
+          "chunk_id": 94,
+          "doc": "AMD_2022_10K",
+          "page": 43,
+          "type": "text",
+          "score": 0.00608
+        },
+        {
+          "chunk_id": 131,
+          "doc": "AMD_2022_10K",
+          "page": 59,
+          "type": "text",
+          "score": 0.00604
+        },
+        {
+          "chunk_id": 96,
+          "doc": "AMD_2022_10K",
+          "page": 43,
+          "type": "text",
+          "score": 0.00598
+        }
+      ]
+    },
+    {
+      "question_id": "v0-t03",
+      "type": "table",
+      "answerable": true,
+      "n_hits": 20,
+      "evidence_ranks": [
+        2,
+        null
+      ],
+      "best_rank": 2,
+      "worst_rank": null,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 5.8,
+      "top": [
+        {
+          "chunk_id": 789,
+          "doc": "BOEING_2022_10K",
+          "page": 1,
+          "type": "text",
+          "score": 0.00796
+        },
+        {
+          "chunk_id": 199,
+          "doc": "AMD_2022_10K",
+          "page": 81,
+          "type": "table",
+          "score": 0.00791
+        },
+        {
+          "chunk_id": 96,
+          "doc": "AMD_2022_10K",
+          "page": 43,
+          "type": "text",
+          "score": 0.00766
+        },
+        {
+          "chunk_id": 420,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": 66,
+          "type": "text",
+          "score": 0.0074
+        },
+        {
+          "chunk_id": 200,
+          "doc": "AMD_2022_10K",
+          "page": 81,
+          "type": "text",
+          "score": 0.00734
+        }
+      ]
+    },
+    {
+      "question_id": "v0-t04",
+      "type": "table",
+      "answerable": true,
+      "n_hits": 20,
+      "evidence_ranks": [
+        10
+      ],
+      "best_rank": 10,
+      "worst_rank": 10,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 4.0,
+      "top": [
+        {
+          "chunk_id": 837,
+          "doc": "BOEING_2022_10K",
+          "page": 24,
+          "type": "table",
+          "score": 0.01103
+        },
+        {
+          "chunk_id": 878,
+          "doc": "BOEING_2022_10K",
+          "page": 41,
+          "type": "text",
+          "score": 0.00967
+        },
+        {
+          "chunk_id": 1065,
+          "doc": "BOEING_2022_10K",
+          "page": 116,
+          "type": "text",
+          "score": 0.00948
+        },
+        {
+          "chunk_id": 876,
+          "doc": "BOEING_2022_10K",
+          "page": 40,
+          "type": "table",
+          "score": 0.00948
+        },
+        {
+          "chunk_id": 877,
+          "doc": "BOEING_2022_10K",
+          "page": 40,
+          "type": "text",
+          "score": 0.00935
+        }
+      ]
+    },
+    {
+      "question_id": "v0-t05",
+      "type": "table",
+      "answerable": true,
+      "n_hits": 20,
+      "evidence_ranks": [
+        2
+      ],
+      "best_rank": 2,
+      "worst_rank": 2,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 5.4,
+      "top": [
+        {
+          "chunk_id": 221,
+          "doc": "AMD_2022_10K",
+          "page": 86,
+          "type": "text",
+          "score": 0.01227
+        },
+        {
+          "chunk_id": 949,
+          "doc": "BOEING_2022_10K",
+          "page": 78,
+          "type": "table",
+          "score": 0.01181
+        },
+        {
+          "chunk_id": 605,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": 147,
+          "type": "table",
+          "score": 0.01029
+        },
+        {
+          "chunk_id": 222,
+          "doc": "AMD_2022_10K",
+          "page": 86,
+          "type": "table",
+          "score": 0.01023
+        },
+        {
+          "chunk_id": 951,
+          "doc": "BOEING_2022_10K",
+          "page": 78,
+          "type": "text",
+          "score": 0.00956
+        }
+      ]
+    },
+    {
+      "question_id": "v0-t06",
+      "type": "table",
+      "answerable": true,
+      "n_hits": 20,
+      "evidence_ranks": [
+        null,
+        6
+      ],
+      "best_rank": 6,
+      "worst_rank": null,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 5.0,
+      "top": [
+        {
+          "chunk_id": 158,
+          "doc": "AMD_2022_10K",
+          "page": 69,
+          "type": "table",
+          "score": 0.0096
+        },
+        {
+          "chunk_id": 423,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": 67,
+          "type": "table",
+          "score": 0.0093
+        },
+        {
+          "chunk_id": 289,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": 5,
+          "type": "text",
+          "score": 0.00927
+        },
+        {
+          "chunk_id": 416,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": 65,
+          "type": "table",
+          "score": 0.0091
+        },
+        {
+          "chunk_id": 288,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": 5,
+          "type": "text",
+          "score": 0.00879
+        }
+      ]
+    },
+    {
+      "question_id": "v0-t07",
+      "type": "table",
+      "answerable": true,
+      "n_hits": 20,
+      "evidence_ranks": [
+        null,
+        null,
+        14,
+        3,
+        null,
+        null
+      ],
+      "best_rank": 3,
+      "worst_rank": null,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 4.3,
+      "top": [
+        {
+          "chunk_id": 624,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": 157,
+          "type": "table",
+          "score": 0.01041
+        },
+        {
+          "chunk_id": 455,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": 85,
+          "type": "text",
+          "score": 0.01021
+        },
+        {
+          "chunk_id": 482,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": 99,
+          "type": "table",
+          "score": 0.00999
+        },
+        {
+          "chunk_id": 173,
+          "doc": "AMD_2022_10K",
+          "page": 73,
+          "type": "table",
+          "score": 0.00954
+        },
+        {
+          "chunk_id": 431,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": 71,
+          "type": "text",
+          "score": 0.00938
+        }
+      ]
+    },
+    {
+      "question_id": "v0-u01",
+      "type": "unanswerable",
+      "answerable": false,
+      "n_hits": 20,
+      "evidence_ranks": [],
+      "best_rank": null,
+      "worst_rank": null,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 4.7,
+      "top": [
+        {
+          "chunk_id": 876,
+          "doc": "BOEING_2022_10K",
+          "page": 40,
+          "type": "table",
+          "score": 0.00827
+        },
+        {
+          "chunk_id": 869,
+          "doc": "BOEING_2022_10K",
+          "page": 37,
+          "type": "table",
+          "score": 0.00815
+        },
+        {
+          "chunk_id": 381,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": 47,
+          "type": "text",
+          "score": 0.00793
+        },
+        {
+          "chunk_id": 114,
+          "doc": "AMD_2022_10K",
+          "page": 50,
+          "type": "text",
+          "score": 0.0079
+        },
+        {
+          "chunk_id": 855,
+          "doc": "BOEING_2022_10K",
+          "page": 31,
+          "type": "table",
+          "score": 0.0078
+        }
+      ]
+    },
+    {
+      "question_id": "v0-u02",
+      "type": "unanswerable",
+      "answerable": false,
+      "n_hits": 20,
+      "evidence_ranks": [],
+      "best_rank": null,
+      "worst_rank": null,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 4.4,
+      "top": [
+        {
+          "chunk_id": 179,
+          "doc": "AMD_2022_10K",
+          "page": 74,
+          "type": "table",
+          "score": 0.00862
+        },
+        {
+          "chunk_id": 837,
+          "doc": "BOEING_2022_10K",
+          "page": 24,
+          "type": "table",
+          "score": 0.00735
+        },
+        {
+          "chunk_id": 187,
+          "doc": "AMD_2022_10K",
+          "page": 77,
+          "type": "table",
+          "score": 0.00653
+        },
+        {
+          "chunk_id": 234,
+          "doc": "AMD_2022_10K",
+          "page": 89,
+          "type": "table",
+          "score": 0.00653
+        },
+        {
+          "chunk_id": 868,
+          "doc": "BOEING_2022_10K",
+          "page": 37,
+          "type": "text",
+          "score": 0.00643
+        }
+      ]
+    },
+    {
+      "question_id": "v0-u03",
+      "type": "unanswerable",
+      "answerable": false,
+      "n_hits": 20,
+      "evidence_ranks": [],
+      "best_rank": null,
+      "worst_rank": null,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 4.5,
+      "top": [
+        {
+          "chunk_id": 26,
+          "doc": "AMD_2022_10K",
+          "page": 14,
+          "type": "text",
+          "score": 0.00621
+        },
+        {
+          "chunk_id": 254,
+          "doc": "AMD_2022_10K",
+          "page": 100,
+          "type": "text",
+          "score": 0.00592
+        },
+        {
+          "chunk_id": 268,
+          "doc": "AMD_2022_10K",
+          "page": 106,
+          "type": "text",
+          "score": 0.00576
+        },
+        {
+          "chunk_id": 6,
+          "doc": "AMD_2022_10K",
+          "page": 5,
+          "type": "text",
+          "score": 0.00574
+        },
+        {
+          "chunk_id": 263,
+          "doc": "AMD_2022_10K",
+          "page": 103,
+          "type": "text",
+          "score": 0.00548
+        }
+      ]
+    },
+    {
+      "question_id": "v0-u04",
+      "type": "unanswerable",
+      "answerable": false,
+      "n_hits": 20,
+      "evidence_ranks": [],
+      "best_rank": null,
+      "worst_rank": null,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 5.1,
+      "top": [
+        {
+          "chunk_id": 636,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": 163,
+          "type": "text",
+          "score": 0.00633
+        },
+        {
+          "chunk_id": 638,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": 164,
+          "type": "text",
+          "score": 0.00629
+        },
+        {
+          "chunk_id": 633,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": 161,
+          "type": "text",
+          "score": 0.00595
+        },
+        {
+          "chunk_id": 455,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": 85,
+          "type": "text",
+          "score": 0.00587
+        },
+        {
+          "chunk_id": 624,
+          "doc": "AMERICANEXPRESS_2022_10K",
+          "page": 157,
+          "type": "table",
+          "score": 0.0054
+        }
+      ]
+    },
+    {
+      "question_id": "v0-u05",
+      "type": "unanswerable",
+      "answerable": false,
+      "n_hits": 20,
+      "evidence_ranks": [],
+      "best_rank": null,
+      "worst_rank": null,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "year_relaxed": false
+      },
+      "latency_ms": 3.9,
+      "top": [
+        {
+          "chunk_id": 845,
+          "doc": "BOEING_2022_10K",
+          "page": 27,
+          "type": "table",
+          "score": 0.00655
+        },
+        {
+          "chunk_id": 977,
+          "doc": "BOEING_2022_10K",
+          "page": 85,
+          "type": "text",
+          "score": 0.00648
+        },
+        {
+          "chunk_id": 175,
+          "doc": "AMD_2022_10K",
+          "page": 73,
+          "type": "table",
+          "score": 0.00644
+        },
+        {
+          "chunk_id": 885,
+          "doc": "BOEING_2022_10K",
+          "page": 42,
+          "type": "text",
+          "score": 0.00632
+        },
+        {
+          "chunk_id": 944,
+          "doc": "BOEING_2022_10K",
+          "page": 76,
+          "type": "text",
+          "score": 0.00622
+        }
+      ]
+    }
+  ]
+}

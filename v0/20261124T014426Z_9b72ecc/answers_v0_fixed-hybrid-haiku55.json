@@ -1,0 +1,1158 @@
+{
+  "run_id": 8,
+  "config": "fixed-hybrid-haiku55",
+  "pipeline": {
+    "retrieval": "hybrid",
+    "llm": "claude-haiku-5-5",
+    "validate": true
+  },
+  "search": {
+    "mode": "hybrid",
+    "use_filters": true,
+    "k": 10,
+    "candidates": 50,
+    "rrf_k": 60,
+    "normalization": 0,
+    "relax_year": true
+  },
+  "prompt_version": "v0.1",
+  "llm": "claude-haiku-5-5",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed 0.9.1)",
+  "git_sha": "9b72eccd34308c66e619c70d9133b28243406e8e",
+  "git_dirty": false,
+  "testset": "v0.jsonl",
+  "testset_sha256": "aa4dd0a69ddba403635ca0711c101b9404c0d371e5f475cd4f5fb6574a8573a2",
+  "corpus_version": "v0.1",
+  "db_backend": "psycopg",
+  "summary": {
+    "state": "complete",
+    "n_questions": 20,
+    "n_planned": 20,
+    "status_counts": {
+      "answered": 0,
+      "abstained": 1,
+      "failed": 19
+    },
+    "by_type": {
+      "fact": {
+        "n": 8,
+        "answered": 0,
+        "abstained": 0,
+        "failed": 8,
+        "auto_correct": 0,
+        "auto_ungraded": 0
+      },
+      "table": {
+        "n": 7,
+        "answered": 0,
+        "abstained": 0,
+        "failed": 7,
+        "auto_correct": 0,
+        "auto_ungraded": 0
+      },
+      "unanswerable": {
+        "n": 5,
+        "answered": 0,
+        "abstained": 1,
+        "failed": 4,
+        "auto_correct": 1,
+        "auto_ungraded": 0
+      }
+    },
+    "abstain_recall_unanswerable": 0.2,
+    "model_abstained_then_validator": {
+      "model_answered_validator_blocked": 0,
+      "model_abstained": 0
+    },
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_usd": 0.0,
+    "median_latency_ms_total": null,
+    "median_latency_ms_model": null,
+    "median_tokens_in": null
+  },
+  "per_question": [
+    {
+      "question_id": "v0-f01",
+      "type": "fact",
+      "answerable": true,
+      "question": "What are the major products and services that AMD sells as of FY22?",
+      "gold_answer": "AMD sells server microprocessors (CPUs) and graphics processing units (GPUs), data processing units (DPUs), Field Programmable Gate Arrays (FPGAs), and Adaptive System-on-Chip (SoC) products for data centers; CPUs, accelerated processing units (APUs) that integrate CPUs and GPUs, and chipsets for desktop and notebook personal computers; discrete GPUs, and semi-custom SoC products and development services; and embedded CPUs, GPUs, APUs, FPGAs, and Adaptive SoC products.",
+      "status": "failed",
+      "raw_status": null,
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "model call failed (client)",
+      "issues": [
+        {
+          "code": "MODEL_CALL_FAILED",
+          "message": "client: HTTP 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChLvGFjWEjfYqT7CR6HdT\"}"
+        }
+      ],
+      "auto_correct": false,
+      "evidence_ranks_in_context": [
+        2
+      ],
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": {
+        "search": 37,
+        "total": 139
+      },
+      "model_calls": 0,
+      "answer_id": 1,
+      "raw_model_output": null
+    },
+    {
+      "question_id": "v0-f02",
+      "type": "fact",
+      "answerable": true,
+      "question": "What drove revenue change as of the FY22 for AMD?",
+      "gold_answer": "In 2022, AMD reported Higher sales of their EPYC server processors, higher semi-custom product sales, and the inclusion of Xilinx embedded product sales",
+      "status": "failed",
+      "raw_status": null,
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "model call failed (client)",
+      "issues": [
+        {
+          "code": "MODEL_CALL_FAILED",
+          "message": "client: HTTP 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChLvGGGVjYu3161nGM4FT\"}"
+        }
+      ],
+      "auto_correct": false,
+      "evidence_ranks_in_context": [
+        6
+      ],
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": {
+        "search": 27,
+        "total": 135
+      },
+      "model_calls": 0,
+      "answer_id": 2,
+      "raw_model_output": null
+    },
+    {
+      "question_id": "v0-f03",
+      "type": "fact",
+      "answerable": true,
+      "question": "Did AMD report customer concentration in FY22?",
+      "gold_answer": "Yes, one customer accounted for 16% of consolidated net revenue",
+      "status": "failed",
+      "raw_status": null,
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "model call failed (client)",
+      "issues": [
+        {
+          "code": "MODEL_CALL_FAILED",
+          "message": "client: HTTP 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChLvGGpExE9iSq2GxS3uP\"}"
+        }
+      ],
+      "auto_correct": false,
+      "evidence_ranks_in_context": [
+        null
+      ],
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": {
+        "search": 26,
+        "total": 114
+      },
+      "model_calls": 0,
+      "answer_id": 3,
+      "raw_model_output": null
+    },
+    {
+      "question_id": "v0-f04",
+      "type": "fact",
+      "answerable": true,
+      "question": "Which debt securities are registered to trade on a national securities exchange under American Express' name as of 2022?",
+      "gold_answer": "There are none",
+      "status": "failed",
+      "raw_status": null,
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "model call failed (client)",
+      "issues": [
+        {
+          "code": "MODEL_CALL_FAILED",
+          "message": "client: HTTP 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChLvGHNishjG4sRA8bb8W\"}"
+        }
+      ],
+      "auto_correct": false,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AXP"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "AXP"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": {
+        "search": 36,
+        "total": 136
+      },
+      "model_calls": 0,
+      "answer_id": 4,
+      "raw_model_output": null
+    },
+    {
+      "question_id": "v0-f05",
+      "type": "fact",
+      "answerable": true,
+      "question": "What are the geographies that American Express primarily operates in as of 2022?",
+      "gold_answer": "United States, EMEA, APAC, and LACC",
+      "status": "failed",
+      "raw_status": null,
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "model call failed (client)",
+      "issues": [
+        {
+          "code": "MODEL_CALL_FAILED",
+          "message": "client: HTTP 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChLvGHwhezGDhTZvpJExM\"}"
+        }
+      ],
+      "auto_correct": false,
+      "evidence_ranks_in_context": [
+        null
+      ],
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AXP"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "AXP"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": {
+        "search": 32,
+        "total": 122
+      },
+      "model_calls": 0,
+      "answer_id": 5,
+      "raw_model_output": null
+    },
+    {
+      "question_id": "v0-f06",
+      "type": "fact",
+      "answerable": true,
+      "question": "Has Boeing reported any materially important ongoing legal battles from FY2022?",
+      "gold_answer": "Yes. Multiple lawsuits have been filed against Boeing resulting from a 2018 Lion Air crash and a 2019 Ethiopian Airlines crash.",
+      "status": "failed",
+      "raw_status": null,
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "model call failed (client)",
+      "issues": [
+        {
+          "code": "MODEL_CALL_FAILED",
+          "message": "client: HTTP 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChLvGJTiEgRqH8Hrb9HmU\"}"
+        }
+      ],
+      "auto_correct": false,
+      "evidence_ranks_in_context": [
+        null
+      ],
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": {
+        "search": 31,
+        "total": 128
+      },
+      "model_calls": 0,
+      "answer_id": 6,
+      "raw_model_output": null
+    },
+    {
+      "question_id": "v0-f07",
+      "type": "fact",
+      "answerable": true,
+      "question": "Is Boeing's business subject to cyclicality?",
+      "gold_answer": "Yes, Boeing's business is subject to cyclicality due to its exposure to the airline industry which is a cyclical industry.",
+      "status": "failed",
+      "raw_status": null,
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "model call failed (client)",
+      "issues": [
+        {
+          "code": "MODEL_CALL_FAILED",
+          "message": "client: HTTP 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChLvGK1SmoFguadrvHQzZ\"}"
+        }
+      ],
+      "auto_correct": false,
+      "evidence_ranks_in_context": [
+        6
+      ],
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": {
+        "search": 26,
+        "total": 125
+      },
+      "model_calls": 0,
+      "answer_id": 7,
+      "raw_model_output": null
+    },
+    {
+      "question_id": "v0-f08",
+      "type": "fact",
+      "answerable": true,
+      "question": "What production rate changes is Boeing forecasting for FY2023?",
+      "gold_answer": "Boeing forecasts an increase in the production rates for the 737, 777X and 787 aircrafts in 2023.",
+      "status": "failed",
+      "raw_status": null,
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "model call failed (client)",
+      "issues": [
+        {
+          "code": "MODEL_CALL_FAILED",
+          "message": "client: HTTP 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChLvGKbvMMj1PbpRJAMKa\"}"
+        }
+      ],
+      "auto_correct": false,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [
+            2023
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": true
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": {
+        "search": 34,
+        "total": 137
+      },
+      "model_calls": 0,
+      "answer_id": 8,
+      "raw_model_output": null
+    },
+    {
+      "question_id": "v0-t01",
+      "type": "table",
+      "answerable": true,
+      "question": "What were AMD's total assets as of December 31, 2022?",
+      "gold_answer": "$67,580 million",
+      "status": "failed",
+      "raw_status": null,
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "model call failed (client)",
+      "issues": [
+        {
+          "code": "MODEL_CALL_FAILED",
+          "message": "client: HTTP 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChLvGLAewU4kujD35N95D\"}"
+        }
+      ],
+      "auto_correct": false,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": {
+        "search": 28,
+        "total": 135
+      },
+      "model_calls": 0,
+      "answer_id": 9,
+      "raw_model_output": null
+    },
+    {
+      "question_id": "v0-t02",
+      "type": "table",
+      "answerable": true,
+      "question": "What was AMD's accrued marketing programs liability at the end of fiscal 2022?",
+      "gold_answer": "$876 million",
+      "status": "failed",
+      "raw_status": null,
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "model call failed (client)",
+      "issues": [
+        {
+          "code": "MODEL_CALL_FAILED",
+          "message": "client: HTTP 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChLvGLm7ZiBA2PECXJwEx\"}"
+        }
+      ],
+      "auto_correct": false,
+      "evidence_ranks_in_context": [
+        2
+      ],
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": {
+        "search": 32,
+        "total": 138
+      },
+      "model_calls": 0,
+      "answer_id": 10,
+      "raw_model_output": null
+    },
+    {
+      "question_id": "v0-t03",
+      "type": "table",
+      "answerable": true,
+      "question": "How many shares of AMD common stock were outstanding at the end of fiscal year 2022?",
+      "gold_answer": "1,612 million shares",
+      "status": "failed",
+      "raw_status": null,
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "model call failed (client)",
+      "issues": [
+        {
+          "code": "MODEL_CALL_FAILED",
+          "message": "client: HTTP 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChLvGMQ52Erae2RLsMepQ\"}"
+        }
+      ],
+      "auto_correct": false,
+      "evidence_ranks_in_context": [
+        1,
+        null
+      ],
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": {
+        "search": 32,
+        "total": 268
+      },
+      "model_calls": 0,
+      "answer_id": 11,
+      "raw_model_output": null
+    },
+    {
+      "question_id": "v0-t04",
+      "type": "table",
+      "answerable": true,
+      "question": "What were Boeing's total revenues in 2022?",
+      "gold_answer": "$66,608 million",
+      "status": "failed",
+      "raw_status": null,
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "model call failed (client)",
+      "issues": [
+        {
+          "code": "MODEL_CALL_FAILED",
+          "message": "client: HTTP 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChLvGNUZ3prCP8uP3NFw8\"}"
+        }
+      ],
+      "auto_correct": false,
+      "evidence_ranks_in_context": [
+        3
+      ],
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": {
+        "search": 27,
+        "total": 128
+      },
+      "model_calls": 0,
+      "answer_id": 12,
+      "raw_model_output": null
+    },
+    {
+      "question_id": "v0-t05",
+      "type": "table",
+      "answerable": true,
+      "question": "What were Boeing's net deferred tax assets/(liabilities) at December 31, 2022?",
+      "gold_answer": "A net deferred tax liability of $167 million, shown as ($167)",
+      "status": "failed",
+      "raw_status": null,
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "model call failed (client)",
+      "issues": [
+        {
+          "code": "MODEL_CALL_FAILED",
+          "message": "client: HTTP 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChLvGPCDM6fy7geyPw4xJ\"}"
+        }
+      ],
+      "auto_correct": false,
+      "evidence_ranks_in_context": [
+        2
+      ],
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": {
+        "search": 36,
+        "total": 172
+      },
+      "model_calls": 0,
+      "answer_id": 13,
+      "raw_model_output": null
+    },
+    {
+      "question_id": "v0-t06",
+      "type": "table",
+      "answerable": true,
+      "question": "What were American Express's customer deposits as of December 31, 2022?",
+      "gold_answer": "$110,239 million",
+      "status": "failed",
+      "raw_status": null,
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "model call failed (client)",
+      "issues": [
+        {
+          "code": "MODEL_CALL_FAILED",
+          "message": "client: HTTP 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChLvGPsPs2dbAcFNLNhvN\"}"
+        }
+      ],
+      "auto_correct": false,
+      "evidence_ranks_in_context": [
+        8,
+        3
+      ],
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AXP"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "AXP"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": {
+        "search": 33,
+        "total": 155
+      },
+      "model_calls": 0,
+      "answer_id": 14,
+      "raw_model_output": null
+    },
+    {
+      "question_id": "v0-t07",
+      "type": "table",
+      "answerable": true,
+      "question": "What was American Express's net income for 2022?",
+      "gold_answer": "$7,514 million",
+      "status": "failed",
+      "raw_status": null,
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "model call failed (client)",
+      "issues": [
+        {
+          "code": "MODEL_CALL_FAILED",
+          "message": "client: HTTP 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChLvGQS8Gbj6KcnL2UmBH\"}"
+        }
+      ],
+      "auto_correct": false,
+      "evidence_ranks_in_context": [
+        2,
+        10,
+        null,
+        null,
+        null,
+        null
+      ],
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AXP"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "AXP"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": {
+        "search": 31,
+        "total": 127
+      },
+      "model_calls": 0,
+      "answer_id": 15,
+      "raw_model_output": null
+    },
+    {
+      "question_id": "v0-u01",
+      "type": "unanswerable",
+      "answerable": false,
+      "question": "What was Microsoft's total revenue in fiscal year 2022?",
+      "gold_answer": null,
+      "status": "failed",
+      "raw_status": null,
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "model call failed (client)",
+      "issues": [
+        {
+          "code": "MODEL_CALL_FAILED",
+          "message": "client: HTTP 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChLvGR1rWw4kEQfAudwrq\"}"
+        }
+      ],
+      "auto_correct": false,
+      "evidence_ranks_in_context": [],
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": {
+        "search": 41,
+        "total": 135
+      },
+      "model_calls": 0,
+      "answer_id": 16,
+      "raw_model_output": null
+    },
+    {
+      "question_id": "v0-u02",
+      "type": "unanswerable",
+      "answerable": false,
+      "question": "What were Boeing's total revenues in fiscal year 2024?",
+      "gold_answer": null,
+      "status": "failed",
+      "raw_status": null,
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "model call failed (client)",
+      "issues": [
+        {
+          "code": "MODEL_CALL_FAILED",
+          "message": "client: HTTP 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChLvGRZqwaCxqUwHyYNFQ\"}"
+        }
+      ],
+      "auto_correct": false,
+      "evidence_ranks_in_context": [],
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [
+            2024
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "year_relaxed": true
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": {
+        "search": 35,
+        "total": 126
+      },
+      "model_calls": 0,
+      "answer_id": 17,
+      "raw_model_output": null
+    },
+    {
+      "question_id": "v0-u03",
+      "type": "unanswerable",
+      "answerable": false,
+      "question": "How many employees did AMD have in Germany at the end of 2022?",
+      "gold_answer": null,
+      "status": "failed",
+      "raw_status": null,
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "model call failed (client)",
+      "issues": [
+        {
+          "code": "MODEL_CALL_FAILED",
+          "message": "client: HTTP 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChLvGS7avAF9Aw5GG6DaV\"}"
+        }
+      ],
+      "auto_correct": false,
+      "evidence_ranks_in_context": [],
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "AMD"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": {
+        "search": 29,
+        "total": 131
+      },
+      "model_calls": 0,
+      "answer_id": 18,
+      "raw_model_output": null
+    },
+    {
+      "question_id": "v0-u04",
+      "type": "unanswerable",
+      "answerable": false,
+      "question": "According to its 10-Q, what was American Express's net income in the third quarter of 2023?",
+      "gold_answer": null,
+      "status": "abstained",
+      "raw_status": null,
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "no passage in the corpus matches the company, period or report type the question asks about",
+      "issues": [],
+      "auto_correct": true,
+      "evidence_ranks_in_context": [],
+      "cites_gold_page": null,
+      "n_context_chunks": 0,
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "AXP"
+          ],
+          "fiscal_years": [
+            2023
+          ],
+          "form_types": [
+            "10-Q"
+          ]
+        },
+        "applied": {
+          "tickers": [
+            "AXP"
+          ],
+          "fiscal_years": [],
+          "form_types": [
+            "10-Q"
+          ]
+        },
+        "year_relaxed": true
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": null,
+      "latency_ms": {
+        "search": 63,
+        "total": 63
+      },
+      "model_calls": 0,
+      "answer_id": 19,
+      "raw_model_output": null
+    },
+    {
+      "question_id": "v0-u05",
+      "type": "unanswerable",
+      "answerable": false,
+      "question": "What was Boeing's Net Promoter Score in 2022?",
+      "gold_answer": null,
+      "status": "failed",
+      "raw_status": null,
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "model call failed (client)",
+      "issues": [
+        {
+          "code": "MODEL_CALL_FAILED",
+          "message": "client: HTTP 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChLvGTB5qpF3DRKC4RLvp\"}"
+        }
+      ],
+      "auto_correct": false,
+      "evidence_ranks_in_context": [],
+      "cites_gold_page": null,
+      "n_context_chunks": 10,
+      "filters": {
+        "parsed": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [
+            "BA"
+          ],
+          "fiscal_years": [
+            2022
+          ],
+          "form_types": []
+        },
+        "year_relaxed": false
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "latency_ms": {
+        "search": 59,
+        "total": 180
+      },
+      "model_calls": 0,
+      "answer_id": 20,
+      "raw_model_output": null
+    }
+  ]
+}
