@@ -78,6 +78,11 @@ jobs:
           half=$(q "SELECT count(*) FROM answers WHERE status = 'answered' AND served_from IS NULL AND coalesce((answer_json->>'validated')::boolean, false) = false")
           echo "uploads=$uploads parse_jobs=$jobs documents=$docs answered_without_validation=$half"
           test "$uploads" = 1 && test "$jobs" = 1 && test "$docs" = 1 && test "$half" = 0
+      - name: 20 questions on real filings - through the API and directly, same answers, all validated
+        run: |
+          git clone --quiet --depth 1 --branch corpus-raw "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/corpus-raw"
+          python loadtest/seed.py --base http://127.0.0.1:8000 --key local-dev-key --raw "$RUNNER_TEMP/corpus-raw" --tickers PEP VZ --limit 8
+          python scripts/api_smoke.py --tickers PEP VZ --n 20 --out smoke.json
       - name: the V0 smoke check still runs in the same stack
         run: docker compose run --rm smoke
       - name: restart on the same volumes and run the checks again
