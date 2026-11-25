@@ -60,6 +60,8 @@ from app.retrieval.keyword import load_companies, load_documents       # noqa: E
 SEED = 20261125
 OUT = ROOT / "eval" / "testset" / "aug_v1.jsonl"
 REPORT = ROOT / "eval" / "testset" / "aug_v1_report.json"
+RUN = ROOT / "eval" / "testset" / "aug_v1_run.jsonl"
+N_SAMPLE = 300
 # how the questions name each company, its registered name, and the prefix of its doc keys
 COMPANIES = {
     "ADBE": ("Adobe", "Adobe Inc.", "ADOBE"), "AMD": ("AMD", "Advanced Micro Devices, Inc.", "AMD"),
@@ -346,15 +348,33 @@ def main() -> int:
             "generated_reference_filings_in_scope": {"in_scope": covered, "of": sum(1 for r in made if r["answerable"])},
         },
     }
+    # The rows to run with the model under the approved budget: every generated row, and 300 rewordings -
+    # one for each of the 198 parents, and a second one of another kind for 102 parents - drawn with its own
+    # generator so that the full file above does not depend on the draw.
+    draw = random.Random(SEED + 1)
+    by_parent: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for r in out:
+        if r["augmentation"].startswith("reword:"):
+            by_parent[r["parent"]].append(r)
+    first = {pid: draw.choice(rows) for pid, rows in sorted(by_parent.items())}
+    twice = draw.sample(sorted(pid for pid, rows in by_parent.items() if len(rows) > 1), N_SAMPLE - len(first))
+    second = [draw.choice([r for r in by_parent[pid] if r["id"] != first[pid]["id"]]) for pid in twice]
+    sample = sorted(list(first.values()) + second, key=lambda r: r["id"])
+    run_text = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in sample + made)
+    report["run_file"] = {"file": RUN.name, "rewordings": len(sample), "parents": len(first),
+                          "rewordings_by_kind": dict(sorted(Counter(r["augmentation"] for r in sample).items())),
+                          "generated": len(made), "by_split": dict(Counter(r["split"] for r in sample + made))}
     report_text = json.dumps(report, indent=1, ensure_ascii=False) + "\n"
     print(json.dumps({k: v for k, v in report.items() if k != "without_the_model"}, ensure_ascii=False))
     print("scope same as parent:", {k: f"{v[0]}/{v[1]}" for k, v in sorted(kept.items())})
     print("generated: reference filings in scope", f"{covered}/{report['without_the_model']['generated_reference_filings_in_scope']['of']}")
     if args.check:
-        same = OUT.read_text(encoding="utf-8") == text and REPORT.read_text(encoding="utf-8") == report_text
+        same = (OUT.read_text(encoding="utf-8") == text and REPORT.read_text(encoding="utf-8") == report_text
+                and RUN.read_text(encoding="utf-8") == run_text)
         print("check:", "identical" if same else "DIFFERENT")
         return 0 if same else 1
     OUT.write_text(text, encoding="utf-8")
+    RUN.write_text(run_text, encoding="utf-8")
     REPORT.write_text(report_text, encoding="utf-8")
     return 0
 

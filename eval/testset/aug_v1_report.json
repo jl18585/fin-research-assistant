@@ -90,5 +90,23 @@
    "in_scope": 137,
    "of": 137
   }
+ },
+ "run_file": {
+  "file": "aug_v1_run.jsonl",
+  "rewordings": 300,
+  "parents": 198,
+  "rewordings_by_kind": {
+   "reword:name-long": 47,
+   "reword:name-ticker": 45,
+   "reword:period": 24,
+   "reword:plain": 59,
+   "reword:typo": 46,
+   "reword:wrapper": 79
+  },
+  "generated": 163,
+  "by_split": {
+   "dev": 380,
+   "holdout": 83
+  }
  }
 }
