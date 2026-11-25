@@ -246,39 +246,77 @@ from the pinned commit, not stored here).
 ## aug_v1.jsonl - augmentation of the project's own 198 questions (2026-11-25)
 
 Built by `scripts/augment_testset.py` (seed 20261125; `--check` compares with the files here);
-counts and the no-model measurements are in `aug_v1_report.json`. 1,123 rows, each with
-`augmentation` and `parent`.
+counts and the no-model measurements are in `aug_v1_report.json`. 1,110 rows, each with
+`augmentation` and `parent`. `aug_v1_run.jsonl` holds the rows run with the model under the approved
+budget: 300 sampled rewordings (one for each of the 198 parents, a second of another kind for 102)
+and the 150 generated rows.
 
 | kind | rows | reference | split |
 |---|---|---|---|
 | rewordings of the 198 questions: company as ticker (161), company with its registered name (172), fiscal-year form (85), inside a sentence a user would type (198), lower case without the question mark (198), two transposed letters (146) | 960 | the parent's, unchanged | `dev`; the parent's split is in `parent_split` (538 come from held-out parents, whose single run is already spent) |
-| the forms of the self-written calculation questions asked of every company and year the corpus allows: net margin (27), operating margin (20), equity share of assets (23), revenue growth (28), higher net margin of two companies (23), operating margin first and last year (7), fourth-quarter revenue from the 10-K and the Q3 10-Q (9) | 137 | recomputed from XBRL facts with the builders' checks: the figure must be printed in a table of the filing, and a figure restated in another filing is refused (28 candidates dropped: 18 because the company does not report the concept, 10 because the figure was restated; 3 more for repeating an existing question) | 67 `dev`, 70 `holdout` (new, not run) |
+| the forms of the self-written calculation questions asked of every company and year the corpus allows: net margin (24), operating margin (20), equity share of assets (23), revenue growth (25), higher net margin of two companies (17), operating margin first and last year (7), fourth-quarter revenue from the 10-K and the Q3 10-Q (8) | 124 | recomputed from XBRL facts with the builders' checks: the figure must be printed in a table of the filing, and a figure restated in another filing is refused (28 candidates dropped: 18 because the company does not report the concept, 10 because the figure was restated; 3 more for repeating an existing question; 13 screened, see below) | 64 `dev`, 60 `holdout` |
 | unanswerable counterparts: a company outside the corpus (16), a year before the corpus (10) | 26 | the system should abstain | 13 `dev`, 13 `holdout` |
 
 What this is for and what it is not:
 
 - A reworded question is **not** an independent sample. Variants of one parent mostly succeed or fail
   together, so 960 rewordings do not make an accuracy estimate five times as precise. Use them to
-  measure sensitivity to wording: report per parent (all variants right / some / none) next to the
-  per-row rate.
-- The 163 generated questions are independent of the existing ones, but they are forms the system was
+  measure sensitivity to wording: report per parent next to the per-row rate (`eval/aug_report.py`).
+- The generated questions are independent of the existing ones, but they are forms the system was
   developed on, with references taken from XBRL: expect them to be easier than users' questions.
-- Measured without the model (`aug_v1_report.json`): do the rules that pick the filings to search
-  select the same filings for a rewording as for its parent?
 
-  | rewording | same filings as the parent |
-  |---|---|
-  | company with its registered name | 172 / 172 |
-  | fiscal-year form | 85 / 85 |
-  | inside a sentence | 198 / 198 |
-  | lower case, no question mark | 198 / 198 |
-  | company as ticker | 139 / 161 before the fix below, 161 / 161 after |
-  | two transposed letters | 135 / 146 |
+Two corrections to the generated questions, made after the first development run
+(`aug-dev/20261125T191844Z_a2ebc76`) and before any holdout row was run or looked at. All 8
+development rows graded wrong in that run were reference problems:
 
-  - Ticker: all 22 misses involved Boeing. Its ticker "BA" had been switched off as too short to
-    match safely, so a question that names Boeing only by ticker lost its company. It is switched on
-    in `corpus/v1.json`; the filings selected for the 198 original questions are unchanged (replayed),
-    and no FinQA dev question contains "BA" as a word.
-  - Typos: the 11 misses are a misspelled "quarter" or month name; period words are matched exactly.
-    Not changed - recorded as a known limit.
-  - For the 137 generated questions the reference filings are inside the selected filings 137 / 137.
+- **American Express revenue (13 rows screened, 3 dev and 10 holdout).** The XBRL concept the
+  builder takes for revenue is, for this company, revenue from contracts with customers - a part of
+  "total revenues net of interest expense". The system used the total; the reference was wrong.
+- **Net income (41 rows reworded, reference unchanged).** The reference uses net income attributable
+  to the company (XBRL `NetIncomeLoss`). Verizon and Boeing have noncontrolling interests, and the
+  consolidated figure differs by 2% or more; "net profit margin" does not say which is meant. The
+  net-margin questions now say "taking net income attributable to <company>".
+
+Both are applied after the split is drawn, so no row changed sides. The run file went from 463 to
+450 rows (377 dev, 73 holdout).
+
+Measured without the model (`aug_v1_report.json`): do the rules that pick the filings to search
+select the same filings for a rewording as for its parent?
+
+| rewording | same filings as the parent |
+|---|---|
+| company with its registered name | 172 / 172 |
+| fiscal-year form | 85 / 85 |
+| inside a sentence | 198 / 198 |
+| lower case, no question mark | 198 / 198 |
+| company as ticker | 139 / 161 before the fix below, 161 / 161 after |
+| two transposed letters | 135 / 146 |
+
+- Ticker: all 22 misses involved Boeing. Its ticker "BA" had been switched off as too short to
+  match safely, so a question that names Boeing only by ticker lost its company. It is switched on
+  in `corpus/v1.json`; the filings selected for the 198 original questions are unchanged (replayed),
+  and no FinQA dev question contains "BA" as a word.
+- Typos: the 11 misses are a misspelled "quarter" or month name; period words are matched exactly.
+  Not changed - recorded as a known limit.
+- For the 124 generated questions the reference filings are inside the selected filings 124 / 124.
+
+Measured with the model, development rows (`aug-dev/20261125T191844Z_a2ebc76`, default fixed
+pipeline, one round, 1.14 USD; grades in `eval/grades/aug-dev_20261125T191844Z_*.json`, summary in
+`reports/evidence/aug-dev_20261125T191844Z.json`):
+
+| rows | right | wrong | abstained |
+|---|---|---|---|
+| 300 rewordings | 283 | 12 | 5 |
+| 67 generated, answerable (before the two corrections) | 59 | 8 | 0 |
+| 13 generated, unanswerable | 13 refused | 0 | - |
+
+- Of the 280 rewordings whose parent was answered right in its own latest run, 277 were right
+  again; 1 turned wrong (the answer gave the ratio but would not say yes or no) and 2 were refused
+  (one with "quarter" and "revenue" misspelled, one inside a wrapper sentence). 6 rewordings were
+  right where the parent had been wrong. The parents' runs were made at earlier commits and the
+  model is not deterministic, so not all of these differences come from the wording.
+- By kind, right / rows: registered name 44 / 47, ticker 43 / 45, fiscal-year form 22 / 24, lower
+  case 58 / 59, typo 41 / 46, wrapper 75 / 79. Of the 12 wrong, 7 are rewordings of parents that
+  were screened at V1 for a disputed reference.
+- This run is also the regression check of the validator changes made on FinQA development
+  questions: no answer that was right for the parent became wrong through the validator.
