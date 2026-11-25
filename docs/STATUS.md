@@ -129,7 +129,11 @@ V1 那类题上的错误回答率没有重新验收（v0.4 在 V1 的 36 题上�
 - 新增代码：`SearchConfig.docs`（题目指定文件）、`scripts/build_external_finqa.py`、`scripts/build_external_financebench.py`、`scripts/augment_testset.py`、`scripts/fetch_corpus.py` 的 finqa 来源、FinQA 的评分函数。
 - CI 上不用模型的检查（`ext-finqa-check/20261125T032331Z_5484d26`）：428 页重建后与清单的 sha256 一致，入库、向量化完成，150 道开发题指定页面后证据页都在上下文里。
 - 试跑（`ext-finqa-pilot/20261125T033346Z_221bd51`，只用开发题）：默认固定流程跑 FinQA 开发题的前 30 道，自动评分判对 17、答了判错 7、拒答 6；花费 $0.032，每题 $0.0011。30 道、按公司字母序取，只能当作成本测量和初步观察。13 道没判对的里，2 道是"期间覆盖检查"在指定页面时不该生效（已修，`reports/testset-expansion.md` 第 4 节），3 道是参考答案的算法可争议，其余是读错题意或在参考答案要求作答时拒答。
-- 待负责人决定：用模型跑这些题的预算（选项在 `reports/testset-expansion.md` 第 7 节）。全项目累计约 $5.31。
+- **负责人 2026-11-25 选方案 A（全项目上限 $8.2）。开发部分已跑完，三套保留集等门槛确认后各跑一次**（草案在 `docs/version-plan.md`；执行记录在 `reports/testset-expansion.md` 第 8 节）。
+  - FinQA 开发集 150 题两轮：判对 105 → 117（0.70 → 0.78），答错 28 → 21，拒答 17 → 12。中间修了 6 处校验和计算环节的通用缺陷。
+  - 扩增开发部分 380 行：改写 283 / 300 对；母题原先答对的 280 行里 277 行仍对。新题 59 / 67，8 个错全是参考答案的问题（已按规则剔除或改题面，保留部分 83 → 73 题）；不可回答 13 / 13 拒答。
+  - FinanceBench PDF 入库仍未验证（CI 上运行中）。
+  - 花费：题目扩充 $1.50，全项目累计约 $6.78。
 
 ## 验收之后做的（`reports/v1c-after-acceptance.md`）
 
