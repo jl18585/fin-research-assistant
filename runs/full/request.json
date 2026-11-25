@@ -1,14 +1,12 @@
 {
-  "note": "Plan A, step 2: the 150 FinQA development questions again after the fixes found in the first round (whole table rows as quotes, computed results written in the table's scale, no manual rescaling by 1000, no rebuilt answer when every calculation is voided). One round. Spend cap 0.25 USD. The holdout split is not touched.",
-  "label": "ext-finqa-dev",
-  "corpus": "corpus/ext_finqa.json",
-  "testset": "eval/testset/ext_finqa.jsonl",
-  "split": "dev",
-  "pipelines": [
-    "v3-fixed-k20-haiku55"
-  ],
+  "note": "No model, no cost: the FinanceBench filings of corpus/ext_financebench.json fetched from the pinned commit, parsed, ingested and embedded in CI (the PDF path was last used in V0). Retrieval is evaluated only on the one question marked 'exposed'; the 94 holdout questions are not touched. Second attempt: the first stopped at the fetch step on a manifest field name.",
+  "label": "ext-financebench-check",
+  "corpus": "corpus/ext_financebench.json",
+  "testset": "eval/testset/ext_financebench.jsonl",
+  "split": "exposed",
+  "pipelines": [],
   "embedder": "fastembed",
-  "budget_usd": 0.25,
+  "budget_usd": 0.0,
   "repeats": 1,
   "retrieval_configs": [
     "hybrid-bm25-rrf10-report-x-st-multi"
