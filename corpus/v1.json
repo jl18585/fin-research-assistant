@@ -371,7 +371,7 @@
     "Boeing",
     "The Boeing Company"
    ],
-   "match_ticker": false,
+   "match_ticker": true,
    "cik": 12927,
    "form_type": "10-K",
    "fiscal_year": 2022,
@@ -395,7 +395,7 @@
     "Boeing",
     "The Boeing Company"
    ],
-   "match_ticker": false,
+   "match_ticker": true,
    "cik": 12927,
    "form_type": "10-K",
    "fiscal_year": 2021,
@@ -419,7 +419,7 @@
     "Boeing",
     "The Boeing Company"
    ],
-   "match_ticker": false,
+   "match_ticker": true,
    "cik": 12927,
    "form_type": "10-K",
    "fiscal_year": 2020,
@@ -443,7 +443,7 @@
     "Boeing",
     "The Boeing Company"
    ],
-   "match_ticker": false,
+   "match_ticker": true,
    "cik": 12927,
    "form_type": "10-Q",
    "fiscal_year": 2023,
@@ -467,7 +467,7 @@
     "Boeing",
     "The Boeing Company"
    ],
-   "match_ticker": false,
+   "match_ticker": true,
    "cik": 12927,
    "form_type": "10-Q",
    "fiscal_year": 2023,
@@ -491,7 +491,7 @@
     "Boeing",
     "The Boeing Company"
    ],
-   "match_ticker": false,
+   "match_ticker": true,
    "cik": 12927,
    "form_type": "10-Q",
    "fiscal_year": 2023,
@@ -515,7 +515,7 @@
     "Boeing",
     "The Boeing Company"
    ],
-   "match_ticker": false,
+   "match_ticker": true,
    "cik": 12927,
    "form_type": "10-Q",
    "fiscal_year": 2022,

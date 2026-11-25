@@ -60,6 +60,7 @@ class SearchConfig:
     statements: bool = False        # put the filing's three primary statements in front of the ranked chunks
     statement_docs: int = STATEMENT_DOCS_MAX   # ... when the question is scoped to at most this many filings
     across_filings: bool = False    # scope rules for questions that need several filings (filters.resolve_scope)
+    docs: tuple[str, ...] = ()      # the caller names the filings to search ("ask about this document"); no scope rules
     per_doc: bool = False           # with several filings in scope, take the ranked chunks from them in turn
 
 
@@ -119,6 +120,18 @@ def _run_many(db: Database, queries: list[str], cfg: SearchConfig, filters: Quer
     return [replace(by_id[cid], score=score) for cid, score in fused], rankings
 
 
+_SQL_REST_OF_DOCS = """
+SELECT c.id AS chunk_id, 0.0::float8 AS score,
+       d.doc_key, d.ticker, d.company, d.fiscal_year, d.fiscal_period, d.form_type,
+       d.report_date::text AS report_date, c.section, c.page_start, c.page_end,
+       c.chunk_type, c.text, c.meta
+FROM chunks c JOIN documents d ON d.id = c.document_id
+WHERE d.status = 'ready' AND d.doc_key = ANY (%(docs)s::text[])
+ORDER BY d.doc_key, c.seq
+LIMIT 200
+"""
+
+
 def _first_stage(db: Database, question: str, cfg: SearchConfig, companies: list[Company],
                  embedder: Embedder | None, extra: list[str] | None = None) -> SearchResult:
     with span("parse"):
@@ -127,6 +140,19 @@ def _first_stage(db: Database, question: str, cfg: SearchConfig, companies: list
     if not cfg.use_filters:
         hits, rankings = _run(db, question, cfg, None, embedder, qvec, extra)
         return SearchResult(hits, parsed, QueryFilters(), rankings=rankings)
+    if cfg.docs:
+        applied = QueryFilters(doc_keys=list(cfg.docs))
+        hits, rankings = _run(db, question, cfg, applied, embedder, qvec, extra)
+        if len(hits) < cfg.k:
+            # the named filings are short enough to be read whole: add what the ranking left out, in
+            # document order (keyword ranking returns only chunks that share a word with the question,
+            # which can leave out the very table a question about "the change" is asking of)
+            have = {h.chunk_id for h in hits}
+            rest = [Hit(**{**r, "meta": r["meta"] or {}}) for r in db.query(_SQL_REST_OF_DOCS, {"docs": list(cfg.docs)})
+                    if r["chunk_id"] not in have]
+            hits = hits + rest[: cfg.k - len(hits)]
+            rankings = {**rankings, "rest_of_named_docs": [h.chunk_id for h in rest[: cfg.k - len(have)]]}
+        return SearchResult(hits, parsed, applied, rankings=rankings)
     company_only = QueryFilters(tickers=parsed.tickers)
     if cfg.scope == "report":
         docs = resolve_scope(parsed, load_documents(db), across_filings=cfg.across_filings)

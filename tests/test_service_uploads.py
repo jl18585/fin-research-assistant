@@ -223,3 +223,21 @@ def test_embed_job_follows_the_parse_job_when_an_embedder_is_configured(db, tmp_
     assert tasks.work(db, worker="w2", poll_seconds=0, max_jobs=5) == 1                                   # embed, no model
     rows = db.query("SELECT kind, status, attempts FROM ingest_jobs WHERE upload_id = %(u)s::bigint ORDER BY id", {"u": again.upload_id})
     assert rows[1] == {"kind": "embed", "status": "failed", "attempts": 1}
+
+
+@needs_db
+def test_named_scope_reads_a_short_filing_whole(db):
+    """A question asked about named filings searches only those, and a short filing comes back whole
+    even where the question shares no word with one of its chunks."""
+    import dataclasses
+
+    from app.retrieval.keyword import load_companies
+    from app.retrieval.search import SearchConfig, search
+    cfg = SearchConfig("keyword", ranker="bm25", scope="report", k=20)
+    question = "what was the percentage change in zebra quagga from one period to the next?"     # names no company
+    plain = search(db, question, cfg, load_companies(db), None)
+    assert all(h.doc_key != "ACME_GOOD" for h in plain.hits) or len(plain.hits) < 20
+    named = search(db, question, dataclasses.replace(cfg, docs=("ACME_GOOD",)), load_companies(db), None)
+    in_doc = db.query("SELECT count(*) AS n FROM chunks c JOIN documents d ON d.id = c.document_id WHERE d.doc_key = 'ACME_GOOD'")[0]["n"]
+    assert {h.doc_key for h in named.hits} == {"ACME_GOOD"} and len(named.hits) == in_doc
+    assert any(h.chunk_type == "table" for h in named.hits) and named.applied.doc_keys == ["ACME_GOOD"]

@@ -70,9 +70,36 @@ def _fetch_edgar(doc: dict, target: Path, cache: Path | None = None) -> bool:
     return True
 
 
+class _FinqaPages:
+    """Report pages of FinQA, rebuilt from the dataset at the pinned commit (scripts/build_external_finqa.py)."""
+
+    def __init__(self, src: dict, clone: Path | None):
+        self.src, self.clone = src, clone
+        self.items: dict[str, list[dict]] | None = None
+
+    def page(self, doc: dict) -> bytes | None:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from build_external_finqa import page_html
+        if self.items is None:
+            items: dict[str, list[dict]] = {}
+            for name in ("dev", "test"):
+                rel = f"dataset/{name}.json"
+                blob = _from_clone(self.clone, self.src["commit"], rel) if self.clone else _from_github(self.src["site"], self.src["commit"], rel)
+                for item in json.loads(blob):
+                    items.setdefault(item["id"].rsplit("-", 1)[0], []).append(item)
+            self.items = items
+        ticker, year, page = doc["source_id"].split("/")
+        for item in self.items.get(doc["source_id"], []):
+            data = page_html(ticker, year, page.removeprefix("page_").removesuffix(".pdf"), item).encode("utf-8")
+            if hashlib.sha256(data).hexdigest() == doc["sha256"]:
+                return data
+        return None
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", required=True)
+    ap.add_argument("--finqa", help="path to a local clone of the FinQA repository")
     ap.add_argument("--out")
     ap.add_argument("--financebench", help="path to a local clone of the FinanceBench repository")
     ap.add_argument("--edgar-cache", help="path to a checkout of the corpus-raw branch (gzip copies of EDGAR filings)")
@@ -93,7 +120,8 @@ def main() -> int:
         ap.error("--out is required")
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    failures = 0
+    failures, fetched_finqa = 0, 0
+    finqa: _FinqaPages | None = None
     for doc in manifest["documents"]:
         target = out / f"{doc['doc_key']}.{doc['source_format']}"
         if target.exists() and doc.get("sha256") and hashlib.sha256(target.read_bytes()).hexdigest() == doc["sha256"]:
@@ -103,6 +131,16 @@ def main() -> int:
             ok = _fetch_edgar(doc, target, Path(args.edgar_cache) if args.edgar_cache else None)
             if not ok and doc.get("required", True):
                 failures += 1
+            continue
+        if doc["source"] == "finqa":
+            finqa = finqa or _FinqaPages(manifest["sources"]["finqa"], Path(args.finqa) if args.finqa else None)
+            page = finqa.page(doc)
+            if page is None:
+                print(f"SHA MISMATCH   {doc['doc_key']}: no page of {doc['source_id']} matches the manifest")
+                failures += 1
+                continue
+            target.write_bytes(page)
+            fetched_finqa += 1
             continue
         if doc["source"] != "financebench":
             print(f"SKIP           {doc['doc_key']}: source {doc['source']!r} not implemented")
@@ -118,6 +156,8 @@ def main() -> int:
             continue
         target.write_bytes(data)
         print(f"ok (fetched)   {target.name}  {len(data):,} bytes")
+    if fetched_finqa:
+        print(f"ok (rebuilt)   {fetched_finqa} FinQA pages, each equal to its sha256 in the manifest")
     return 1 if failures else 0
 
 

@@ -44,6 +44,8 @@ def corpus_version(manifest: Path) -> str:
 
 def covers(doc_key: str, page_start: int | None, page_end: int | None, evidence: dict[str, Any]) -> bool:
     """Page-level match: same document and the evidence page lies in the chunk's page range."""
+    if evidence.get("whole_document"):          # the evidence is the document itself (one-page documents)
+        return doc_key == evidence["doc"]
     page = evidence.get("page")
     return (doc_key == evidence["doc"] and page is not None and page_start is not None and page_end is not None
             and page_start <= page <= page_end)

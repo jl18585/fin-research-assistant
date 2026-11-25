@@ -1,15 +1,15 @@
 {
-  "note": "After V3 acceptance, development use: the agent on all 88 questions of eval/testset/v2.jsonl with the change to repeated searches (2d8ed1e), to see whether the fact question it missed in v3-regress-v2 (v2-f01) is found and whether anything else moved. The fixed pipeline is not rerun: the filing scope of every V1 and V2 question is unchanged by the new rules (replayed locally). One round. Spend cap 0.40 USD (expected 0.27).",
-  "label": "v3-postfix-v2",
-  "corpus": "corpus/v1.json",
-  "testset": "eval/testset/v2.jsonl",
-  "pipelines": [
-    "v3-agent-haiku55"
-  ],
+  "note": "No model, no cost: the FinQA pages (corpus/ext_finqa.json, 428 one-page documents rebuilt from the pinned dataset) fetched, ingested and embedded in CI, and retrieval on the 150 development questions of eval/testset/ext_finqa.jsonl with the question's page named. Checks the path before any paid run. The holdout split is not touched.",
+  "label": "ext-finqa-check",
+  "corpus": "corpus/ext_finqa.json",
+  "testset": "eval/testset/ext_finqa.jsonl",
+  "split": "dev",
+  "pipelines": [],
   "embedder": "fastembed",
-  "budget_usd": 0.4,
+  "budget_usd": 0.0,
   "repeats": 1,
   "retrieval_configs": [
+    "keyword-bm25",
     "hybrid-bm25-rrf10-report-x-st-multi"
   ]
 }

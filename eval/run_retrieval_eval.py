@@ -50,7 +50,8 @@ def run(db: Database, testset_path: Path, config_name: str, corpus: str,
     per_question: list[dict[str, Any]] = []
     for q in questions:
         t0 = time.perf_counter()
-        found = search(db, q["question"], cfg, companies, embedder, expander=expander)
+        q_cfg = replace(cfg, docs=tuple(q["scope_docs"])) if q.get("scope_docs") else cfg     # the question names its filing
+        found = search(db, q["question"], q_cfg, companies, embedder, expander=expander)
         ms = (time.perf_counter() - t0) * 1000
         hits = found.hits
         gold = q.get("gold_evidence", [])

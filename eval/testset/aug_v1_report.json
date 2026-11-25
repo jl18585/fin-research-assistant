@@ -1,0 +1,94 @@
+{
+ "seed": 20261125,
+ "parents": 198,
+ "rows": 1123,
+ "by_augmentation": {
+  "form:equity-share": 23,
+  "form:fourth-quarter": 9,
+  "form:higher-net-margin": 23,
+  "form:margin-over-time": 7,
+  "form:net-margin": 27,
+  "form:operating-margin": 20,
+  "form:revenue-growth": 28,
+  "reword:name-long": 172,
+  "reword:name-ticker": 161,
+  "reword:period": 85,
+  "reword:plain": 198,
+  "reword:typo": 146,
+  "reword:wrapper": 198,
+  "unanswerable:company": 16,
+  "unanswerable:period": 10
+ },
+ "by_type": {
+  "fact": 251,
+  "unanswerable": 251,
+  "calculation": 389,
+  "multidoc": 232
+ },
+ "generated_by_split": {
+  "dev": 80,
+  "holdout": 83
+ },
+ "generated_skipped": {
+  "same wording as an existing question": 3,
+  "operating-margin: OperatingIncomeLoss: only 0 periods, ask": 9,
+  "equity-share: Assets 2020-12-31: 191367000000 here, 19": 1,
+  "equity-share: StockholdersEquity: only 0 periods, aske": 6,
+  "net-margin: NetIncomeLoss 2020-12-31: 5384000000 her": 1,
+  "net-margin: NetIncomeLoss 2020-12-31: 9616000000 her": 1,
+  "revenue-growth: Revenue 2020-12-31: 41908000000 here, 41": 1,
+  "revenue-growth: Revenue 2020-12-31: 41651000000 here, 41": 1,
+  "higher-net-margin: NetIncomeLoss 2020-12-31: 5384000000 her": 2,
+  "higher-net-margin: NetIncomeLoss 2020-12-31: 9616000000 her": 2,
+  "margin-over-time: OperatingIncomeLoss: only 0 periods, ask": 3,
+  "fourth-quarter: Revenue 2022-10-02: 71237000000 here, 60": 1
+ },
+ "without_the_model": {
+  "what": "for each rewording, are the filings the scope rules select the same as for the parent's wording (app.retrieval.filters, across_filings on); for each generated answerable question, are its reference filings inside the selected scope",
+  "rewordings_scope_same": {
+   "name-long": {
+    "same": 172,
+    "of": 172
+   },
+   "name-ticker": {
+    "same": 161,
+    "of": 161
+   },
+   "period": {
+    "same": 85,
+    "of": 85
+   },
+   "plain": {
+    "same": 198,
+    "of": 198
+   },
+   "typo": {
+    "same": 135,
+    "of": 146
+   },
+   "wrapper": {
+    "same": 198,
+    "of": 198
+   }
+  },
+  "rewordings_scope_changed": {
+   "typo": [
+    "aug-v2-c09-typo",
+    "aug-v2-c14-typo",
+    "aug-v2-t02-typo",
+    "aug-v2-f06-typo",
+    "aug-v2-f08-typo",
+    "aug-v2-f11-typo",
+    "aug-v2-u05-typo",
+    "aug-v3-m30-typo",
+    "aug-v3-m31-typo",
+    "aug-v3-m33-typo",
+    "aug-v3-m34-typo"
+   ]
+  },
+  "generated_reference_filings_in_scope": {
+   "in_scope": 137,
+   "of": 137
+  }
+ }
+}

@@ -1,0 +1,854 @@
+{
+ "source": "https://github.com/czyssrs/FinQA",
+ "commit": "0f16e2867befa6840783e58be38c9efb9229d742",
+ "licence": "MIT",
+ "rules": {
+  "S1": "written answer empty",
+  "S2": "written answer and program result disagree",
+  "S3": "yes/no program with another written answer",
+  "duplicate": "same question on the same page",
+  "id": "id not of the form TICKER/YEAR/page_N.pdf-K"
+ },
+ "counts": {
+  "dev": {
+   "upstream": 883,
+   "kept": 793,
+   "S2": 71,
+   "duplicate": 7,
+   "S1": 12
+  },
+  "test": {
+   "upstream": 1147,
+   "kept": 1031,
+   "S1": 14,
+   "S2": 94,
+   "duplicate": 8
+  }
+ },
+ "screened": [
+  {
+   "source_id": "AAL/2010/page_72.pdf-1",
+   "rule": "S1"
+  },
+  {
+   "source_id": "AAL/2010/page_72.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "AAL/2015/page_114.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "AAP/2012/page_12.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "AAPL/2003/page_24.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "AAPL/2005/page_83.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "AAPL/2014/page_38.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "ABMD/2005/page_29.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "ABMD/2006/page_75.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "ABMD/2007/page_78.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "ABMD/2009/page_88.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "ABMD/2012/page_79.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "ABMD/2012/page_79.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "AES/2001/page_85.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "AES/2002/page_128.pdf-2",
+   "rule": "S1"
+  },
+  {
+   "source_id": "AES/2003/page_52.pdf-1",
+   "rule": "S1"
+  },
+  {
+   "source_id": "AES/2016/page_191.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "AES/2017/page_175.pdf-2",
+   "rule": "S1"
+  },
+  {
+   "source_id": "AMAT/2013/page_37.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "AMAT/2014/page_18.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "AMAT/2014/page_18.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "AMT/2006/page_113.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "AMT/2007/page_29.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "AMT/2008/page_107.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "AMT/2008/page_32.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "AMT/2012/page_118.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "AMT/2012/page_125.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "AMT/2014/page_149.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "ANET/2015/page_156.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "ANSS/2012/page_93.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "AON/2010/page_115.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "AON/2010/page_115.pdf-3",
+   "rule": "S1"
+  },
+  {
+   "source_id": "AON/2014/page_47.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "AON/2015/page_96.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "AON/2015/page_96.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "AON/2018/page_87.pdf-4",
+   "rule": "S2"
+  },
+  {
+   "source_id": "APD/2016/page_57.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "APD/2018/page_121.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "APD/2018/page_59.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "AWK/2013/page_122.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "AWK/2013/page_132.pdf-3",
+   "rule": "duplicate"
+  },
+  {
+   "source_id": "AWK/2013/page_132.pdf-4",
+   "rule": "S1"
+  },
+  {
+   "source_id": "AWK/2017/page_148.pdf-4",
+   "rule": "S1"
+  },
+  {
+   "source_id": "AWK/2018/page_146.pdf-4",
+   "rule": "S1"
+  },
+  {
+   "source_id": "BDX/2019/page_45.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "BLK/2014/page_120.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "BLK/2014/page_120.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "BLK/2015/page_124.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "BLK/2016/page_119.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "BLL/2006/page_67.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "BLL/2007/page_35.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "BLL/2007/page_47.pdf-3",
+   "rule": "duplicate"
+  },
+  {
+   "source_id": "BLL/2010/page_28.pdf-4",
+   "rule": "S2"
+  },
+  {
+   "source_id": "C/2008/page_44.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "C/2017/page_328.pdf-3",
+   "rule": "S1"
+  },
+  {
+   "source_id": "C/2017/page_328.pdf-4",
+   "rule": "S1"
+  },
+  {
+   "source_id": "CB/2010/page_200.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "CB/2010/page_88.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "CDNS/2006/page_30.pdf-4",
+   "rule": "S2"
+  },
+  {
+   "source_id": "CDNS/2012/page_30.pdf-4",
+   "rule": "S2"
+  },
+  {
+   "source_id": "CDNS/2018/page_31.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "CE/2016/page_19.pdf-4",
+   "rule": "S1"
+  },
+  {
+   "source_id": "CMCSA/2015/page_112.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "CMCSA/2015/page_64.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "CME/2010/page_42.pdf-1",
+   "rule": "S1"
+  },
+  {
+   "source_id": "CME/2010/page_69.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "CME/2010/page_69.pdf-4",
+   "rule": "S2"
+  },
+  {
+   "source_id": "CME/2010/page_91.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "CME/2017/page_89.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "DG/2007/page_67.pdf-2",
+   "rule": "S1"
+  },
+  {
+   "source_id": "DISCA/2011/page_49.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "DRE/2007/page_56.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "DRE/2007/page_56.pdf-2",
+   "rule": "S1"
+  },
+  {
+   "source_id": "DRE/2007/page_59.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "DRE/2008/page_46.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "DRE/2008/page_46.pdf-4",
+   "rule": "S2"
+  },
+  {
+   "source_id": "DVN/2007/page_58.pdf-3",
+   "rule": "duplicate"
+  },
+  {
+   "source_id": "DVN/2018/page_35.pdf-3",
+   "rule": "duplicate"
+  },
+  {
+   "source_id": "ECL/2016/page_52.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "EL/2008/page_59.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "ETFC/2014/page_26.pdf-4",
+   "rule": "S2"
+  },
+  {
+   "source_id": "ETFC/2018/page_153.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "ETR/2002/page_24.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "ETR/2004/page_212.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "ETR/2011/page_301.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "ETR/2011/page_324.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "ETR/2011/page_324.pdf-4",
+   "rule": "S2"
+  },
+  {
+   "source_id": "ETR/2011/page_341.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "ETR/2011/page_341.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "ETR/2011/page_376.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "ETR/2015/page_131.pdf-4",
+   "rule": "S2"
+  },
+  {
+   "source_id": "ETR/2016/page_150.pdf-4",
+   "rule": "S2"
+  },
+  {
+   "source_id": "ETR/2016/page_23.pdf-4",
+   "rule": "S1"
+  },
+  {
+   "source_id": "ETR/2017/page_143.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "ETR/2017/page_372.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "FBHS/2017/page_76.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "FIS/2016/page_31.pdf-4",
+   "rule": "S2"
+  },
+  {
+   "source_id": "GIS/2019/page_37.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "GIS/2019/page_68.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "GPN/2008/page_78.pdf-4",
+   "rule": "duplicate"
+  },
+  {
+   "source_id": "GPN/2009/page_70.pdf-4",
+   "rule": "duplicate"
+  },
+  {
+   "source_id": "GPN/2013/page_92.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "GS/2013/page_152.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "HIG/2011/page_188.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "HIG/2011/page_53.pdf-4",
+   "rule": "S1"
+  },
+  {
+   "source_id": "HWM/2017/page_42.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "ILMN/2007/page_78.pdf-4",
+   "rule": "S2"
+  },
+  {
+   "source_id": "ILMN/2008/page_82.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "INTC/2013/page_31.pdf-4",
+   "rule": "S2"
+  },
+  {
+   "source_id": "IP/2005/page_19.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "IP/2005/page_35.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "IP/2006/page_38.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "IP/2012/page_93.pdf-4",
+   "rule": "S2"
+  },
+  {
+   "source_id": "IPG/2006/page_77.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "IPG/2006/page_77.pdf-3",
+   "rule": "duplicate"
+  },
+  {
+   "source_id": "IPG/2008/page_21.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "IPG/2008/page_93.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "IPG/2015/page_48.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "IPG/2017/page_92.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "JKHY/2019/page_18.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "JPM/2007/page_147.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "JPM/2007/page_157.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "JPM/2009/page_175.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "JPM/2010/page_120.pdf-2",
+   "rule": "S1"
+  },
+  {
+   "source_id": "JPM/2010/page_281.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "JPM/2013/page_209.pdf-3",
+   "rule": "S1"
+  },
+  {
+   "source_id": "JPM/2015/page_82.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "K/2006/page_52.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "K/2006/page_52.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "K/2013/page_62.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "KHC/2016/page_23.pdf-2",
+   "rule": "S1"
+  },
+  {
+   "source_id": "L/2009/page_84.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "L/2009/page_84.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "LMT/2012/page_47.pdf-4",
+   "rule": "S2"
+  },
+  {
+   "source_id": "LMT/2013/page_74.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "LMT/2014/page_77.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "LMT/2014/page_77.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "LMT/2015/page_56.pdf-2",
+   "rule": "duplicate"
+  },
+  {
+   "source_id": "LMT/2015/page_56.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "LMT/2015/page_89.pdf-4",
+   "rule": "S2"
+  },
+  {
+   "source_id": "LMT/2016/page_48.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "MAS/2017/page_27.pdf-2",
+   "rule": "S1"
+  },
+  {
+   "source_id": "MRK/2013/page_125.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "MRK/2013/page_125.pdf-4",
+   "rule": "S2"
+  },
+  {
+   "source_id": "MRO/2003/page_84.pdf-2",
+   "rule": "duplicate"
+  },
+  {
+   "source_id": "MRO/2008/page_45.pdf-2",
+   "rule": "duplicate"
+  },
+  {
+   "source_id": "MRO/2011/page_73.pdf-2",
+   "rule": "duplicate"
+  },
+  {
+   "source_id": "MRO/2011/page_73.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "MRO/2013/page_39.pdf-2",
+   "rule": "duplicate"
+  },
+  {
+   "source_id": "MRO/2014/page_58.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "MRO/2017/page_96.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "MSI/2006/page_61.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "MSI/2006/page_61.pdf-4",
+   "rule": "S2"
+  },
+  {
+   "source_id": "MSI/2008/page_69.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "MSI/2014/page_76.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "MSI/2014/page_76.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "NCLH/2018/page_64.pdf-4",
+   "rule": "S2"
+  },
+  {
+   "source_id": "PM/2015/page_127.pdf-4",
+   "rule": "S2"
+  },
+  {
+   "source_id": "PM/2015/page_85.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "PM/2017/page_32.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "PM/2018/page_24.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "PNC/2009/page_41.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "PNC/2012/page_100.pdf-3",
+   "rule": "S1"
+  },
+  {
+   "source_id": "PNC/2012/page_174.pdf-2",
+   "rule": "duplicate"
+  },
+  {
+   "source_id": "PNC/2012/page_65.pdf-5",
+   "rule": "S2"
+  },
+  {
+   "source_id": "PPG/2011/page_70.pdf-1",
+   "rule": "S1"
+  },
+  {
+   "source_id": "PPG/2011/page_70.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "PPG/2018/page_85.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "RE/2017/page_159.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "RSG/2015/page_98.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "RSG/2015/page_98.pdf-2",
+   "rule": "S1"
+  },
+  {
+   "source_id": "RSG/2018/page_135.pdf-2",
+   "rule": "S1"
+  },
+  {
+   "source_id": "RSG/2018/page_94.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "SLB/2012/page_44.pdf-2",
+   "rule": "duplicate"
+  },
+  {
+   "source_id": "SLB/2012/page_44.pdf-4",
+   "rule": "S1"
+  },
+  {
+   "source_id": "SLB/2012/page_56.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "SLG/2001/page_48.pdf-2",
+   "rule": "duplicate"
+  },
+  {
+   "source_id": "SLG/2011/page_91.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "SNA/2007/page_49.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "SNA/2007/page_49.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "SNA/2007/page_49.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "SNA/2007/page_49.pdf-4",
+   "rule": "S2"
+  },
+  {
+   "source_id": "SNA/2007/page_69.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "SNA/2012/page_110.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "SNA/2012/page_110.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "SNA/2013/page_34.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "SNA/2013/page_83.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "SNA/2013/page_84.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "STT/2007/page_111.pdf-4",
+   "rule": "S2"
+  },
+  {
+   "source_id": "STT/2008/page_83.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "STT/2009/page_127.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "STT/2009/page_25.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "STT/2011/page_83.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "TROW/2010/page_22.pdf-3",
+   "rule": "S2"
+  },
+  {
+   "source_id": "TSCO/2017/page_31.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "UNP/2006/page_37.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "UNP/2011/page_21.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "UNP/2011/page_33.pdf-1",
+   "rule": "S2"
+  },
+  {
+   "source_id": "UNP/2013/page_54.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "UNP/2014/page_25.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "UNP/2015/page_24.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "UNP/2018/page_74.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "V/2014/page_126.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "VTR/2007/page_47.pdf-2",
+   "rule": "S1"
+  },
+  {
+   "source_id": "WRK/2018/page_107.pdf-2",
+   "rule": "S2"
+  },
+  {
+   "source_id": "WRK/2018/page_107.pdf-3",
+   "rule": "S2"
+  }
+ ]
+}

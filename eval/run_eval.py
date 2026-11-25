@@ -17,6 +17,8 @@ The run is written to `eval_runs` / `eval_results`, the answers to `answers` /
 
 from __future__ import annotations
 
+import re
+
 import argparse
 import dataclasses
 import json
@@ -92,6 +94,35 @@ def numeric_answer_correct(answer: str, gold_value: str | float | int, gold_unit
     return False
 
 
+def loose_numeric_correct(answer: str, gold_value: str | float | int, gold_unit: str) -> bool:
+    """For references that come without a unit (FinQA: "18.6", meaning millions because the table
+    says so).  The answer is right when one of its numbers has the reference's digits: the printed
+    figure as it stands ("$18.6 million", "18.6"), the same amount written out ("18,600,000" for a
+    reference in thousands, millions or billions), or, for a percentage, the plain ratio.  Magnitude
+    only, like numeric_answer_correct; looser than it, because the unit cannot be checked."""
+    gold = Decimal(str(gold_value))
+    if gold_unit == "percent":
+        return numeric_answer_correct(answer, gold_value, "percent")
+    for n in extract_numbers(answer):
+        if n.is_percent:
+            continue
+        if _numeric_match(n.mantissa, n.decimals, gold):
+            return True
+        value = abs(n.mantissa * n.scale)             # the amount written out in full, or the other way round
+        for power in (3, 6, 9):
+            for ref in (abs(gold) * 10 ** power, abs(gold) / Decimal(10) ** power):
+                if ref != 0 and abs(value - ref) / ref <= NUMERIC_REL_TOL:
+                    return True
+    return False
+
+
+def yes_no_correct(answer: str, gold: str) -> bool | None:
+    """A yes/no reference: decided by the answer's first word; None (a person grades it) when the
+    answer does not open with yes or no."""
+    first = re.match(r"\W*(yes|no)\b", answer.strip(), re.IGNORECASE)
+    return None if first is None else first.group(1).lower() == gold.strip().lower()
+
+
 def save_answer(db: Database, res: PipelineResult, model_config_id: int) -> int:
     payload = {"answer": res.answer, "claims": res.claims, "abstain_reason": res.abstain_reason,
                "issues": res.issues, "raw_status": res.raw_status, "validated": res.validated,
@@ -136,10 +167,14 @@ def run(db: Database, llm: LLMClient, testset_path: Path, config_name: str, corp
         if budget_usd is not None and spent >= budget_usd:
             stopped_for_budget = True
             break
+        # a question asked about named filings (external sets whose questions were written with one
+        # report open, e.g. FinQA): search those filings instead of deriving the scope from the wording
+        q_cfg = (dataclasses.replace(cfg, search=dataclasses.replace(cfg.search, docs=tuple(q["scope_docs"])))
+                 if q.get("scope_docs") else cfg)
         if spec.get("orchestration") == "agent":
-            res = run_agent(db, llm, q["question"], cfg, companies, embedder)
+            res = run_agent(db, llm, q["question"], q_cfg, companies, embedder)
         else:
-            res = answer_question(db, llm, q["question"], cfg, companies, embedder)
+            res = answer_question(db, llm, q["question"], q_cfg, companies, embedder)
         if res.status == "failed" and any(i["code"] == "MODEL_CALL_FAILED" and "client:" in i["message"]
                                           for i in res.issues):
             # the request itself is rejected (bad key, bad parameter): every further call would fail the same way
@@ -162,8 +197,11 @@ def run(db: Database, llm: LLMClient, testset_path: Path, config_name: str, corp
             auto = False
         elif q["type"] == "table":
             auto = table_answer_correct(res.answer, q["gold_value"], q["gold_unit"])
+        elif q["type"] == "calculation" and q.get("gold_unit") == "yesno":
+            auto = yes_no_correct(res.answer, q["gold_answer"])
         elif q["type"] == "calculation" and q.get("gold_value") is not None:
-            auto = numeric_answer_correct(res.answer, q["gold_value"], q["gold_unit"])
+            check = loose_numeric_correct if q["gold_unit"] == "number" else numeric_answer_correct
+            auto = check(res.answer, q["gold_value"], q["gold_unit"])
         elif q["type"] == "multidoc":
             # every key value of the reference is stated; order and direction are read by a person
             auto = all(numeric_answer_correct(res.answer, g["value"], g["unit"]) for g in q["gold_values"] if g["key"])

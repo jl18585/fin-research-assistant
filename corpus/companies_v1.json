@@ -50,7 +50,7 @@
     "Boeing",
     "The Boeing Company"
    ],
-   "match_ticker": false,
+   "match_ticker": true,
    "cik": 12927
   },
   {

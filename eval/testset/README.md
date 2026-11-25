@@ -153,3 +153,120 @@ statements, balance sheets and cash flow statements, 10-K and 10-Q.
   second person for now). All questions are metrics on primary statements, named in plain terms;
   none needs segment tables, notes or text. They test whether figures from several filings are
   brought together correctly, not whether hard questions are understood.
+
+## External questions (2026-11-25)
+
+Why: the project's own sets hold 198 questions, 99 of them held out. With 21 to 56 held-out questions
+per version an accuracy figure moves by 2 to 5 points per question, and all three held-out halves have
+been run once and are used up.
+
+| file | questions | what it measures | status |
+|---|---|---|---|
+| `ext_finqa.jsonl` | 1,824 (dev 150, holdout 500, reserve 531, reserve-dev 643) | reading one report page (text and a table) and calculating | converted, ingested and checked without the model; not yet run with the model |
+| `ext_financebench.jsonl` | 95 (holdout 71 in scope, 23 out of scope, 1 exposed) | questions over whole 10-K / 10-Q filings of 29 companies not in our corpus | converted; the 57 filings are not ingested yet |
+
+### ext_finqa.jsonl - FinQA
+
+Source: https://github.com/czyssrs/FinQA at commit `0f16e2867befa6840783e58be38c9efb9229d742`
+(MIT licence file in the repository; Chen et al., EMNLP 2021). 8,281 questions written by finance
+professionals over pages of S&P 500 annual reports; every question comes with the page (text before
+the table, the table, text after it), a calculation program and its result. Built by
+`scripts/build_external_finqa.py --finqa <clone>`; `--check` fails if the files here differ.
+
+- Only FinQA's `dev` (883) and `test` (1,147) parts are used; `train` is left alone.
+- Screening, rules written in the script before any run (`ext_finqa_screening.json` lists every
+  screened question): S1 written answer empty (26); S2 written answer and program result disagree
+  after rounding and sign (165); S3 yes/no program with another written answer (0); the same question
+  twice on one page (15). Kept: 793 of 883 and 1,031 of 1,147.
+- Splits, drawn with seed 20261125, stratified by the number of program steps:
+  `dev` 150 from FinQA dev - used while developing; `holdout` 500 from FinQA test - **run once, not
+  used for tuning**; `reserve` 531 (FinQA test) and `reserve-dev` 643 (FinQA dev) - untouched, for a
+  later holdout or more development questions. Holdout: 293 one-step, 175 two-step, 32 with three or
+  more steps; 295 percentages, 195 other numbers, 10 yes/no; 95 companies.
+- Documents: `corpus/ext_finqa.json`, 428 one-page documents `FINQA_<TICKER>_<YEAR>_P<page>` for the
+  dev and holdout questions. They are not stored here: `scripts/fetch_corpus.py` rebuilds each page
+  from the pinned dataset and compares it with the sha256 in the manifest.
+- **The question names its page.** FinQA questions say "the company" and "this year"; without the
+  page they cannot be answered. Each row carries `scope_docs`, and the evaluation searches only those
+  documents (`SearchConfig.docs`); a page shorter than the context size is read whole. So this set
+  measures reading and calculating, **not** finding the right filing among many - that stays with the
+  project's own sets and FinanceBench.
+- Grading: `gold_unit` is `percent` (same rule as the project's calculation questions: within 1% or
+  equal after rounding), `number` (the answer must contain the figure; FinQA does not say whether a
+  figure is in thousands or millions, so 380 thousand and 0.38 million both count - see
+  `eval.run_eval.loose_numeric_correct`), or `yesno`. The loose rule can accept a right figure with a
+  wrong scale; a sample is checked by hand at acceptance.
+- Checked without the model (local database, 2026-11-25): 428 of 428 pages ingested (1,593 chunks);
+  the numbers the program uses are on the parsed page for 648 of the 650 dev and holdout questions;
+  the search returns only the named page for 650 of 650; the evaluation runs end to end on the 150
+  dev questions with a stub model.
+- Limits: annotation noise (S2 removed 9% of the questions, and some wrong references surely
+  remain); questions are terse and lower-cased; reports from 1999 to 2019; a page, not a filing.
+- While preparing the set, a search command displayed the wording (not the references) of 33 holdout
+  questions. No reference of a holdout or reserve question has been displayed.
+
+### ext_financebench.jsonl - the rest of FinanceBench's open sample
+
+Source: https://github.com/patronus-ai/financebench at commit
+`cc39aeb4afdf33909ee1412188bf89035950c2eb`, open sample of 150 questions, **non-commercial use**
+(CC BY-NC 4.0). 55 of the 150 are already in v0 / v1 / v2; the other 95 are here, built by
+`scripts/build_external_financebench.py`. 72 are about a 10-K or 10-Q (`in_scope: true`, 66 and 6);
+23 are about earnings releases and 8-Ks, which the system is not built for, and are kept only for
+reference. Types by FinanceBench's own labels: 56 calculation, 39 fact. 29 companies, none of them
+among the project's ten. Documents: `corpus/ext_financebench.json` (57 in-scope PDFs, 128 MB, fetched
+from the pinned commit, not stored here).
+
+- All rows are `holdout` except `fbx-00005`, marked `exposed`: its justification was printed by a
+  field check during preparation, so it is left out of held-out figures.
+- These are questions over whole filings of unseen companies, the closest external check of what the
+  system is for. 71 questions is still a small sample: one question is 1.4 points.
+- Not yet verified: ingesting the 57 PDFs (the PDF path was last used in V0).
+
+### Looked at and not used
+
+| dataset | size | why not |
+|---|---|---|
+| TAT-QA | 16,552 | the published contexts carry no company or filing identity, so nothing ties a question to a document; kept as a reserve for reading-and-calculating questions |
+| ConvFinQA | 14,115 turns | multi-turn conversations; the system answers single questions |
+| Fin-RATE | 7,500 | questions and references written by a language model; long free-text answers that need a model as judge; no licence file found |
+| FinDER, DocFinQA, SECQUE, SEC-QA | - | distributed on Hugging Face only, which this workspace cannot reach; can be fetched in CI if wanted |
+
+## aug_v1.jsonl - augmentation of the project's own 198 questions (2026-11-25)
+
+Built by `scripts/augment_testset.py` (seed 20261125; `--check` compares with the files here);
+counts and the no-model measurements are in `aug_v1_report.json`. 1,123 rows, each with
+`augmentation` and `parent`.
+
+| kind | rows | reference | split |
+|---|---|---|---|
+| rewordings of the 198 questions: company as ticker (161), company with its registered name (172), fiscal-year form (85), inside a sentence a user would type (198), lower case without the question mark (198), two transposed letters (146) | 960 | the parent's, unchanged | `dev`; the parent's split is in `parent_split` (538 come from held-out parents, whose single run is already spent) |
+| the forms of the self-written calculation questions asked of every company and year the corpus allows: net margin (27), operating margin (20), equity share of assets (23), revenue growth (28), higher net margin of two companies (23), operating margin first and last year (7), fourth-quarter revenue from the 10-K and the Q3 10-Q (9) | 137 | recomputed from XBRL facts with the builders' checks: the figure must be printed in a table of the filing, and a figure restated in another filing is refused (24 candidates dropped for these reasons, 3 for repeating an existing question) | 68 `dev`, 69 `holdout` (new, not run) |
+| unanswerable counterparts: a company outside the corpus (16), a year before the corpus (10) | 26 | the system should abstain | 12 `dev`, 14 `holdout` |
+
+What this is for and what it is not:
+
+- A reworded question is **not** an independent sample. Variants of one parent mostly succeed or fail
+  together, so 960 rewordings do not make an accuracy estimate five times as precise. Use them to
+  measure sensitivity to wording: report per parent (all variants right / some / none) next to the
+  per-row rate.
+- The 163 generated questions are independent of the existing ones, but they are forms the system was
+  developed on, with references taken from XBRL: expect them to be easier than users' questions.
+- Measured without the model (`aug_v1_report.json`): do the rules that pick the filings to search
+  select the same filings for a rewording as for its parent?
+
+  | rewording | same filings as the parent |
+  |---|---|
+  | company with its registered name | 172 / 172 |
+  | fiscal-year form | 85 / 85 |
+  | inside a sentence | 198 / 198 |
+  | lower case, no question mark | 198 / 198 |
+  | company as ticker | 139 / 161 before the fix below, 161 / 161 after |
+  | two transposed letters | 135 / 146 |
+
+  - Ticker: all 22 misses involved Boeing. Its ticker "BA" had been switched off as too short to
+    match safely, so a question that names Boeing only by ticker lost its company. It is switched on
+    in `corpus/v1.json`; the filings selected for the 198 original questions are unchanged (replayed),
+    and no FinQA dev question contains "BA" as a word.
+  - Typos: the 11 misses are a misspelled "quarter" or month name; period words are matched exactly.
+    Not changed - recorded as a known limit.
+  - For the 137 generated questions the reference filings are inside the selected filings 137 / 137.
