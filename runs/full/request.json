@@ -1,14 +1,16 @@
 {
-  "note": "No model, no cost: the FinanceBench filings of corpus/ext_financebench.json fetched from the pinned commit, parsed, ingested and embedded in CI (the PDF path was last used in V0). Retrieval is evaluated only on the one question marked 'exposed'; the 94 holdout questions are not touched. Third attempt: the second was cancelled after 23 minutes in PDF parsing to let the augmentation run go first; expect one to two hours.",
-  "label": "ext-financebench-check",
-  "corpus": "corpus/ext_financebench.json",
-  "testset": "eval/testset/ext_financebench.jsonl",
-  "split": "exposed",
-  "pipelines": [],
+  "note": "Check of a wording change, development rows only: the 24 generated net-margin questions of the development part, which now say that net income attributable to the company is meant (5 of them were graded wrong in aug-dev/20261125T191844Z_a2ebc76 on the difference between attributable and consolidated net income). One round. Spend cap 0.15 USD (expected about 0.08).",
+  "label": "aug-recheck",
+  "corpus": "corpus/v1.json",
+  "testset": "eval/testset/aug_v1_recheck.jsonl",
+  "pipelines": [
+    "v3-fixed-k20-haiku55"
+  ],
   "embedder": "fastembed",
-  "budget_usd": 0.0,
+  "budget_usd": 0.15,
   "repeats": 1,
   "retrieval_configs": [
     "hybrid-bm25-rrf10-report-x-st-multi"
-  ]
+  ],
+  "split": "dev"
 }
