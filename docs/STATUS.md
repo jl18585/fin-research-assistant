@@ -95,6 +95,22 @@ V1 那类题上的错误回答率没有重新验收（v0.4 在 V1 的 36 题上�
 - 没修的：引用写到相邻块时验证器删掉结论、剩下的回答答非所问或变成拒答（v2-f02，两次）；两问式题目开头的 Yes/No 对着第二问（v1-fb-00216、v1-fb-00807，固定流程，1 轮）。
 - 模型费用：V3 $2.19（预算 $2.5），全项目累计约 $5.04。
 
+## V4a 服务与可靠性：开发中（2026-11-24 起）
+
+范围和八项门槛在 `docs/version-plan.md` 的 V4 一节。已有（都在 `dev`，CI 通过）：
+
+- 服务核心 `app/service/`：任务队列（`jobs.py`，PostgreSQL 表，`FOR UPDATE SKIP LOCKED` 领取、重试退避、超时回收、排队锁）、
+  上传校验与三层去重（`uploads.py`）、工作进程逻辑（`tasks.py`）、提问服务（`questions.py`：缓存、失败不返回半成品、落库）、日志（`log.py`）。
+- 接口 `app/api/main.py`（FastAPI，六个接口，API key，X-Request-ID），工作进程 `app/worker.py`，`docker compose up` 起 db + api + worker。
+- 分段计时 `app/trace.py`（六段，互不重叠，随答案入库，响应头 Server-Timing）。
+- 桩模型 `app/llm/stub.py`（从摘录里抽一句作答，可设固定延迟或注入失败）。
+- 压测与故障注入工具 `loadtest/`；工作流 `service-run`（改 `runs/service/request.json` 触发，结果进 `ci-results` 的 `v4-load/`、`v4-faults/`）。
+- 一次优化：BM25 的词频改为入库时写表（迁移 0006 `chunk_terms`），`FRA_BM25=unnest` 可切回旧实现对比。
+- 开发机没有 FastAPI，接口测试和整套服务只在 GitHub Actions 上运行；服务核心的测试在本地 PostgreSQL 上也能跑。
+- 没有用 Procrastinate、Locust、Alembic、testcontainers，各自的替代做法和理由写在 V4a 报告里。
+
+待做：读压测前后对比和故障注入的结果，V4-6（经接口与直接调用的结果一致）、README 的曲线和表、V4a 报告。
+
 ## 验收之后做的（`reports/v1c-after-acceptance.md`）
 
 - 验证开关对比（R5.5）：15 轮 234 个模型答案，验证器改动 11 个，其中 9 个是误拦误删（已修），2 个是引文非逐字（拦得对），
