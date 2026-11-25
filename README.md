@@ -8,8 +8,8 @@ Plan: `project-a-financial-research-assistant.md`. Requirements and their status
 
 ## Status
 
-V0 to V3 and the service part of V4 (API, ingest worker, load and fault tests) are delivered; real-model load,
-deployment and a user trial (V4b) wait for decisions. Each version has an acceptance
+V0 to V3 and the service part of V4 (API, ingest worker, load and fault tests) are delivered; deployment
+and a user trial (V4b) wait for decisions. Each version has an acceptance
 report in `reports/` with what was measured and how. Current state and how to pick up: `docs/STATUS.md`.
 
 | Version | Scope | Result |
@@ -18,7 +18,7 @@ report in `reports/` with what was measured and how. Current state and how to pi
 | V1 | fact questions over 70 EDGAR filings, citations, abstention | 7 of 8 thresholds met; wrong-answer rate 0.111 against 0.10 (`reports/v1-acceptance.md`) |
 | V2 | calculations by a restricted tool, inputs traced to cited chunks | all 6 thresholds met (`reports/v2-acceptance.md`) |
 | V3 | questions that need several filings; fixed pipeline against a LangGraph agent | 4 of 5 thresholds met; the agent falls 0.13 short on V2's fact questions (`reports/v3-acceptance.md`) |
-| V4a | HTTP API, background ingest with dedupe, cache, tracing, load and fault tests | all 8 thresholds met, with a stub model and keyword retrieval; the evaluated configuration has not yet been run through the service (`reports/v4a-service-and-reliability.md`) |
+| V4a | HTTP API, background ingest with dedupe, cache, tracing, load and fault tests | all 8 thresholds met with a stub model; afterwards the evaluated configuration was run through the service with the real model: 20 of 20 smoke questions correct (`reports/v4a-service-and-reliability.md`) |
 
 The numbers below come from small, self-written or sampled question sets graded by one person. They show that the
 kinds of question listed can be answered and where the system fails; they are not an overall accuracy.
@@ -97,8 +97,17 @@ calculation and no reranker, so those two are empty here):
 
 ![Time of one request by segment](docs/img/v4a-request-breakdown.png)
 
-These numbers measure the service's own overhead. With a real model (5 to 8 s per question, rate limits) the
-model is the bottleneck, and that run has not been made.
+These numbers measure the service's own overhead. With the real model the model is the bottleneck:
+
+| Evaluated configuration through the service (hybrid retrieval, Claude Haiku 5.5) | Result |
+|---|---|
+| 20 test-set questions through the API | 20 of 20 correct, as when the pipeline is called directly; 0.0034 USD per question |
+| Load, 1 user, 120 s | 17 questions, no errors, 0.14 questions/s, p50 6.0 s, p95 12.5 s |
+| Load, 5 users, 120 s | 106 questions, no errors, 0.88 questions/s, p50 5.2 s, p95 9.6 s |
+| Where the time goes | model 5.6 to 6.9 s, retrieval 0.16 to 0.20 s, validation 0.01 s |
+| Cost per validated answer in the load run | 0.0014 USD (30 questions repeating, so most of the context was billed at the cached rate; expect 0.003 to 0.004 for questions that do not repeat) |
+
+One run, small samples; no rate limiting was met at 5 users.
 
 ### Service: fault injection (V4a, each fault injected once)
 

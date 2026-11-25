@@ -1,0 +1,90 @@
+{
+ "_meta": {
+  "run": "ci-results v4-real/20261125T003906Z_69a2335 (smoke_real.json)",
+  "config": "v3-fixed-k20-haiku55 through POST /v1/questions (service with fastembed vectors and Claude Haiku 5.5)",
+  "split": "20 questions about PepsiCo, Verizon and AMD from v2.jsonl and v3.jsonl; all were run before (development use)",
+  "graded_by": "Claude (project tech lead). Numeric questions by eval.run_eval.numeric_answer_correct, order or direction and the three fact questions read by hand; not double-checked by a second person.",
+  "date": "2026-11-25",
+  "baseline": "the same 20 questions with the same configuration called directly: 20 / 20 correct (v3-postfix/20261124T222850Z_2d8ed1e, v3-regress-v2/20261124T220312Z_7bc6746)"
+ },
+ "v3-m04": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m09": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m22": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m24": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m25": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m26": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m29": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m30": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v3-m31": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v2-c04": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v2-c05": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v2-c06": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v2-c20": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v2-c21": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v2-c24": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v2-c25": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v2-c26": {
+  "correct": true,
+  "note": "key values and order or direction as in the reference"
+ },
+ "v2-f03": {
+  "correct": true,
+  "note": "lower EPYC server processor sales on lower enterprise demand; to $1.3 billion from $1.5 billion (the 11% is not stated)"
+ },
+ "v2-f13": {
+  "correct": true,
+  "note": "approximately 14%"
+ },
+ "v2-f15": {
+  "correct": true,
+  "note": "approximately 117,100 full-time equivalents"
+ }
+}
