@@ -62,6 +62,7 @@ OUT = ROOT / "eval" / "testset" / "aug_v1.jsonl"
 REPORT = ROOT / "eval" / "testset" / "aug_v1_report.json"
 RUN = ROOT / "eval" / "testset" / "aug_v1_run.jsonl"
 N_SAMPLE = 300
+RECHECK = ROOT / "eval" / "testset" / "aug_v1_recheck.jsonl"
 # how the questions name each company, its registered name, and the prefix of its doc keys
 COMPANIES = {
     "ADBE": ("Adobe", "Adobe Inc.", "ADOBE"), "AMD": ("AMD", "Advanced Micro Devices, Inc.", "AMD"),
@@ -296,7 +297,25 @@ def generated(db: Any, existing: set[str], rng: random.Random) -> tuple[list[dic
              "unanswerable_reason": f"period_not_in_corpus (earliest annual report: fiscal {earliest})", "parent": SINGLE["revenue-growth"][3]})
     for r in rows:
         r["split"] = "dev" if rng.random() < 0.5 else "holdout"
-    return rows, skipped
+    # Screened after the first development run (aug-dev/20261125T191844Z_a2ebc76), by rule and without looking at
+    # any holdout row; the split was drawn before, so no row changes sides.
+    #   AXP revenue: the XBRL concept the builder takes for revenue is, for American Express, a part of its
+    #   revenue (revenue from contracts with customers), not "total revenues net of interest expense".  The
+    #   reference was wrong in all 3 development rows where the system used the total.
+    kept = [r for r in rows if not ("AXP" in r["companies"] and any(str(g.get("concept", "")).startswith("Revenue")
+                                                                     for g in r.get("gold_inputs", [])))]
+    skipped["screened: revenue concept is not total revenue (AXP)"] += len(rows) - len(kept)
+    #   Net income: the reference uses net income attributable to the company (XBRL NetIncomeLoss).  Where a
+    #   company has noncontrolling interests the consolidated figure differs (Verizon and Boeing by 2% or
+    #   more), and "net profit margin" alone does not say which is meant: 5 development rows were graded wrong
+    #   on that difference.  The question now says which.  The wording is changed here, after the duplicate
+    #   check and the split, so that both stay as they were.
+    for r in kept:
+        if r["augmentation"] == "form:net-margin":
+            r["question"] = r["question"].rstrip("?") + f", taking net income attributable to {COMPANIES[r['companies'][0]][0]}?"
+        elif r["augmentation"] == "form:higher-net-margin":
+            r["question"] = r["question"].rstrip("?") + " (net income attributable to each company, divided by its revenue)?"
+    return kept, skipped
 
 
 # ---------------------------------------------------------------- main
@@ -375,6 +394,9 @@ def main() -> int:
         return 0 if same else 1
     OUT.write_text(text, encoding="utf-8")
     RUN.write_text(run_text, encoding="utf-8")
+    # the development rows whose wording was made precise after the first run, for a check of the new wording
+    RECHECK.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in made if r["split"] == "dev"
+                               and r["augmentation"] in ("form:net-margin", "form:higher-net-margin")), encoding="utf-8")
     REPORT.write_text(report_text, encoding="utf-8")
     return 0
 

@@ -1,0 +1,369 @@
+{
+ "_meta": {
+  "run": "ci-results aug-dev/20261125T191844Z_a2ebc76",
+  "config": "v3-fixed-k20-haiku55",
+  "repeat": 1,
+  "split": "development rows of eval/testset/aug_v1_run.jsonl as it stood at commit a2ebc76 (380 rows)",
+  "graded_by": "Claude (project tech lead); the 110 answered rewordings of fact and FinanceBench calculation questions read by hand against the parent's reference, the rest by the automatic check; not double-checked by a second person.",
+  "date": "2026-11-25",
+  "rule": "as at V1 and V2 acceptance: the conclusion asked for and the key figure within 1% of the reference or equal after rounding. A rewording of a screened parent keeps the parent's reference and is marked root_cause 'reference'."
+ },
+ "aug-v1-fb-00215-period": {
+  "correct": false,
+  "root_cause": "other",
+  "note": "gives the ratio 2.77 but declines to say whether the business is capital intensive; the reference says yes"
+ },
+ "aug-v1-fb-00215-wrapper": {
+  "correct": true
+ },
+ "aug-v1-fb-00216-wrapper": {
+  "correct": false,
+  "root_cause": "calculation",
+  "note": "conclusion agrees (no); quick ratio 0.707 by the prompt's definition, reference 0.54"
+ },
+ "aug-v1-fb-00222-name-long": {
+  "correct": false,
+  "root_cause": "calculation",
+  "note": "conclusion agrees (yes); quick ratio 1.77, reference 1.57 - as the parent"
+ },
+ "aug-v1-fb-00222-plain": {
+  "correct": false,
+  "root_cause": "calculation",
+  "note": "conclusion agrees (yes); quick ratio 1.77, reference 1.57 - as the parent"
+ },
+ "aug-v1-fb-00283-name-ticker": {
+  "correct": false,
+  "root_cause": "reference",
+  "note": "$105 million; reference 77.78. Parent screened"
+ },
+ "aug-v1-fb-00283-wrapper": {
+  "correct": false,
+  "root_cause": "reference",
+  "note": "no single future amount stated; reference 77.78. Parent screened"
+ },
+ "aug-v1-fb-00288-period": {
+  "correct": true
+ },
+ "aug-v1-fb-00288-plain": {
+  "correct": true
+ },
+ "aug-v1-fb-00302-plain": {
+  "correct": true
+ },
+ "aug-v1-fb-00302-wrapper": {
+  "correct": true
+ },
+ "aug-v1-fb-00438-typo": {
+  "correct": true
+ },
+ "aug-v1-fb-00460-name-long": {
+  "correct": true
+ },
+ "aug-v1-fb-00464-wrapper": {
+  "correct": true
+ },
+ "aug-v1-fb-00494-period": {
+  "correct": true
+ },
+ "aug-v1-fb-00494-wrapper": {
+  "correct": true,
+  "note": "737 and 787 rate increases; the 777X is not mentioned"
+ },
+ "aug-v1-fb-00499-period": {
+  "correct": true,
+  "note": "no outright \"no\", but \"moderate rather than heavy asset base\" with the reference's ratios"
+ },
+ "aug-v1-fb-00499-typo": {
+  "correct": true
+ },
+ "aug-v1-fb-00517-name-long": {
+  "correct": true
+ },
+ "aug-v1-fb-00563-typo": {
+  "correct": true
+ },
+ "aug-v1-fb-00563-wrapper": {
+  "correct": true
+ },
+ "aug-v1-fb-00566-typo": {
+  "correct": true
+ },
+ "aug-v1-fb-00585-typo": {
+  "correct": false,
+  "root_cause": "reference",
+  "note": "(0.6) percent and 14.7 percent; the reference has the signs the other way. Parent screened"
+ },
+ "aug-v1-fb-00591-plain": {
+  "correct": true
+ },
+ "aug-v1-fb-00591-wrapper": {
+  "correct": true
+ },
+ "aug-v1-fb-00669-typo": {
+  "correct": true
+ },
+ "aug-v1-fb-00678-wrapper": {
+  "correct": true
+ },
+ "aug-v1-fb-00685-typo": {
+  "correct": true
+ },
+ "aug-v1-fb-00702-name-ticker": {
+  "correct": true
+ },
+ "aug-v1-fb-00702-wrapper": {
+  "correct": true
+ },
+ "aug-v1-fb-00711-wrapper": {
+  "correct": true
+ },
+ "aug-v1-fb-00720-name-ticker": {
+  "correct": true
+ },
+ "aug-v1-fb-00720-wrapper": {
+  "correct": true
+ },
+ "aug-v1-fb-00723-wrapper": {
+  "correct": true
+ },
+ "aug-v1-fb-00724-typo": {
+  "correct": true
+ },
+ "aug-v1-fb-00735-typo": {
+  "correct": true
+ },
+ "aug-v1-fb-00735-wrapper": {
+  "correct": true
+ },
+ "aug-v1-fb-00757-name-long": {
+  "correct": true
+ },
+ "aug-v1-fb-00807-name-long": {
+  "correct": false,
+  "root_cause": "other",
+  "note": "quick ratio 0.9578 (reference 0.96) but the answer opens \"Yes ... reasonably healthy\"; the reference says no - as the parent"
+ },
+ "aug-v1-fb-00807-period": {
+  "correct": true
+ },
+ "aug-v1-fb-00859-plain": {
+  "correct": true
+ },
+ "aug-v1-fb-00917-typo": {
+  "correct": true
+ },
+ "aug-v1-fb-00917-wrapper": {
+  "correct": true
+ },
+ "aug-v1-fb-00941-wrapper": {
+  "correct": true
+ },
+ "aug-v1-fb-00956-plain": {
+  "correct": true
+ },
+ "aug-v1-fb-00956-typo": {
+  "correct": true
+ },
+ "aug-v1-fb-00995-plain": {
+  "correct": true
+ },
+ "aug-v1-fb-01009-period": {
+  "correct": true
+ },
+ "aug-v1-fb-01009-typo": {
+  "correct": true
+ },
+ "aug-v1-fb-01028-plain": {
+  "correct": true,
+  "note": "United States, EMEA, APAC and LACC all named (the parent missed the regions)"
+ },
+ "aug-v1-fb-01077-period": {
+  "correct": true
+ },
+ "aug-v1-fb-01091-name-long": {
+  "correct": true
+ },
+ "aug-v1-fb-01091-name-ticker": {
+  "correct": true
+ },
+ "aug-v1-fb-01198-name-long": {
+  "correct": true
+ },
+ "aug-v1-fb-01198-wrapper": {
+  "correct": true
+ },
+ "aug-v1-fb-01226-wrapper": {
+  "correct": true
+ },
+ "aug-v1-fb-01275-name-ticker": {
+  "correct": true
+ },
+ "aug-v1-fb-01275-period": {
+  "correct": true
+ },
+ "aug-v1-fb-01279-plain": {
+  "correct": true
+ },
+ "aug-v1-fb-01279-wrapper": {
+  "correct": true
+ },
+ "aug-v1-fb-01290-name-long": {
+  "correct": true
+ },
+ "aug-v1-fb-01290-plain": {
+  "correct": true,
+  "note": "both customer groups named; the 40% share is not given"
+ },
+ "aug-v1-fb-01328-period": {
+  "correct": false,
+  "root_cause": "reference",
+  "note": "answers 0; reference $411 million. Parent screened"
+ },
+ "aug-v1-fb-01328-wrapper": {
+  "correct": false,
+  "root_cause": "reference",
+  "note": "answers 0; reference $411 million. Parent screened"
+ },
+ "aug-v1-fb-01351-name-long": {
+  "correct": true
+ },
+ "aug-v1-fb-01351-plain": {
+  "correct": true
+ },
+ "aug-v1-fb-01858-plain": {
+  "correct": true
+ },
+ "aug-v1-fb-01858-typo": {
+  "correct": true
+ },
+ "aug-v1-fb-01865-name-ticker": {
+  "correct": true
+ },
+ "aug-v1-fb-01865-wrapper": {
+  "correct": true
+ },
+ "aug-v1-fb-01902-name-ticker": {
+  "correct": true
+ },
+ "aug-v1-fb-01902-wrapper": {
+  "correct": true
+ },
+ "aug-v1-fb-01964-typo": {
+  "correct": true
+ },
+ "aug-v1-fb-01981-name-ticker": {
+  "correct": true
+ },
+ "aug-v1-fb-01981-wrapper": {
+  "correct": true
+ },
+ "aug-v1-fb-02024-name-long": {
+  "correct": true
+ },
+ "aug-v1-fb-02024-wrapper": {
+  "correct": true
+ },
+ "aug-v1-fb-02416-typo": {
+  "correct": false,
+  "root_cause": "reference",
+  "note": "Arena, Array, ReViral; reference Trillium, Array, Therachon. Parent screened"
+ },
+ "aug-v1-fb-02419-name-long": {
+  "correct": false,
+  "root_cause": "reference",
+  "note": "no pending spin-off; the reference says yes. Parent screened"
+ },
+ "aug-v1-fb-03620-wrapper": {
+  "correct": true
+ },
+ "aug-v1-fb-04481-period": {
+  "correct": true
+ },
+ "aug-v1-fb-04481-wrapper": {
+  "correct": true
+ },
+ "aug-v1-fb-04980-name-long": {
+  "correct": true
+ },
+ "aug-v1-fb-04980-name-ticker": {
+  "correct": true
+ },
+ "aug-v2-f01-period": {
+  "correct": true
+ },
+ "aug-v2-f01-wrapper": {
+  "correct": true
+ },
+ "aug-v2-f02-name-long": {
+  "correct": true
+ },
+ "aug-v2-f02-name-ticker": {
+  "correct": true
+ },
+ "aug-v2-f03-name-long": {
+  "correct": true
+ },
+ "aug-v2-f04-name-long": {
+  "correct": true
+ },
+ "aug-v2-f04-name-ticker": {
+  "correct": true
+ },
+ "aug-v2-f05-name-long": {
+  "correct": true
+ },
+ "aug-v2-f06-plain": {
+  "correct": true
+ },
+ "aug-v2-f06-wrapper": {
+  "correct": true
+ },
+ "aug-v2-f07-typo": {
+  "correct": true
+ },
+ "aug-v2-f08-name-long": {
+  "correct": true
+ },
+ "aug-v2-f08-name-ticker": {
+  "correct": true
+ },
+ "aug-v2-f09-name-ticker": {
+  "correct": true
+ },
+ "aug-v2-f10-name-ticker": {
+  "correct": true
+ },
+ "aug-v2-f10-typo": {
+  "correct": true
+ },
+ "aug-v2-f11-name-ticker": {
+  "correct": true
+ },
+ "aug-v2-f11-typo": {
+  "correct": true
+ },
+ "aug-v2-f12-plain": {
+  "correct": true
+ },
+ "aug-v2-f12-wrapper": {
+  "correct": true
+ },
+ "aug-v2-f13-name-long": {
+  "correct": true
+ },
+ "aug-v2-f13-name-ticker": {
+  "correct": true
+ },
+ "aug-v2-f14-typo": {
+  "correct": true
+ },
+ "aug-v2-f14-wrapper": {
+  "correct": true
+ },
+ "aug-v2-f15-name-ticker": {
+  "correct": true
+ },
+ "aug-v2-f15-plain": {
+  "correct": true
+ }
+}

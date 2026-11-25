@@ -1,0 +1,335 @@
+{
+ "answers": "/tmp/cires/aug-dev/20261125T191844Z_a2ebc76/answers_aug_v1_run_v3-fixed-k20-haiku55.json",
+ "n": 380,
+ "by_kind": {
+  "form:equity-share": {
+   "right": 10,
+   "wrong": 0,
+   "abstained": 0,
+   "ungraded": 0,
+   "n": 10
+  },
+  "form:fourth-quarter": {
+   "right": 5,
+   "wrong": 0,
+   "abstained": 0,
+   "ungraded": 0,
+   "n": 5
+  },
+  "form:higher-net-margin": {
+   "right": 10,
+   "wrong": 2,
+   "abstained": 0,
+   "ungraded": 0,
+   "n": 12
+  },
+  "form:margin-over-time": {
+   "right": 5,
+   "wrong": 0,
+   "abstained": 0,
+   "ungraded": 0,
+   "n": 5
+  },
+  "form:net-margin": {
+   "right": 9,
+   "wrong": 4,
+   "abstained": 0,
+   "ungraded": 0,
+   "n": 13
+  },
+  "form:operating-margin": {
+   "right": 6,
+   "wrong": 0,
+   "abstained": 0,
+   "ungraded": 0,
+   "n": 6
+  },
+  "form:revenue-growth": {
+   "right": 14,
+   "wrong": 2,
+   "abstained": 0,
+   "ungraded": 0,
+   "n": 16
+  },
+  "generated, calculation": {
+   "right": 39,
+   "wrong": 6,
+   "abstained": 0,
+   "ungraded": 0,
+   "n": 45
+  },
+  "generated, multidoc": {
+   "right": 20,
+   "wrong": 2,
+   "abstained": 0,
+   "ungraded": 0,
+   "n": 22
+  },
+  "generated, unanswerable": {
+   "right": 13,
+   "wrong": 0,
+   "abstained": 0,
+   "ungraded": 0,
+   "n": 13
+  },
+  "reword, calculation": {
+   "right": 74,
+   "wrong": 8,
+   "abstained": 1,
+   "ungraded": 0,
+   "n": 83
+  },
+  "reword, fact": {
+   "right": 81,
+   "wrong": 4,
+   "abstained": 3,
+   "ungraded": 0,
+   "n": 88
+  },
+  "reword, multidoc": {
+   "right": 51,
+   "wrong": 0,
+   "abstained": 1,
+   "ungraded": 0,
+   "n": 52
+  },
+  "reword, unanswerable": {
+   "right": 77,
+   "wrong": 0,
+   "abstained": 0,
+   "ungraded": 0,
+   "n": 77
+  },
+  "reword:name-long": {
+   "right": 44,
+   "wrong": 3,
+   "abstained": 0,
+   "ungraded": 0,
+   "n": 47
+  },
+  "reword:name-ticker": {
+   "right": 43,
+   "wrong": 1,
+   "abstained": 1,
+   "ungraded": 0,
+   "n": 45
+  },
+  "reword:period": {
+   "right": 22,
+   "wrong": 2,
+   "abstained": 0,
+   "ungraded": 0,
+   "n": 24
+  },
+  "reword:plain": {
+   "right": 58,
+   "wrong": 1,
+   "abstained": 0,
+   "ungraded": 0,
+   "n": 59
+  },
+  "reword:typo": {
+   "right": 41,
+   "wrong": 2,
+   "abstained": 3,
+   "ungraded": 0,
+   "n": 46
+  },
+  "reword:wrapper": {
+   "right": 75,
+   "wrong": 3,
+   "abstained": 1,
+   "ungraded": 0,
+   "n": 79
+  },
+  "unanswerable:company": {
+   "right": 7,
+   "wrong": 0,
+   "abstained": 0,
+   "ungraded": 0,
+   "n": 7
+  },
+  "unanswerable:period": {
+   "right": 6,
+   "wrong": 0,
+   "abstained": 0,
+   "ungraded": 0,
+   "n": 6
+  }
+ },
+ "rewordings_vs_parent": {
+  "all rewordings": {
+   "n": 300,
+   "same_outcome": 290,
+   "parent_right": 280,
+   "parent_right_still_right": 277,
+   "transitions": {
+    "abstained -> abstained": 2,
+    "right -> abstained": 2,
+    "right -> right": 277,
+    "right -> wrong": 1,
+    "wrong -> abstained": 1,
+    "wrong -> right": 6,
+    "wrong -> wrong": 11
+   }
+  },
+  "reword:name-long": {
+   "n": 47,
+   "same_outcome": 46,
+   "parent_right": 43,
+   "parent_right_still_right": 43,
+   "transitions": {
+    "right -> right": 43,
+    "wrong -> right": 1,
+    "wrong -> wrong": 3
+   }
+  },
+  "reword:name-ticker": {
+   "n": 45,
+   "same_outcome": 44,
+   "parent_right": 42,
+   "parent_right_still_right": 42,
+   "transitions": {
+    "abstained -> abstained": 1,
+    "right -> right": 42,
+    "wrong -> right": 1,
+    "wrong -> wrong": 1
+   }
+  },
+  "reword:period": {
+   "n": 24,
+   "same_outcome": 22,
+   "parent_right": 22,
+   "parent_right_still_right": 21,
+   "transitions": {
+    "right -> right": 21,
+    "right -> wrong": 1,
+    "wrong -> right": 1,
+    "wrong -> wrong": 1
+   }
+  },
+  "reword:plain": {
+   "n": 59,
+   "same_outcome": 58,
+   "parent_right": 57,
+   "parent_right_still_right": 57,
+   "transitions": {
+    "right -> right": 57,
+    "wrong -> right": 1,
+    "wrong -> wrong": 1
+   }
+  },
+  "reword:typo": {
+   "n": 46,
+   "same_outcome": 44,
+   "parent_right": 42,
+   "parent_right_still_right": 41,
+   "transitions": {
+    "abstained -> abstained": 1,
+    "right -> abstained": 1,
+    "right -> right": 41,
+    "wrong -> abstained": 1,
+    "wrong -> wrong": 2
+   }
+  },
+  "reword:wrapper": {
+   "n": 79,
+   "same_outcome": 76,
+   "parent_right": 74,
+   "parent_right_still_right": 73,
+   "transitions": {
+    "right -> abstained": 1,
+    "right -> right": 73,
+    "wrong -> right": 2,
+    "wrong -> wrong": 3
+   }
+  }
+ },
+ "parents_with_two_rewordings": {
+  "one right": 4,
+  "neither right": 5,
+  "both right": 93
+ },
+ "changed": [
+  {
+   "id": "aug-v1-fb-00215-period",
+   "parent": "v1-fb-00215",
+   "parent_outcome": "right",
+   "parent_run": "20261124T220312Z_7bc6746",
+   "outcome": "wrong",
+   "question": "Is Verizon a capital intensive business based on fiscal year 2022 data?"
+  },
+  {
+   "id": "aug-v1-fb-00517-name-long",
+   "parent": "v1-fb-00517",
+   "parent_outcome": "wrong",
+   "parent_run": "20261124T220312Z_7bc6746",
+   "outcome": "right",
+   "question": "Are there any product categories / service categories that represent more than 20% of The Boeing Company's revenue for FY2022?"
+  },
+  {
+   "id": "aug-v1-fb-00685-wrapper",
+   "parent": "v1-fb-00685",
+   "parent_outcome": "right",
+   "parent_run": "20261124T220312Z_7bc6746",
+   "outcome": "abstained",
+   "question": "Are Best Buy's gross margins historically consistent (not fluctuating more than roughly 2% each year)? If gross margins are not a relevant metric for a company like this, then please state that and explain why. A short answer is fine."
+  },
+  {
+   "id": "aug-v1-fb-00702-name-ticker",
+   "parent": "v1-fb-00702",
+   "parent_outcome": "wrong",
+   "parent_run": "20261124T210753Z_da11ae8",
+   "outcome": "right",
+   "question": "Were there any potential events that are not in PFE's standard business operations that substantially increased net income in 2019?"
+  },
+  {
+   "id": "aug-v1-fb-00702-wrapper",
+   "parent": "v1-fb-00702",
+   "parent_outcome": "wrong",
+   "parent_run": "20261124T210753Z_da11ae8",
+   "outcome": "right",
+   "question": "For a note I am writing, were there any potential events that are not in Pfizer's standard business operations that substantially increased net income in 2019?"
+  },
+  {
+   "id": "aug-v1-fb-00807-period",
+   "parent": "v1-fb-00807",
+   "parent_outcome": "wrong",
+   "parent_run": "20261124T220312Z_7bc6746",
+   "outcome": "right",
+   "question": "Does 3M have a reasonably healthy liquidity profile based on its quick ratio for Q2 of fiscal year 2023? If the quick ratio is not relevant to measure liquidity, please state that and explain why."
+  },
+  {
+   "id": "aug-v1-fb-01028-plain",
+   "parent": "v1-fb-01028",
+   "parent_outcome": "wrong",
+   "parent_run": "20261124T210753Z_da11ae8",
+   "outcome": "right",
+   "question": "what are the geographies that american express primarily operates in as of 2022"
+  },
+  {
+   "id": "aug-v1-fb-01226-wrapper",
+   "parent": "v1-fb-01226",
+   "parent_outcome": "wrong",
+   "parent_run": "20261124T210753Z_da11ae8",
+   "outcome": "right",
+   "question": "What drove operating margin change as of FY2022 for 3M? If operating margin is not a useful metric for a company like this, then please state that and explain why. Please show how the figure is derived."
+  },
+  {
+   "id": "aug-v1-fb-02419-typo",
+   "parent": "v1-fb-02419",
+   "parent_outcome": "wrong",
+   "parent_run": "20261124T210753Z_da11ae8",
+   "outcome": "abstained",
+   "question": "As of Q2'2023, is Pfizer spinning off any large bsuiness segmetns?"
+  },
+  {
+   "id": "aug-v3-m31-typo",
+   "parent": "v3-m31",
+   "parent_outcome": "right",
+   "parent_run": "20261124T222850Z_2d8ed1e",
+   "outcome": "abstained",
+   "question": "What was PepsiCo's net reveune for the part of fiscal 2022 after the 36 weeks ended September 3, 2022 (its fourth quaretr)?"
+  }
+ ]
+}

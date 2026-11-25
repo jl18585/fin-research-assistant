@@ -1,15 +1,15 @@
 {
  "seed": 20261125,
  "parents": 198,
- "rows": 1123,
+ "rows": 1110,
  "by_augmentation": {
   "form:equity-share": 23,
-  "form:fourth-quarter": 9,
-  "form:higher-net-margin": 23,
+  "form:fourth-quarter": 8,
+  "form:higher-net-margin": 17,
   "form:margin-over-time": 7,
-  "form:net-margin": 27,
+  "form:net-margin": 24,
   "form:operating-margin": 20,
-  "form:revenue-growth": 28,
+  "form:revenue-growth": 25,
   "reword:name-long": 172,
   "reword:name-ticker": 161,
   "reword:period": 85,
@@ -22,12 +22,12 @@
  "by_type": {
   "fact": 251,
   "unanswerable": 251,
-  "calculation": 389,
-  "multidoc": 232
+  "calculation": 383,
+  "multidoc": 225
  },
  "generated_by_split": {
-  "dev": 80,
-  "holdout": 83
+  "dev": 77,
+  "holdout": 73
  },
  "generated_skipped": {
   "same wording as an existing question": 3,
@@ -41,7 +41,8 @@
   "higher-net-margin: NetIncomeLoss 2020-12-31: 5384000000 her": 2,
   "higher-net-margin: NetIncomeLoss 2020-12-31: 9616000000 her": 2,
   "margin-over-time: OperatingIncomeLoss: only 0 periods, ask": 3,
-  "fourth-quarter: Revenue 2022-10-02: 71237000000 here, 60": 1
+  "fourth-quarter: Revenue 2022-10-02: 71237000000 here, 60": 1,
+  "screened: revenue concept is not total revenue (AXP)": 13
  },
  "without_the_model": {
   "what": "for each rewording, are the filings the scope rules select the same as for the parent's wording (app.retrieval.filters, across_filings on); for each generated answerable question, are its reference filings inside the selected scope",
@@ -87,8 +88,8 @@
    ]
   },
   "generated_reference_filings_in_scope": {
-   "in_scope": 137,
-   "of": 137
+   "in_scope": 124,
+   "of": 124
   }
  },
  "run_file": {
@@ -103,10 +104,10 @@
    "reword:typo": 46,
    "reword:wrapper": 79
   },
-  "generated": 163,
+  "generated": 150,
   "by_split": {
-   "dev": 380,
-   "holdout": 83
+   "dev": 377,
+   "holdout": 73
   }
  }
 }
