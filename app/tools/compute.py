@@ -135,7 +135,7 @@ def _coerce_inputs(inputs: list[dict[str, Any]]) -> dict[str, ComputeInput]:
                     raise ComputeError(f"input {name!r}: value is a percent but unit is {unit}")
                 unit = Unit("percent", Decimal("0.01"))
             elif parsed.has_scale:
-                if unit.scale != 1:
+                if unit.scale != 1 and unit.scale != parsed.scale:      # "$50 million" with unit "USD millions" agrees
                     raise ComputeError(
                         f"input {name!r}: scale given twice (in value {raw!r} and in unit)"
                     )

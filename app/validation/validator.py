@@ -58,11 +58,15 @@ class _VerifiedCalc:
         scales = {base / written for written, base, pct in self.inputs if not pct and written}
         return scales.pop() if len(scales) == 1 and len(self.inputs) > 0 else None
 
-    def supports(self, n: ParsedNumber) -> bool:
+    def states_result(self, n: ParsedNumber) -> bool:
+        """Is `n` the result itself (not one of the inputs)?"""
         if num.supported_by_exact(n, self.value, is_ratio=self.is_ratio):
             return True
         scale = self._written_scale()
-        if scale and scale > 1 and not n.has_scale and not n.is_percent and num._close(n, self.value / scale):
+        return bool(scale and scale > 1 and not n.has_scale and not n.is_percent and num._close(n, self.value / scale))
+
+    def supports(self, n: ParsedNumber) -> bool:
+        if self.states_result(n):
             return True
         return any(
             num.supported_by_exact(n, base, is_ratio=pct, written=None if pct else written)
@@ -328,15 +332,25 @@ def validate_answer(
         if answer_text and _unsupported_numbers(answer_text, all_chunks, verified_calcs,
                                                 question_numbers, ignore_terms, claim_texts=surviving_texts):
             answer_text = ""
+    # the results the program computed and the validator re-ran, as sentences that can be added to an answer
+    def labelled(c: dict[str, Any]) -> bool:          # a label with a year or figure nobody can trace is left out
+        return bool(c.get("label")) and not _unsupported_numbers(c["label"], all_chunks, verified_calcs,
+                                                                 question_numbers, ignore_terms)
+
+    computed = [(f"{c['label'].strip().rstrip('.:')}: " if labelled(c) else "") + f"{c['display'].strip()}."
+                for c, vc in zip(kept_calcs, verified_calcs)
+                if c.get("display") and all(vc.supports(n) for n in num.answer_numbers(c["display"], ignore_terms))]
     if unverified_drops or not answer_text.strip():
         answer_text = " ".join(ans.claims[i].text.strip() for i in surviving)
-        # a rebuilt answer keeps the results the program computed and the validator re-ran
-        computed = [f"{c['label'].strip().rstrip('.:')}: {c['display'].strip()}." for c, vc in zip(kept_calcs, verified_calcs)
-                    if c.get("label") and c.get("display")
-                    and all(vc.supports(n) for n in num.answer_numbers(c["display"], ignore_terms))
-                    and not _unsupported_numbers(c["label"], all_chunks, verified_calcs, question_numbers, ignore_terms)]
-        if computed:
+        if computed:                                   # a rebuilt answer keeps them
             answer_text = (answer_text + " Computed: " + " ".join(computed)).strip()
+        rewritten = True
+    elif computed and not any(vc.states_result(n) for vc in verified_calcs
+                              for n in num.answer_numbers(answer_text, ignore_terms)):
+        # The answer went through a calculation and states none of its results - the sentence that carried
+        # the result was taken out with an untraceable year, or the rewrite left it out (FinQA development
+        # questions, twice).  The verified result is the answer; put it back.
+        answer_text = (answer_text + " Computed: " + " ".join(computed)).strip()
         rewritten = True
 
     if on_failure == "fail" and issues:

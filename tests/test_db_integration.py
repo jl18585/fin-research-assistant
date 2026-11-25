@@ -317,7 +317,9 @@ def test_an_untraceable_benchmark_costs_its_sentence_not_the_conclusion(db, migr
     final = _final(table, "Revenue grew 7.76% from 2021 to 2022.")
     final["answer"] = text                              # the claims stand; only the summary has the stray number
     res, _ = _ask(db, [plan, final], question=GROWTH_Q, prompt_version="v0.4")
-    assert res.status == "answered" and res.answer == "Yes, revenue grew. Growth was solid."
+    # the sentence with the stray 3.5% goes, and with it went the computed 7.76%: the verified result is put back
+    assert res.status == "answered"
+    assert res.answer == "Yes, revenue grew. Growth was solid. Computed: revenue growth 2021 to 2022: 7.76%."
     assert "ANSWER_NUMBER_UNSUPPORTED" in {i["code"] for i in res.issues}
 
 
@@ -350,7 +352,9 @@ def test_a_stray_number_in_the_answer_gets_one_rewrite_request(db, migrated):
     # a rewrite that is no better is not used: the first answer stands, without the sentence
     worse = dict(first, answer="Revenue grew 7.76%, against 4.1% for the industry.")
     res, _ = _ask(db, [plan, first, worse], question=GROWTH_Q, prompt_version="v0.5")
-    assert res.answer == "Yes." and "ANSWER_NUMBER_UNSUPPORTED" in {i["code"] for i in res.issues}
+    # ... and the verified result that went with that sentence is put back
+    assert res.answer == "Yes. Computed: revenue growth 2021 to 2022: 7.76%."
+    assert "ANSWER_NUMBER_UNSUPPORTED" in {i["code"] for i in res.issues}
 
 
 def test_with_caching_on_both_calls_share_the_excerpts_as_a_prefix(db, migrated):

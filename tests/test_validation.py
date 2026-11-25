@@ -322,6 +322,17 @@ def test_no_answer_is_rebuilt_when_every_calculation_is_voided(lookup):
     assert [i.code for i in res.issues][-1] == "NO_VERIFIED_CALCULATION"
 
 
+def test_a_verified_result_is_put_back_when_the_answer_no_longer_states_it(lookup):
+    calc = {"expression": "a - b", "unit": "USD", "result": 900000000, "label": "Increase in revenue",
+            "display": "$900 million", "inputs": [calc_inp("a", "12,500"), calc_inp("b", "11,600")]}
+    table_claim = claim("Revenue was 12,500 and 11,600 in millions.", ["c1"], TABLE_QUOTE)
+    res = validate_answer({"answer": "Revenue was 12,500 and then 11,600, in millions.", "claims": [table_claim],
+                           "calculations": [calc]}, lookup)
+    assert res.status == "answered" and res.answer.endswith("Computed: Increase in revenue: $900 million.")
+    res = validate_answer({"answer": "Revenue rose by $900 million.", "claims": [table_claim], "calculations": [calc]}, lookup)
+    assert res.answer == "Revenue rose by $900 million."            # already there: nothing added
+
+
 # ------------------------------------------------- scale handling regressions
 
 def test_bare_number_in_prose_never_supports_a_scaled_amount(lookup):

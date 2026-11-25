@@ -245,6 +245,11 @@ def test_manual_rescaling_is_rejected_when_inputs_carry_their_scale():
     assert not done and "do not multiply or divide by 1000" in errors[0]
     done, errors = run_plan([{"id": "c1", "expression": "lease / debt", "inputs": mixed, "unit": "percent"}])
     assert not errors and done[0].display == "38.66%"
+    # the scale written in the value and again in the unit is accepted when the two agree
+    done, errors = run_plan([{"id": "c1", "expression": "a / b", "inputs": [inp("a", "118.4", "USD millions"), inp("b", "$50 million", "USD millions")]}])
+    assert not errors and done[0].display == "2.37"
+    done, errors = run_plan([{"id": "c1", "expression": "a / b", "inputs": [inp("a", "118.4", "USD millions"), inp("b", "$50 million", "USD thousands")]}])
+    assert not done and "scale given twice" in errors[0]
     # a literal 1000 with plain counts is arithmetic, not rescaling
     done, errors = run_plan([{"id": "c1", "expression": "cost / cars * 1000", "inputs": [inp("cost", "75", "USD"), inp("cars", "165", "")]}])
     assert not errors and len(done) == 1
