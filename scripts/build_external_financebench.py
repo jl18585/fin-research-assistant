@@ -81,7 +81,10 @@ def main() -> int:
             "id": f"fbx-{n:05d}", "question": q["question"],
             "type": "calculation" if ("Numerical" in reasoning or q["question_type"] == "metrics-generated") else "fact",
             "companies": [q["company"]], "answerable": True, "source": "financebench", "source_id": q["financebench_id"],
-            "split": "exposed" if q["financebench_id"] in EXPOSED else "holdout", "in_scope": form in ("10-K", "10-Q"), "doc": q["doc_name"], "form_type": form,
+            # questions about earnings releases and 8-Ks are kept for reference under their own split, so that a
+            # run of split "holdout" takes exactly the 10-K / 10-Q questions
+            "split": ("exposed" if q["financebench_id"] in EXPOSED else "holdout" if form in ("10-K", "10-Q") else "out-of-scope"),
+            "in_scope": form in ("10-K", "10-Q"), "doc": q["doc_name"], "form_type": form,
             "fb_question_type": q["question_type"], "fb_reasoning": q.get("question_reasoning"),
             "gold_answer": q["answer"], "gold_justification": q.get("justification"),
             # the same form as the FinanceBench rows of v0: our pages count from 1, FinanceBench's from 0

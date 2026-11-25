@@ -163,7 +163,7 @@ been run once and are used up.
 | file | questions | what it measures | status |
 |---|---|---|---|
 | `ext_finqa.jsonl` | 1,824 (dev 150, holdout 500, reserve 531, reserve-dev 643) | reading one report page (text and a table) and calculating | converted, ingested and checked without the model; not yet run with the model |
-| `ext_financebench.jsonl` | 95 (holdout 71 in scope, 23 out of scope, 1 exposed) | questions over whole 10-K / 10-Q filings of 29 companies not in our corpus | converted; the 57 filings are not ingested yet |
+| `ext_financebench.jsonl` | 95 (holdout 71; 23 about earnings releases and 8-Ks under split `out-of-scope`; 1 exposed) | questions over whole 10-K / 10-Q filings of 29 companies not in our corpus | converted; the 57 filings are not ingested yet |
 
 ### ext_finqa.jsonl - FinQA
 
@@ -228,7 +228,7 @@ reference. Types by FinanceBench's own labels: 56 calculation, 39 fact. 29 compa
 among the project's ten. Documents: `corpus/ext_financebench.json` (57 in-scope PDFs, 128 MB, fetched
 from the pinned commit, not stored here).
 
-- All rows are `holdout` except `fbx-00005`, marked `exposed`: its justification was printed by a
+- The 71 in-scope rows are `holdout`, the 23 others `out-of-scope`, and `fbx-00005` is `exposed`: its justification was printed by a
   field check during preparation, so it is left out of held-out figures.
 - These are questions over whole filings of unseen companies, the closest external check of what the
   system is for. 71 questions is still a small sample: one question is 1.4 points.
