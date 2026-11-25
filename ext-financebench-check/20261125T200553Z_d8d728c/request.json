@@ -1,0 +1,14 @@
+{
+  "note": "No model, no cost: the FinanceBench filings of corpus/ext_financebench.json fetched from the pinned commit, parsed, ingested and embedded in CI (the PDF path was last used in V0). Retrieval is evaluated only on the one question marked 'exposed'; the 94 holdout questions are not touched. Third attempt: the second was cancelled after 23 minutes in PDF parsing to let the augmentation run go first; expect one to two hours.",
+  "label": "ext-financebench-check",
+  "corpus": "corpus/ext_financebench.json",
+  "testset": "eval/testset/ext_financebench.jsonl",
+  "split": "exposed",
+  "pipelines": [],
+  "embedder": "fastembed",
+  "budget_usd": 0.0,
+  "repeats": 1,
+  "retrieval_configs": [
+    "hybrid-bm25-rrf10-report-x-st-multi"
+  ]
+}

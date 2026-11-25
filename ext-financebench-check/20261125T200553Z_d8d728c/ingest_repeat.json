@@ -1,0 +1,645 @@
+{
+  "corpus_version": "ext-financebench-1.0",
+  "db_backend": "psycopg",
+  "migrations": {
+    "applied": [],
+    "skipped": [],
+    "already": [
+      "0001_init.sql",
+      "0002_pgvector.sql",
+      "0003_financial_facts.sql",
+      "0004_chunk_windows.sql",
+      "0005_service.sql",
+      "0006_chunk_terms.sql"
+    ]
+  },
+  "results": [
+    {
+      "doc_key": "3M_2018_10K",
+      "status": "skipped_duplicate",
+      "document_id": 1,
+      "n_chunks": 0,
+      "seconds": 0.0032584667205810547,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "ACTIVISIONBLIZZARD_2019_10K",
+      "status": "skipped_duplicate",
+      "document_id": 2,
+      "n_chunks": 0,
+      "seconds": 0.0020203590393066406,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "ADOBE_2015_10K",
+      "status": "skipped_duplicate",
+      "document_id": 3,
+      "n_chunks": 0,
+      "seconds": 0.0021483898162841797,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "ADOBE_2016_10K",
+      "status": "skipped_duplicate",
+      "document_id": 4,
+      "n_chunks": 0,
+      "seconds": 0.004145622253417969,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "ADOBE_2017_10K",
+      "status": "skipped_duplicate",
+      "document_id": 5,
+      "n_chunks": 0,
+      "seconds": 0.0039370059967041016,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "AES_2022_10K",
+      "status": "skipped_duplicate",
+      "document_id": 6,
+      "n_chunks": 0,
+      "seconds": 0.004435062408447266,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "AMAZON_2017_10K",
+      "status": "skipped_duplicate",
+      "document_id": 7,
+      "n_chunks": 0,
+      "seconds": 0.0012154579162597656,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "AMAZON_2019_10K",
+      "status": "skipped_duplicate",
+      "document_id": 8,
+      "n_chunks": 0,
+      "seconds": 0.0009660720825195312,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "AMCOR_2020_10K",
+      "status": "skipped_duplicate",
+      "document_id": 9,
+      "n_chunks": 0,
+      "seconds": 0.006378650665283203,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "AMCOR_2022_8K_dated-2022-07-01",
+      "status": "skipped_duplicate",
+      "document_id": 10,
+      "n_chunks": 0,
+      "seconds": 0.0007274150848388672,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "AMCOR_2023Q2_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 11,
+      "n_chunks": 0,
+      "seconds": 0.0009686946868896484,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "AMCOR_2023Q4_EARNINGS",
+      "status": "skipped_duplicate",
+      "document_id": 12,
+      "n_chunks": 0,
+      "seconds": 0.0006859302520751953,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "AMCOR_2023_10K",
+      "status": "skipped_duplicate",
+      "document_id": 13,
+      "n_chunks": 0,
+      "seconds": 0.0014882087707519531,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "AMD_2015_10K",
+      "status": "skipped_duplicate",
+      "document_id": 14,
+      "n_chunks": 0,
+      "seconds": 0.0028219223022460938,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "AMERICANWATERWORKS_2020_10K",
+      "status": "skipped_duplicate",
+      "document_id": 15,
+      "n_chunks": 0,
+      "seconds": 0.0019364356994628906,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "AMERICANWATERWORKS_2021_10K",
+      "status": "skipped_duplicate",
+      "document_id": 16,
+      "n_chunks": 0,
+      "seconds": 0.0024614334106445312,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "AMERICANWATERWORKS_2022_10K",
+      "status": "skipped_duplicate",
+      "document_id": 17,
+      "n_chunks": 0,
+      "seconds": 0.002984762191772461,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "BESTBUY_2017_10K",
+      "status": "skipped_duplicate",
+      "document_id": 18,
+      "n_chunks": 0,
+      "seconds": 0.0012128353118896484,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "BESTBUY_2019_10K",
+      "status": "skipped_duplicate",
+      "document_id": 19,
+      "n_chunks": 0,
+      "seconds": 0.0010268688201904297,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "BLOCK_2016_10K",
+      "status": "skipped_duplicate",
+      "document_id": 20,
+      "n_chunks": 0,
+      "seconds": 0.001074075698852539,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "BLOCK_2020_10K",
+      "status": "skipped_duplicate",
+      "document_id": 21,
+      "n_chunks": 0,
+      "seconds": 0.0014395713806152344,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "BOEING_2018_10K",
+      "status": "skipped_duplicate",
+      "document_id": 22,
+      "n_chunks": 0,
+      "seconds": 0.0014371871948242188,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "COCACOLA_2017_10K",
+      "status": "skipped_duplicate",
+      "document_id": 23,
+      "n_chunks": 0,
+      "seconds": 0.0023314952850341797,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "COCACOLA_2021_10K",
+      "status": "skipped_duplicate",
+      "document_id": 24,
+      "n_chunks": 0,
+      "seconds": 0.007349967956542969,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "COCACOLA_2022_10K",
+      "status": "skipped_duplicate",
+      "document_id": 25,
+      "n_chunks": 0,
+      "seconds": 0.007293701171875,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "CORNING_2020_10K",
+      "status": "skipped_duplicate",
+      "document_id": 26,
+      "n_chunks": 0,
+      "seconds": 0.001745462417602539,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "CORNING_2021_10K",
+      "status": "skipped_duplicate",
+      "document_id": 27,
+      "n_chunks": 0,
+      "seconds": 0.0016567707061767578,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "CORNING_2022_10K",
+      "status": "skipped_duplicate",
+      "document_id": 28,
+      "n_chunks": 0,
+      "seconds": 0.0018808841705322266,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "COSTCO_2021_10K",
+      "status": "skipped_duplicate",
+      "document_id": 29,
+      "n_chunks": 0,
+      "seconds": 0.0011751651763916016,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "CVSHEALTH_2018_10K",
+      "status": "skipped_duplicate",
+      "document_id": 30,
+      "n_chunks": 0,
+      "seconds": 0.002178192138671875,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "CVSHEALTH_2022_10K",
+      "status": "skipped_duplicate",
+      "document_id": 31,
+      "n_chunks": 0,
+      "seconds": 0.002399921417236328,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+      "status": "skipped_duplicate",
+      "document_id": 32,
+      "n_chunks": 0,
+      "seconds": 0.0006196498870849609,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FOOTLOCKER_2022_8K_dated_2022-08-19",
+      "status": "skipped_duplicate",
+      "document_id": 33,
+      "n_chunks": 0,
+      "seconds": 0.0007805824279785156,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "GENERALMILLS_2019_10K",
+      "status": "skipped_duplicate",
+      "document_id": 34,
+      "n_chunks": 0,
+      "seconds": 0.0013968944549560547,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "GENERALMILLS_2020_10K",
+      "status": "skipped_duplicate",
+      "document_id": 35,
+      "n_chunks": 0,
+      "seconds": 0.0027322769165039062,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "GENERALMILLS_2022_10K",
+      "status": "skipped_duplicate",
+      "document_id": 36,
+      "n_chunks": 0,
+      "seconds": 0.0016107559204101562,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+      "status": "skipped_duplicate",
+      "document_id": 37,
+      "n_chunks": 0,
+      "seconds": 0.0011446475982666016,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+      "status": "skipped_duplicate",
+      "document_id": 38,
+      "n_chunks": 0,
+      "seconds": 0.0014870166778564453,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+      "status": "skipped_duplicate",
+      "document_id": 39,
+      "n_chunks": 0,
+      "seconds": 0.0009086132049560547,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "JPMORGAN_2021Q1_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 40,
+      "n_chunks": 0,
+      "seconds": 0.002637147903442383,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "JPMORGAN_2022Q2_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 41,
+      "n_chunks": 0,
+      "seconds": 0.0027174949645996094,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "JPMORGAN_2022_10K",
+      "status": "skipped_duplicate",
+      "document_id": 42,
+      "n_chunks": 0,
+      "seconds": 0.006340503692626953,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "JPMORGAN_2023Q2_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 43,
+      "n_chunks": 0,
+      "seconds": 0.0029058456420898438,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "KRAFTHEINZ_2019_10K",
+      "status": "skipped_duplicate",
+      "document_id": 44,
+      "n_chunks": 0,
+      "seconds": 0.0020880699157714844,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "LOCKHEEDMARTIN_2020_10K",
+      "status": "skipped_duplicate",
+      "document_id": 45,
+      "n_chunks": 0,
+      "seconds": 0.0018718242645263672,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "LOCKHEEDMARTIN_2021_10K",
+      "status": "skipped_duplicate",
+      "document_id": 46,
+      "n_chunks": 0,
+      "seconds": 0.0018603801727294922,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "LOCKHEEDMARTIN_2022_10K",
+      "status": "skipped_duplicate",
+      "document_id": 47,
+      "n_chunks": 0,
+      "seconds": 0.0019452571868896484,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "MGMRESORTS_2018_10K",
+      "status": "skipped_duplicate",
+      "document_id": 48,
+      "n_chunks": 0,
+      "seconds": 0.001961946487426758,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "MGMRESORTS_2020_10K",
+      "status": "skipped_duplicate",
+      "document_id": 49,
+      "n_chunks": 0,
+      "seconds": 0.001882314682006836,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "MGMRESORTS_2022Q4_EARNINGS",
+      "status": "skipped_duplicate",
+      "document_id": 50,
+      "n_chunks": 0,
+      "seconds": 0.001219034194946289,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "MGMRESORTS_2022_10K",
+      "status": "skipped_duplicate",
+      "document_id": 51,
+      "n_chunks": 0,
+      "seconds": 0.0021147727966308594,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "MGMRESORTS_2023Q2_10Q",
+      "status": "skipped_duplicate",
+      "document_id": 52,
+      "n_chunks": 0,
+      "seconds": 0.0011107921600341797,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "MICROSOFT_2016_10K",
+      "status": "skipped_duplicate",
+      "document_id": 53,
+      "n_chunks": 0,
+      "seconds": 0.001112222671508789,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "MICROSOFT_2023_10K",
+      "status": "skipped_duplicate",
+      "document_id": 54,
+      "n_chunks": 0,
+      "seconds": 0.0010178089141845703,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "NETFLIX_2015_10K",
+      "status": "skipped_duplicate",
+      "document_id": 55,
+      "n_chunks": 0,
+      "seconds": 0.0008764266967773438,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "NETFLIX_2017_10K",
+      "status": "skipped_duplicate",
+      "document_id": 56,
+      "n_chunks": 0,
+      "seconds": 0.0009112358093261719,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "NIKE_2018_10K",
+      "status": "skipped_duplicate",
+      "document_id": 57,
+      "n_chunks": 0,
+      "seconds": 0.0011730194091796875,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "NIKE_2019_10K",
+      "status": "skipped_duplicate",
+      "document_id": 58,
+      "n_chunks": 0,
+      "seconds": 0.0010945796966552734,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "NIKE_2021_10K",
+      "status": "skipped_duplicate",
+      "document_id": 59,
+      "n_chunks": 0,
+      "seconds": 0.0010519027709960938,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "NIKE_2023_10K",
+      "status": "skipped_duplicate",
+      "document_id": 60,
+      "n_chunks": 0,
+      "seconds": 0.0032379627227783203,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "PAYPAL_2022_10K",
+      "status": "skipped_duplicate",
+      "document_id": 61,
+      "n_chunks": 0,
+      "seconds": 0.003966093063354492,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "PEPSICO_2023Q1_EARNINGS",
+      "status": "skipped_duplicate",
+      "document_id": 62,
+      "n_chunks": 0,
+      "seconds": 0.001520395278930664,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "PEPSICO_2023_8K_dated-2023-05-05",
+      "status": "skipped_duplicate",
+      "document_id": 63,
+      "n_chunks": 0,
+      "seconds": 0.0005826950073242188,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "PEPSICO_2023_8K_dated-2023-05-30",
+      "status": "skipped_duplicate",
+      "document_id": 64,
+      "n_chunks": 0,
+      "seconds": 0.001956939697265625,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "ULTABEAUTY_2023Q4_EARNINGS",
+      "status": "skipped_duplicate",
+      "document_id": 65,
+      "n_chunks": 0,
+      "seconds": 0.0005908012390136719,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "ULTABEAUTY_2023_10K",
+      "status": "skipped_duplicate",
+      "document_id": 66,
+      "n_chunks": 0,
+      "seconds": 0.004338979721069336,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "WALMART_2018_10K",
+      "status": "skipped_duplicate",
+      "document_id": 67,
+      "n_chunks": 0,
+      "seconds": 0.002101898193359375,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "WALMART_2019_10K",
+      "status": "skipped_duplicate",
+      "document_id": 68,
+      "n_chunks": 0,
+      "seconds": 0.005734443664550781,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "WALMART_2020_10K",
+      "status": "skipped_duplicate",
+      "document_id": 69,
+      "n_chunks": 0,
+      "seconds": 0.0016624927520751953,
+      "error": null,
+      "stats": {}
+    }
+  ],
+  "totals": {
+    "documents": 69,
+    "ready": 69,
+    "failed": 0,
+    "chunks": 21622
+  }
+}
