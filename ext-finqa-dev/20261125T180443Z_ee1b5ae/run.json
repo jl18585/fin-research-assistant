@@ -1,0 +1,20 @@
+{
+  "code_sha": "ee1b5aef2f2f6080a831e5cf1715ac6c8d58a4e3",
+  "dirty_files": 0,
+  "python": "3.11.18",
+  "packages": {
+    "pdfplumber": "0.11.11",
+    "psycopg": "3.3.9",
+    "fastembed": "0.9.1",
+    "onnxruntime": "1.32.0",
+    "pydantic": "2.14.4",
+    "numpy": "2.4.6"
+  },
+  "psql": "psql (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg26.04+2)",
+  "corpus": "ext-finqa-1.0",
+  "db_backend": "psycopg",
+  "embedder": "fastembed",
+  "generation": "ran: v3-fixed-k20-haiku55",
+  "testset": "ext_finqa.jsonl",
+  "split": "dev"
+}
