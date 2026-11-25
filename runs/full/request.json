@@ -1,16 +1,14 @@
 {
-  "note": "Check of a wording change, development rows only: the 24 generated net-margin questions of the development part, which now say that net income attributable to the company is meant (5 of them were graded wrong in aug-dev/20261125T191844Z_a2ebc76 on the difference between attributable and consolidated net income). One round. Spend cap 0.15 USD (expected about 0.08).",
-  "label": "aug-recheck",
-  "corpus": "corpus/v1.json",
-  "testset": "eval/testset/aug_v1_recheck.jsonl",
-  "pipelines": [
-    "v3-fixed-k20-haiku55"
-  ],
+  "note": "No model, no cost: FinanceBench filings fetched, parsed, ingested and embedded in CI; retrieval evaluated only on the one question marked 'exposed'. Fourth attempt. The third ingested 69 of 69 filings (21,622 chunks, repeat ingest added nothing) and then stopped at the page-alignment check, which demanded that page + 1 be the best match for every evidence item; one item of an earnings release matches page + 2 slightly better while page + 1 still holds 0.755 of its text. The check now tests the score at + 1. Embedding 21,622 chunks is expected to take about an hour.",
+  "label": "ext-financebench-check",
+  "corpus": "corpus/ext_financebench.json",
+  "testset": "eval/testset/ext_financebench.jsonl",
+  "split": "exposed",
+  "pipelines": [],
   "embedder": "fastembed",
-  "budget_usd": 0.15,
+  "budget_usd": 0.0,
   "repeats": 1,
   "retrieval_configs": [
     "hybrid-bm25-rrf10-report-x-st-multi"
-  ],
-  "split": "dev"
+  ]
 }
