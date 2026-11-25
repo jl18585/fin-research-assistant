@@ -95,21 +95,22 @@ V1 那类题上的错误回答率没有重新验收（v0.4 在 V1 的 36 题上�
 - 没修的：引用写到相邻块时验证器删掉结论、剩下的回答答非所问或变成拒答（v2-f02，两次）；两问式题目开头的 Yes/No 对着第二问（v1-fb-00216、v1-fb-00807，固定流程，1 轮）。
 - 模型费用：V3 $2.19（预算 $2.5），全项目累计约 $5.04。
 
-## V4a 服务与可靠性：开发中（2026-11-24 起）
+## V4a 服务与可靠性：已交付（2026-11-25），八项门槛全部达到
 
-范围和八项门槛在 `docs/version-plan.md` 的 V4 一节。已有（都在 `dev`，CI 通过）：
+报告：`reports/v4a-service-and-reliability.md`。结果：`ci-results` 分支 `v4-load/20261124T235707Z_5c98b79/`（优化前后压测）、
+`v4-load/20261124T232408Z_6a60e48/`（第一次压测）、`v4-faults/20261125T002001Z_c373d3a/`（故障注入）。本版没有模型费用。
 
-- 服务核心 `app/service/`：任务队列（`jobs.py`，PostgreSQL 表，`FOR UPDATE SKIP LOCKED` 领取、重试退避、超时回收、排队锁）、
-  上传校验与三层去重（`uploads.py`）、工作进程逻辑（`tasks.py`）、提问服务（`questions.py`：缓存、失败不返回半成品、落库）、日志（`log.py`）。
-- 接口 `app/api/main.py`（FastAPI，六个接口，API key，X-Request-ID），工作进程 `app/worker.py`，`docker compose up` 起 db + api + worker。
-- 分段计时 `app/trace.py`（六段，互不重叠，随答案入库，响应头 Server-Timing）。
-- 桩模型 `app/llm/stub.py`（从摘录里抽一句作答，可设固定延迟或注入失败）。
-- 压测与故障注入工具 `loadtest/`；工作流 `service-run`（改 `runs/service/request.json` 触发，结果进 `ci-results` 的 `v4-load/`、`v4-faults/`）。
-- 一次优化：BM25 的词频改为入库时写表（迁移 0006 `chunk_terms`），`FRA_BM25=unnest` 可切回旧实现对比。
-- 开发机没有 FastAPI，接口测试和整套服务只在 GitHub Actions 上运行；服务核心的测试在本地 PostgreSQL 上也能跑。
-- 没有用 Procrastinate、Locust、Alembic、testcontainers，各自的替代做法和理由写在 V4a 报告里。
+- 接口 `app/api/main.py`（FastAPI，六个接口，API key，X-Request-ID），工作进程 `app/worker.py`，`docker compose up -d --build --wait` 起 db + api + worker。
+- 服务核心 `app/service/`：`jobs.py`（队列在 `ingest_jobs` 表里：`FOR UPDATE SKIP LOCKED` 领取、退避重试、超时回收、排队锁）、`uploads.py`（校验与三层去重）、
+  `tasks.py`、`questions.py`（缓存、失败不出半成品、落库）、`runtime.py`（环境变量）、`log.py`。分段计时 `app/trace.py`。桩模型 `app/llm/stub.py`。
+- 压测与故障注入：`loadtest/`；工作流 `service-run`（改 `runs/service/request.json` 触发）。
+- BM25 词频入库时写表（迁移 0006 `chunk_terms`），`FRA_BM25=unnest` 可切回旧实现；全部 198 道测试题上新旧分数相同。
+- 压测（桩模型固定 0.8 秒，2 核运行器）：50 个并发吞吐 8.98 → 35.24 题/秒，p95 9.19 → 1.74 秒，错误率 0。故障注入 4 / 4 符合预期。
+- **没做的**：验收过的 V3 配置（向量 + 真实模型）经服务跑一次；真实模型压测；OpenTelemetry 的 SDK 和导出器；连接池。
+- 开发机没有 FastAPI：接口测试和整套服务只在 GitHub Actions 上运行；服务核心的测试本地也能跑。
+- 没有用 Procrastinate、Locust、Alembic、testcontainers，替代做法和理由在报告第 3 节。
 
-待做：读压测前后对比和故障注入的结果，V4-6（经接口与直接调用的结果一致）、README 的曲线和表、V4a 报告。
+**等负责人决定（V4b）**：1. 真实模型经服务跑（20 题冒烟约 $0.07；低并发压测约 $0.6–0.9）；2. 线上部署（云主机或平台账号）；3. 5–10 人两周试用。
 
 ## 验收之后做的（`reports/v1c-after-acceptance.md`）
 
@@ -128,11 +129,10 @@ V1 那类题上的错误回答率没有重新验收（v0.4 在 V1 的 36 题上�
 
 ## 还没做的
 
-1. **V4 服务与运行质量**（下一版）：FastAPI 接口、数据模型与迁移、后台任务与去重、追踪与日志、失败处理、压测、故障恢复、部署。范围和门槛见 `docs/version-plan.md` 的 V4 一节。
-2. 验证器：引文在别的已展示块里逐字存在时改正引用编号（v2-f02）；删掉结论后剩下的内容不再回答题目时应当拒答而不是照发。
-3. 两问式题目的结论句（v1-fb-00216、v1-fb-00807）；速动比率口径；v1-fb-00476 被"错误前提"规则误拒；v1-fb-01028 检索未命中。
-4. 解析器 "$493%" 单元格合并；"Item 15(a)(3)" 标题；引用编号的结构化输出。
-5. 没有采纳、因此仍然存在的限制：语料 12 家公司 84 份文件；题目多为自写；出题评分一人；V1 那类文字题没有重新验收。
+1. V4b（等决定，见上）。
+2. 不等决定可以做的：连接池与线程池（50 个并发时请求在线程池外排队约 0.4 秒）；验证器对"引用写到相邻块"的处理（v2-f02）；对照需求清单的最终逐项核验。
+3. V3 遗留：两问式题目的结论句；速动比率口径；v1-fb-00476 误拒；v1-fb-01028 检索未命中；解析器 "$493%"；引用编号的结构化输出。
+4. 没有采纳、因此仍然存在的限制：语料 12 家公司 84 份文件；题目多为自写；出题评分一人；V1 那类文字题没有重新验收。
 
 ## 怎么跑
 

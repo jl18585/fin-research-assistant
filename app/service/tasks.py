@@ -21,6 +21,17 @@ class ConnectionLost(RuntimeError):
     """The worker's database connection stopped working; the caller should open a new one."""
 
 
+def readable_parse_error(error: str | None) -> str:
+    """The parser's exception, with a plain sentence in front for the cases a user can act on."""
+    detail = error or "no detail"
+    low = detail.casefold()
+    if "password" in low or "encrypt" in low:
+        return f"the PDF is password-protected and cannot be read ({detail})"
+    if "no /root" in low or "eof" in low or "not a pdf" in low or "syntax" in low:
+        return f"the file is damaged or is not a complete PDF ({detail})"
+    return f"the file could not be parsed ({detail})"
+
+
 def worker_name() -> str:
     return f"{socket.gethostname()}:{os.getpid()}:{uuid.uuid4().hex[:6]}"
 
@@ -53,7 +64,7 @@ def run_job(db: Database, job: Job, worker: str, *, embedder: Embedder | None = 
                     res = ingest_document(db, up["stored_path"], DocMeta(source_format=up["source_format"], **fields))
                     if res.status == "failed":
                         # the file was read and could not be parsed: trying again cannot change that
-                        status = jobs.fail(db, job.id, worker, res.error or "the file could not be parsed", retryable=False)
+                        status = jobs.fail(db, job.id, worker, readable_parse_error(res.error), retryable=False)
                     else:
                         db.execute("UPDATE uploads SET document_id = %(d)s::bigint WHERE id = %(u)s::bigint",
                                    {"d": res.document_id, "u": up["id"]})

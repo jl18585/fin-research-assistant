@@ -131,7 +131,10 @@ def test_unparseable_file_fails_with_a_reason_and_others_go_on(db, tmp_path, mon
     monkeypatch.setattr(pipeline, "_parse", parse)
     assert tasks.work(db, worker="w1", poll_seconds=0, max_jobs=5) == 2
     failed, fine = jobs.get(db, bad.job.id), jobs.get(db, good.job.id)
-    assert failed.status == "failed" and failed.attempts == 1 and "encrypted" in failed.error
+    assert failed.status == "failed" and failed.attempts == 1
+    assert failed.error.startswith("the PDF is password-protected and cannot be read (ValueError: file is encrypted")
+    assert tasks.readable_parse_error("PdfminerException: PDFPasswordIncorrect").startswith("the PDF is password-protected")
+    assert tasks.readable_parse_error("KeyError: 'x'") == "the file could not be parsed (KeyError: 'x')"
     assert fine.status == "succeeded"
     # sending the bad file again queues a fresh attempt instead of pointing at the failed job for ever
     retry = uploads.submit(db, content=_html("bad one"), filename="bad.html", meta={**META, "doc_key": "ACME_BAD"},
@@ -198,3 +201,25 @@ def test_bm25_from_stored_term_frequencies_equals_bm25_from_the_tsvector(db, tmp
     assert rows == {"zebra": 2, "quagga": 1}
     db.execute("DELETE FROM chunks WHERE id = %(id)s::bigint", {"id": chunk})
     assert db.query("SELECT count(*) AS n FROM chunk_terms WHERE chunk_id = %(id)s::bigint", {"id": chunk})[0]["n"] == 0
+
+
+@needs_db
+def test_embed_job_follows_the_parse_job_when_an_embedder_is_configured(db, tmp_path):
+    has_vectors = db.query("SELECT 1 AS x FROM information_schema.columns WHERE table_name = 'chunks' "
+                           "AND column_name = 'embedding' AND table_schema = current_schema()")
+    if not has_vectors:
+        pytest.skip("pgvector is not available in this database")
+    from app.retrieval.embedder import HashingEmbedder
+    sub = uploads.submit(db, content=_html("embed me"), filename="e.html", meta={**META, "doc_key": "ACME_EMB"}, upload_dir=tmp_path)
+    assert tasks.work(db, worker="w", poll_seconds=0, max_jobs=5, embedder=HashingEmbedder()) == 2
+    rows = db.query("SELECT kind, status FROM ingest_jobs WHERE upload_id = %(u)s::bigint ORDER BY id", {"u": sub.upload_id})
+    assert rows == [{"kind": "parse", "status": "succeeded"}, {"kind": "embed", "status": "succeeded"}]
+    missing = db.query("SELECT count(*) AS n FROM chunks c JOIN documents d ON d.id = c.document_id "
+                       "WHERE d.doc_key = 'ACME_EMB' AND c.embedding IS NULL")[0]["n"]
+    assert missing == 0
+    # a worker without an embedding model does not retry an embed job for ever
+    again = uploads.submit(db, content=_html("embed me too"), filename="e2.html", meta={**META, "doc_key": "ACME_EMB2"}, upload_dir=tmp_path)
+    assert tasks.work(db, worker="w", poll_seconds=0, max_jobs=1, embedder=HashingEmbedder()) == 1      # parse only
+    assert tasks.work(db, worker="w2", poll_seconds=0, max_jobs=5) == 1                                   # embed, no model
+    rows = db.query("SELECT kind, status, attempts FROM ingest_jobs WHERE upload_id = %(u)s::bigint ORDER BY id", {"u": again.upload_id})
+    assert rows[1] == {"kind": "embed", "status": "failed", "attempts": 1}

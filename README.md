@@ -8,7 +8,8 @@ Plan: `project-a-financial-research-assistant.md`. Requirements and their status
 
 ## Status
 
-V0 to V3 are delivered; V4 (service, load and fault testing, deployment) is next. Each version has an acceptance
+V0 to V3 and the service part of V4 (API, ingest worker, load and fault tests) are delivered; real-model load,
+deployment and a user trial (V4b) wait for decisions. Each version has an acceptance
 report in `reports/` with what was measured and how. Current state and how to pick up: `docs/STATUS.md`.
 
 | Version | Scope | Result |
@@ -17,6 +18,7 @@ report in `reports/` with what was measured and how. Current state and how to pi
 | V1 | fact questions over 70 EDGAR filings, citations, abstention | 7 of 8 thresholds met; wrong-answer rate 0.111 against 0.10 (`reports/v1-acceptance.md`) |
 | V2 | calculations by a restricted tool, inputs traced to cited chunks | all 6 thresholds met (`reports/v2-acceptance.md`) |
 | V3 | questions that need several filings; fixed pipeline against a LangGraph agent | 4 of 5 thresholds met; the agent falls 0.13 short on V2's fact questions (`reports/v3-acceptance.md`) |
+| V4a | HTTP API, background ingest with dedupe, cache, tracing, load and fault tests | all 8 thresholds met, with a stub model and keyword retrieval; the evaluated configuration has not yet been run through the service (`reports/v4a-service-and-reliability.md`) |
 
 The numbers below come from small, self-written or sampled question sets graded by one person. They show that the
 kinds of question listed can be answered and where the system fails; they are not an overall accuracy.
@@ -73,6 +75,41 @@ question in 18 does not separate them. The fixed pipeline stays the default; the
 59 cases, 134 instances in 43 grade files. `python eval/failure_summary.py --cases` lists every case. Five questions screened out for disputed references are
 not counted.
 
+### Service: load (V4a)
+
+Stub model with a fixed 0.8 s latency, answer cache off, 21 filings, 30 questions, closed loop, 120 s per level,
+on a 2-vCPU CI runner that also runs the load generator. Every request returned 200. The first run showed
+retrieval as the only segment that grew with concurrency; the BM25 query was unpacking each candidate chunk's
+word list. Reading stored term counts instead gives the same scores (checked on all 198 test questions).
+
+| Users | Before: questions/s | p50 / p95 (s) | After: questions/s | p50 / p95 (s) |
+|---|---|---|---|---|
+| 1 | 1.08 | 0.92 / 1.02 | 1.20 | 0.83 / 0.84 |
+| 5 | 4.92 | 0.99 / 1.30 | 5.83 | 0.86 / 0.91 |
+| 10 | 8.14 | 1.11 / 1.92 | 11.39 | 0.87 / 0.97 |
+| 20 | 8.84 | 2.14 / 3.67 | 19.84 | 1.01 / 1.20 |
+| 50 | 8.98 | 5.47 / 9.19 | 35.24 | 1.39 / 1.74 |
+
+![Latency and throughput against concurrency, before and after](docs/img/v4a-load.png)
+
+Where one request's time goes (six segments are recorded with every answer; with the stub there is no
+calculation and no reranker, so those two are empty here):
+
+![Time of one request by segment](docs/img/v4a-request-breakdown.png)
+
+These numbers measure the service's own overhead. With a real model (5 to 8 s per question, rate limits) the
+model is the bottleneck, and that run has not been made.
+
+### Service: fault injection (V4a, each fault injected once)
+
+| Fault | Observed | Recovery |
+|---|---|---|
+| Model endpoint accepts requests and never answers (3 s timeout, 2 attempts) | 8 of 8 requests: 504 `model_timeout` after 8.07 s; 429 gives 503, 500 gives 502; no partial answer stored | next request after the endpoint answers again |
+| Database connection cut for 24 s (Toxiproxy) | 3,865 of 3,865 requests: 503 `database_unavailable` within 0.02 s; `/healthz` 503 | 0.04 s after the connection is back, no restart |
+| Database cut for 6 s during an ingest | job succeeds on its second attempt; one document, 298 chunks, none twice | about 2 s after the connection is back |
+| Empty file, file over the size limit, HTML named .pdf, password-protected PDF | first three refused at upload (422 / 413 / 415 with a reason); the PDF's job fails with the reason; a valid file sent alongside is ingested | n/a |
+| Worker killed (SIGKILL) while ingesting a 4.9 MB filing | job taken up again, second attempt succeeds; one document, 344 chunks, none twice | 25.2 s, of which 20 s is the job's time limit |
+
 ## Run the tests
 
 ```bash
@@ -82,21 +119,26 @@ bash scripts/dev_db.sh reset                          # local PostgreSQL 16, rol
 FRA_TEST_DATABASE_URL=postgresql://fra:fra@127.0.0.1:5432/fra python -m pytest -q   # + integration tests
 ```
 
-## Run V0 on the real filings
+## Run the service
 
-The full run (pgvector, embeddings, EDGAR, model calls) is the `full-run` GitHub Actions workflow; results
-are committed to the `ci-results` branch. Locally, with PostgreSQL + pgvector and network access:
+```bash
+docker compose up -d --build --wait            # PostgreSQL + API (port 8000) + ingest worker; stub model, keyword retrieval
+python scripts/e2e_http.py --key local-dev-key # upload, ingest, cited answer, cache, ten concurrent uploads, new version
+```
+
+`POST /v1/documents`, `GET /v1/jobs/{id}`, `POST /v1/questions`, `GET /v1/answers/{id}`, `GET /v1/eval-runs`, `GET /healthz`.
+Settings are environment variables, listed at the top of `app/service/runtime.py` (`FRA_LLM=anthropic` with
+`ANTHROPIC_API_KEY` for real answers; `FRA_EMBEDDER=fastembed` for vector retrieval).
+
+## Run an evaluation on the real filings
+
+The full run (pgvector, embeddings, EDGAR, model calls) is the `full-run` GitHub Actions workflow: change
+`runs/full/request.json` on `dev`; results are committed to the `ci-results` branch. Load and fault tests are the
+`service-run` workflow (`runs/service/request.json`). Locally, with PostgreSQL + pgvector and network access:
 
 ```bash
 pip install pydantic numpy "psycopg[binary]" pdfplumber fastembed beautifulsoup4 lxml
 SEC_USER_AGENT="Name email" bash scripts/run_all.sh /path/to/data        # ANTHROPIC_API_KEY optional
-```
-
-Keyword retrieval only, no network beyond a local FinanceBench clone:
-
-```bash
-git clone --filter=blob:none --no-checkout https://github.com/patronus-ai/financebench /path/to/financebench
-EMBEDDER=none PIPELINES="" FB_CLONE=/path/to/financebench bash scripts/run_all.sh /path/to/data
 ```
 
 ## Layout
