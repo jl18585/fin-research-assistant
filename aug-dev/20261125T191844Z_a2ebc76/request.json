@@ -1,0 +1,16 @@
+{
+  "note": "Plan A, step 3: the development part of eval/testset/aug_v1_run.jsonl on the V1 corpus with the default fixed pipeline - 300 sampled rewordings of the 198 own questions (reference unchanged) and the 80 development rows of the generated questions (67 answerable, 13 unanswerable). One round. Spend cap 1.50 USD (expected about 1.33). The 83 holdout rows are not touched. This is also the first run of the own-corpus questions with the validator changes made on FinQA development questions.",
+  "label": "aug-dev",
+  "corpus": "corpus/v1.json",
+  "testset": "eval/testset/aug_v1_run.jsonl",
+  "pipelines": [
+    "v3-fixed-k20-haiku55"
+  ],
+  "embedder": "fastembed",
+  "budget_usd": 1.5,
+  "repeats": 1,
+  "retrieval_configs": [
+    "hybrid-bm25-rrf10-report-x-st-multi"
+  ],
+  "split": "dev"
+}
