@@ -1,0 +1,133 @@
+{
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "prompt_version": "x1",
+    "calls": 24,
+    "unusable_replies": 0,
+    "tokens_in": 8315,
+    "tokens_out": 3768,
+    "cost_usd": 0.002715
+  },
+  "queries": {
+    "What was Adobe's net profit margin in fiscal 2020, taking net income attributable to Adobe?": [
+      "net income attributable to Adobe total revenue net margin percentage",
+      "consolidated statements of income total revenue net income attributable to Adobe Systems Incorporated diluted earnings per share",
+      "Net income attributable to Adobe was $X billion for fiscal 2020, representing X% of total revenue"
+    ],
+    "What was Adobe's net profit margin in fiscal 2021, taking net income attributable to Adobe?": [
+      "net income attributable to Adobe total revenue net income margin",
+      "consolidated statements of income total revenue net income attributable to Adobe Inc. diluted earnings per share",
+      "Net income attributable to Adobe was $X million for fiscal 2021 on total revenue of $X million"
+    ],
+    "What was Boeing's net profit margin in fiscal 2021, taking net income attributable to Boeing?": [
+      "net earnings attributable to Boeing total revenues net margin consolidated statements of operations",
+      "consolidated statements of operations revenues product sales service revenues net earnings attributable to Boeing",
+      "Net earnings attributable to Boeing were $X billion, or $X per share, on total revenues of $X billion in 2021"
+    ],
+    "What was Boeing's net profit margin in fiscal 2022, taking net income attributable to Boeing?": [
+      "net income attributable to Boeing total revenues net earnings margin",
+      "consolidated statements of operations revenues cost of products cost of services net earnings attributable to Boeing",
+      "Net earnings attributable to Boeing were $X billion, or $X per diluted share, on total revenues of $X billion in 2022"
+    ],
+    "What was Best Buy's net profit margin in fiscal 2021, taking net income attributable to Best Buy?": [
+      "net earnings attributable to Best Buy net sales net earnings margin fiscal 2021",
+      "consolidated statements of earnings net revenue cost of sales net earnings attributable to Best Buy co., inc. diluted earnings per share",
+      "Net earnings attributable to Best Buy were $X billion, or X% of revenue, in fiscal 2021"
+    ],
+    "What was Best Buy's net profit margin in fiscal 2023, taking net income attributable to Best Buy?": [
+      "net earnings attributable to Best Buy net revenue net earnings margin fiscal 2023",
+      "consolidated statements of earnings revenue cost of sales net earnings attributable to Best Buy co., inc.",
+      "Net earnings attributable to Best Buy were $X billion, or X% of revenue, for fiscal 2023"
+    ],
+    "What was Johnson & Johnson's net profit margin in fiscal 2021, taking net income attributable to Johnson & Johnson?": [
+      "net earnings attributable to Johnson & Johnson net sales net earnings margin",
+      "consolidated statements of earnings net earnings attributable to Johnson & Johnson sales to customers cost of products sold",
+      "Net earnings attributable to Johnson & Johnson were $X billion, or $X per share, in 2021 on sales to customers of $X billion"
+    ],
+    "What was 3M's net profit margin in fiscal 2021, taking net income attributable to 3M?": [
+      "net income attributable to 3M net sales profit margin percentage of sales",
+      "consolidated statement of income net sales cost of sales operating income net income attributable to 3M common stockholders",
+      "Net income attributable to 3M was $X billion on net sales of $X billion in 2021, resulting in a net profit margin of X percent"
+    ],
+    "What was PepsiCo's net profit margin in fiscal 2020, taking net income attributable to PepsiCo?": [
+      "net income attributable to PepsiCo net revenue profit margin fiscal 2020 consolidated statement of income",
+      "consolidated statements of income net revenue cost of sales selling general and administrative expenses net income attributable to PepsiCo",
+      "Net income attributable to PepsiCo was $X billion in 2020 on net revenue of $X billion"
+    ],
+    "What was Pfizer's net profit margin in fiscal 2022, taking net income attributable to Pfizer?": [
+      "net income attributable to Pfizer total revenues net margin 2022",
+      "consolidated statements of income revenues cost of sales net income attributable to Pfizer Inc. common shareholders",
+      "Net income attributable to Pfizer Inc. common shareholders was $X billion in 2022 on revenues of $X billion"
+    ],
+    "What was Verizon's net profit margin in fiscal 2021, taking net income attributable to Verizon?": [
+      "net income attributable to Verizon operating revenues net income margin consolidated statements of income",
+      "consolidated statements of income operating revenues total operating expenses net income attributable to Verizon net income attributable to noncontrolling interests",
+      "Net income attributable to Verizon was $X billion in 2021 on total operating revenues of $X billion"
+    ],
+    "What was Verizon's net profit margin in fiscal 2022, taking net income attributable to Verizon?": [
+      "net income attributable to Verizon operating revenues net income margin profitability",
+      "consolidated statements of income operating revenues total operating expenses net income attributable to Verizon",
+      "Net income attributable to Verizon was $X billion, compared to $Y billion in 2021, on total operating revenues of $Z billion"
+    ],
+    "Which company had the higher net profit margin in fiscal 2021, Boeing or Best Buy, and what were the two margins (net income attributable to each company, divided by its revenue)?": [
+      "total revenues net earnings (loss) attributable to company net income margin",
+      "consolidated statements of operations total revenues cost of sales operating income net income attributable to common shareholders",
+      "Net income attributable to the company for fiscal 2021 was $X million on total revenues of $X million."
+    ],
+    "Which company had the higher net profit margin in fiscal 2022, Boeing or Best Buy, and what were the two margins (net income attributable to each company, divided by its revenue)?": [
+      "net earnings attributable to Boeing total revenues net margin consolidated statements of operations 2022",
+      "consolidated statements of operations Best Buy revenue net earnings attributable to Best Buy fiscal 2022 income statement",
+      "Boeing net loss attributable to Boeing 2022 revenues of $X billion net margin of X percent; Best Buy net earnings of $X million on revenue of $X billion in fiscal 2022"
+    ],
+    "Which company had the higher net profit margin in fiscal 2021, Best Buy or Johnson & Johnson, and what were the two margins (net income attributable to each company, divided by its revenue)?": [
+      "net earnings net sales consolidated statements of earnings net income revenue fiscal 2021 Best Buy",
+      "consolidated statements of income net earnings total revenues Johnson & Johnson fiscal 2021 net earnings attributable",
+      "Best Buy net earnings were $X or X% of revenue in fiscal 2021; Johnson & Johnson net earnings were $X billion on sales of $X billion in 2021"
+    ],
+    "Which company had the higher net profit margin in fiscal 2022, Best Buy or Johnson & Johnson, and what were the two margins (net income attributable to each company, divided by its revenue)?": [
+      "net earnings as a percentage of revenue net profit margin fiscal 2022 consolidated statements of income",
+      "consolidated statements of earnings net earnings attributable to company total revenue net sales cost of sales",
+      "Net earnings were $X billion, or X% of total revenue, in fiscal 2022 compared with prior year"
+    ],
+    "Which company had the higher net profit margin in fiscal 2021, Johnson & Johnson or 3M, and what were the two margins (net income attributable to each company, divided by its revenue)?": [
+      "net earnings as a percentage of sales net profit margin Johnson & Johnson 2021 annual report",
+      "consolidated statements of earnings net sales net earnings attributable to company net earnings per share",
+      "Net earnings attributable to the Company were $X billion, or X% of net sales, in 2021 compared with $X billion in 2020"
+    ],
+    "Which company had the higher net profit margin in fiscal 2022, Johnson & Johnson or 3M, and what were the two margins (net income attributable to each company, divided by its revenue)?": [
+      "net earnings attributable to company net sales total revenues net income margin fiscal 2022",
+      "consolidated statements of income net sales cost of products sold net earnings attributable to company diluted earnings per share",
+      "Net earnings attributable to the Company were $X billion in 2022 on net sales of $X billion, compared with $X billion in 2021."
+    ],
+    "Which company had the higher net profit margin in fiscal 2021, 3M or PepsiCo, and what were the two margins (net income attributable to each company, divided by its revenue)?": [
+      "net income attributable to 3M company net sales net profit margin fiscal 2021 consolidated statement of income",
+      "consolidated statement of income net revenue net income attributable to PepsiCo fiscal 2021 selected financial data",
+      "Net income attributable to the company was $X billion on net sales of $X billion in 2021, resulting in a net profit margin of X percent"
+    ],
+    "Which company had the higher net profit margin in fiscal 2022, 3M or PepsiCo, and what were the two margins (net income attributable to each company, divided by its revenue)?": [
+      "net income attributable to common shareholders net sales net margin selected financial data",
+      "consolidated statement of income net sales cost of sales net income attributable to company",
+      "Net income attributable to the company was $X billion in 2022, compared with net revenue of $X billion, a net margin of X%"
+    ],
+    "Which company had the higher net profit margin in fiscal 2022, PepsiCo or Pfizer, and what were the two margins (net income attributable to each company, divided by its revenue)?": [
+      "PepsiCo net income attributable to PepsiCo total net revenue consolidated statements of income 2022",
+      "Pfizer net income attributable to Pfizer Inc common shareholders revenues consolidated statements of income 2022",
+      "net income attributable to common shareholders as a percentage of revenues net profit margin fiscal 2022 X billion revenue X billion net income"
+    ],
+    "Which company had the higher net profit margin in fiscal 2021, Pfizer or Verizon, and what were the two margins (net income attributable to each company, divided by its revenue)?": [
+      "net income attributable to Pfizer total revenues net profit margin fiscal 2021 consolidated statements of operations",
+      "consolidated statements of income Verizon operating revenues net income attributable to Verizon 2021 selected financial data",
+      "net income attributable to common stockholders divided by total revenues net margin 2021 X percent of revenues"
+    ],
+    "Which company had the higher net profit margin in fiscal 2022, Pfizer or Verizon, and what were the two margins (net income attributable to each company, divided by its revenue)?": [
+      "net income attributable to Pfizer total revenues net profit margin consolidated statements of income 2022",
+      "consolidated statements of income revenues net income attributable to common stockholders provision for taxes on income",
+      "Pfizer reported 2022 revenues of $X billion and net income attributable to Pfizer Inc. of $X billion"
+    ],
+    "Which company had the higher net profit margin in fiscal 2021, Verizon or Adobe, and what were the two margins (net income attributable to each company, divided by its revenue)?": [
+      "net income attributable to common stockholders total revenues net margin fiscal 2021",
+      "consolidated statements of income total revenue net income attributable to company line items provision for income taxes",
+      "Net income attributable to the company was $X million for fiscal 2021 on total revenue of $X million"
+    ]
+  }
+}

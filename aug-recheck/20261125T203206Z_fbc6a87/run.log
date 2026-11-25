@@ -1,0 +1,97 @@
+code=fbc6a87d35cc3b77a93e3414d3f50d33f2534473 dirty_files=0 out=/home/runner/work/_temp/data/results/20261125T203206Z_fbc6a87 corpus=v1.json testset=aug_v1_recheck.jsonl split=dev embedder=fastembed pipelines=[v3-fixed-k20-haiku55]
+ok (corpus-raw) ADOBE_2020_10K.html  3,594,723 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q3_10Q.html  1,816,782 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q2_10Q.html  1,902,277 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2023Q1_10Q.html  1,597,163 bytes  sha256 matches manifest
+ok (corpus-raw) ADOBE_2022Q3_10Q.html  2,334,687 bytes  sha256 matches manifest
+ingested           ADOBE_2020_10K               chunks=  302    2.2s
+ingested           ADOBE_2023Q3_10Q             chunks=  148    1.3s
+ingested           ADOBE_2023Q2_10Q             chunks=  146    1.1s
+ingested           ADOBE_2023Q1_10Q             chunks=  144    1.2s
+ingested           ADOBE_2022Q3_10Q             chunks=  153    1.3s
+totals: {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+totals: {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+repeat ingest: no new rows {'documents': 70, 'ready': 70, 'failed': 0, 'chunks': 16006}
+{"files": 81, "values_read": 16045, "values_outside_corpus": 14503, "facts_loaded": 1542, "documents_with_facts": 70, "documents_in_corpus": 70, "by_concept": {"Assets": 154, "CashAndCashEquivalentsAtCarryingValue": 138, "EarningsPerShareDiluted": 267, "Liabilities": 98, "NetIncomeLoss": 270, "Opera
+{"facts": 1542, "found_in_tables": 1535, "found_only_in_prose": 0, "not_found": 7, "by_concept": {"Assets": {"facts": 154, "in_tables": 147, "only_in_prose": 0}, "CashAndCashEquivalentsAtCarryingValue": {"facts": 138, "in_tables": 138, "only_in_prose": 0}, "EarningsPerShareDiluted": {"facts": 267, "in_tables": 267, "only_in_prose": 0}, "Liabilities": {"facts": 98, "in_tables": 98, "only_in_prose": 0}, "NetIncomeLoss": {"facts": 270, "in_tables": 270, "only_in_prose": 0}, "OperatingIncomeLoss": {"facts": 177, "in_tables": 177, "only_in_prose": 0}, "RevenueFromContractWithCustomerExcludingAssessedTax": {"facts": 104, "in_tables": 104, "only_in_prose": 0}, "Revenues": {"facts": 167, "in_tables": 167, "only_in_prose": 0}, "StockholdersEquity": {"facts": 167, "in_tables": 167, "only_in_prose": 0}}}
+[0;93m2026-11-25 20:34:29.854955030 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 11.88it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 11.86it/s]
+embedding cache: 16006 reused, 0 computed
+embedded 16006 chunks with BAAI/bge-small-en-v1.5 (fastembed 0.9.1) in 38.3s; table now: {'n': 16006, 'with_embedding': 16006}
+[0;93m2026-11-25 20:35:10.206131803 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+hybrid-bm25-rrf10-report-x-st-multi run_id=1 n_answerable=24 passage={'recall@5': 1.0, 'recall@10': 1.0, 'recall@20': 1.0, 'recall@50': 1.0} page={'recall@5': 0.0, 'recall@10': 0.0, 'recall@20': 0.0, 'recall@50': 0.0}
+    calculation passage {'n': 12, 'recall@5': 1.0, 'recall@10': 1.0, 'recall@20': 1.0, 'recall@50': 1.0}
+    multidoc passage {'n': 12, 'recall@5': 1.0, 'recall@10': 1.0, 'recall@20': 1.0, 'recall@50': 1.0}
+    unanswerable with zero hits: 0/0  median latency 1189.3 ms
+query expansion: {"model": "claude-haiku-5-5", "prompt_version": "x1", "calls": 24, "unusable_replies": 0, "tokens_in": 8315, "tokens_out": 3768, "cost_usd": 0.002715}
+[0;93m2026-11-25 20:35:43.891391847 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+gen-net-margin-ADBE-2020 answered  auto=True  in= 35669 out=  938   4728ms  "Adobe's fiscal 2020 net profit margin was 40.88%, calculated as net income of $5,260 milli"
+gen-net-margin-ADBE-2021 answered  auto=True  in= 36873 out=  897   4836ms  "Adobe's fiscal 2021 net profit margin was 30.55%, computed as net income of $4,822 million"
+gen-net-margin-BA-2021 answered  auto=True  in= 34740 out= 1006   4652ms  "Boeing's net profit margin in fiscal 2021, using net income attributable to Boeing Shareho"
+gen-net-margin-BA-2022 answered  auto=True  in= 39302 out= 1448   7072ms  "Boeing's FY2022 net profit margin was -7.41%, a net loss. This is net loss attributable to"
+gen-net-margin-BBY-2021 answered  auto=True  in= 46121 out= 1171   6111ms  "Best Buy's FY2021 net profit margin was 3.8%, computed as net earnings of $1,798 million o"
+gen-net-margin-BBY-2023 answered  auto=True  in= 45423 out= 1751   8808ms  "Best Buy's fiscal 2023 net profit margin was 3.06%, calculated as net earnings of $1,419 m"
+gen-net-margin-JNJ-2021 answered  auto=True  in= 40403 out= 1510   7157ms  "Johnson & Johnson's fiscal 2021 net profit margin was 22.26%, computed as net earnings of "
+gen-net-margin-MMM-2021 answered  auto=True  in= 36406 out=  671   4104ms  "3M's FY2021 net profit margin, using net income attributable to 3M, was 16.75%, computed a"
+gen-net-margin-PEP-2020 answered  auto=True  in= 36862 out=  713   3723ms  "PepsiCo's net profit margin for fiscal 2020, taking net income attributable to PepsiCo ove"
+gen-net-margin-PFE-2022 answered  auto=True  in= 45947 out= 1008   5086ms  "Pfizer's FY2022 net profit margin, using net income attributable to Pfizer Inc. common sha"
+gen-net-margin-VZ-2021 answered  auto=True  in= 36320 out= 1088   5502ms  "Verizon's net profit margin for fiscal 2021, using net income attributable to Verizon, was"
+gen-net-margin-VZ-2022 answered  auto=True  in= 41292 out=  688   3791ms  "Verizon's FY2022 net profit margin, using net income attributable to Verizon over total op"
+gen-higher-net-margin-BA-BBY-2021 answered  auto=True  in= 40960 out= 2775  11990ms  "Best Buy had the higher net profit margin in fiscal 2021, at 3.8%, compared with Boeing's "
+gen-higher-net-margin-BA-BBY-2022 answered  auto=True  in= 43983 out= 2376  10358ms  'Best Buy had the higher net profit margin in fiscal 2022, at 4.74%, compared with -7.41% f'
+gen-higher-net-margin-BBY-JNJ-2021 answered  auto=True  in= 46164 out= 2017   8584ms  'Johnson & Johnson had the higher net profit margin in fiscal 2021, at 22.26%, compared wit'
+gen-higher-net-margin-BBY-JNJ-2022 answered  auto=True  in= 47682 out= 2297   9622ms  'Johnson & Johnson had the higher net profit margin in fiscal 2022, at 18.9% (net earnings '
+gen-higher-net-margin-JNJ-MMM-2021 answered  auto=True  in= 43324 out= 2185   9182ms  'Johnson & Johnson had the higher fiscal 2021 net profit margin, at 22.26% (net earnings of'
+gen-higher-net-margin-JNJ-MMM-2022 answered  auto=True  in= 44452 out= 2353  10034ms  'Johnson & Johnson had the higher FY2022 net profit margin, at 18.9%, compared with 16.88% '
+gen-higher-net-margin-MMM-PEP-2021 answered  auto=True  in= 42208 out= 1652   7350ms  "3M had the higher net profit margin in fiscal 2021, at 16.75% versus PepsiCo's 9.59%. 3M's"
+gen-higher-net-margin-MMM-PEP-2022 answered  auto=True  in= 43886 out= 2269   9893ms  "3M had the higher fiscal 2022 net profit margin, at 16.88% versus PepsiCo's 10.31%. These "
+gen-higher-net-margin-PEP-PFE-2022 answered  auto=True  in= 48018 out= 2331   9281ms  'Pfizer had the higher net profit margin in fiscal 2022: 31.27%, versus 10.31% for PepsiCo.'
+gen-higher-net-margin-PFE-VZ-2021 answered  auto=True  in= 52448 out= 2551  10662ms  "Pfizer had the higher net profit margin in fiscal 2021, at 27.04% versus Verizon's 16.51%."
+gen-higher-net-margin-PFE-VZ-2022 answered  auto=True  in= 50760 out= 2174   9107ms  'Pfizer had the higher net profit margin in fiscal 2022: 31.27%, compared with 15.53% for V'
+gen-higher-net-margin-VZ-ADBE-2021 answered  auto=True  in= 39986 out= 2674  11293ms  'Adobe had the higher net profit margin in fiscal 2021: 30.55% (net income of $4,822 millio'
+{
+  "state": "complete",
+  "abort_reason": null,
+  "n_questions": 24,
+  "n_planned": 24,
+  "status_counts": {
+    "answered": 24,
+    "abstained": 0,
+    "failed": 0
+  },
+  "by_type": {
+    "calculation": {
+      "n": 12,
+      "answered": 12,
+      "abstained": 0,
+      "failed": 0,
+      "auto_correct": 12,
+      "auto_ungraded": 0
+    },
+    "multidoc": {
+      "n": 12,
+      "answered": 12,
+      "abstained": 0,
+      "failed": 0,
+      "auto_correct": 12,
+      "auto_ungraded": 0
+    }
+  },
+  "abstain_recall_unanswerable": null,
+  "model_abstained_then_validator": {
+    "model_answered_validator_blocked": 0,
+    "model_abstained": 0
+  },
+  "tokens_in": 1019229,
+  "tokens_out": 40543,
+  "cache_read_tokens": 558221,
+  "cache_write_tokens": 437471,
+  "cost_usd": 0.082893,
+  "median_latency_ms_total": 8584,
+  "median_latency_ms_model": 7121,
+  "median_tokens_in": 43324
+}
+generation: ran: v3-fixed-k20-haiku55
+{'code_sha': 'fbc6a87d35cc3b77a93e3414d3f50d33f2534473', 'dirty_files': 0, 'python': '3.11.18', 'packages': {'pdfplumber': '0.11.11', 'psycopg': '3.3.9', 'fastembed': '0.9.1', 'onnxruntime': '1.32.0', 'pydantic': '2.14.4', 'numpy': '2.4.6'}, 'psql': 'psql (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg26.04+2)', 'corpus': 'v1.0', 'db_backend': 'psycopg', 'embedder': 'fastembed', 'generation': 'ran: v3-fixed-k20-haiku55', 'testset': 'aug_v1_recheck.jsonl', 'split': 'dev'}
+done: /home/runner/work/_temp/data/results/20261125T203206Z_fbc6a87
