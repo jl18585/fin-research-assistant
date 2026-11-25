@@ -1,0 +1,208 @@
+code=89b7092193b7e2763691b60ea8162a142fd08e2f dirty_files=0 out=/home/runner/work/_temp/data/results/20261125T183328Z_89b7092 corpus=ext_finqa.json testset=ext_finqa.jsonl split=dev embedder=fastembed pipelines=[v3-fixed-k20-haiku55]
+ok (rebuilt)   428 FinQA pages, each equal to its sha256 in the manifest
+ingested           FINQA_WRK_2018_P107          chunks=    4    0.1s
+ingested           FINQA_ZBH_2008_P57           chunks=    5    0.0s
+ingested           FINQA_ZBH_2009_P58           chunks=    4    0.1s
+ingested           FINQA_ZBH_2015_P57           chunks=    5    0.0s
+ingested           FINQA_ZBH_2017_P71           chunks=    5    0.0s
+totals: {'documents': 428, 'ready': 428, 'failed': 0, 'chunks': 1593}
+totals: {'documents': 428, 'ready': 428, 'failed': 0, 'chunks': 1593}
+repeat ingest: no new rows {'documents': 428, 'ready': 428, 'failed': 0, 'chunks': 1593}
+[0;93m2026-11-25 18:33:40.681630680 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 5 files: 100%|██████████| 5/5 [00:01<00:00,  3.21it/s]Fetching 5 files: 100%|██████████| 5/5 [00:01<00:00,  3.21it/s]
+embedding cache: 1593 reused, 0 computed
+embedded 1593 chunks with BAAI/bge-small-en-v1.5 (fastembed 0.9.1) in 6.3s; table now: {'n': 1593, 'with_embedding': 1593}
+[0;93m2026-11-25 18:33:49.866986299 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+hybrid-bm25-rrf10-report-x-st-multi run_id=1 n_answerable=150 passage={'recall@5': 1.0, 'recall@10': 1.0, 'recall@20': 1.0, 'recall@50': 1.0} page={'recall@5': 1.0, 'recall@10': 1.0, 'recall@20': 1.0, 'recall@50': 1.0}
+    calculation passage {'n': 150, 'recall@5': 1.0, 'recall@10': 1.0, 'recall@20': 1.0, 'recall@50': 1.0}
+    unanswerable with zero hits: 0/0  median latency 996.4 ms
+query expansion: {"model": "claude-haiku-5-5", "prompt_version": "x1", "calls": 150, "unusable_replies": 0, "tokens_in": 49270, "tokens_out": 23692, "cost_usd": 0.016773}
+[0;93m2026-11-25 18:36:38.733730423 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+fq-AAL-2013-p15-1 answered  auto=True  in=  7565 out=  963   4762ms  'The ratio of total flight attendants to pilots in 2013 is about 1.61 (24,800 flight attend'
+fq-AAP-2011-p28-3 answered  auto=False in=  8124 out= 2069   9370ms  "On January 3, 2009, AAP's lowest cumulative return point, Advance Auto Parts stood at 97.2"
+fq-AAPL-2008-p78-2 answered  auto=True  in=  9061 out= 1576   7272ms  'The average change in unrealized gains on derivative instruments over 2006 to 2008 was $5,'
+fq-ABMD-2004-p26-2 answered  auto=True  in=  9416 out=  883   4893ms  'Payments due after five years (thereafter) are about 15.47% of total future minimum lease '
+fq-ABMD-2006-p75-2 answered  auto=True  in=  9002 out= 1664   7766ms  'The office closing charge was about 4.6 percent of 2006 rent expense. The netherlands offi'
+fq-ABMD-2009-p56-2 answered  auto=False in= 10128 out= 1341   6743ms  'About 34.41% of total contractual obligations is due in less than one year, which is the c'
+fq-ADBE-2018-p86-2 abstained auto=False in=  4868 out=  571   3278ms  ''
+fq-ADBE-2018-p86-3 answered  auto=True  in=  9690 out= 1862   8942ms  'Total gross unrecognized tax benefits decreased by 3.06% in fiscal 2017, from $178413 thou'
+fq-ADI-2011-p50-1 answered  auto=True  in=  9652 out= 1498   6556ms  'The fair value of the forward exchange contracts asset fell by 65.93% from fiscal 2010 to '
+fq-ADI-2011-p81-2 answered  auto=True  in=  9250 out= 1124   5325ms  'The total deferred compensation plan investments increased by $17,720 thousand, from $8,69'
+fq-AES-2003-p52-2 answered  auto=False in=  9105 out= 2365  10416ms  'Three asset sales closed in the October to December 2003 window: Medway Power Limited ($78'
+fq-AES-2016-p185-3 answered  auto=False in=  5023 out= 1320   6102ms  'The maximum redemption price on the dp&l preferred stock was $103 per share, with a range '
+fq-AES-2016-p185-4 answered  auto=True  in= 10002 out= 1235   5719ms  'Total redeemable stock of subsidiaries rose by $244 million, from $538 million at December'
+fq-AES-2016-p191-2 answered  auto=True  in= 10107 out= 1184   5688ms  'Unrecognized tax benefits fell by about 1.07% from $373 million at December 31, 2015 to $3'
+fq-ALXN-2007-p104-2 answered  auto=True  in=  8290 out= 1219   5957ms  'The minimum annual rental payment rose about 1.27% from 2010 to 2011, from 3,160 to 3,200 '
+fq-AMAT-2013-p18-1 abstained auto=False in=  4789 out=  224   1699ms  ''
+fq-AMT-2008-p32-1 answered  auto=True  in=  8380 out= 1299   5766ms  'As of February 13, 2009, AMT had 397,097,677 outstanding common shares and 499 registered '
+fq-AMT-2008-p32-4 answered  auto=False in=  8477 out= 1261   5909ms  'The share price fell about 22.61% from the Q4 2008 high of $37.28 to the February 13, 2009'
+fq-AMT-2010-p34-4 answered  auto=False in=  8017 out= 1317   6095ms  'In the quarter ended September 30, 2010, the share price moved from a high of $52.11 to a '
+fq-ANSS-2013-p55-3 answered  auto=True  in=  8501 out=  857   4320ms  'Global headquarters operating leases make up about 47.32% of total contractual obligations'
+fq-AON-2009-p46-2 answered  auto=True  in=  4569 out=  610   3288ms  'The lowest segment operating income is 846, for the year ended December 31, 2008. The 2009'
+fq-AON-2009-p48-1 answered  auto=True  in=  8924 out= 1430   6793ms  'Consulting segment revenue fell about 6.56% from 2008 to 2009, going from 1356 to 1267 (th'
+fq-AON-2009-p48-4 abstained auto=False in=  4479 out=  438   2879ms  ''
+fq-APD-2013-p36-2 answered  auto=True  in=  7693 out= 1480   6853ms  'The 2012 sales to operating income ratio is 9.42, computed as sales of 420.1 divided by op'
+fq-APD-2016-p96-2 answered  auto=True  in=  7413 out= 2043   8525ms  'Read literally as short-term borrowings alone, they were 15.03% of total debt at 30 Septem'
+fq-APD-2019-p48-2 answered  auto=False in=  4911 out= 1241   5841ms  'The excerpts give three 2018 cash flow results, all from continuing operations: operating '
+fq-APTV-2014-p49-1 answered  auto=False in=  4058 out= 1157   5854ms  'On December 31, 2011, the automotive supplier peer group index value was 89.27, the lowest'
+fq-AWK-2013-p132-1 answered  auto=True  in=  7576 out= 1187   5723ms  'The ratio of the other postretirement benefit obligation effect to the service and interes'
+fq-BDX-2018-p82-1 answered  auto=True  in=  7927 out= 1324   6049ms  'The average pension service cost for 2016 to 2018 was $109 million, the mean of the 2018 ('
+fq-BKR-2017-p103-1 answered  auto=True  in=  8880 out= 1125   5280ms  'The expense relating to the acceleration of equity awards was 40.54% of stock based compen'
+fq-BLK-2012-p37-1 answered  auto=True  in=  9807 out= 1279   5443ms  'Americas long-term retail/hnw AUM was 73.86% of total long-term retail/hnw AUM at December'
+fq-BLK-2013-p124-2 answered  auto=True  in= 11607 out= 2034   9250ms  'Read literally as notes maturing on or before 2017, the carrying value is $2,448 million, '
+fq-BLK-2013-p125-1 answered  auto=True  in= 10404 out=  921   4779ms  'The 2014 operating lease commitment is $135 million, which is 10.5% of the total future mi'
+fq-BLK-2014-p119-3 answered  auto=True  in= 11436 out= 2209  10048ms  'About 15.15% of total long-term borrowings matures within 24 months of December 31, 2014: '
+fq-BLK-2014-p119-4 answered  auto=True  in= 11471 out= 2172   9329ms  'About 29.29% of total long-term borrowings is due within 36 months of December 31, 2014, b'
+fq-BLL-2007-p47-1 answered  auto=False in= 15114 out= 2294  10748ms  'Payments to participants in the unfunded German plans are expected to be approximately $13'
+fq-BLL-2007-p47-4 abstained auto=False in= 10173 out= 1787   7921ms  ''
+fq-CDNS-2006-p30-2 answered  auto=False in=  7740 out= 1762   7580ms  'The S&P 500 cumulative return from December 2001 to December 2005 was 16.61%, rising from '
+fq-CDNS-2012-p30-3 answered  auto=False in=  7724 out= 1691   7897ms  'The Nasdaq Composite return from 1/3/2009 (the fiscal 2008 year-end column) to 12/29/2012 '
+fq-CDNS-2018-p31-2 answered  auto=True  in= 22305 out= 4844  21489ms  "Cadence's cumulative 5-year total return was higher than the Nasdaq Composite's at 12/29/2"
+fq-CMCSA-2015-p64-2 answered  auto=False in=  4639 out= 1097   5147ms  'The Clearwire gain was recorded in 2013, not 2014, so it is not part of the 2014 investmen'
+fq-CME-2012-p70-2 answered  auto=True  in= 12287 out= 1131   5710ms  'Assessment powers make up 72.66% of the minimum total assets available for default at Dece'
+fq-CME-2012-p70-3 answered  auto=True  in= 12317 out= 1333   6382ms  'Guaranty fund contributions of $2899.5 million were about 26.42% of the $10973.1 million m'
+fq-DISCA-2012-p39-2 answered  auto=True  in=  9420 out= 1255   5837ms  'Discovery Channel has 246 million international subscribers and TLC Real Time and Travel &'
+fq-DISCA-2012-p39-3 answered  auto=False in=  9373 out= 1825   8942ms  'Total 2012 consolidated revenues were about $4,424.32 million. This is derived by dividing'
+fq-DRE-2009-p72-1 answered  auto=False in=  4510 out=  839   4234ms  'Duke Realty granted 1,583,616 restricted stock units (RSUs) in 2009, at a weighted average'
+fq-DVN-2014-p85-2 abstained auto=False in=  3791 out=  653   3707ms  ''
+fq-ETFC-2014-p26-3 answered  auto=True  in=  7300 out= 1846   8013ms  "The ratio was 1.49: the S&P 500 index value of 205.14 at 12/14 divided by E*TRADE's cumula"
+fq-ETR-2002-p86-1 answered  auto=True  in=  9170 out= 2233  10005ms  'Read literally, from 2005 (base) to 2004 the change is 71.18%, since the 2004 maturities a'
+fq-ETR-2004-p213-3 answered  auto=True  in=  8460 out= 1263   6075ms  'Net revenue for Entergy Louisiana rose by $50.8 million in 2003, from $922.9 million in 20'
+fq-ETR-2008-p249-1 answered  auto=True  in=  7843 out=  843   4447ms  "About 10.4% of Entergy's total employees work at Entergy Arkansas: 1,526 of 14,669 people "
+fq-ETR-2011-p324-2 abstained auto=False in=  9594 out= 2791  12354ms  ''
+fq-ETR-2013-p118-2 answered  auto=True  in=  8983 out= 1771   8509ms  "Entergy's long-term debt maturities for 2014, 2015 and 2016 total $1,766,791 thousand, or "
+fq-ETR-2013-p118-4 answered  auto=True  in= 13278 out= 2457  11173ms  "Entergy Louisiana's lease obligations of $149 million equal about 38.66% of the $385,373 t"
+fq-ETR-2015-p131-1 answered  auto=True  in=  9054 out= 1180   5710ms  'Annual long-term debt maturities rose by 275.57% from 2016 to 2017, from $204079 thousand '
+fq-ETR-2016-p418-3 answered  auto=True  in=  4070 out=  858   4340ms  'Yes. The transmission revenue change added $7.0 million to net revenue, more than the $5.4'
+fq-EW-2016-p79-1 answered  auto=True  in=  8751 out=  859   4370ms  'Goodwill represented about 80.88% of the total cash purchase price net of cash acquired ($'
+fq-EW-2016-p79-4 answered  auto=True  in=  8774 out= 1089   5262ms  'IPR&D represented about 59.36% of the total cash purchase price net of cash acquired ($190'
+fq-EW-2016-p94-3 answered  auto=True  in=  8732 out= 1201   5710ms  'Fair value per share rose from $18.13 in 2015 to $31.00 in 2016, a 70.99% increase. The pe'
+fq-FBHS-2017-p23-1 abstained auto=False in=  4678 out=  532   3103ms  ''
+fq-FIS-2007-p91-1 answered  auto=True  in=  9298 out= 1422   6829ms  'Unrecognized tax benefits rose during 2007 by 11,918,000 (in dollars, about $11.9 million)'
+fq-FIS-2007-p94-1 answered  auto=True  in=  8686 out= 1275   5934ms  'About 25.32 percent of the total future minimum operating lease payments are due in 2009: '
+fq-GIS-2012-p64-2 answered  auto=True  in=  9949 out= 1485   6720ms  'U.S. commercial paper makes up 78.25% of total notes payable at May 27, 2012 ($412.0 milli'
+fq-GPN-2009-p70-3 answered  auto=True  in=  8750 out= 2196   9331ms  'About 96.04% of the assets acquired are non-tangible: goodwill plus customer-related and c'
+fq-GPN-2017-p77-4 abstained auto=False in=  4505 out=  453   2687ms  ''
+fq-GS-2012-p165-2 answered  auto=True  in=  9005 out=  974   4698ms  'Goodwill and identifiable intangible assets were about 23.62% of total other assets in 201'
+fq-GS-2016-p70-1 answered  auto=True  in= 10026 out=  936   4934ms  'Total staff at period-end fell by 2,400, from 36,800 at December 2015 to 34,400 at Decembe'
+fq-GS-2017-p106-4 answered  auto=True  in=  9451 out= 1142   5083ms  'The estimated sensitivity to a one basis point increase in credit spreads on derivatives ('
+fq-HIG-2008-p318-1 answered  auto=True  in= 10648 out= 1980   9089ms  'Life operations accounted for 43.89% of the 2008 total in the statutory capital and surplu'
+fq-HIG-2008-p318-3 answered  auto=True  in= 15692 out= 2826  13390ms  'Total statutory capital fell by $2,138 million, from $15,915 million in 2007 to $13,777 mi'
+fq-HII-2017-p104-1 answered  auto=True  in=  9825 out= 1145   5065ms  'The unamortized debt issuance costs associated with the senior notes fell by about 21.05% '
+fq-HII-2017-p104-4 answered  auto=True  in=  9850 out= 1367   5860ms  'The ratio of the state income tax credit carry-forward deferred tax asset to the state net'
+fq-HII-2017-p124-2 answered  auto=False in=  4313 out=  800   4076ms  'The equity compensation plans approved by security holders had 4087587 securities remainin'
+fq-HII-2017-p124-3 answered  auto=True  in=  8669 out= 1658   7214ms  'The ratio is about 1.06: the 2012 plan stock rights (28,763) are slightly more than the 20'
+fq-HOLX-2012-p113-1 answered  auto=True  in=  9864 out= 1632   8449ms  'About 99.89% of the gen-probe purchase price was paid in cash. The purchase price table sh'
+fq-HUM-2017-p133-1 answered  auto=True  in=  9379 out= 1419   6389ms  'The February 2017 accelerated share repurchase was $1.5 billion of the $2.25 billion repur'
+fq-INTC-2013-p29-4 answered  auto=True  in=  8939 out=  922   4571ms  "About 92.86 percent of Intel's total U.S. facilities square footage is owned: 29.9 million"
+fq-INTC-2013-p33-1 answered  auto=True  in=  9887 out= 1877   8395ms  'The filing describes revenue for 2013 as down 1% from 2012. Net revenue for the 2013 fisca'
+fq-INTC-2013-p33-2 answered  auto=True  in=  9872 out= 1409   6583ms  'Restructuring and asset impairment charges of $240 million were about 0.46 percent of Inte'
+fq-IP-2005-p19-2 answered  auto=True  in= 10071 out=  956   4587ms  'Industry segment operating profits rose by $306 million between 2003 and 2004, from $1734 '
+fq-IP-2005-p35-2 answered  auto=True  in= 10623 out= 1351   6192ms  'Total debt to be repaid fell by $262 million, from $570 million in 2007 to $308 million in'
+fq-IP-2005-p35-4 answered  auto=True  in= 10522 out= 1401   6879ms  'Total debt was about 25.58% of total contractual obligations in the 2006 column, the first'
+fq-IP-2007-p31-2 answered  auto=True  in= 15176 out= 2972  13201ms  'European industrial packaging net sales were about 20.3% of total industrial packaging sal'
+fq-IPG-2008-p21-4 answered  auto=True  in=  7483 out= 1879   8736ms  'The October 2008 outflow is $177,926.96, computed as 29704 shares times $5.99 average pric'
+fq-IPG-2008-p62-2 answered  auto=True  in=  7915 out= 1251   5803ms  'The total restructuring liability decreased by $19 million, from $31.8 million at December'
+fq-JKHY-2014-p30-2 answered  auto=True  in=  8215 out= 1562   7427ms  'The JKHY index rose 16.85% from 2009 to 2010, from 100.00 to 116.85. These are cumulative '
+fq-JPM-2007-p157-2 answered  auto=True  in= 11329 out=  948   4651ms  'Total additions to MSRs rose by $994 million, from $2,139 million in 2006 to $3,133 millio'
+fq-JPM-2008-p85-1 answered  auto=True  in= 10255 out=  651   3321ms  'Tier 2 capital was about 26.32% of total capital at December 31, 2008. Tier 2 capital of $'
+fq-JPM-2018-p110-1 answered  auto=True  in= 11123 out= 2124   9323ms  'Read literally, the period-end AFS investment securities balances average $221,866 million'
+fq-KHC-2016-p23-3 answered  auto=True  in=  9649 out= 1192   5725ms  "About 31.33% of the company's owned manufacturing and processing facilities are in the res"
+fq-L-2015-p59-3 answered  auto=True  in= 11709 out= 2234  10502ms  'The S&P 500 index grew by 80.75% from 2010 to 2015, rising from a value of 100.0 to 180.75'
+fq-LKQ-2010-p84-3 answered  auto=False in=  4450 out=  764   4174ms  'The future minimum lease commitments due in 2014 were $37,660 thousand at December 31, 201'
+fq-LKQ-2018-p83-2 answered  auto=True  in= 14293 out= 2202  10471ms  'The warranty reserve increased by 3,517 thousand dollars in 2017, from a balance of $19,63'
+fq-LLY-2018-p63-2 answered  auto=True  in=  8912 out=  822   4277ms  'Raw materials and supplies rose about 3.62% from 2017 to 2018, from 488.8 to 506.5 (the ta'
+fq-LLY-2018-p63-3 answered  auto=True  in=  9003 out= 1930   8560ms  'Finished products were 23.97% of the total inventory on the replacement-cost basis (the ta'
+fq-LMT-2006-p90-1 answered  auto=True  in= 14089 out= 2810  12185ms  'About 26.18% of the future minimum operating lease commitments at December 31, 2006 (for l'
+fq-LMT-2006-p90-4 answered  auto=True  in= 14084 out= 2967  13352ms  'About 23.09% of the future minimum operating lease commitments at December 31, 2006 (for l'
+fq-LMT-2010-p42-2 answered  auto=True  in= 10308 out= 1106   4931ms  'Net cash provided by operating activities rose by about 11.79% in 2010 compared with 2009,'
+fq-LMT-2010-p42-3 answered  auto=True  in= 10267 out= 1650   6874ms  'The net change in cash in 2010 was a decrease of $135 million, computed as operating cash '
+fq-LMT-2017-p80-1 answered  auto=True  in= 10013 out= 1911   8438ms  'The average weighted average common shares outstanding for diluted computations over 2015 '
+fq-MAS-2018-p35-1 answered  auto=True  in=  9436 out= 1477   6348ms  'The adjusted operating profit margin was 0.6 percentage points higher in 2017 (15.7%) than'
+fq-MO-2012-p44-1 answered  auto=True  in= 11164 out= 1314   6192ms  'The higher charges related to tobacco and health judgments of $87 million were about 73.11'
+fq-MO-2012-p44-2 answered  auto=True  in= 11142 out= 1661   7334ms  'The cost reduction initiatives, shown as marketing, administration and research savings of'
+fq-MRO-2007-p149-2 answered  auto=True  in= 11972 out= 2109   9809ms  'If the 2008 increase in development costs matched the 2007 increase, 2008 development cost'
+fq-MRO-2008-p69-1 answered  auto=True  in= 10028 out= 1331   5718ms  'The high WTI crude oil price was $145.29 per barrel and the high Western Canadian Select p'
+fq-MRO-2008-p69-2 answered  auto=True  in= 10076 out= 1085   5122ms  'WTI crude oil fell by $111.42 per barrel between July 3 and December 19, 2008, from $145.2'
+fq-MRO-2009-p139-2 answered  auto=True  in=  4837 out=  412   2494ms  'The highest net rental expense was $267 million, in 2008. The other years were $257 millio'
+fq-MRO-2009-p56-3 answered  auto=True  in=  9917 out= 1355   6143ms  'The Henry Hub natural gas benchmark fell by about 41.84 percent from 2007 to 2009, from $6'
+fq-MRO-2015-p18-4 answered  auto=True  in=  7439 out= 1186   5581ms  'About 98.04% of undeveloped acres expiring in 2017 were in Africa: total Africa acreage of'
+fq-MS-2017-p74-2 answered  auto=True  in= 10346 out=  887   4124ms  'Institutional securities made up 62.7% of the 2016 total average common equity attribution'
+fq-MSI-2009-p65-1 answered  auto=True  in=  9901 out= 1986   9107ms  'The excerpts do not state consolidated net sales directly. Dividing the 2009 mobile device'
+fq-NKE-2016-p37-1 answered  auto=True  in= 18423 out= 2938  11785ms  "About 83.64% of the company's cash, cash equivalents and short-term investments was held b"
+fq-NWS-2016-p61-1 answered  auto=False in=  9489 out= 1954   9151ms  'Interest, net for fiscal 2016 was about $43.52 million. This is the prior-year figure impl'
+fq-OKE-2008-p86-1 answered  auto=True  in=  9707 out=  907   3977ms  'The net fair value of derivatives outstanding rose by $233,629 thousand, from $25,171 thou'
+fq-PM-2015-p38-2 answered  auto=True  in= 10615 out= 1674   7503ms  'The weighted-average discount rate for non-U.S. pension plans fell from 1.92% in 2014 to 1'
+fq-PM-2017-p38-1 answered  auto=True  in=  4647 out=  648   3498ms  'Operating income increased by $688 million, from $10,815 million in 2016 to $11,503 millio'
+fq-PM-2018-p24-3 answered  auto=True  in= 11683 out= 2360  11066ms  'The five-year percentage return on PMI common stock from December 31, 2013 to December 31,'
+fq-PM-2018-p31-1 answered  auto=True  in= 10587 out= 1273   5710ms  'The 2019 pre-tax pension and postretirement expense is expected to be about 28.12% higher '
+fq-PNC-2009-p41-4 answered  auto=False in= 10098 out= 1337   6184ms  'About 80.71% of total commercial mortgages were carried at fair value at December 31, 2009'
+fq-PNC-2009-p46-1 answered  auto=True  in= 10593 out= 2623  12757ms  'The table is titled market street commitments by credit rating, so its shares describe com'
+fq-PNC-2009-p46-3 abstained auto=False in=  5312 out=  548   3280ms  ''
+fq-PNC-2011-p78-1 answered  auto=True  in= 10440 out= 1341   5668ms  'The average unpaid principal balance of loans sold as a participant in these programs was '
+fq-PNC-2011-p78-3 answered  auto=True  in= 10435 out= 1679   7384ms  'The unpaid principal balance of participant loans fell by $0.2 billion, from $13.2 billion'
+fq-PNC-2011-p87-3 abstained auto=False in=  5188 out=  896   4746ms  ''
+fq-PNC-2013-p112-2 answered  auto=True  in=  9977 out= 1368   6134ms  'Unfunded commitments were 6.3 percent of total equity investments at December 31, 2012 ($6'
+fq-PNC-2015-p159-1 answered  auto=True  in=  8161 out= 1590   6809ms  'The ALLL on total purchased impaired loans fell by $0.6 billion, from $0.9 billion at Dece'
+fq-PNC-2016-p177-1 answered  auto=True  in=  8672 out=  986   4582ms  'Total commercial lending was about 66.05% of total commitments to extend credit and other '
+fq-PNC-2018-p171-2 answered  auto=False in= 13740 out= 1642   7621ms  'Total commitments to extend credit and other commitments were $181612 million at December '
+fq-PPG-2013-p40-4 answered  auto=True  in=  9994 out=  843   4271ms  'Research and development net rose 5.84% from 2011 to 2012, going from $428 million to $453'
+fq-RSG-2015-p142-1 answered  auto=True  in=  8979 out=  676   3506ms  'The ratio of 2016 hedged gallons to 2017 hedged gallons is 2.25, since 27,000,000 gallons '
+fq-RSG-2015-p142-2 answered  auto=True  in=  9018 out= 1225   5505ms  'The aggregate fair value of outstanding fuel hedges grew about 9.88% from 2014 to 2015, ri'
+fq-RSG-2017-p138-1 answered  auto=True  in=  8496 out= 1635   7410ms  'The debt-to-equity ratio based on the 2017 actual asset allocation is 2.33, using 70% debt'
+fq-RSG-2017-p142-2 answered  auto=True  in=  8909 out=  796   4075ms  'The weighted average cost per share rose by 31.47% from 2016 to 2017, from $48.56 to $63.8'
+fq-SPGI-2018-p74-1 answered  auto=True  in= 10382 out= 2750  11298ms  "Combined, the 2017-to-2018 ratio of the two pension trusts' assets is 1.12. Read per trust"
+fq-STT-2009-p73-1 answered  auto=True  in=  8756 out=  879   4267ms  'Amortized cost rose by about 23.13% in 2009, from $60,786 million in 2008 to $74,843 milli'
+fq-STZ-2006-p68-3 answered  auto=True  in= 10773 out= 1889   8758ms  'Goodwill is 34.31% of the robert mondavi total assets acquired, which were $1,848,575 thou'
+fq-SYY-2019-p9-1 answered  auto=True  in=  9597 out= 1637   6882ms  'The share of sales to restaurants rose by 1 percentage point, from 61% in 2017 to 62% in 2'
+fq-TROW-2010-p22-4 answered  auto=True  in=  9937 out= 1570   6805ms  'Cash and cash equivalents plus mutual fund investment holdings are at least 57.69% of tang'
+fq-UNP-2007-p65-1 answered  auto=True  in=  9228 out=  689   3547ms  "About 7.06% of UNP's total debt maturities as of December 31, 2007 was due in 2009 ($542 m"
+fq-UNP-2007-p65-2 answered  auto=True  in=  9171 out= 1419   6696ms  'About 7.16% of total debt is due in 2011: $550 million of the $7,680 million total debt ma'
+fq-UNP-2008-p79-1 answered  auto=True  in=  9473 out= 1453   6903ms  'The value of the interest retained by UPRI decreased by about 8.49 percent, from $471 mill'
+fq-UNP-2013-p54-1 answered  auto=True  in=  9053 out= 1054   5361ms  'Agricultural revenue was 16.66% of total freight revenues in 2012 ($3,280 million of $19,6'
+fq-UNP-2013-p54-3 answered  auto=False in=  9034 out=  621   3095ms  'Automotive revenue was about 10.04% of total freight revenues in 2013 ($2,077 million out '
+fq-UNP-2014-p25-3 answered  auto=True  in= 13362 out= 2293   9280ms  'The percentage change in fuel surcharge freight revenue from 2012 to 2013 was 0%, since bo'
+fq-UNP-2014-p35-2 answered  auto=True  in=  8337 out= 1464   7086ms  'The 2012 early buyout cost about $0.45 million per locomotive: $75 million for 165 locomot'
+fq-UNP-2015-p24-3 answered  auto=True  in=  9259 out=  887   4123ms  'Free cash flow fell by 65.16% from 2014 to 2015, from $1,504 million to $524 million.'
+fq-V-2008-p17-1 answered  auto=True  in=  8760 out= 1500   7697ms  'American Express had payments volume of 637 billion and 5.0 billion total transactions in '
+fq-VLO-2018-p25-1 abstained auto=False in=  4476 out=  193   1652ms  ''
+fq-VTR-2007-p47-4 abstained auto=False in=  3997 out=  251   1882ms  ''
+fq-ZBH-2017-p71-3 answered  auto=False in= 10766 out= 1842   8783ms  'Yes, the balance rose. The Level 3 foreign pension plan assets went from $78.7 at the begi'
+{
+  "state": "complete",
+  "abort_reason": null,
+  "n_questions": 150,
+  "n_planned": 150,
+  "status_counts": {
+    "answered": 138,
+    "abstained": 12,
+    "failed": 0
+  },
+  "by_type": {
+    "calculation": {
+      "n": 150,
+      "answered": 138,
+      "abstained": 12,
+      "failed": 0,
+      "auto_correct": 117,
+      "auto_ungraded": 0
+    }
+  },
+  "abstain_recall_unanswerable": null,
+  "model_abstained_then_validator": {
+    "model_answered_validator_blocked": 2,
+    "model_abstained": 10
+  },
+  "tokens_in": 1386561,
+  "tokens_out": 215650,
+  "cache_read_tokens": 1033589,
+  "cache_write_tokens": 242883,
+  "cost_usd": 0.159526,
+  "median_latency_ms_total": 6134,
+  "median_latency_ms_model": 5039,
+  "median_tokens_in": 9373
+}
+generation: ran: v3-fixed-k20-haiku55
+{'code_sha': '89b7092193b7e2763691b60ea8162a142fd08e2f', 'dirty_files': 0, 'python': '3.11.18', 'packages': {'pdfplumber': '0.11.11', 'psycopg': '3.3.9', 'fastembed': '0.9.1', 'onnxruntime': '1.32.0', 'pydantic': '2.14.4', 'numpy': '2.4.6'}, 'psql': 'psql (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg26.04+2)', 'corpus': 'ext-finqa-1.0', 'db_backend': 'psycopg', 'embedder': 'fastembed', 'generation': 'ran: v3-fixed-k20-haiku55', 'testset': 'ext_finqa.jsonl', 'split': 'dev'}
+done: /home/runner/work/_temp/data/results/20261125T183328Z_89b7092

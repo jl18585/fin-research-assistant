@@ -1,0 +1,3876 @@
+{
+  "corpus_version": "ext-finqa-1.0",
+  "db_backend": "psycopg",
+  "migrations": {
+    "applied": [],
+    "skipped": [],
+    "already": [
+      "0001_init.sql",
+      "0002_pgvector.sql",
+      "0003_financial_facts.sql",
+      "0004_chunk_windows.sql",
+      "0005_service.sql",
+      "0006_chunk_terms.sql"
+    ]
+  },
+  "results": [
+    {
+      "doc_key": "FINQA_AAL_2013_P15",
+      "status": "skipped_duplicate",
+      "document_id": 1,
+      "n_chunks": 0,
+      "seconds": 0.022704124450683594,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AAL_2013_P172",
+      "status": "skipped_duplicate",
+      "document_id": 2,
+      "n_chunks": 0,
+      "seconds": 0.04021859169006348,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AAL_2013_P18",
+      "status": "skipped_duplicate",
+      "document_id": 3,
+      "n_chunks": 0,
+      "seconds": 0.0040547847747802734,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AAL_2014_P15",
+      "status": "skipped_duplicate",
+      "document_id": 4,
+      "n_chunks": 0,
+      "seconds": 0.0072214603424072266,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AAL_2015_P114",
+      "status": "skipped_duplicate",
+      "document_id": 5,
+      "n_chunks": 0,
+      "seconds": 0.0031404495239257812,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AAL_2016_P8",
+      "status": "skipped_duplicate",
+      "document_id": 6,
+      "n_chunks": 0,
+      "seconds": 0.012117385864257812,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AAPL_2003_P48",
+      "status": "skipped_duplicate",
+      "document_id": 7,
+      "n_chunks": 0,
+      "seconds": 0.0034198760986328125,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AAPL_2005_P43",
+      "status": "skipped_duplicate",
+      "document_id": 8,
+      "n_chunks": 0,
+      "seconds": 0.0015065670013427734,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AAPL_2006_P100",
+      "status": "skipped_duplicate",
+      "document_id": 9,
+      "n_chunks": 0,
+      "seconds": 0.025330066680908203,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AAPL_2006_P131",
+      "status": "skipped_duplicate",
+      "document_id": 10,
+      "n_chunks": 0,
+      "seconds": 0.020843505859375,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AAPL_2008_P78",
+      "status": "skipped_duplicate",
+      "document_id": 11,
+      "n_chunks": 0,
+      "seconds": 0.013826131820678711,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AAP_2011_P28",
+      "status": "skipped_duplicate",
+      "document_id": 12,
+      "n_chunks": 0,
+      "seconds": 0.0027670860290527344,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ABC_2005_P49",
+      "status": "skipped_duplicate",
+      "document_id": 13,
+      "n_chunks": 0,
+      "seconds": 0.005300998687744141,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ABMD_2004_P26",
+      "status": "skipped_duplicate",
+      "document_id": 14,
+      "n_chunks": 0,
+      "seconds": 0.017240047454833984,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ABMD_2005_P29",
+      "status": "skipped_duplicate",
+      "document_id": 15,
+      "n_chunks": 0,
+      "seconds": 0.006221771240234375,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ABMD_2006_P43",
+      "status": "skipped_duplicate",
+      "document_id": 16,
+      "n_chunks": 0,
+      "seconds": 0.0017609596252441406,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ABMD_2006_P75",
+      "status": "skipped_duplicate",
+      "document_id": 17,
+      "n_chunks": 0,
+      "seconds": 0.003128528594970703,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ABMD_2007_P78",
+      "status": "skipped_duplicate",
+      "document_id": 18,
+      "n_chunks": 0,
+      "seconds": 0.11416792869567871,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ABMD_2008_P86",
+      "status": "skipped_duplicate",
+      "document_id": 19,
+      "n_chunks": 0,
+      "seconds": 0.020815372467041016,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ABMD_2009_P56",
+      "status": "skipped_duplicate",
+      "document_id": 20,
+      "n_chunks": 0,
+      "seconds": 0.004319667816162109,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ABMD_2012_P41",
+      "status": "skipped_duplicate",
+      "document_id": 21,
+      "n_chunks": 0,
+      "seconds": 0.0063517093658447266,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ADBE_1999_P64",
+      "status": "skipped_duplicate",
+      "document_id": 22,
+      "n_chunks": 0,
+      "seconds": 0.01162862777709961,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ADBE_2008_P74",
+      "status": "skipped_duplicate",
+      "document_id": 23,
+      "n_chunks": 0,
+      "seconds": 0.00922536849975586,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ADBE_2008_P89",
+      "status": "skipped_duplicate",
+      "document_id": 24,
+      "n_chunks": 0,
+      "seconds": 0.0024809837341308594,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ADBE_2018_P86",
+      "status": "skipped_duplicate",
+      "document_id": 25,
+      "n_chunks": 0,
+      "seconds": 0.12817859649658203,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ADI_2010_P60",
+      "status": "skipped_duplicate",
+      "document_id": 26,
+      "n_chunks": 0,
+      "seconds": 0.004720211029052734,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ADI_2011_P50",
+      "status": "skipped_duplicate",
+      "document_id": 27,
+      "n_chunks": 0,
+      "seconds": 0.002827882766723633,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ADI_2011_P61",
+      "status": "skipped_duplicate",
+      "document_id": 28,
+      "n_chunks": 0,
+      "seconds": 0.006432771682739258,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ADI_2011_P81",
+      "status": "skipped_duplicate",
+      "document_id": 29,
+      "n_chunks": 0,
+      "seconds": 0.0042798519134521484,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AES_2001_P33",
+      "status": "skipped_duplicate",
+      "document_id": 30,
+      "n_chunks": 0,
+      "seconds": 0.013025522232055664,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AES_2001_P85",
+      "status": "skipped_duplicate",
+      "document_id": 31,
+      "n_chunks": 0,
+      "seconds": 0.00863027572631836,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AES_2002_P128",
+      "status": "skipped_duplicate",
+      "document_id": 32,
+      "n_chunks": 0,
+      "seconds": 0.0068399906158447266,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AES_2003_P52",
+      "status": "skipped_duplicate",
+      "document_id": 33,
+      "n_chunks": 0,
+      "seconds": 0.0013210773468017578,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AES_2010_P227",
+      "status": "skipped_duplicate",
+      "document_id": 34,
+      "n_chunks": 0,
+      "seconds": 0.01454782485961914,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AES_2016_P185",
+      "status": "skipped_duplicate",
+      "document_id": 35,
+      "n_chunks": 0,
+      "seconds": 0.017040014266967773,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AES_2016_P191",
+      "status": "skipped_duplicate",
+      "document_id": 36,
+      "n_chunks": 0,
+      "seconds": 0.0059282779693603516,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ALLE_2015_P24",
+      "status": "skipped_duplicate",
+      "document_id": 37,
+      "n_chunks": 0,
+      "seconds": 0.004059791564941406,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ALXN_2007_P104",
+      "status": "skipped_duplicate",
+      "document_id": 38,
+      "n_chunks": 0,
+      "seconds": 0.0035707950592041016,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ALXN_2016_P153",
+      "status": "skipped_duplicate",
+      "document_id": 39,
+      "n_chunks": 0,
+      "seconds": 0.036026716232299805,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AMAT_2013_P18",
+      "status": "skipped_duplicate",
+      "document_id": 40,
+      "n_chunks": 0,
+      "seconds": 0.001997709274291992,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AMAT_2013_P37",
+      "status": "skipped_duplicate",
+      "document_id": 41,
+      "n_chunks": 0,
+      "seconds": 0.016618728637695312,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AMAT_2018_P33",
+      "status": "skipped_duplicate",
+      "document_id": 42,
+      "n_chunks": 0,
+      "seconds": 0.0017347335815429688,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AMT_2003_P102",
+      "status": "skipped_duplicate",
+      "document_id": 43,
+      "n_chunks": 0,
+      "seconds": 0.008866548538208008,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AMT_2006_P104",
+      "status": "skipped_duplicate",
+      "document_id": 44,
+      "n_chunks": 0,
+      "seconds": 0.0008924007415771484,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AMT_2006_P113",
+      "status": "skipped_duplicate",
+      "document_id": 45,
+      "n_chunks": 0,
+      "seconds": 0.0012767314910888672,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AMT_2007_P127",
+      "status": "skipped_duplicate",
+      "document_id": 46,
+      "n_chunks": 0,
+      "seconds": 0.002868175506591797,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AMT_2007_P29",
+      "status": "skipped_duplicate",
+      "document_id": 47,
+      "n_chunks": 0,
+      "seconds": 0.00284576416015625,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AMT_2008_P107",
+      "status": "skipped_duplicate",
+      "document_id": 48,
+      "n_chunks": 0,
+      "seconds": 0.00403904914855957,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AMT_2008_P32",
+      "status": "skipped_duplicate",
+      "document_id": 49,
+      "n_chunks": 0,
+      "seconds": 0.002513408660888672,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AMT_2008_P94",
+      "status": "skipped_duplicate",
+      "document_id": 50,
+      "n_chunks": 0,
+      "seconds": 0.0012028217315673828,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AMT_2010_P34",
+      "status": "skipped_duplicate",
+      "document_id": 51,
+      "n_chunks": 0,
+      "seconds": 0.0066127777099609375,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AMT_2010_P99",
+      "status": "skipped_duplicate",
+      "document_id": 52,
+      "n_chunks": 0,
+      "seconds": 0.009040355682373047,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AMT_2012_P118",
+      "status": "skipped_duplicate",
+      "document_id": 53,
+      "n_chunks": 0,
+      "seconds": 0.0033779144287109375,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AMT_2012_P144",
+      "status": "skipped_duplicate",
+      "document_id": 54,
+      "n_chunks": 0,
+      "seconds": 0.2796502113342285,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AMT_2012_P50",
+      "status": "skipped_duplicate",
+      "document_id": 55,
+      "n_chunks": 0,
+      "seconds": 0.006709098815917969,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AMT_2014_P149",
+      "status": "skipped_duplicate",
+      "document_id": 56,
+      "n_chunks": 0,
+      "seconds": 0.006190061569213867,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AMT_2014_P160",
+      "status": "skipped_duplicate",
+      "document_id": 57,
+      "n_chunks": 0,
+      "seconds": 0.003501415252685547,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AMT_2016_P125",
+      "status": "skipped_duplicate",
+      "document_id": 58,
+      "n_chunks": 0,
+      "seconds": 0.010672807693481445,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AMT_2016_P49",
+      "status": "skipped_duplicate",
+      "document_id": 59,
+      "n_chunks": 0,
+      "seconds": 0.003439664840698242,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ANET_2015_P156",
+      "status": "skipped_duplicate",
+      "document_id": 60,
+      "n_chunks": 0,
+      "seconds": 0.003852367401123047,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ANSS_2012_P93",
+      "status": "skipped_duplicate",
+      "document_id": 61,
+      "n_chunks": 0,
+      "seconds": 0.00777745246887207,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ANSS_2013_P55",
+      "status": "skipped_duplicate",
+      "document_id": 62,
+      "n_chunks": 0,
+      "seconds": 0.004648685455322266,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ANSS_2016_P47",
+      "status": "skipped_duplicate",
+      "document_id": 63,
+      "n_chunks": 0,
+      "seconds": 0.0011816024780273438,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AON_2007_P171",
+      "status": "skipped_duplicate",
+      "document_id": 64,
+      "n_chunks": 0,
+      "seconds": 0.008512020111083984,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AON_2007_P175",
+      "status": "skipped_duplicate",
+      "document_id": 65,
+      "n_chunks": 0,
+      "seconds": 0.0018188953399658203,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AON_2007_P188",
+      "status": "skipped_duplicate",
+      "document_id": 66,
+      "n_chunks": 0,
+      "seconds": 0.0013120174407958984,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AON_2009_P46",
+      "status": "skipped_duplicate",
+      "document_id": 67,
+      "n_chunks": 0,
+      "seconds": 0.004784107208251953,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AON_2009_P48",
+      "status": "skipped_duplicate",
+      "document_id": 68,
+      "n_chunks": 0,
+      "seconds": 0.003595590591430664,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AON_2015_P96",
+      "status": "skipped_duplicate",
+      "document_id": 69,
+      "n_chunks": 0,
+      "seconds": 0.0013432502746582031,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AOS_2010_P18",
+      "status": "skipped_duplicate",
+      "document_id": 70,
+      "n_chunks": 0,
+      "seconds": 0.010509252548217773,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_APD_2013_P36",
+      "status": "skipped_duplicate",
+      "document_id": 71,
+      "n_chunks": 0,
+      "seconds": 0.0048656463623046875,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_APD_2016_P40",
+      "status": "skipped_duplicate",
+      "document_id": 72,
+      "n_chunks": 0,
+      "seconds": 0.0012116432189941406,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_APD_2016_P96",
+      "status": "skipped_duplicate",
+      "document_id": 73,
+      "n_chunks": 0,
+      "seconds": 0.008514642715454102,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_APD_2019_P48",
+      "status": "skipped_duplicate",
+      "document_id": 74,
+      "n_chunks": 0,
+      "seconds": 0.0013537406921386719,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_APTV_2014_P49",
+      "status": "skipped_duplicate",
+      "document_id": 75,
+      "n_chunks": 0,
+      "seconds": 0.010524988174438477,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AWK_2012_P117",
+      "status": "skipped_duplicate",
+      "document_id": 76,
+      "n_chunks": 0,
+      "seconds": 0.0011360645294189453,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AWK_2013_P122",
+      "status": "skipped_duplicate",
+      "document_id": 77,
+      "n_chunks": 0,
+      "seconds": 0.005644559860229492,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AWK_2013_P132",
+      "status": "skipped_duplicate",
+      "document_id": 78,
+      "n_chunks": 0,
+      "seconds": 0.005354642868041992,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AWK_2014_P121",
+      "status": "skipped_duplicate",
+      "document_id": 79,
+      "n_chunks": 0,
+      "seconds": 0.002550840377807617,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AWK_2017_P148",
+      "status": "skipped_duplicate",
+      "document_id": 80,
+      "n_chunks": 0,
+      "seconds": 0.0037348270416259766,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_AWK_2018_P146",
+      "status": "skipped_duplicate",
+      "document_id": 81,
+      "n_chunks": 0,
+      "seconds": 0.0009889602661132812,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_BDX_2018_P106",
+      "status": "skipped_duplicate",
+      "document_id": 82,
+      "n_chunks": 0,
+      "seconds": 0.003949642181396484,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_BDX_2018_P82",
+      "status": "skipped_duplicate",
+      "document_id": 83,
+      "n_chunks": 0,
+      "seconds": 0.01318502426147461,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_BKNG_2016_P33",
+      "status": "skipped_duplicate",
+      "document_id": 84,
+      "n_chunks": 0,
+      "seconds": 0.00144195556640625,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_BKR_2017_P103",
+      "status": "skipped_duplicate",
+      "document_id": 85,
+      "n_chunks": 0,
+      "seconds": 0.014940977096557617,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_BKR_2017_P56",
+      "status": "skipped_duplicate",
+      "document_id": 86,
+      "n_chunks": 0,
+      "seconds": 0.0032143592834472656,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_BLK_2012_P145",
+      "status": "skipped_duplicate",
+      "document_id": 87,
+      "n_chunks": 0,
+      "seconds": 0.004558086395263672,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_BLK_2012_P33",
+      "status": "skipped_duplicate",
+      "document_id": 88,
+      "n_chunks": 0,
+      "seconds": 0.0039517879486083984,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_BLK_2012_P37",
+      "status": "skipped_duplicate",
+      "document_id": 89,
+      "n_chunks": 0,
+      "seconds": 0.0027909278869628906,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_BLK_2013_P124",
+      "status": "skipped_duplicate",
+      "document_id": 90,
+      "n_chunks": 0,
+      "seconds": 0.0019164085388183594,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_BLK_2013_P125",
+      "status": "skipped_duplicate",
+      "document_id": 91,
+      "n_chunks": 0,
+      "seconds": 0.00590062141418457,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_BLK_2014_P119",
+      "status": "skipped_duplicate",
+      "document_id": 92,
+      "n_chunks": 0,
+      "seconds": 0.0023412704467773438,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_BLK_2015_P124",
+      "status": "skipped_duplicate",
+      "document_id": 93,
+      "n_chunks": 0,
+      "seconds": 0.00164031982421875,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_BLL_2006_P67",
+      "status": "skipped_duplicate",
+      "document_id": 94,
+      "n_chunks": 0,
+      "seconds": 0.0020208358764648438,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_BLL_2007_P47",
+      "status": "skipped_duplicate",
+      "document_id": 95,
+      "n_chunks": 0,
+      "seconds": 0.004764556884765625,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_BLL_2010_P35",
+      "status": "skipped_duplicate",
+      "document_id": 96,
+      "n_chunks": 0,
+      "seconds": 0.006022453308105469,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_BLL_2010_P37",
+      "status": "skipped_duplicate",
+      "document_id": 97,
+      "n_chunks": 0,
+      "seconds": 0.004531383514404297,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_BLL_2011_P32",
+      "status": "skipped_duplicate",
+      "document_id": 98,
+      "n_chunks": 0,
+      "seconds": 0.001192331314086914,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_BLL_2012_P31",
+      "status": "skipped_duplicate",
+      "document_id": 99,
+      "n_chunks": 0,
+      "seconds": 0.0050144195556640625,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_CDNS_2006_P30",
+      "status": "skipped_duplicate",
+      "document_id": 100,
+      "n_chunks": 0,
+      "seconds": 0.004514455795288086,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_CDNS_2012_P30",
+      "status": "skipped_duplicate",
+      "document_id": 101,
+      "n_chunks": 0,
+      "seconds": 0.0029959678649902344,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_CDNS_2015_P30",
+      "status": "skipped_duplicate",
+      "document_id": 102,
+      "n_chunks": 0,
+      "seconds": 0.00883793830871582,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_CDNS_2018_P31",
+      "status": "skipped_duplicate",
+      "document_id": 103,
+      "n_chunks": 0,
+      "seconds": 0.005516529083251953,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_CDNS_2018_P66",
+      "status": "skipped_duplicate",
+      "document_id": 104,
+      "n_chunks": 0,
+      "seconds": 0.013647317886352539,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_CDW_2015_P93",
+      "status": "skipped_duplicate",
+      "document_id": 105,
+      "n_chunks": 0,
+      "seconds": 0.003515958786010742,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_CE_2013_P16",
+      "status": "skipped_duplicate",
+      "document_id": 106,
+      "n_chunks": 0,
+      "seconds": 0.010904073715209961,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_CE_2016_P19",
+      "status": "skipped_duplicate",
+      "document_id": 107,
+      "n_chunks": 0,
+      "seconds": 0.0016443729400634766,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_CMCSA_2008_P36",
+      "status": "skipped_duplicate",
+      "document_id": 108,
+      "n_chunks": 0,
+      "seconds": 0.15547704696655273,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_CMCSA_2015_P112",
+      "status": "skipped_duplicate",
+      "document_id": 109,
+      "n_chunks": 0,
+      "seconds": 0.012556791305541992,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_CMCSA_2015_P64",
+      "status": "skipped_duplicate",
+      "document_id": 110,
+      "n_chunks": 0,
+      "seconds": 0.00520777702331543,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_CMCSA_2015_P67",
+      "status": "skipped_duplicate",
+      "document_id": 111,
+      "n_chunks": 0,
+      "seconds": 0.003607034683227539,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_CME_2010_P123",
+      "status": "skipped_duplicate",
+      "document_id": 112,
+      "n_chunks": 0,
+      "seconds": 0.0030510425567626953,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_CME_2010_P91",
+      "status": "skipped_duplicate",
+      "document_id": 113,
+      "n_chunks": 0,
+      "seconds": 0.003533601760864258,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_CME_2012_P70",
+      "status": "skipped_duplicate",
+      "document_id": 114,
+      "n_chunks": 0,
+      "seconds": 0.014004230499267578,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_CME_2017_P40",
+      "status": "skipped_duplicate",
+      "document_id": 115,
+      "n_chunks": 0,
+      "seconds": 0.005293846130371094,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_CME_2017_P89",
+      "status": "skipped_duplicate",
+      "document_id": 116,
+      "n_chunks": 0,
+      "seconds": 0.01137995719909668,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_C_2008_P22",
+      "status": "skipped_duplicate",
+      "document_id": 117,
+      "n_chunks": 0,
+      "seconds": 0.028331756591796875,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_C_2008_P44",
+      "status": "skipped_duplicate",
+      "document_id": 118,
+      "n_chunks": 0,
+      "seconds": 0.014529943466186523,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_C_2008_P65",
+      "status": "skipped_duplicate",
+      "document_id": 119,
+      "n_chunks": 0,
+      "seconds": 0.03372979164123535,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_C_2009_P197",
+      "status": "skipped_duplicate",
+      "document_id": 120,
+      "n_chunks": 0,
+      "seconds": 0.005311012268066406,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_C_2009_P243",
+      "status": "skipped_duplicate",
+      "document_id": 121,
+      "n_chunks": 0,
+      "seconds": 0.006403446197509766,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_C_2009_P45",
+      "status": "skipped_duplicate",
+      "document_id": 122,
+      "n_chunks": 0,
+      "seconds": 0.0010139942169189453,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_C_2009_P63",
+      "status": "skipped_duplicate",
+      "document_id": 123,
+      "n_chunks": 0,
+      "seconds": 0.019738197326660156,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_C_2015_P96",
+      "status": "skipped_duplicate",
+      "document_id": 124,
+      "n_chunks": 0,
+      "seconds": 0.003901243209838867,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_C_2018_P175",
+      "status": "skipped_duplicate",
+      "document_id": 125,
+      "n_chunks": 0,
+      "seconds": 0.005233049392700195,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_DG_2007_P67",
+      "status": "skipped_duplicate",
+      "document_id": 126,
+      "n_chunks": 0,
+      "seconds": 0.007537126541137695,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_DG_2010_P136",
+      "status": "skipped_duplicate",
+      "document_id": 127,
+      "n_chunks": 0,
+      "seconds": 0.002880096435546875,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_DISCA_2011_P49",
+      "status": "skipped_duplicate",
+      "document_id": 128,
+      "n_chunks": 0,
+      "seconds": 0.0012657642364501953,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_DISCA_2012_P39",
+      "status": "skipped_duplicate",
+      "document_id": 129,
+      "n_chunks": 0,
+      "seconds": 0.002592325210571289,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_DISCA_2014_P64",
+      "status": "skipped_duplicate",
+      "document_id": 130,
+      "n_chunks": 0,
+      "seconds": 0.013956308364868164,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_DISH_2010_P117",
+      "status": "skipped_duplicate",
+      "document_id": 131,
+      "n_chunks": 0,
+      "seconds": 0.0008995532989501953,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_DISH_2011_P122",
+      "status": "skipped_duplicate",
+      "document_id": 132,
+      "n_chunks": 0,
+      "seconds": 0.002020597457885742,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_DRE_2002_P15",
+      "status": "skipped_duplicate",
+      "document_id": 133,
+      "n_chunks": 0,
+      "seconds": 0.0018963813781738281,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_DRE_2005_P30",
+      "status": "skipped_duplicate",
+      "document_id": 134,
+      "n_chunks": 0,
+      "seconds": 0.0042264461517333984,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_DRE_2007_P56",
+      "status": "skipped_duplicate",
+      "document_id": 135,
+      "n_chunks": 0,
+      "seconds": 0.0017354488372802734,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_DRE_2008_P46",
+      "status": "skipped_duplicate",
+      "document_id": 136,
+      "n_chunks": 0,
+      "seconds": 0.0028858184814453125,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_DRE_2009_P72",
+      "status": "skipped_duplicate",
+      "document_id": 137,
+      "n_chunks": 0,
+      "seconds": 0.0028645992279052734,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_DRE_2012_P40",
+      "status": "skipped_duplicate",
+      "document_id": 138,
+      "n_chunks": 0,
+      "seconds": 0.0025141239166259766,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_DVN_2012_P77",
+      "status": "skipped_duplicate",
+      "document_id": 139,
+      "n_chunks": 0,
+      "seconds": 0.008556604385375977,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_DVN_2014_P85",
+      "status": "skipped_duplicate",
+      "document_id": 140,
+      "n_chunks": 0,
+      "seconds": 0.0023436546325683594,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_DVN_2014_P87",
+      "status": "skipped_duplicate",
+      "document_id": 141,
+      "n_chunks": 0,
+      "seconds": 0.012788534164428711,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_DVN_2015_P79",
+      "status": "skipped_duplicate",
+      "document_id": 142,
+      "n_chunks": 0,
+      "seconds": 0.001848459243774414,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_DVN_2018_P35",
+      "status": "skipped_duplicate",
+      "document_id": 143,
+      "n_chunks": 0,
+      "seconds": 0.003911733627319336,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_DXC_2018_P56",
+      "status": "skipped_duplicate",
+      "document_id": 144,
+      "n_chunks": 0,
+      "seconds": 0.002137899398803711,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_D_2002_P87",
+      "status": "skipped_duplicate",
+      "document_id": 145,
+      "n_chunks": 0,
+      "seconds": 0.007669925689697266,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ECL_2016_P52",
+      "status": "skipped_duplicate",
+      "document_id": 146,
+      "n_chunks": 0,
+      "seconds": 0.005017518997192383,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ECL_2017_P69",
+      "status": "skipped_duplicate",
+      "document_id": 147,
+      "n_chunks": 0,
+      "seconds": 0.011759281158447266,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ECL_2017_P79",
+      "status": "skipped_duplicate",
+      "document_id": 148,
+      "n_chunks": 0,
+      "seconds": 0.0027604103088378906,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ECL_2017_P94",
+      "status": "skipped_duplicate",
+      "document_id": 149,
+      "n_chunks": 0,
+      "seconds": 0.0031430721282958984,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_EL_2008_P59",
+      "status": "skipped_duplicate",
+      "document_id": 150,
+      "n_chunks": 0,
+      "seconds": 0.000988006591796875,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_EMR_2017_P78",
+      "status": "skipped_duplicate",
+      "document_id": 151,
+      "n_chunks": 0,
+      "seconds": 0.0027818679809570312,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_EOG_2018_P75",
+      "status": "skipped_duplicate",
+      "document_id": 152,
+      "n_chunks": 0,
+      "seconds": 0.0009045600891113281,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ETFC_2007_P18",
+      "status": "skipped_duplicate",
+      "document_id": 153,
+      "n_chunks": 0,
+      "seconds": 0.0020248889923095703,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ETFC_2011_P144",
+      "status": "skipped_duplicate",
+      "document_id": 154,
+      "n_chunks": 0,
+      "seconds": 0.008641481399536133,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ETFC_2014_P26",
+      "status": "skipped_duplicate",
+      "document_id": 155,
+      "n_chunks": 0,
+      "seconds": 0.015925884246826172,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ETR_2002_P86",
+      "status": "skipped_duplicate",
+      "document_id": 156,
+      "n_chunks": 0,
+      "seconds": 0.01482248306274414,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ETR_2004_P212",
+      "status": "skipped_duplicate",
+      "document_id": 157,
+      "n_chunks": 0,
+      "seconds": 0.0015113353729248047,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ETR_2004_P213",
+      "status": "skipped_duplicate",
+      "document_id": 158,
+      "n_chunks": 0,
+      "seconds": 0.0026884078979492188,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ETR_2004_P239",
+      "status": "skipped_duplicate",
+      "document_id": 159,
+      "n_chunks": 0,
+      "seconds": 0.0071108341217041016,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ETR_2004_P281",
+      "status": "skipped_duplicate",
+      "document_id": 160,
+      "n_chunks": 0,
+      "seconds": 0.0014865398406982422,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ETR_2008_P249",
+      "status": "skipped_duplicate",
+      "document_id": 161,
+      "n_chunks": 0,
+      "seconds": 0.013886213302612305,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ETR_2008_P298",
+      "status": "skipped_duplicate",
+      "document_id": 162,
+      "n_chunks": 0,
+      "seconds": 0.004130125045776367,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ETR_2011_P301",
+      "status": "skipped_duplicate",
+      "document_id": 163,
+      "n_chunks": 0,
+      "seconds": 0.014360666275024414,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ETR_2011_P324",
+      "status": "skipped_duplicate",
+      "document_id": 164,
+      "n_chunks": 0,
+      "seconds": 0.0029144287109375,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ETR_2013_P118",
+      "status": "skipped_duplicate",
+      "document_id": 165,
+      "n_chunks": 0,
+      "seconds": 0.0009081363677978516,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ETR_2013_P21",
+      "status": "skipped_duplicate",
+      "document_id": 166,
+      "n_chunks": 0,
+      "seconds": 0.0009915828704833984,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ETR_2015_P131",
+      "status": "skipped_duplicate",
+      "document_id": 167,
+      "n_chunks": 0,
+      "seconds": 0.0012383460998535156,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ETR_2015_P17",
+      "status": "skipped_duplicate",
+      "document_id": 168,
+      "n_chunks": 0,
+      "seconds": 0.008115530014038086,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ETR_2016_P23",
+      "status": "skipped_duplicate",
+      "document_id": 169,
+      "n_chunks": 0,
+      "seconds": 0.1306149959564209,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ETR_2016_P374",
+      "status": "skipped_duplicate",
+      "document_id": 170,
+      "n_chunks": 0,
+      "seconds": 0.005593299865722656,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ETR_2016_P418",
+      "status": "skipped_duplicate",
+      "document_id": 171,
+      "n_chunks": 0,
+      "seconds": 0.0027306079864501953,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ETR_2017_P372",
+      "status": "skipped_duplicate",
+      "document_id": 172,
+      "n_chunks": 0,
+      "seconds": 0.007429599761962891,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_EW_2016_P79",
+      "status": "skipped_duplicate",
+      "document_id": 173,
+      "n_chunks": 0,
+      "seconds": 0.0014948844909667969,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_EW_2016_P94",
+      "status": "skipped_duplicate",
+      "document_id": 174,
+      "n_chunks": 0,
+      "seconds": 0.009721517562866211,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_FBHS_2017_P23",
+      "status": "skipped_duplicate",
+      "document_id": 175,
+      "n_chunks": 0,
+      "seconds": 0.0008478164672851562,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_FIS_2006_P31",
+      "status": "skipped_duplicate",
+      "document_id": 176,
+      "n_chunks": 0,
+      "seconds": 0.0012080669403076172,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_FIS_2007_P91",
+      "status": "skipped_duplicate",
+      "document_id": 177,
+      "n_chunks": 0,
+      "seconds": 0.002840280532836914,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_FIS_2007_P94",
+      "status": "skipped_duplicate",
+      "document_id": 178,
+      "n_chunks": 0,
+      "seconds": 0.0018563270568847656,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_FIS_2010_P70",
+      "status": "skipped_duplicate",
+      "document_id": 179,
+      "n_chunks": 0,
+      "seconds": 0.0067291259765625,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_FIS_2012_P48",
+      "status": "skipped_duplicate",
+      "document_id": 180,
+      "n_chunks": 0,
+      "seconds": 0.0009391307830810547,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_FIS_2016_P31",
+      "status": "skipped_duplicate",
+      "document_id": 181,
+      "n_chunks": 0,
+      "seconds": 0.0028939247131347656,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_FIS_2016_P45",
+      "status": "skipped_duplicate",
+      "document_id": 182,
+      "n_chunks": 0,
+      "seconds": 0.0011138916015625,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_FIS_2016_P9",
+      "status": "skipped_duplicate",
+      "document_id": 183,
+      "n_chunks": 0,
+      "seconds": 0.0031244754791259766,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_FIS_2017_P64",
+      "status": "skipped_duplicate",
+      "document_id": 184,
+      "n_chunks": 0,
+      "seconds": 0.004467487335205078,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GIS_2012_P64",
+      "status": "skipped_duplicate",
+      "document_id": 185,
+      "n_chunks": 0,
+      "seconds": 0.011967658996582031,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GIS_2017_P31",
+      "status": "skipped_duplicate",
+      "document_id": 186,
+      "n_chunks": 0,
+      "seconds": 0.0023534297943115234,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GIS_2018_P110",
+      "status": "skipped_duplicate",
+      "document_id": 187,
+      "n_chunks": 0,
+      "seconds": 0.0028374195098876953,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GIS_2019_P68",
+      "status": "skipped_duplicate",
+      "document_id": 188,
+      "n_chunks": 0,
+      "seconds": 0.010453462600708008,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GPN_2008_P78",
+      "status": "skipped_duplicate",
+      "document_id": 189,
+      "n_chunks": 0,
+      "seconds": 0.00834512710571289,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GPN_2009_P70",
+      "status": "skipped_duplicate",
+      "document_id": 190,
+      "n_chunks": 0,
+      "seconds": 0.010384798049926758,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GPN_2010_P87",
+      "status": "skipped_duplicate",
+      "document_id": 191,
+      "n_chunks": 0,
+      "seconds": 0.001422882080078125,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GPN_2010_P89",
+      "status": "skipped_duplicate",
+      "document_id": 192,
+      "n_chunks": 0,
+      "seconds": 0.0035066604614257812,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GPN_2013_P87",
+      "status": "skipped_duplicate",
+      "document_id": 193,
+      "n_chunks": 0,
+      "seconds": 0.006010532379150391,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GPN_2013_P92",
+      "status": "skipped_duplicate",
+      "document_id": 194,
+      "n_chunks": 0,
+      "seconds": 0.0017468929290771484,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GPN_2014_P92",
+      "status": "skipped_duplicate",
+      "document_id": 195,
+      "n_chunks": 0,
+      "seconds": 0.004044055938720703,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GPN_2017_P77",
+      "status": "skipped_duplicate",
+      "document_id": 196,
+      "n_chunks": 0,
+      "seconds": 0.001714944839477539,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GPN_2018_P94",
+      "status": "skipped_duplicate",
+      "document_id": 197,
+      "n_chunks": 0,
+      "seconds": 0.004138946533203125,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GRMN_2006_P68",
+      "status": "skipped_duplicate",
+      "document_id": 198,
+      "n_chunks": 0,
+      "seconds": 0.0016064643859863281,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GRMN_2008_P73",
+      "status": "skipped_duplicate",
+      "document_id": 199,
+      "n_chunks": 0,
+      "seconds": 0.0037996768951416016,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GS_2012_P121",
+      "status": "skipped_duplicate",
+      "document_id": 200,
+      "n_chunks": 0,
+      "seconds": 0.0011858940124511719,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GS_2012_P142",
+      "status": "skipped_duplicate",
+      "document_id": 201,
+      "n_chunks": 0,
+      "seconds": 0.004707813262939453,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GS_2012_P165",
+      "status": "skipped_duplicate",
+      "document_id": 202,
+      "n_chunks": 0,
+      "seconds": 0.0047953128814697266,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GS_2012_P189",
+      "status": "skipped_duplicate",
+      "document_id": 203,
+      "n_chunks": 0,
+      "seconds": 0.0011115074157714844,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GS_2013_P126",
+      "status": "skipped_duplicate",
+      "document_id": 204,
+      "n_chunks": 0,
+      "seconds": 0.008316516876220703,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GS_2013_P149",
+      "status": "skipped_duplicate",
+      "document_id": 205,
+      "n_chunks": 0,
+      "seconds": 0.006848573684692383,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GS_2013_P220",
+      "status": "skipped_duplicate",
+      "document_id": 206,
+      "n_chunks": 0,
+      "seconds": 0.012409687042236328,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GS_2013_P85",
+      "status": "skipped_duplicate",
+      "document_id": 207,
+      "n_chunks": 0,
+      "seconds": 0.02178812026977539,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GS_2014_P165",
+      "status": "skipped_duplicate",
+      "document_id": 208,
+      "n_chunks": 0,
+      "seconds": 0.02385091781616211,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GS_2014_P40",
+      "status": "skipped_duplicate",
+      "document_id": 209,
+      "n_chunks": 0,
+      "seconds": 0.0009191036224365234,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GS_2015_P171",
+      "status": "skipped_duplicate",
+      "document_id": 210,
+      "n_chunks": 0,
+      "seconds": 0.009758234024047852,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GS_2015_P188",
+      "status": "skipped_duplicate",
+      "document_id": 211,
+      "n_chunks": 0,
+      "seconds": 0.0008606910705566406,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GS_2016_P70",
+      "status": "skipped_duplicate",
+      "document_id": 212,
+      "n_chunks": 0,
+      "seconds": 0.0010428428649902344,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GS_2017_P106",
+      "status": "skipped_duplicate",
+      "document_id": 213,
+      "n_chunks": 0,
+      "seconds": 0.02183222770690918,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GS_2017_P132",
+      "status": "skipped_duplicate",
+      "document_id": 214,
+      "n_chunks": 0,
+      "seconds": 0.001878976821899414,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GS_2017_P179",
+      "status": "skipped_duplicate",
+      "document_id": 215,
+      "n_chunks": 0,
+      "seconds": 0.0009257793426513672,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GS_2017_P86",
+      "status": "skipped_duplicate",
+      "document_id": 216,
+      "n_chunks": 0,
+      "seconds": 0.0009777545928955078,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GS_2018_P69",
+      "status": "skipped_duplicate",
+      "document_id": 217,
+      "n_chunks": 0,
+      "seconds": 0.020882606506347656,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_GS_2018_P78",
+      "status": "skipped_duplicate",
+      "document_id": 218,
+      "n_chunks": 0,
+      "seconds": 0.00682377815246582,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_HIG_2004_P140",
+      "status": "skipped_duplicate",
+      "document_id": 219,
+      "n_chunks": 0,
+      "seconds": 0.017791271209716797,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_HIG_2008_P318",
+      "status": "skipped_duplicate",
+      "document_id": 220,
+      "n_chunks": 0,
+      "seconds": 0.021921157836914062,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_HIG_2011_P53",
+      "status": "skipped_duplicate",
+      "document_id": 221,
+      "n_chunks": 0,
+      "seconds": 0.0018301010131835938,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_HII_2015_P121",
+      "status": "skipped_duplicate",
+      "document_id": 222,
+      "n_chunks": 0,
+      "seconds": 0.0028333663940429688,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_HII_2015_P88",
+      "status": "skipped_duplicate",
+      "document_id": 223,
+      "n_chunks": 0,
+      "seconds": 0.0020842552185058594,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_HII_2017_P104",
+      "status": "skipped_duplicate",
+      "document_id": 224,
+      "n_chunks": 0,
+      "seconds": 0.0390019416809082,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_HII_2017_P124",
+      "status": "skipped_duplicate",
+      "document_id": 225,
+      "n_chunks": 0,
+      "seconds": 0.0009407997131347656,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_HOLX_2003_P52",
+      "status": "skipped_duplicate",
+      "document_id": 226,
+      "n_chunks": 0,
+      "seconds": 0.018588781356811523,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_HOLX_2006_P100",
+      "status": "skipped_duplicate",
+      "document_id": 227,
+      "n_chunks": 0,
+      "seconds": 0.01603221893310547,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_HOLX_2007_P126",
+      "status": "skipped_duplicate",
+      "document_id": 228,
+      "n_chunks": 0,
+      "seconds": 0.0016734600067138672,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_HOLX_2007_P93",
+      "status": "skipped_duplicate",
+      "document_id": 229,
+      "n_chunks": 0,
+      "seconds": 0.0029451847076416016,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_HOLX_2009_P127",
+      "status": "skipped_duplicate",
+      "document_id": 230,
+      "n_chunks": 0,
+      "seconds": 0.00431513786315918,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_HOLX_2009_P151",
+      "status": "skipped_duplicate",
+      "document_id": 231,
+      "n_chunks": 0,
+      "seconds": 0.002923250198364258,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_HOLX_2012_P113",
+      "status": "skipped_duplicate",
+      "document_id": 232,
+      "n_chunks": 0,
+      "seconds": 0.0030264854431152344,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_HUM_2014_P44",
+      "status": "skipped_duplicate",
+      "document_id": 233,
+      "n_chunks": 0,
+      "seconds": 0.0032913684844970703,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_HUM_2017_P118",
+      "status": "skipped_duplicate",
+      "document_id": 234,
+      "n_chunks": 0,
+      "seconds": 0.0011768341064453125,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_HUM_2017_P133",
+      "status": "skipped_duplicate",
+      "document_id": 235,
+      "n_chunks": 0,
+      "seconds": 0.0026466846466064453,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_HWM_2015_P173",
+      "status": "skipped_duplicate",
+      "document_id": 236,
+      "n_chunks": 0,
+      "seconds": 0.0012292861938476562,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ILMN_2003_P58",
+      "status": "skipped_duplicate",
+      "document_id": 237,
+      "n_chunks": 0,
+      "seconds": 0.004719972610473633,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ILMN_2008_P82",
+      "status": "skipped_duplicate",
+      "document_id": 238,
+      "n_chunks": 0,
+      "seconds": 0.041022300720214844,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ILMN_2008_P86",
+      "status": "skipped_duplicate",
+      "document_id": 239,
+      "n_chunks": 0,
+      "seconds": 0.00857853889465332,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_INTC_2013_P29",
+      "status": "skipped_duplicate",
+      "document_id": 240,
+      "n_chunks": 0,
+      "seconds": 0.010940074920654297,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_INTC_2013_P31",
+      "status": "skipped_duplicate",
+      "document_id": 241,
+      "n_chunks": 0,
+      "seconds": 0.005901813507080078,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_INTC_2013_P33",
+      "status": "skipped_duplicate",
+      "document_id": 242,
+      "n_chunks": 0,
+      "seconds": 0.021061182022094727,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_INTC_2015_P41",
+      "status": "skipped_duplicate",
+      "document_id": 243,
+      "n_chunks": 0,
+      "seconds": 0.0036275386810302734,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_IPG_2008_P21",
+      "status": "skipped_duplicate",
+      "document_id": 244,
+      "n_chunks": 0,
+      "seconds": 0.0028917789459228516,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_IPG_2008_P62",
+      "status": "skipped_duplicate",
+      "document_id": 245,
+      "n_chunks": 0,
+      "seconds": 0.000888824462890625,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_IPG_2008_P72",
+      "status": "skipped_duplicate",
+      "document_id": 246,
+      "n_chunks": 0,
+      "seconds": 0.002874135971069336,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_IPG_2017_P92",
+      "status": "skipped_duplicate",
+      "document_id": 247,
+      "n_chunks": 0,
+      "seconds": 0.021184206008911133,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_IP_2005_P19",
+      "status": "skipped_duplicate",
+      "document_id": 248,
+      "n_chunks": 0,
+      "seconds": 0.03805422782897949,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_IP_2005_P35",
+      "status": "skipped_duplicate",
+      "document_id": 249,
+      "n_chunks": 0,
+      "seconds": 0.01543426513671875,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_IP_2006_P30",
+      "status": "skipped_duplicate",
+      "document_id": 250,
+      "n_chunks": 0,
+      "seconds": 0.0009496212005615234,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_IP_2006_P31",
+      "status": "skipped_duplicate",
+      "document_id": 251,
+      "n_chunks": 0,
+      "seconds": 0.010807275772094727,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_IP_2006_P35",
+      "status": "skipped_duplicate",
+      "document_id": 252,
+      "n_chunks": 0,
+      "seconds": 0.0009138584136962891,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_IP_2006_P38",
+      "status": "skipped_duplicate",
+      "document_id": 253,
+      "n_chunks": 0,
+      "seconds": 0.020925521850585938,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_IP_2006_P75",
+      "status": "skipped_duplicate",
+      "document_id": 254,
+      "n_chunks": 0,
+      "seconds": 0.0009047985076904297,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_IP_2007_P31",
+      "status": "skipped_duplicate",
+      "document_id": 255,
+      "n_chunks": 0,
+      "seconds": 0.0008261203765869141,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_IP_2009_P84",
+      "status": "skipped_duplicate",
+      "document_id": 256,
+      "n_chunks": 0,
+      "seconds": 0.0008816719055175781,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_JKHY_2014_P30",
+      "status": "skipped_duplicate",
+      "document_id": 257,
+      "n_chunks": 0,
+      "seconds": 0.0009131431579589844,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_JKHY_2017_P26",
+      "status": "skipped_duplicate",
+      "document_id": 258,
+      "n_chunks": 0,
+      "seconds": 0.0010411739349365234,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_JKHY_2019_P18",
+      "status": "skipped_duplicate",
+      "document_id": 259,
+      "n_chunks": 0,
+      "seconds": 0.018946170806884766,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_JPM_2003_P106",
+      "status": "skipped_duplicate",
+      "document_id": 260,
+      "n_chunks": 0,
+      "seconds": 0.007779598236083984,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_JPM_2007_P157",
+      "status": "skipped_duplicate",
+      "document_id": 261,
+      "n_chunks": 0,
+      "seconds": 0.0008816719055175781,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_JPM_2008_P117",
+      "status": "skipped_duplicate",
+      "document_id": 262,
+      "n_chunks": 0,
+      "seconds": 0.0009770393371582031,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_JPM_2008_P85",
+      "status": "skipped_duplicate",
+      "document_id": 263,
+      "n_chunks": 0,
+      "seconds": 0.0010085105895996094,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_JPM_2009_P175",
+      "status": "skipped_duplicate",
+      "document_id": 264,
+      "n_chunks": 0,
+      "seconds": 0.0008580684661865234,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_JPM_2010_P120",
+      "status": "skipped_duplicate",
+      "document_id": 265,
+      "n_chunks": 0,
+      "seconds": 0.0008757114410400391,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_JPM_2010_P273",
+      "status": "skipped_duplicate",
+      "document_id": 266,
+      "n_chunks": 0,
+      "seconds": 0.000850677490234375,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_JPM_2010_P281",
+      "status": "skipped_duplicate",
+      "document_id": 267,
+      "n_chunks": 0,
+      "seconds": 0.0008616447448730469,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_JPM_2012_P140",
+      "status": "skipped_duplicate",
+      "document_id": 268,
+      "n_chunks": 0,
+      "seconds": 0.0008306503295898438,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_JPM_2014_P122",
+      "status": "skipped_duplicate",
+      "document_id": 269,
+      "n_chunks": 0,
+      "seconds": 0.0008037090301513672,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_JPM_2014_P70",
+      "status": "skipped_duplicate",
+      "document_id": 270,
+      "n_chunks": 0,
+      "seconds": 0.0008101463317871094,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_JPM_2015_P82",
+      "status": "skipped_duplicate",
+      "document_id": 271,
+      "n_chunks": 0,
+      "seconds": 0.0008447170257568359,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_JPM_2018_P110",
+      "status": "skipped_duplicate",
+      "document_id": 272,
+      "n_chunks": 0,
+      "seconds": 0.0008087158203125,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_JPM_2018_P90",
+      "status": "skipped_duplicate",
+      "document_id": 273,
+      "n_chunks": 0,
+      "seconds": 0.0008182525634765625,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_KHC_2016_P23",
+      "status": "skipped_duplicate",
+      "document_id": 274,
+      "n_chunks": 0,
+      "seconds": 0.0008065700531005859,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_KHC_2018_P132",
+      "status": "skipped_duplicate",
+      "document_id": 275,
+      "n_chunks": 0,
+      "seconds": 0.0008270740509033203,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_K_2013_P23",
+      "status": "skipped_duplicate",
+      "document_id": 276,
+      "n_chunks": 0,
+      "seconds": 0.0008833408355712891,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_LKQ_2010_P84",
+      "status": "skipped_duplicate",
+      "document_id": 277,
+      "n_chunks": 0,
+      "seconds": 0.0008270740509033203,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_LKQ_2016_P87",
+      "status": "skipped_duplicate",
+      "document_id": 278,
+      "n_chunks": 0,
+      "seconds": 0.0008592605590820312,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_LKQ_2018_P83",
+      "status": "skipped_duplicate",
+      "document_id": 279,
+      "n_chunks": 0,
+      "seconds": 0.0008349418640136719,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_LLY_2018_P63",
+      "status": "skipped_duplicate",
+      "document_id": 280,
+      "n_chunks": 0,
+      "seconds": 0.0008232593536376953,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_LMT_2006_P90",
+      "status": "skipped_duplicate",
+      "document_id": 281,
+      "n_chunks": 0,
+      "seconds": 0.0008723735809326172,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_LMT_2010_P42",
+      "status": "skipped_duplicate",
+      "document_id": 282,
+      "n_chunks": 0,
+      "seconds": 0.0008623600006103516,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_LMT_2012_P73",
+      "status": "skipped_duplicate",
+      "document_id": 283,
+      "n_chunks": 0,
+      "seconds": 0.0008492469787597656,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_LMT_2014_P50",
+      "status": "skipped_duplicate",
+      "document_id": 284,
+      "n_chunks": 0,
+      "seconds": 0.0008585453033447266,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_LMT_2014_P91",
+      "status": "skipped_duplicate",
+      "document_id": 285,
+      "n_chunks": 0,
+      "seconds": 0.0008702278137207031,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_LMT_2015_P89",
+      "status": "skipped_duplicate",
+      "document_id": 286,
+      "n_chunks": 0,
+      "seconds": 0.0008838176727294922,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_LMT_2016_P49",
+      "status": "skipped_duplicate",
+      "document_id": 287,
+      "n_chunks": 0,
+      "seconds": 0.0008406639099121094,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_LMT_2017_P80",
+      "status": "skipped_duplicate",
+      "document_id": 288,
+      "n_chunks": 0,
+      "seconds": 0.0007824897766113281,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_L_2009_P84",
+      "status": "skipped_duplicate",
+      "document_id": 289,
+      "n_chunks": 0,
+      "seconds": 0.0008466243743896484,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_L_2015_P59",
+      "status": "skipped_duplicate",
+      "document_id": 290,
+      "n_chunks": 0,
+      "seconds": 0.0008335113525390625,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MAR_2004_P45",
+      "status": "skipped_duplicate",
+      "document_id": 291,
+      "n_chunks": 0,
+      "seconds": 0.0008106231689453125,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MAR_2018_P43",
+      "status": "skipped_duplicate",
+      "document_id": 292,
+      "n_chunks": 0,
+      "seconds": 0.0008280277252197266,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MAS_2012_P26",
+      "status": "skipped_duplicate",
+      "document_id": 293,
+      "n_chunks": 0,
+      "seconds": 0.0008456707000732422,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MAS_2017_P27",
+      "status": "skipped_duplicate",
+      "document_id": 294,
+      "n_chunks": 0,
+      "seconds": 0.0008218288421630859,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MAS_2018_P35",
+      "status": "skipped_duplicate",
+      "document_id": 295,
+      "n_chunks": 0,
+      "seconds": 0.0008194446563720703,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MKTX_2004_P99",
+      "status": "skipped_duplicate",
+      "document_id": 296,
+      "n_chunks": 0,
+      "seconds": 0.0008699893951416016,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MKTX_2012_P42",
+      "status": "skipped_duplicate",
+      "document_id": 297,
+      "n_chunks": 0,
+      "seconds": 0.0008351802825927734,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MMM_2007_P23",
+      "status": "skipped_duplicate",
+      "document_id": 298,
+      "n_chunks": 0,
+      "seconds": 0.000812530517578125,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MMM_2007_P84",
+      "status": "skipped_duplicate",
+      "document_id": 299,
+      "n_chunks": 0,
+      "seconds": 0.0008871555328369141,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MMM_2013_P75",
+      "status": "skipped_duplicate",
+      "document_id": 300,
+      "n_chunks": 0,
+      "seconds": 0.0008401870727539062,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MMM_2015_P93",
+      "status": "skipped_duplicate",
+      "document_id": 301,
+      "n_chunks": 0,
+      "seconds": 0.0008587837219238281,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MO_2012_P44",
+      "status": "skipped_duplicate",
+      "document_id": 302,
+      "n_chunks": 0,
+      "seconds": 0.002173900604248047,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MO_2014_P62",
+      "status": "skipped_duplicate",
+      "document_id": 303,
+      "n_chunks": 0,
+      "seconds": 0.0008587837219238281,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MO_2016_P19",
+      "status": "skipped_duplicate",
+      "document_id": 304,
+      "n_chunks": 0,
+      "seconds": 0.0008697509765625,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MRK_2013_P125",
+      "status": "skipped_duplicate",
+      "document_id": 305,
+      "n_chunks": 0,
+      "seconds": 0.0008695125579833984,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MRK_2013_P3",
+      "status": "skipped_duplicate",
+      "document_id": 306,
+      "n_chunks": 0,
+      "seconds": 0.0008156299591064453,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MRO_2003_P45",
+      "status": "skipped_duplicate",
+      "document_id": 307,
+      "n_chunks": 0,
+      "seconds": 0.0008611679077148438,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MRO_2003_P84",
+      "status": "skipped_duplicate",
+      "document_id": 308,
+      "n_chunks": 0,
+      "seconds": 0.0008537769317626953,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MRO_2004_P125",
+      "status": "skipped_duplicate",
+      "document_id": 309,
+      "n_chunks": 0,
+      "seconds": 0.0008392333984375,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MRO_2004_P46",
+      "status": "skipped_duplicate",
+      "document_id": 310,
+      "n_chunks": 0,
+      "seconds": 0.0008747577667236328,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MRO_2006_P93",
+      "status": "skipped_duplicate",
+      "document_id": 311,
+      "n_chunks": 0,
+      "seconds": 0.0008378028869628906,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MRO_2007_P136",
+      "status": "skipped_duplicate",
+      "document_id": 312,
+      "n_chunks": 0,
+      "seconds": 0.0008099079132080078,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MRO_2007_P149",
+      "status": "skipped_duplicate",
+      "document_id": 313,
+      "n_chunks": 0,
+      "seconds": 0.00081634521484375,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MRO_2008_P45",
+      "status": "skipped_duplicate",
+      "document_id": 314,
+      "n_chunks": 0,
+      "seconds": 0.0008184909820556641,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MRO_2008_P69",
+      "status": "skipped_duplicate",
+      "document_id": 315,
+      "n_chunks": 0,
+      "seconds": 0.0007839202880859375,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MRO_2009_P139",
+      "status": "skipped_duplicate",
+      "document_id": 316,
+      "n_chunks": 0,
+      "seconds": 0.0008082389831542969,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MRO_2009_P56",
+      "status": "skipped_duplicate",
+      "document_id": 317,
+      "n_chunks": 0,
+      "seconds": 0.0008842945098876953,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MRO_2011_P108",
+      "status": "skipped_duplicate",
+      "document_id": 318,
+      "n_chunks": 0,
+      "seconds": 0.0008509159088134766,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MRO_2013_P19",
+      "status": "skipped_duplicate",
+      "document_id": 319,
+      "n_chunks": 0,
+      "seconds": 0.0008068084716796875,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MRO_2013_P39",
+      "status": "skipped_duplicate",
+      "document_id": 320,
+      "n_chunks": 0,
+      "seconds": 0.0008335113525390625,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MRO_2015_P18",
+      "status": "skipped_duplicate",
+      "document_id": 321,
+      "n_chunks": 0,
+      "seconds": 0.00087738037109375,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MRO_2017_P96",
+      "status": "skipped_duplicate",
+      "document_id": 322,
+      "n_chunks": 0,
+      "seconds": 0.0008554458618164062,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MSI_2007_P70",
+      "status": "skipped_duplicate",
+      "document_id": 323,
+      "n_chunks": 0,
+      "seconds": 0.0008223056793212891,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MSI_2009_P65",
+      "status": "skipped_duplicate",
+      "document_id": 324,
+      "n_chunks": 0,
+      "seconds": 0.0008833408355712891,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MSI_2012_P87",
+      "status": "skipped_duplicate",
+      "document_id": 325,
+      "n_chunks": 0,
+      "seconds": 0.0008649826049804688,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MS_2007_P179",
+      "status": "skipped_duplicate",
+      "document_id": 326,
+      "n_chunks": 0,
+      "seconds": 0.0007898807525634766,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MS_2013_P132",
+      "status": "skipped_duplicate",
+      "document_id": 327,
+      "n_chunks": 0,
+      "seconds": 0.0008695125579833984,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MS_2013_P139",
+      "status": "skipped_duplicate",
+      "document_id": 328,
+      "n_chunks": 0,
+      "seconds": 0.0009129047393798828,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_MS_2017_P74",
+      "status": "skipped_duplicate",
+      "document_id": 329,
+      "n_chunks": 0,
+      "seconds": 0.0008232593536376953,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_NCLH_2018_P97",
+      "status": "skipped_duplicate",
+      "document_id": 330,
+      "n_chunks": 0,
+      "seconds": 0.0008373260498046875,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_NKE_2009_P43",
+      "status": "skipped_duplicate",
+      "document_id": 331,
+      "n_chunks": 0,
+      "seconds": 0.0008928775787353516,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_NKE_2016_P37",
+      "status": "skipped_duplicate",
+      "document_id": 332,
+      "n_chunks": 0,
+      "seconds": 0.0008420944213867188,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_NWS_2016_P61",
+      "status": "skipped_duplicate",
+      "document_id": 333,
+      "n_chunks": 0,
+      "seconds": 0.0008177757263183594,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_NWS_2017_P119",
+      "status": "skipped_duplicate",
+      "document_id": 334,
+      "n_chunks": 0,
+      "seconds": 0.0008711814880371094,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_NWS_2019_P116",
+      "status": "skipped_duplicate",
+      "document_id": 335,
+      "n_chunks": 0,
+      "seconds": 0.0008285045623779297,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_OKE_2008_P86",
+      "status": "skipped_duplicate",
+      "document_id": 336,
+      "n_chunks": 0,
+      "seconds": 0.0007925033569335938,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_PKG_2002_P52",
+      "status": "skipped_duplicate",
+      "document_id": 337,
+      "n_chunks": 0,
+      "seconds": 0.0008175373077392578,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_PKG_2005_P74",
+      "status": "skipped_duplicate",
+      "document_id": 338,
+      "n_chunks": 0,
+      "seconds": 0.0008633136749267578,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_PKG_2013_P88",
+      "status": "skipped_duplicate",
+      "document_id": 339,
+      "n_chunks": 0,
+      "seconds": 0.0008192062377929688,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_PM_2015_P38",
+      "status": "skipped_duplicate",
+      "document_id": 340,
+      "n_chunks": 0,
+      "seconds": 0.0008127689361572266,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_PM_2017_P32",
+      "status": "skipped_duplicate",
+      "document_id": 341,
+      "n_chunks": 0,
+      "seconds": 0.0008730888366699219,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_PM_2017_P38",
+      "status": "skipped_duplicate",
+      "document_id": 342,
+      "n_chunks": 0,
+      "seconds": 0.0008137226104736328,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_PM_2018_P24",
+      "status": "skipped_duplicate",
+      "document_id": 343,
+      "n_chunks": 0,
+      "seconds": 0.0008101463317871094,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_PM_2018_P31",
+      "status": "skipped_duplicate",
+      "document_id": 344,
+      "n_chunks": 0,
+      "seconds": 0.0008146762847900391,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_PNC_2007_P92",
+      "status": "skipped_duplicate",
+      "document_id": 345,
+      "n_chunks": 0,
+      "seconds": 0.0008723735809326172,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_PNC_2008_P122",
+      "status": "skipped_duplicate",
+      "document_id": 346,
+      "n_chunks": 0,
+      "seconds": 0.0008578300476074219,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_PNC_2009_P41",
+      "status": "skipped_duplicate",
+      "document_id": 347,
+      "n_chunks": 0,
+      "seconds": 0.0007545948028564453,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_PNC_2009_P46",
+      "status": "skipped_duplicate",
+      "document_id": 348,
+      "n_chunks": 0,
+      "seconds": 0.0008411407470703125,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_PNC_2011_P78",
+      "status": "skipped_duplicate",
+      "document_id": 349,
+      "n_chunks": 0,
+      "seconds": 0.0009093284606933594,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_PNC_2011_P87",
+      "status": "skipped_duplicate",
+      "document_id": 350,
+      "n_chunks": 0,
+      "seconds": 0.0008006095886230469,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_PNC_2012_P100",
+      "status": "skipped_duplicate",
+      "document_id": 351,
+      "n_chunks": 0,
+      "seconds": 0.0008044242858886719,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_PNC_2012_P174",
+      "status": "skipped_duplicate",
+      "document_id": 352,
+      "n_chunks": 0,
+      "seconds": 0.0008077621459960938,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_PNC_2012_P247",
+      "status": "skipped_duplicate",
+      "document_id": 353,
+      "n_chunks": 0,
+      "seconds": 0.0007865428924560547,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_PNC_2012_P65",
+      "status": "skipped_duplicate",
+      "document_id": 354,
+      "n_chunks": 0,
+      "seconds": 0.0008149147033691406,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_PNC_2012_P68",
+      "status": "skipped_duplicate",
+      "document_id": 355,
+      "n_chunks": 0,
+      "seconds": 0.0008385181427001953,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_PNC_2013_P112",
+      "status": "skipped_duplicate",
+      "document_id": 356,
+      "n_chunks": 0,
+      "seconds": 0.0007677078247070312,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_PNC_2014_P111",
+      "status": "skipped_duplicate",
+      "document_id": 357,
+      "n_chunks": 0,
+      "seconds": 0.0008206367492675781,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_PNC_2015_P159",
+      "status": "skipped_duplicate",
+      "document_id": 358,
+      "n_chunks": 0,
+      "seconds": 0.000827789306640625,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_PNC_2016_P177",
+      "status": "skipped_duplicate",
+      "document_id": 359,
+      "n_chunks": 0,
+      "seconds": 0.0008687973022460938,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_PNC_2018_P171",
+      "status": "skipped_duplicate",
+      "document_id": 360,
+      "n_chunks": 0,
+      "seconds": 0.0008199214935302734,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_PPG_2006_P42",
+      "status": "skipped_duplicate",
+      "document_id": 361,
+      "n_chunks": 0,
+      "seconds": 0.0008170604705810547,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_PPG_2008_P52",
+      "status": "skipped_duplicate",
+      "document_id": 362,
+      "n_chunks": 0,
+      "seconds": 0.0008392333984375,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_PPG_2012_P29",
+      "status": "skipped_duplicate",
+      "document_id": 363,
+      "n_chunks": 0,
+      "seconds": 0.0008499622344970703,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_PPG_2013_P40",
+      "status": "skipped_duplicate",
+      "document_id": 364,
+      "n_chunks": 0,
+      "seconds": 0.0007758140563964844,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_PPG_2018_P85",
+      "status": "skipped_duplicate",
+      "document_id": 365,
+      "n_chunks": 0,
+      "seconds": 0.0008041858673095703,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_RSG_2009_P140",
+      "status": "skipped_duplicate",
+      "document_id": 366,
+      "n_chunks": 0,
+      "seconds": 0.0008161067962646484,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_RSG_2012_P93",
+      "status": "skipped_duplicate",
+      "document_id": 367,
+      "n_chunks": 0,
+      "seconds": 0.0008561611175537109,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_RSG_2015_P142",
+      "status": "skipped_duplicate",
+      "document_id": 368,
+      "n_chunks": 0,
+      "seconds": 0.000843048095703125,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_RSG_2016_P139",
+      "status": "skipped_duplicate",
+      "document_id": 369,
+      "n_chunks": 0,
+      "seconds": 0.0007789134979248047,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_RSG_2017_P138",
+      "status": "skipped_duplicate",
+      "document_id": 370,
+      "n_chunks": 0,
+      "seconds": 0.0008347034454345703,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_RSG_2017_P142",
+      "status": "skipped_duplicate",
+      "document_id": 371,
+      "n_chunks": 0,
+      "seconds": 0.0008423328399658203,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_SLB_2012_P56",
+      "status": "skipped_duplicate",
+      "document_id": 372,
+      "n_chunks": 0,
+      "seconds": 0.0008509159088134766,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_SLB_2015_P59",
+      "status": "skipped_duplicate",
+      "document_id": 373,
+      "n_chunks": 0,
+      "seconds": 0.0007784366607666016,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_SLG_2001_P48",
+      "status": "skipped_duplicate",
+      "document_id": 374,
+      "n_chunks": 0,
+      "seconds": 0.0008077621459960938,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_SLG_2011_P91",
+      "status": "skipped_duplicate",
+      "document_id": 375,
+      "n_chunks": 0,
+      "seconds": 0.0008866786956787109,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_SNA_2007_P29",
+      "status": "skipped_duplicate",
+      "document_id": 376,
+      "n_chunks": 0,
+      "seconds": 0.0008084774017333984,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_SNA_2013_P34",
+      "status": "skipped_duplicate",
+      "document_id": 377,
+      "n_chunks": 0,
+      "seconds": 0.0007219314575195312,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_SNA_2013_P83",
+      "status": "skipped_duplicate",
+      "document_id": 378,
+      "n_chunks": 0,
+      "seconds": 0.0008311271667480469,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_SNA_2013_P84",
+      "status": "skipped_duplicate",
+      "document_id": 379,
+      "n_chunks": 0,
+      "seconds": 0.0008144378662109375,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_SNA_2018_P31",
+      "status": "skipped_duplicate",
+      "document_id": 380,
+      "n_chunks": 0,
+      "seconds": 0.0008158683776855469,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_SPGI_2018_P74",
+      "status": "skipped_duplicate",
+      "document_id": 381,
+      "n_chunks": 0,
+      "seconds": 0.0008409023284912109,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_STT_2007_P111",
+      "status": "skipped_duplicate",
+      "document_id": 382,
+      "n_chunks": 0,
+      "seconds": 0.0008351802825927734,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_STT_2009_P127",
+      "status": "skipped_duplicate",
+      "document_id": 383,
+      "n_chunks": 0,
+      "seconds": 0.0007774829864501953,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_STT_2009_P25",
+      "status": "skipped_duplicate",
+      "document_id": 384,
+      "n_chunks": 0,
+      "seconds": 0.0007824897766113281,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_STT_2009_P73",
+      "status": "skipped_duplicate",
+      "document_id": 385,
+      "n_chunks": 0,
+      "seconds": 0.0008246898651123047,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_STT_2011_P69",
+      "status": "skipped_duplicate",
+      "document_id": 386,
+      "n_chunks": 0,
+      "seconds": 0.0008203983306884766,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_STT_2014_P54",
+      "status": "skipped_duplicate",
+      "document_id": 387,
+      "n_chunks": 0,
+      "seconds": 0.0007171630859375,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_STZ_2006_P68",
+      "status": "skipped_duplicate",
+      "document_id": 388,
+      "n_chunks": 0,
+      "seconds": 0.0007979869842529297,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_SYY_2005_P70",
+      "status": "skipped_duplicate",
+      "document_id": 389,
+      "n_chunks": 0,
+      "seconds": 0.0008358955383300781,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_SYY_2006_P71",
+      "status": "skipped_duplicate",
+      "document_id": 390,
+      "n_chunks": 0,
+      "seconds": 0.0007631778717041016,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_SYY_2019_P9",
+      "status": "skipped_duplicate",
+      "document_id": 391,
+      "n_chunks": 0,
+      "seconds": 0.0009829998016357422,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_TFX_2015_P89",
+      "status": "skipped_duplicate",
+      "document_id": 392,
+      "n_chunks": 0,
+      "seconds": 0.0009102821350097656,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_TFX_2017_P78",
+      "status": "skipped_duplicate",
+      "document_id": 393,
+      "n_chunks": 0,
+      "seconds": 0.0007762908935546875,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_TMUS_2017_P29",
+      "status": "skipped_duplicate",
+      "document_id": 394,
+      "n_chunks": 0,
+      "seconds": 0.0007784366607666016,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_TROW_2010_P22",
+      "status": "skipped_duplicate",
+      "document_id": 395,
+      "n_chunks": 0,
+      "seconds": 0.0008313655853271484,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_UAA_2016_P42",
+      "status": "skipped_duplicate",
+      "document_id": 396,
+      "n_chunks": 0,
+      "seconds": 0.0008094310760498047,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_UA_2007_P70",
+      "status": "skipped_duplicate",
+      "document_id": 397,
+      "n_chunks": 0,
+      "seconds": 0.0008022785186767578,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_UA_2011_P69",
+      "status": "skipped_duplicate",
+      "document_id": 398,
+      "n_chunks": 0,
+      "seconds": 0.0007967948913574219,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_UNP_2006_P15",
+      "status": "skipped_duplicate",
+      "document_id": 399,
+      "n_chunks": 0,
+      "seconds": 0.0008053779602050781,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_UNP_2007_P25",
+      "status": "skipped_duplicate",
+      "document_id": 400,
+      "n_chunks": 0,
+      "seconds": 0.0007698535919189453,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_UNP_2007_P65",
+      "status": "skipped_duplicate",
+      "document_id": 401,
+      "n_chunks": 0,
+      "seconds": 0.0008056163787841797,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_UNP_2008_P79",
+      "status": "skipped_duplicate",
+      "document_id": 402,
+      "n_chunks": 0,
+      "seconds": 0.0008919239044189453,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_UNP_2009_P35",
+      "status": "skipped_duplicate",
+      "document_id": 403,
+      "n_chunks": 0,
+      "seconds": 0.0008330345153808594,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_UNP_2009_P42",
+      "status": "skipped_duplicate",
+      "document_id": 404,
+      "n_chunks": 0,
+      "seconds": 0.000766754150390625,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_UNP_2010_P21",
+      "status": "skipped_duplicate",
+      "document_id": 405,
+      "n_chunks": 0,
+      "seconds": 0.0008242130279541016,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_UNP_2011_P24",
+      "status": "skipped_duplicate",
+      "document_id": 406,
+      "n_chunks": 0,
+      "seconds": 0.0007913112640380859,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_UNP_2013_P54",
+      "status": "skipped_duplicate",
+      "document_id": 407,
+      "n_chunks": 0,
+      "seconds": 0.0007159709930419922,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_UNP_2014_P25",
+      "status": "skipped_duplicate",
+      "document_id": 408,
+      "n_chunks": 0,
+      "seconds": 0.0007791519165039062,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_UNP_2014_P35",
+      "status": "skipped_duplicate",
+      "document_id": 409,
+      "n_chunks": 0,
+      "seconds": 0.0008025169372558594,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_UNP_2015_P24",
+      "status": "skipped_duplicate",
+      "document_id": 410,
+      "n_chunks": 0,
+      "seconds": 0.0007874965667724609,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_UNP_2015_P56",
+      "status": "skipped_duplicate",
+      "document_id": 411,
+      "n_chunks": 0,
+      "seconds": 0.0007786750793457031,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_UNP_2016_P52",
+      "status": "skipped_duplicate",
+      "document_id": 412,
+      "n_chunks": 0,
+      "seconds": 0.0008099079132080078,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_UPS_2007_P49",
+      "status": "skipped_duplicate",
+      "document_id": 413,
+      "n_chunks": 0,
+      "seconds": 0.0007288455963134766,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_UPS_2007_P98",
+      "status": "skipped_duplicate",
+      "document_id": 414,
+      "n_chunks": 0,
+      "seconds": 0.0008826255798339844,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_UPS_2010_P52",
+      "status": "skipped_duplicate",
+      "document_id": 415,
+      "n_chunks": 0,
+      "seconds": 0.00083160400390625,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_UPS_2012_P32",
+      "status": "skipped_duplicate",
+      "document_id": 416,
+      "n_chunks": 0,
+      "seconds": 0.0008184909820556641,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_UPS_2016_P114",
+      "status": "skipped_duplicate",
+      "document_id": 417,
+      "n_chunks": 0,
+      "seconds": 0.0008249282836914062,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_VLO_2018_P25",
+      "status": "skipped_duplicate",
+      "document_id": 418,
+      "n_chunks": 0,
+      "seconds": 0.0007936954498291016,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_VNO_2014_P57",
+      "status": "skipped_duplicate",
+      "document_id": 419,
+      "n_chunks": 0,
+      "seconds": 0.0008244514465332031,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_VRTX_2006_P111",
+      "status": "skipped_duplicate",
+      "document_id": 420,
+      "n_chunks": 0,
+      "seconds": 0.0008347034454345703,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_VTR_2007_P47",
+      "status": "skipped_duplicate",
+      "document_id": 421,
+      "n_chunks": 0,
+      "seconds": 0.0007884502410888672,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_V_2008_P17",
+      "status": "skipped_duplicate",
+      "document_id": 422,
+      "n_chunks": 0,
+      "seconds": 0.0007798671722412109,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_V_2008_P180",
+      "status": "skipped_duplicate",
+      "document_id": 423,
+      "n_chunks": 0,
+      "seconds": 0.0007994174957275391,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_WRK_2018_P107",
+      "status": "skipped_duplicate",
+      "document_id": 424,
+      "n_chunks": 0,
+      "seconds": 0.0007739067077636719,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ZBH_2008_P57",
+      "status": "skipped_duplicate",
+      "document_id": 425,
+      "n_chunks": 0,
+      "seconds": 0.0008018016815185547,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ZBH_2009_P58",
+      "status": "skipped_duplicate",
+      "document_id": 426,
+      "n_chunks": 0,
+      "seconds": 0.0007948875427246094,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ZBH_2015_P57",
+      "status": "skipped_duplicate",
+      "document_id": 427,
+      "n_chunks": 0,
+      "seconds": 0.0008502006530761719,
+      "error": null,
+      "stats": {}
+    },
+    {
+      "doc_key": "FINQA_ZBH_2017_P71",
+      "status": "skipped_duplicate",
+      "document_id": 428,
+      "n_chunks": 0,
+      "seconds": 0.0007953643798828125,
+      "error": null,
+      "stats": {}
+    }
+  ],
+  "totals": {
+    "documents": 428,
+    "ready": 428,
+    "failed": 0,
+    "chunks": 1593
+  }
+}
