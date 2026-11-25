@@ -1,0 +1,2584 @@
+[
+ {
+  "question_id": "v3-m04",
+  "http": 200,
+  "seconds": 8.37,
+  "body": {
+   "id": 1,
+   "question": "Whose revenue grew faster in 2022, Verizon's or PepsiCo's? Give both growth rates.",
+   "status": "answered",
+   "cached": false,
+   "answer": "PepsiCo's revenue grew faster in 2022. PepsiCo's net revenue rose 8.7%, compared with 2.41% for Verizon's total operating revenues.",
+   "claims": [
+    {
+     "text": "PepsiCo's 2022 net revenue was $86,392 million, up from $79,474 million in 2021.",
+     "citations": [
+      "1462"
+     ],
+     "quote": "Net Revenue | $86,392 | $79,474 | $70,372"
+    },
+    {
+     "text": "Verizon's 2022 total operating revenues were $136,835 million, up from $133,613 million in 2021.",
+     "citations": [
+      "2910"
+     ],
+     "quote": "Total Operating Revenues | 136,835 | 133,613 | 128,292"
+    },
+    {
+     "text": "PepsiCo net revenue was $86,392 million in 2022 and $79,474 million in 2021.",
+     "citations": [
+      "1462"
+     ],
+     "quote": "Net Revenue | $86,392 | $79,474"
+    },
+    {
+     "text": "Verizon total operating revenues were $136,835 million in 2022 and $133,613 million in 2021.",
+     "citations": [
+      "2910"
+     ],
+     "quote": "Total Operating Revenues | 136,835 | 133,613"
+    }
+   ],
+   "calculations": [
+    {
+     "id": "c1",
+     "label": "PepsiCo 2022 net revenue growth",
+     "expression": "(pep_2022 - pep_2021) / pep_2021",
+     "inputs": [
+      {
+       "name": "pep_2022",
+       "value": "86,392",
+       "unit": "USD millions",
+       "chunk_id": "1462"
+      },
+      {
+       "name": "pep_2021",
+       "value": "79,474",
+       "unit": "USD millions",
+       "chunk_id": "1462"
+      }
+     ],
+     "params": {},
+     "unit": "percent",
+     "value": "0.08704733623575005662229156705",
+     "display": "8.7%"
+    },
+    {
+     "id": "c2",
+     "label": "Verizon 2022 total operating revenue growth",
+     "expression": "(vz_2022 - vz_2021) / vz_2021",
+     "inputs": [
+      {
+       "name": "vz_2022",
+       "value": "136,835",
+       "unit": "USD millions",
+       "chunk_id": "2910"
+      },
+      {
+       "name": "vz_2021",
+       "value": "133,613",
+       "unit": "USD millions",
+       "chunk_id": "2910"
+      }
+     ],
+     "params": {},
+     "unit": "percent",
+     "value": "0.02411442000404152290570528317",
+     "display": "2.41%"
+    }
+   ],
+   "abstain_reason": null,
+   "sources": [
+    {
+     "chunk_id": 1462,
+     "doc": "PEPSICO_2022_10K",
+     "section": null,
+     "type": "table"
+    },
+    {
+     "chunk_id": 2910,
+     "doc": "VERIZON_2022_10K",
+     "section": null,
+     "type": "table"
+    }
+   ]
+  },
+  "server_timing": "model;dur=8137, parse;dur=3, retrieve;dur=201, tool;dur=1, validate;dur=9, total;dur=8353",
+  "stored": {
+   "id": 1,
+   "status": "answered",
+   "error": null,
+   "latency_ms": 8353,
+   "tokens_in": 47650,
+   "tokens_out": 1958,
+   "cost": 0.004229,
+   "config": "v3-fixed-k20-haiku55",
+   "llm": "claude-haiku-5-5",
+   "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed 0.9.1)",
+   "timing": {
+    "ms": {
+     "tool": 0.6,
+     "model": 8137.2,
+     "parse": 3.1,
+     "retrieve": 200.8,
+     "validate": 8.6
+    },
+    "calls": {
+     "tool": 1,
+     "model": 3,
+     "parse": 1,
+     "retrieve": 1,
+     "validate": 1
+    },
+    "total_ms": 8353
+   },
+   "filters": {
+    "parsed": {
+     "tickers": [
+      "VZ",
+      "PEP"
+     ],
+     "form_types": [],
+     "fiscal_years": [
+      2022
+     ]
+    },
+    "applied": {
+     "tickers": [],
+     "doc_keys": [
+      "PEPSICO_2022_10K",
+      "VERIZON_2022_10K"
+     ],
+     "form_types": [],
+     "fiscal_years": []
+    },
+    "year_relaxed": false,
+    "extra_queries": [
+     "total revenues net sales year-over-year increase percentage change consolidated results of operations",
+     "consolidated statements of income total operating revenues net sales cost of sales selected financial data",
+     "Total revenues increased X% to $X billion in 2022 compared to 2021, driven by higher volume and pricing"
+    ]
+   }
+  }
+ },
+ {
+  "question_id": "v3-m09",
+  "http": 200,
+  "seconds": 4.66,
+  "body": {
+   "id": 2,
+   "question": "How many times larger was Verizon's 2022 revenue than AMD's 2022 net revenue?",
+   "status": "answered",
+   "cached": false,
+   "answer": "Verizon's 2022 total operating revenues were about 5.8 times AMD's 2022 net revenue: $136,835 million against $23,601 million.",
+   "claims": [
+    {
+     "text": "Verizon's 2022 total operating revenues were $136,835 million.",
+     "citations": [
+      "2910"
+     ],
+     "quote": "Total Operating Revenues | 136,835 | 133,613 | 128,292"
+    },
+    {
+     "text": "AMD's 2022 net revenue was $23,601 million.",
+     "citations": [
+      "125"
+     ],
+     "quote": "Net revenue | $23,601 | $16,434 | $9,763"
+    },
+    {
+     "text": "Verizon's 2022 total operating revenues were 136,835 million dollars.",
+     "citations": [
+      "2910"
+     ],
+     "quote": "| Total Operating Revenues | 136,835 | 133,613 | 128,292 |"
+    },
+    {
+     "text": "AMD's 2022 net revenue was 23,601 million dollars.",
+     "citations": [
+      "125"
+     ],
+     "quote": "| Net revenue | $23,601 | $16,434 | $9,763 |"
+    }
+   ],
+   "calculations": [
+    {
+     "id": "c1",
+     "label": "Verizon 2022 revenue as a multiple of AMD 2022 net revenue",
+     "expression": "verizon_revenue / amd_net_revenue",
+     "inputs": [
+      {
+       "name": "verizon_revenue",
+       "value": "136,835",
+       "unit": "USD millions",
+       "chunk_id": "2910"
+      },
+      {
+       "name": "amd_net_revenue",
+       "value": "23,601",
+       "unit": "USD millions",
+       "chunk_id": "125"
+      }
+     ],
+     "params": {},
+     "unit": "ratio",
+     "value": "5.797847548832676581500783865",
+     "display": "5.8"
+    }
+   ],
+   "abstain_reason": null,
+   "sources": [
+    {
+     "chunk_id": 125,
+     "doc": "AMD_2022_10K",
+     "section": null,
+     "type": "table"
+    },
+    {
+     "chunk_id": 2910,
+     "doc": "VERIZON_2022_10K",
+     "section": null,
+     "type": "table"
+    }
+   ]
+  },
+  "server_timing": "model;dur=4443, parse;dur=0, retrieve;dur=190, tool;dur=0, validate;dur=6, total;dur=4643",
+  "stored": {
+   "id": 2,
+   "status": "answered",
+   "error": null,
+   "latency_ms": 4643,
+   "tokens_in": 44953,
+   "tokens_out": 987,
+   "cost": 0.003255,
+   "config": "v3-fixed-k20-haiku55",
+   "llm": "claude-haiku-5-5",
+   "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed 0.9.1)",
+   "timing": {
+    "ms": {
+     "tool": 0.3,
+     "model": 4443.2,
+     "parse": 0.2,
+     "retrieve": 190.4,
+     "validate": 5.8
+    },
+    "calls": {
+     "tool": 1,
+     "model": 3,
+     "parse": 1,
+     "retrieve": 1,
+     "validate": 1
+    },
+    "total_ms": 4643
+   },
+   "filters": {
+    "parsed": {
+     "tickers": [
+      "VZ",
+      "AMD"
+     ],
+     "form_types": [],
+     "fiscal_years": [
+      2022
+     ]
+    },
+    "applied": {
+     "tickers": [],
+     "doc_keys": [
+      "AMD_2022_10K",
+      "VERIZON_2022_10K"
+     ],
+     "form_types": [],
+     "fiscal_years": []
+    },
+    "year_relaxed": false,
+    "extra_queries": [
+     "total operating revenues consolidated statements of income wireless service revenue equipment revenue",
+     "consolidated statements of operations net revenue cost of sales gross margin research and development",
+     "Verizon total operating revenues for 2022 were $X billion compared with AMD net revenue of $X billion for 2022"
+    ]
+   }
+  }
+ },
+ {
+  "question_id": "v3-m22",
+  "http": 200,
+  "seconds": 7.06,
+  "body": {
+   "id": 3,
+   "question": "What was the compound annual growth rate of AMD's net revenue from fiscal 2019 to fiscal 2022?",
+   "status": "answered",
+   "cached": false,
+   "answer": "AMD's net revenue compound annual growth rate from fiscal 2019 to fiscal 2022 was 51.92%, growing from $6,731 million to $23,601 million over three years.",
+   "claims": [
+    {
+     "text": "AMD's fiscal 2019 net revenue was $6,731 million.",
+     "citations": [
+      "640"
+     ],
+     "quote": "| Net revenue | $9,763 | $6,731 | $6,475 |"
+    },
+    {
+     "text": "AMD's fiscal 2022 net revenue was $23,601 million.",
+     "citations": [
+      "125"
+     ],
+     "quote": "| Net revenue | $23,601 | $16,434 | $9,763 |"
+    }
+   ],
+   "calculations": [
+    {
+     "id": "c1",
+     "label": "FY2019 to FY2022 net revenue CAGR",
+     "expression": "(end / begin) ** (1 / years) - 1",
+     "inputs": [
+      {
+       "name": "end",
+       "value": "23,601",
+       "unit": "USD millions",
+       "chunk_id": "125"
+      },
+      {
+       "name": "begin",
+       "value": "6,731",
+       "unit": "USD millions",
+       "chunk_id": "640"
+      }
+     ],
+     "params": {
+      "years": "3"
+     },
+     "unit": "percent",
+     "value": "0.519206948552510073548359044",
+     "display": "51.92%"
+    }
+   ],
+   "abstain_reason": null,
+   "sources": [
+    {
+     "chunk_id": 125,
+     "doc": "AMD_2022_10K",
+     "section": null,
+     "type": "table"
+    },
+    {
+     "chunk_id": 640,
+     "doc": "AMD_2020_10K",
+     "section": null,
+     "type": "table"
+    }
+   ]
+  },
+  "server_timing": "model;dur=6863, parse;dur=0, retrieve;dur=176, tool;dur=0, validate;dur=4, total;dur=7046",
+  "stored": {
+   "id": 3,
+   "status": "answered",
+   "error": null,
+   "latency_ms": 7046,
+   "tokens_in": 53461,
+   "tokens_out": 1562,
+   "cost": 0.004117,
+   "config": "v3-fixed-k20-haiku55",
+   "llm": "claude-haiku-5-5",
+   "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed 0.9.1)",
+   "timing": {
+    "ms": {
+     "tool": 0.4,
+     "model": 6862.7,
+     "parse": 0.2,
+     "retrieve": 175.8,
+     "validate": 4.4
+    },
+    "calls": {
+     "tool": 1,
+     "model": 3,
+     "parse": 1,
+     "retrieve": 1,
+     "validate": 1
+    },
+    "total_ms": 7046
+   },
+   "filters": {
+    "parsed": {
+     "tickers": [
+      "AMD"
+     ],
+     "form_types": [],
+     "fiscal_years": [
+      2019,
+      2022
+     ]
+    },
+    "applied": {
+     "tickers": [],
+     "doc_keys": [
+      "AMD_2020_10K",
+      "AMD_2021_10K",
+      "AMD_2022_10K"
+     ],
+     "form_types": [],
+     "fiscal_years": []
+    },
+    "year_relaxed": false,
+    "extra_queries": [
+     "net revenue compound annual growth rate CAGR selected financial data five-year summary",
+     "consolidated statements of operations net revenue cost of sales gross margin operating income fiscal 2022 2021 2020 2019",
+     "Net revenue increased from $X million in fiscal 2019 to $X million in fiscal 2022, representing a compound annual growth rate of X%"
+    ]
+   }
+  }
+ },
+ {
+  "question_id": "v3-m24",
+  "http": 200,
+  "seconds": 5.12,
+  "body": {
+   "id": 4,
+   "question": "By how much did PepsiCo's total liabilities change between year-end 2020 and year-end 2022?",
+   "status": "answered",
+   "cached": false,
+   "answer": "PepsiCo's total liabilities decreased by $4,452 million, from $79,366 million at year-end 2020 to $74,914 million at year-end 2022.",
+   "claims": [
+    {
+     "text": "Total liabilities at December 26, 2020 were $79,366 million.",
+     "citations": [
+      "2065"
+     ],
+     "quote": "Total Liabilities | 79,366 | 63,679"
+    },
+    {
+     "text": "Total liabilities at December 31, 2022 were $74,914 million.",
+     "citations": [
+      "1468"
+     ],
+     "quote": "Total Liabilities | 74,914 | 76,226"
+    },
+    {
+     "text": "Total liabilities at December 31, 2022 were 74,914 million.",
+     "citations": [
+      "1468"
+     ],
+     "quote": "Total Liabilities | 74,914 | 76,226"
+    },
+    {
+     "text": "Total liabilities at December 26, 2020 were 79,366 million.",
+     "citations": [
+      "2065"
+     ],
+     "quote": "Total Liabilities | 79,366 | 63,679"
+    }
+   ],
+   "calculations": [
+    {
+     "id": "c1",
+     "label": "Change in total liabilities, year-end 2020 to year-end 2022",
+     "expression": "total_liabilities_2022 - total_liabilities_2020",
+     "inputs": [
+      {
+       "name": "total_liabilities_2022",
+       "value": "74,914",
+       "unit": "USD millions",
+       "chunk_id": "1468"
+      },
+      {
+       "name": "total_liabilities_2020",
+       "value": "79,366",
+       "unit": "USD millions",
+       "chunk_id": "2065"
+      }
+     ],
+     "params": {},
+     "unit": "USD",
+     "value": "-4452000000",
+     "display": "-$4,452 million"
+    }
+   ],
+   "abstain_reason": null,
+   "sources": [
+    {
+     "chunk_id": 1468,
+     "doc": "PEPSICO_2022_10K",
+     "section": null,
+     "type": "table"
+    },
+    {
+     "chunk_id": 2065,
+     "doc": "PEPSICO_2020_10K",
+     "section": null,
+     "type": "table"
+    }
+   ]
+  },
+  "server_timing": "model;dur=4906, parse;dur=0, retrieve;dur=180, tool;dur=0, validate;dur=8, total;dur=5098",
+  "stored": {
+   "id": 4,
+   "status": "answered",
+   "error": null,
+   "latency_ms": 5098,
+   "tokens_in": 49695,
+   "tokens_out": 1131,
+   "cost": 0.003649,
+   "config": "v3-fixed-k20-haiku55",
+   "llm": "claude-haiku-5-5",
+   "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed 0.9.1)",
+   "timing": {
+    "ms": {
+     "tool": 0.3,
+     "model": 4906.4,
+     "parse": 0.2,
+     "retrieve": 179.8,
+     "validate": 8.0
+    },
+    "calls": {
+     "tool": 1,
+     "model": 3,
+     "parse": 1,
+     "retrieve": 1,
+     "validate": 1
+    },
+    "total_ms": 5098
+   },
+   "filters": {
+    "parsed": {
+     "tickers": [
+      "PEP"
+     ],
+     "form_types": [],
+     "fiscal_years": [
+      2020,
+      2022
+     ]
+    },
+    "applied": {
+     "tickers": [],
+     "doc_keys": [
+      "PEPSICO_2020_10K",
+      "PEPSICO_2022_10K"
+     ],
+     "form_types": [],
+     "fiscal_years": []
+    },
+    "year_relaxed": false,
+    "extra_queries": [
+     "total liabilities total liabilities and equity consolidated balance sheets accounts payable short-term debt obligations long-term debt obligations",
+     "consolidated balance sheet PepsiCo total liabilities current liabilities long-term debt obligations deferred income taxes other liabilities",
+     "Total liabilities were $X billion at year-end 2022 compared with $X billion at year-end 2020, an increase of $X billion"
+    ]
+   }
+  }
+ },
+ {
+  "question_id": "v3-m25",
+  "http": 200,
+  "seconds": 9.51,
+  "body": {
+   "id": 5,
+   "question": "What was PepsiCo's average annual net income attributable to PepsiCo over the four years 2019 to 2022?",
+   "status": "answered",
+   "cached": false,
+   "answer": "PepsiCo's average annual net income attributable to PepsiCo over 2019 to 2022 was $7,740.5 million, based on the four annual figures of $7,314 million (2019), $7,120 million (2020), $7,618 million (2021) and $8,910 million (2022).",
+   "claims": [
+    {
+     "text": "PepsiCo's net income attributable to PepsiCo was $8,910 million in 2022 and $7,618 million in 2021 (2020 is $7,120 million).",
+     "citations": [
+      "1462"
+     ],
+     "quote": "| Net Income Attributable to PepsiCo | $8,910 | $7,618 | $7,120 |"
+    },
+    {
+     "text": "PepsiCo's net income attributable to PepsiCo was $7,314 million in 2019.",
+     "citations": [
+      "2059"
+     ],
+     "quote": "| Net Income Attributable to PepsiCo | $7,120 | $7,314 | $12,515 |"
+    },
+    {
+     "text": "PepsiCo's net income attributable to PepsiCo for 2019 was $7,314 million.",
+     "citations": [
+      "2059"
+     ],
+     "quote": "Net Income Attributable to PepsiCo | $7,120 | $7,314 | $12,515"
+    },
+    {
+     "text": "PepsiCo's net income attributable to PepsiCo for 2020 was $7,120 million.",
+     "citations": [
+      "1462"
+     ],
+     "quote": "Net Income Attributable to PepsiCo | $8,910 | $7,618 | $7,120"
+    },
+    {
+     "text": "PepsiCo's net income attributable to PepsiCo for 2021 was $7,618 million.",
+     "citations": [
+      "1462"
+     ],
+     "quote": "Net Income Attributable to PepsiCo | $8,910 | $7,618 | $7,120"
+    },
+    {
+     "text": "PepsiCo's net income attributable to PepsiCo for 2022 was $8,910 million.",
+     "citations": [
+      "1462"
+     ],
+     "quote": "Net Income Attributable to PepsiCo | $8,910 | $7,618 | $7,120"
+    }
+   ],
+   "calculations": [
+    {
+     "id": "c1",
+     "label": "Average annual net income attributable to PepsiCo, 2019 to 2022",
+     "expression": "avg(ni_2019, ni_2020, ni_2021, ni_2022)",
+     "inputs": [
+      {
+       "name": "ni_2019",
+       "value": "7,314",
+       "unit": "USD millions",
+       "chunk_id": "2059"
+      },
+      {
+       "name": "ni_2020",
+       "value": "7,120",
+       "unit": "USD millions",
+       "chunk_id": "1462"
+      },
+      {
+       "name": "ni_2021",
+       "value": "7,618",
+       "unit": "USD millions",
+       "chunk_id": "1462"
+      },
+      {
+       "name": "ni_2022",
+       "value": "8,910",
+       "unit": "USD millions",
+       "chunk_id": "1462"
+      }
+     ],
+     "params": {},
+     "unit": "USD",
+     "value": "7740500000",
+     "display": "$7,740.5 million"
+    }
+   ],
+   "abstain_reason": null,
+   "sources": [
+    {
+     "chunk_id": 1462,
+     "doc": "PEPSICO_2022_10K",
+     "section": null,
+     "type": "table"
+    },
+    {
+     "chunk_id": 2059,
+     "doc": "PEPSICO_2020_10K",
+     "section": null,
+     "type": "table"
+    }
+   ]
+  },
+  "server_timing": "model;dur=9290, parse;dur=0, retrieve;dur=186, tool;dur=0, validate;dur=11, total;dur=9491",
+  "stored": {
+   "id": 5,
+   "status": "answered",
+   "error": null,
+   "latency_ms": 9491,
+   "tokens_in": 48936,
+   "tokens_out": 2321,
+   "cost": 0.004196,
+   "config": "v3-fixed-k20-haiku55",
+   "llm": "claude-haiku-5-5",
+   "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed 0.9.1)",
+   "timing": {
+    "ms": {
+     "tool": 0.4,
+     "model": 9289.8,
+     "parse": 0.2,
+     "retrieve": 186.4,
+     "validate": 11.3
+    },
+    "calls": {
+     "tool": 1,
+     "model": 3,
+     "parse": 1,
+     "retrieve": 1,
+     "validate": 1
+    },
+    "total_ms": 9491
+   },
+   "filters": {
+    "parsed": {
+     "tickers": [
+      "PEP"
+     ],
+     "form_types": [],
+     "fiscal_years": [
+      2019,
+      2022
+     ]
+    },
+    "applied": {
+     "tickers": [],
+     "doc_keys": [
+      "PEPSICO_2020_10K",
+      "PEPSICO_2021_10K",
+      "PEPSICO_2022_10K"
+     ],
+     "form_types": [],
+     "fiscal_years": []
+    },
+    "year_relaxed": false,
+    "extra_queries": [
+     "net income attributable to PepsiCo consolidated statements of income net revenue operating profit",
+     "consolidated statements of income net income attributable to PepsiCo per common share diluted selected financial data five-year",
+     "PepsiCo net income attributable to PepsiCo was $X billion in 2022 compared with $X billion in 2019"
+    ]
+   }
+  }
+ },
+ {
+  "question_id": "v3-m26",
+  "http": 200,
+  "seconds": 10.2,
+  "body": {
+   "id": 6,
+   "question": "Did Verizon's operating margin improve between 2019 and 2022? Give the margin in each of the two years.",
+   "status": "answered",
+   "cached": false,
+   "answer": "No. Verizon's operating margin was lower in 2022 than in 2019: 22.27% in 2022 against 23.04% in 2019. Both margins are operating income divided by total operating revenues.",
+   "claims": [
+    {
+     "text": "Verizon's 2022 operating income was $30,467 million.",
+     "citations": [
+      "2910"
+     ],
+     "quote": "| Operating Income | 30,467 | 32,448 | 28,798 |"
+    },
+    {
+     "text": "Verizon's 2022 total operating revenues were $136,835 million.",
+     "citations": [
+      "2910"
+     ],
+     "quote": "| Total Operating Revenues | 136,835 | 133,613 | 128,292 |"
+    },
+    {
+     "text": "Verizon's 2019 operating income was $30,378 million.",
+     "citations": [
+      "3611"
+     ],
+     "quote": "| Operating Income | 28,798 | 30,378 | 22,278 |"
+    },
+    {
+     "text": "Verizon's 2019 total operating revenues were $131,868 million.",
+     "citations": [
+      "3611"
+     ],
+     "quote": "| Total Operating Revenues | 128,292 | 131,868 | 130,863 |"
+    },
+    {
+     "text": "Verizon's operating margin was 22.27% in 2022 and 23.04% in 2019, so the 2022 margin was lower than the 2019 margin.",
+     "citations": [
+      "2910",
+      "3611"
+     ],
+     "quote": "| Operating Income | 30,467 | 32,448 | 28,798 |"
+    }
+   ],
+   "calculations": [
+    {
+     "id": "c1",
+     "label": "2022 operating margin",
+     "expression": "operating_income / revenue",
+     "inputs": [
+      {
+       "name": "operating_income",
+       "value": "30,467",
+       "unit": "USD millions",
+       "chunk_id": "2910"
+      },
+      {
+       "name": "revenue",
+       "value": "136,835",
+       "unit": "USD millions",
+       "chunk_id": "2910"
+      }
+     ],
+     "params": {},
+     "unit": "percent",
+     "value": "0.2226550224723206781890598166",
+     "display": "22.27%"
+    },
+    {
+     "id": "c2",
+     "label": "2019 operating margin",
+     "expression": "operating_income / revenue",
+     "inputs": [
+      {
+       "name": "operating_income",
+       "value": "30,378",
+       "unit": "USD millions",
+       "chunk_id": "3611"
+      },
+      {
+       "name": "revenue",
+       "value": "131,868",
+       "unit": "USD millions",
+       "chunk_id": "3611"
+      }
+     ],
+     "params": {},
+     "unit": "percent",
+     "value": "0.2303667303667303667303667304",
+     "display": "23.04%"
+    }
+   ],
+   "abstain_reason": null,
+   "sources": [
+    {
+     "chunk_id": 2910,
+     "doc": "VERIZON_2022_10K",
+     "section": null,
+     "type": "table"
+    },
+    {
+     "chunk_id": 3611,
+     "doc": "VERIZON_2020_10K",
+     "section": null,
+     "type": "table"
+    }
+   ]
+  },
+  "server_timing": "model;dur=9995, parse;dur=0, retrieve;dur=170, tool;dur=0, validate;dur=9, total;dur=10177",
+  "stored": {
+   "id": 6,
+   "status": "answered",
+   "error": null,
+   "latency_ms": 10177,
+   "tokens_in": 46920,
+   "tokens_out": 2332,
+   "cost": 0.004063,
+   "config": "v3-fixed-k20-haiku55",
+   "llm": "claude-haiku-5-5",
+   "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed 0.9.1)",
+   "timing": {
+    "ms": {
+     "tool": 0.4,
+     "model": 9995.1,
+     "parse": 0.2,
+     "retrieve": 169.8,
+     "validate": 9.3
+    },
+    "calls": {
+     "tool": 1,
+     "model": 3,
+     "parse": 1,
+     "retrieve": 1,
+     "validate": 1
+    },
+    "total_ms": 10177
+   },
+   "filters": {
+    "parsed": {
+     "tickers": [
+      "VZ"
+     ],
+     "form_types": [],
+     "fiscal_years": [
+      2019,
+      2022
+     ]
+    },
+    "applied": {
+     "tickers": [],
+     "doc_keys": [
+      "VERIZON_2020_10K",
+      "VERIZON_2021_10K",
+      "VERIZON_2022_10K"
+     ],
+     "form_types": [],
+     "fiscal_years": []
+    },
+    "year_relaxed": false,
+    "extra_queries": [
+     "operating income operating revenues operating margin consolidated statements of income wireless segment",
+     "consolidated statements of income total operating revenues total operating expenses operating income line items",
+     "Operating income as a percentage of total operating revenues was X% in 2022 and X% in 2019"
+    ]
+   }
+  }
+ },
+ {
+  "question_id": "v3-m29",
+  "http": 200,
+  "seconds": 7.62,
+  "body": {
+   "id": 7,
+   "question": "What were Verizon's total operating revenues in the fourth quarter of 2022?",
+   "status": "answered",
+   "cached": false,
+   "answer": "Verizon's total operating revenues in the fourth quarter of 2022 were $35,251 million. The filings do not print a Q4 figure, so this is derived as full-year 2022 revenue of $136,835 million less nine-month revenue to September 30, 2022 of $101,584 million.",
+   "claims": [
+    {
+     "text": "Verizon's total operating revenues for the full year ended December 31, 2022 were $136,835 million.",
+     "citations": [
+      "2910"
+     ],
+     "quote": "| Total Operating Revenues | 136,835 | 133,613 | 128,292 |"
+    },
+    {
+     "text": "Verizon's total operating revenues for the nine months ended September 30, 2022 were $101,584 million.",
+     "citations": [
+      "4332"
+     ],
+     "quote": "| Total Operating Revenues | 34,241 | 32,915 | 101,584 | 99,546 |"
+    },
+    {
+     "text": "Verizon's total operating revenues in the fourth quarter of 2022 were $35,251 million, derived as the full-year figure less the nine-month figure.",
+     "citations": [
+      "2910",
+      "4332"
+     ],
+     "quote": "| Total Operating Revenues | 136,835 | 133,613 | 128,292 |"
+    },
+    {
+     "text": "Verizon's total operating revenues for the full year 2022 were $136,835 million.",
+     "citations": [
+      "2910"
+     ],
+     "quote": "Total Operating Revenues | 136,835 | 133,613 | 128,292"
+    }
+   ],
+   "calculations": [
+    {
+     "id": "c1",
+     "label": "Q4 2022 total operating revenues",
+     "expression": "fy_revenue - nine_month_revenue",
+     "inputs": [
+      {
+       "name": "fy_revenue",
+       "value": "136,835",
+       "unit": "USD millions",
+       "chunk_id": "2910"
+      },
+      {
+       "name": "nine_month_revenue",
+       "value": "101,584",
+       "unit": "USD millions",
+       "chunk_id": "4332"
+      }
+     ],
+     "params": {},
+     "unit": "USD",
+     "value": "35251000000",
+     "display": "$35,251 million"
+    }
+   ],
+   "abstain_reason": null,
+   "sources": [
+    {
+     "chunk_id": 2910,
+     "doc": "VERIZON_2022_10K",
+     "section": null,
+     "type": "table"
+    },
+    {
+     "chunk_id": 4332,
+     "doc": "VERIZON_2022Q3_10Q",
+     "section": null,
+     "type": "table"
+    }
+   ]
+  },
+  "server_timing": "model;dur=7447, parse;dur=0, retrieve;dur=146, tool;dur=0, validate;dur=8, total;dur=7604",
+  "stored": {
+   "id": 7,
+   "status": "answered",
+   "error": null,
+   "latency_ms": 7604,
+   "tokens_in": 45873,
+   "tokens_out": 1619,
+   "cost": 0.003633,
+   "config": "v3-fixed-k20-haiku55",
+   "llm": "claude-haiku-5-5",
+   "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed 0.9.1)",
+   "timing": {
+    "ms": {
+     "tool": 0.3,
+     "model": 7446.9,
+     "parse": 0.1,
+     "retrieve": 146.5,
+     "validate": 8.1
+    },
+    "calls": {
+     "tool": 1,
+     "model": 3,
+     "parse": 1,
+     "retrieve": 1,
+     "validate": 1
+    },
+    "total_ms": 7604
+   },
+   "filters": {
+    "parsed": {
+     "tickers": [
+      "VZ"
+     ],
+     "form_types": [],
+     "fiscal_years": [
+      2022
+     ]
+    },
+    "applied": {
+     "tickers": [],
+     "doc_keys": [
+      "VERIZON_2022_10K",
+      "VERIZON_2022Q3_10Q"
+     ],
+     "form_types": [],
+     "fiscal_years": []
+    },
+    "year_relaxed": false,
+    "extra_queries": [
+     "total operating revenues quarterly results fourth quarter wireless consumer business segment",
+     "consolidated statements of income operating revenues total operating revenues operating expenses cost of services and sales",
+     "Total operating revenues for the fourth quarter of 2022 were $X billion, an increase of X% compared to the fourth quarter of 2021"
+    ]
+   }
+  }
+ },
+ {
+  "question_id": "v3-m30",
+  "http": 200,
+  "seconds": 7.52,
+  "body": {
+   "id": 8,
+   "question": "What was AMD's net revenue in the fourth quarter of fiscal 2022?",
+   "status": "answered",
+   "cached": false,
+   "answer": "AMD's fourth-quarter 2022 net revenue was $5,599 million, derived as full-year 2022 net revenue of $23,601 million less nine-month net revenue of $18,002 million. The filings do not print a Q4 figure directly.",
+   "claims": [
+    {
+     "text": "Full-year 2022 net revenue was $23,601 million.",
+     "citations": [
+      "125"
+     ],
+     "quote": "Net revenue | $23,601 | $16,434 | $9,763"
+    },
+    {
+     "text": "Nine-month net revenue ended September 24, 2022 was $18,002 million.",
+     "citations": [
+      "1174"
+     ],
+     "quote": "Net revenue | $5,565 | $4,313 | $18,002 | $11,608"
+    },
+    {
+     "text": "AMD's net revenue for the fiscal year ended December 31, 2022 was $23,601 million.",
+     "citations": [
+      "125"
+     ],
+     "quote": "| Net revenue | $23,601 | $16,434 | $9,763 |"
+    },
+    {
+     "text": "AMD's net revenue for the nine months ended September 24, 2022 was $18,002 million.",
+     "citations": [
+      "1174"
+     ],
+     "quote": "| Net revenue | $5,565 | $4,313 | $18,002 | $11,608 |"
+    }
+   ],
+   "calculations": [
+    {
+     "id": "c1",
+     "label": "Q4 2022 net revenue (fiscal year less nine months)",
+     "expression": "annual_revenue - nine_month_revenue",
+     "inputs": [
+      {
+       "name": "annual_revenue",
+       "value": "23,601",
+       "unit": "USD millions",
+       "chunk_id": "125"
+      },
+      {
+       "name": "nine_month_revenue",
+       "value": "18,002",
+       "unit": "USD millions",
+       "chunk_id": "1174"
+      }
+     ],
+     "params": {},
+     "unit": "USD",
+     "value": "5599000000",
+     "display": "$5,599 million"
+    }
+   ],
+   "abstain_reason": null,
+   "sources": [
+    {
+     "chunk_id": 125,
+     "doc": "AMD_2022_10K",
+     "section": null,
+     "type": "table"
+    },
+    {
+     "chunk_id": 1174,
+     "doc": "AMD_2022Q3_10Q",
+     "section": null,
+     "type": "table"
+    }
+   ]
+  },
+  "server_timing": "model;dur=7351, parse;dur=0, retrieve;dur=147, tool;dur=0, validate;dur=7, total;dur=7508",
+  "stored": {
+   "id": 8,
+   "status": "answered",
+   "error": null,
+   "latency_ms": 7508,
+   "tokens_in": 47508,
+   "tokens_out": 1670,
+   "cost": 0.003769,
+   "config": "v3-fixed-k20-haiku55",
+   "llm": "claude-haiku-5-5",
+   "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed 0.9.1)",
+   "timing": {
+    "ms": {
+     "tool": 0.3,
+     "model": 7350.9,
+     "parse": 0.1,
+     "retrieve": 146.9,
+     "validate": 6.9
+    },
+    "calls": {
+     "tool": 1,
+     "model": 3,
+     "parse": 1,
+     "retrieve": 1,
+     "validate": 1
+    },
+    "total_ms": 7508
+   },
+   "filters": {
+    "parsed": {
+     "tickers": [
+      "AMD"
+     ],
+     "form_types": [],
+     "fiscal_years": [
+      2022
+     ]
+    },
+    "applied": {
+     "tickers": [],
+     "doc_keys": [
+      "AMD_2022_10K",
+      "AMD_2022Q3_10Q"
+     ],
+     "form_types": [],
+     "fiscal_years": []
+    },
+    "year_relaxed": false,
+    "extra_queries": [
+     "net revenue quarterly results three months ended December 31 2022 Compute and Graphics segment Enterprise Embedded Semi-Custom",
+     "consolidated statements of operations net revenue cost of sales gross margin quarterly financial data fourth quarter",
+     "Net revenue for the fourth quarter of 2022 was $X billion, compared to $X billion in the third quarter of 2022"
+    ]
+   }
+  }
+ },
+ {
+  "question_id": "v3-m31",
+  "http": 200,
+  "seconds": 8.71,
+  "body": {
+   "id": 9,
+   "question": "What was PepsiCo's net revenue for the part of fiscal 2022 after the 36 weeks ended September 3, 2022 (its fourth quarter)?",
+   "status": "answered",
+   "cached": false,
+   "answer": "PepsiCo's fourth-quarter 2022 net revenue was $27,996 million, the full-year net revenue of $86,392 million less the $58,396 million reported for the 36 weeks ended September 3, 2022. The fourth quarter covers 17 weeks in the company's 2022 reporting schedule.",
+   "claims": [
+    {
+     "text": "PepsiCo's full-year 2022 net revenue was $86,392 million.",
+     "citations": [
+      "1462"
+     ],
+     "quote": "| Net Revenue | $86,392 | $79,474 | $70,372 |"
+    },
+    {
+     "text": "PepsiCo's net revenue for the 36 weeks ended September 3, 2022 was $58,396 million.",
+     "citations": [
+      "2630"
+     ],
+     "quote": "| Net Revenue | $21,971 | $20,189 | $58,396 | $54,226 |"
+    },
+    {
+     "text": "The fourth quarter of 2022 is reported over 17 weeks.",
+     "citations": [
+      "1472"
+     ],
+     "quote": "| Fourth Quarter | 17 weeks | September, October, November and December |"
+    },
+    {
+     "text": "PepsiCo's full-year fiscal 2022 net revenue was $86,392 million.",
+     "citations": [
+      "1462"
+     ],
+     "quote": "Net Revenue | $86,392 | $79,474 | $70,372"
+    }
+   ],
+   "calculations": [
+    {
+     "id": "c1",
+     "label": "Fiscal 2022 fourth-quarter net revenue (full year less 36 weeks)",
+     "expression": "fy_revenue - ytd_revenue",
+     "inputs": [
+      {
+       "name": "fy_revenue",
+       "value": "86,392",
+       "unit": "USD millions",
+       "chunk_id": "1462"
+      },
+      {
+       "name": "ytd_revenue",
+       "value": "58,396",
+       "unit": "USD millions",
+       "chunk_id": "2630"
+      }
+     ],
+     "params": {},
+     "unit": "USD",
+     "value": "27996000000",
+     "display": "$27,996 million"
+    }
+   ],
+   "abstain_reason": null,
+   "sources": [
+    {
+     "chunk_id": 1462,
+     "doc": "PEPSICO_2022_10K",
+     "section": null,
+     "type": "table"
+    },
+    {
+     "chunk_id": 2630,
+     "doc": "PEPSICO_2022Q3_10Q",
+     "section": null,
+     "type": "table"
+    },
+    {
+     "chunk_id": 1472,
+     "doc": "PEPSICO_2022_10K",
+     "section": null,
+     "type": "table"
+    }
+   ]
+  },
+  "server_timing": "model;dur=8516, parse;dur=0, retrieve;dur=164, tool;dur=0, validate;dur=6, total;dur=8690",
+  "stored": {
+   "id": 9,
+   "status": "answered",
+   "error": null,
+   "latency_ms": 8690,
+   "tokens_in": 41818,
+   "tokens_out": 2042,
+   "cost": 0.003574,
+   "config": "v3-fixed-k20-haiku55",
+   "llm": "claude-haiku-5-5",
+   "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed 0.9.1)",
+   "timing": {
+    "ms": {
+     "tool": 0.3,
+     "model": 8516.3,
+     "parse": 0.2,
+     "retrieve": 164.2,
+     "validate": 6.4
+    },
+    "calls": {
+     "tool": 1,
+     "model": 3,
+     "parse": 1,
+     "retrieve": 1,
+     "validate": 1
+    },
+    "total_ms": 8690
+   },
+   "filters": {
+    "parsed": {
+     "tickers": [
+      "PEP"
+     ],
+     "form_types": [],
+     "fiscal_years": [
+      2022
+     ]
+    },
+    "applied": {
+     "tickers": [],
+     "doc_keys": [
+      "PEPSICO_2022Q3_10Q",
+      "PEPSICO_2022_10K"
+     ],
+     "form_types": [],
+     "fiscal_years": []
+    },
+    "year_relaxed": false,
+    "extra_queries": [
+     "net revenue fourth quarter 16 weeks ended December 31 2022 quarterly results",
+     "consolidated statement of income net revenue cost of sales selected quarterly financial data fourth quarter",
+     "Net revenue for the 16 weeks ended December 31, 2022 was $X billion, an increase of X% compared to the prior year period."
+    ]
+   }
+  }
+ },
+ {
+  "question_id": "v2-c04",
+  "http": 200,
+  "seconds": 5.66,
+  "body": {
+   "id": 10,
+   "question": "By how much did AMD's operating income fall from fiscal 2021 to fiscal 2022, in percentage terms?",
+   "status": "answered",
+   "cached": false,
+   "answer": "AMD's operating income fell by about 65.35% from fiscal 2021 to fiscal 2022, from $3,648 million to $1,264 million.",
+   "claims": [
+    {
+     "text": "Operating income for fiscal 2022 was $1,264 million.",
+     "citations": [
+      "125"
+     ],
+     "quote": "Operating income | 1,264 | 3,648 | 1,369"
+    },
+    {
+     "text": "Operating income for fiscal 2021 was $3,648 million.",
+     "citations": [
+      "125"
+     ],
+     "quote": "Operating income | 1,264 | 3,648 | 1,369"
+    },
+    {
+     "text": "The decrease in operating income was primarily driven by amortization of intangible assets associated with the Xilinx acquisition.",
+     "citations": [
+      "99"
+     ],
+     "quote": "The decrease in operating income was primarily driven by amortization of intangible assets associated with the Xilinx acquisition."
+    },
+    {
+     "text": "AMD's operating income was $1,264 million in fiscal 2022.",
+     "citations": [
+      "125"
+     ],
+     "quote": "| Operating income | 1,264 | 3,648 | 1,369 |"
+    },
+    {
+     "text": "AMD's operating income was $3,648 million in fiscal 2021.",
+     "citations": [
+      "125"
+     ],
+     "quote": "| Operating income | 1,264 | 3,648 | 1,369 |"
+    }
+   ],
+   "calculations": [
+    {
+     "id": "c1",
+     "label": "Percentage change in operating income, FY2021 to FY2022",
+     "expression": "(operating_income_2022 - operating_income_2021) / operating_income_2021",
+     "inputs": [
+      {
+       "name": "operating_income_2022",
+       "value": "1,264",
+       "unit": "USD millions",
+       "chunk_id": "125"
+      },
+      {
+       "name": "operating_income_2021",
+       "value": "3,648",
+       "unit": "USD millions",
+       "chunk_id": "125"
+      }
+     ],
+     "params": {},
+     "unit": "percent",
+     "value": "-0.6535087719298245614035087719",
+     "display": "-65.35%"
+    }
+   ],
+   "abstain_reason": null,
+   "sources": [
+    {
+     "chunk_id": 125,
+     "doc": "AMD_2022_10K",
+     "section": null,
+     "type": "table"
+    },
+    {
+     "chunk_id": 99,
+     "doc": "AMD_2022_10K",
+     "section": null,
+     "type": "text"
+    }
+   ]
+  },
+  "server_timing": "model;dur=5449, parse;dur=0, retrieve;dur=182, tool;dur=0, validate;dur=7, total;dur=5641",
+  "stored": {
+   "id": 10,
+   "status": "answered",
+   "error": null,
+   "latency_ms": 5641,
+   "tokens_in": 43185,
+   "tokens_out": 1236,
+   "cost": 0.00326,
+   "config": "v3-fixed-k20-haiku55",
+   "llm": "claude-haiku-5-5",
+   "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed 0.9.1)",
+   "timing": {
+    "ms": {
+     "tool": 0.3,
+     "model": 5448.6,
+     "parse": 0.2,
+     "retrieve": 182.3,
+     "validate": 7.2
+    },
+    "calls": {
+     "tool": 1,
+     "model": 3,
+     "parse": 1,
+     "retrieve": 1,
+     "validate": 1
+    },
+    "total_ms": 5641
+   },
+   "filters": {
+    "parsed": {
+     "tickers": [
+      "AMD"
+     ],
+     "form_types": [],
+     "fiscal_years": [
+      2021,
+      2022
+     ]
+    },
+    "applied": {
+     "tickers": [],
+     "doc_keys": [
+      "AMD_2021_10K",
+      "AMD_2022_10K"
+     ],
+     "form_types": [],
+     "fiscal_years": []
+    },
+    "year_relaxed": false,
+    "extra_queries": [
+     "operating income decreased percentage change operating expenses net revenue gross margin",
+     "consolidated statements of operations net revenue cost of sales gross profit research and development marketing general and administrative operating income (loss)",
+     "Operating income decreased by X% to $X million in 2022 compared to $X million in 2021"
+    ]
+   }
+  }
+ },
+ {
+  "question_id": "v2-c05",
+  "http": 200,
+  "seconds": 5.17,
+  "body": {
+   "id": 11,
+   "question": "What proportion of AMD's total assets was financed by stockholders' equity at the end of fiscal 2022?",
+   "status": "answered",
+   "cached": false,
+   "answer": "About 81.02% of AMD's total assets at the end of fiscal 2022 was financed by stockholders' equity: total stockholders' equity of $54,750 million against total assets of $67,580 million.",
+   "claims": [
+    {
+     "text": "Total stockholders' equity at December 31, 2022 was $54,750 million.",
+     "citations": [
+      "128"
+     ],
+     "quote": "Total stockholders’ equity | 54,750 | 7,497"
+    },
+    {
+     "text": "Total assets at December 31, 2022 were $67,580 million.",
+     "citations": [
+      "128"
+     ],
+     "quote": "Total assets | $67,580 | $12,419"
+    },
+    {
+     "text": "Total stockholders' equity at December 31, 2022 was 54,750 million dollars.",
+     "citations": [
+      "128"
+     ],
+     "quote": "Total stockholders’ equity | 54,750 | 7,497"
+    },
+    {
+     "text": "Total assets at December 31, 2022 were 67,580 million dollars.",
+     "citations": [
+      "128"
+     ],
+     "quote": "Total assets | $67,580 | $12,419"
+    }
+   ],
+   "calculations": [
+    {
+     "id": "c1",
+     "label": "FY2022 stockholders' equity as a share of total assets",
+     "expression": "total_equity / total_assets",
+     "inputs": [
+      {
+       "name": "total_equity",
+       "value": "54,750",
+       "unit": "USD millions",
+       "chunk_id": "128"
+      },
+      {
+       "name": "total_assets",
+       "value": "67,580",
+       "unit": "USD millions",
+       "chunk_id": "128"
+      }
+     ],
+     "params": {},
+     "unit": "percent",
+     "value": "0.8101509322284699615270790175",
+     "display": "81.02%"
+    }
+   ],
+   "abstain_reason": null,
+   "sources": [
+    {
+     "chunk_id": 128,
+     "doc": "AMD_2022_10K",
+     "section": null,
+     "type": "table"
+    }
+   ]
+  },
+  "server_timing": "model;dur=5005, parse;dur=0, retrieve;dur=137, tool;dur=0, validate;dur=7, total;dur=5152",
+  "stored": {
+   "id": 11,
+   "status": "answered",
+   "error": null,
+   "latency_ms": 5152,
+   "tokens_in": 40199,
+   "tokens_out": 992,
+   "cost": 0.002935,
+   "config": "v3-fixed-k20-haiku55",
+   "llm": "claude-haiku-5-5",
+   "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed 0.9.1)",
+   "timing": {
+    "ms": {
+     "tool": 0.3,
+     "model": 5005.1,
+     "parse": 0.2,
+     "retrieve": 136.6,
+     "validate": 7.2
+    },
+    "calls": {
+     "tool": 1,
+     "model": 3,
+     "parse": 1,
+     "retrieve": 1,
+     "validate": 1
+    },
+    "total_ms": 5152
+   },
+   "filters": {
+    "parsed": {
+     "tickers": [
+      "AMD"
+     ],
+     "form_types": [],
+     "fiscal_years": [
+      2022
+     ]
+    },
+    "applied": {
+     "tickers": [],
+     "doc_keys": [
+      "AMD_2022_10K"
+     ],
+     "form_types": [],
+     "fiscal_years": []
+    },
+    "year_relaxed": false,
+    "extra_queries": [
+     "total assets total liabilities total stockholders' equity balance sheet",
+     "consolidated balance sheets total assets total liabilities and stockholders' equity common stock additional paid-in capital accumulated other comprehensive income retained earnings",
+     "Total stockholders' equity was $X billion and total assets were $X billion as of December 31, 2022"
+    ]
+   }
+  }
+ },
+ {
+  "question_id": "v2-c06",
+  "http": 200,
+  "seconds": 5.36,
+  "body": {
+   "id": 12,
+   "question": "What was AMD's operating margin in fiscal 2021?",
+   "status": "answered",
+   "cached": false,
+   "answer": "AMD's operating margin in fiscal 2021 was 22.2%, calculated as operating income of $3,648 million divided by net revenue of $16,434 million.",
+   "claims": [
+    {
+     "text": "AMD reported operating income of $3,648 million for the year ended December 25, 2021.",
+     "citations": [
+      "388"
+     ],
+     "quote": "| Operating income | 3,648 | 1,369 | 631 |"
+    },
+    {
+     "text": "AMD reported net revenue of $16,434 million for the year ended December 25, 2021.",
+     "citations": [
+      "388"
+     ],
+     "quote": "| Net revenue | $16,434 | $9,763 | $6,731 |"
+    },
+    {
+     "text": "AMD's operating income for fiscal 2021 was 3,648 million dollars.",
+     "citations": [
+      "388"
+     ],
+     "quote": "Operating income | 3,648 | 1,369 | 631"
+    },
+    {
+     "text": "AMD's net revenue for fiscal 2021 was 16,434 million dollars.",
+     "citations": [
+      "388"
+     ],
+     "quote": "Net revenue | $16,434 | $9,763 | $6,731"
+    }
+   ],
+   "calculations": [
+    {
+     "id": "c1",
+     "label": "FY2021 operating margin",
+     "expression": "operating_income / revenue",
+     "inputs": [
+      {
+       "name": "operating_income",
+       "value": "3,648",
+       "unit": "USD millions",
+       "chunk_id": "388"
+      },
+      {
+       "name": "revenue",
+       "value": "16,434",
+       "unit": "USD millions",
+       "chunk_id": "388"
+      }
+     ],
+     "params": {},
+     "unit": "percent",
+     "value": "0.2219788243884629426798101497",
+     "display": "22.2%"
+    }
+   ],
+   "abstain_reason": null,
+   "sources": [
+    {
+     "chunk_id": 388,
+     "doc": "AMD_2021_10K",
+     "section": null,
+     "type": "table"
+    }
+   ]
+  },
+  "server_timing": "model;dur=5127, parse;dur=0, retrieve;dur=200, tool;dur=0, validate;dur=5, total;dur=5336",
+  "stored": {
+   "id": 12,
+   "status": "answered",
+   "error": null,
+   "latency_ms": 5336,
+   "tokens_in": 36861,
+   "tokens_out": 1124,
+   "cost": 0.002774,
+   "config": "v3-fixed-k20-haiku55",
+   "llm": "claude-haiku-5-5",
+   "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed 0.9.1)",
+   "timing": {
+    "ms": {
+     "tool": 0.3,
+     "model": 5126.6,
+     "parse": 0.1,
+     "retrieve": 199.8,
+     "validate": 4.8
+    },
+    "calls": {
+     "tool": 1,
+     "model": 3,
+     "parse": 1,
+     "retrieve": 1,
+     "validate": 1
+    },
+    "total_ms": 5336
+   },
+   "filters": {
+    "parsed": {
+     "tickers": [
+      "AMD"
+     ],
+     "form_types": [],
+     "fiscal_years": [
+      2021
+     ]
+    },
+    "applied": {
+     "tickers": [],
+     "doc_keys": [
+      "AMD_2021_10K"
+     ],
+     "form_types": [],
+     "fiscal_years": []
+    },
+    "year_relaxed": false,
+    "extra_queries": [
+     "operating income operating margin percentage of net revenue income from operations",
+     "consolidated statements of operations net revenue cost of sales gross margin operating expenses research and development selling general administrative operating income",
+     "Operating margin was X% in 2021 compared to X% in 2020, as operating income as a percentage of net revenue"
+    ]
+   }
+  }
+ },
+ {
+  "question_id": "v2-c20",
+  "http": 200,
+  "seconds": 7.22,
+  "body": {
+   "id": 13,
+   "question": "What was the compound annual growth rate of PepsiCo's net revenue from 2020 to 2022?",
+   "status": "answered",
+   "cached": false,
+   "answer": "PepsiCo's net revenue compound annual growth rate from 2020 to 2022 was 10.8%, computed from net revenue of $70,372 million in 2020 and $86,392 million in 2022.",
+   "claims": [
+    {
+     "text": "PepsiCo's net revenue was $86,392 million in 2022 and $70,372 million in 2020.",
+     "citations": [
+      "1462"
+     ],
+     "quote": "Net Revenue | $86,392 | $79,474 | $70,372"
+    },
+    {
+     "text": "The 10.8% compound annual growth rate is calculated as (86,392 / 70,372) ** (1 / years) - 1 from the 2020 and 2022 net revenue figures.",
+     "citations": [
+      "1462"
+     ],
+     "quote": "Net Revenue | $86,392 | $79,474 | $70,372"
+    },
+    {
+     "text": "PepsiCo's net revenue was $86,392 million in 2022.",
+     "citations": [
+      "1462"
+     ],
+     "quote": "| Net Revenue | $86,392 | $79,474 | $70,372 |"
+    },
+    {
+     "text": "PepsiCo's net revenue was $70,372 million in 2020.",
+     "citations": [
+      "1462"
+     ],
+     "quote": "| Net Revenue | $86,392 | $79,474 | $70,372 |"
+    }
+   ],
+   "calculations": [
+    {
+     "id": "c1",
+     "label": "PepsiCo net revenue CAGR, 2020 to 2022",
+     "expression": "(end / begin) ** (1 / years) - 1",
+     "inputs": [
+      {
+       "name": "end",
+       "value": "86,392",
+       "unit": "USD millions",
+       "chunk_id": "1462"
+      },
+      {
+       "name": "begin",
+       "value": "70,372",
+       "unit": "USD millions",
+       "chunk_id": "1462"
+      }
+     ],
+     "params": {
+      "years": "2"
+     },
+     "unit": "percent",
+     "value": "0.107992490834370801920846301",
+     "display": "10.8%"
+    }
+   ],
+   "abstain_reason": null,
+   "sources": [
+    {
+     "chunk_id": 1462,
+     "doc": "PEPSICO_2022_10K",
+     "section": null,
+     "type": "table"
+    }
+   ]
+  },
+  "server_timing": "model;dur=7031, parse;dur=0, retrieve;dur=167, tool;dur=0, validate;dur=5, total;dur=7206",
+  "stored": {
+   "id": 13,
+   "status": "answered",
+   "error": null,
+   "latency_ms": 7206,
+   "tokens_in": 50661,
+   "tokens_out": 1436,
+   "cost": 0.003866,
+   "config": "v3-fixed-k20-haiku55",
+   "llm": "claude-haiku-5-5",
+   "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed 0.9.1)",
+   "timing": {
+    "ms": {
+     "tool": 0.4,
+     "model": 7030.6,
+     "parse": 0.1,
+     "retrieve": 167.0,
+     "validate": 5.1
+    },
+    "calls": {
+     "tool": 1,
+     "model": 3,
+     "parse": 1,
+     "retrieve": 1,
+     "validate": 1
+    },
+    "total_ms": 7206
+   },
+   "filters": {
+    "parsed": {
+     "tickers": [
+      "PEP"
+     ],
+     "form_types": [],
+     "fiscal_years": [
+      2020,
+      2022
+     ]
+    },
+    "applied": {
+     "tickers": [],
+     "doc_keys": [
+      "PEPSICO_2020_10K",
+      "PEPSICO_2022_10K"
+     ],
+     "form_types": [],
+     "fiscal_years": []
+    },
+    "year_relaxed": false,
+    "extra_queries": [
+     "net revenue compound annual growth rate CAGR 2020 2022 selected financial data",
+     "consolidated statements of income net revenue cost of sales gross profit selected financial data five-year summary",
+     "PepsiCo net revenue increased from $X billion in 2020 to $X billion in 2022, representing a compound annual growth rate of X%"
+    ]
+   }
+  }
+ },
+ {
+  "question_id": "v2-c21",
+  "http": 200,
+  "seconds": 3.92,
+  "body": {
+   "id": 14,
+   "question": "What was PepsiCo's operating margin for the 12 weeks ended June 17, 2023?",
+   "status": "answered",
+   "cached": false,
+   "answer": "PepsiCo's operating margin for the 12 weeks ended June 17, 2023 was 16.4%, as printed in the MD&A table.",
+   "claims": [
+    {
+     "text": "PepsiCo's operating margin for the 12 weeks ended 6/17/2023 was 16.4%.",
+     "citations": [
+      "2453"
+     ],
+     "quote": "Operating margin | 16.4% | 10.3% | 6.1 | 15.7% | 20.2% | (4.5)"
+    }
+   ],
+   "calculations": [],
+   "abstain_reason": null,
+   "sources": [
+    {
+     "chunk_id": 2453,
+     "doc": "PEPSICO_2023Q2_10Q",
+     "section": null,
+     "type": "table"
+    }
+   ]
+  },
+  "server_timing": "model;dur=3767, parse;dur=0, retrieve;dur=132, validate;dur=2, total;dur=3903",
+  "stored": {
+   "id": 14,
+   "status": "answered",
+   "error": null,
+   "latency_ms": 3903,
+   "tokens_in": 20501,
+   "tokens_out": 747,
+   "cost": 0.002622,
+   "config": "v3-fixed-k20-haiku55",
+   "llm": "claude-haiku-5-5",
+   "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed 0.9.1)",
+   "timing": {
+    "ms": {
+     "model": 3767.2,
+     "parse": 0.2,
+     "retrieve": 132.4,
+     "validate": 1.6
+    },
+    "calls": {
+     "model": 2,
+     "parse": 1,
+     "retrieve": 1,
+     "validate": 1
+    },
+    "total_ms": 3903
+   },
+   "filters": {
+    "parsed": {
+     "tickers": [
+      "PEP"
+     ],
+     "form_types": [],
+     "fiscal_years": [
+      2023
+     ]
+    },
+    "applied": {
+     "tickers": [],
+     "doc_keys": [
+      "PEPSICO_2023Q2_10Q"
+     ],
+     "form_types": [],
+     "fiscal_years": []
+    },
+    "year_relaxed": false,
+    "extra_queries": [
+     "operating profit net revenue operating margin 12 weeks ended quarter segment results",
+     "condensed consolidated statements of income net revenue cost of sales selling general and administrative expenses operating profit",
+     "For the 12 weeks ended June 17, 2023, net revenue was $X billion and operating profit was $X billion, resulting in an operating margin of X%"
+    ]
+   }
+  }
+ },
+ {
+  "question_id": "v2-c24",
+  "http": 200,
+  "seconds": 5.5,
+  "body": {
+   "id": 15,
+   "question": "What was Verizon's operating income as a percentage of total operating revenues in the third quarter of 2023?",
+   "status": "answered",
+   "cached": false,
+   "answer": "Verizon's operating income was 22.42% of total operating revenues in the third quarter of 2023 (three months ended September 30, 2023), calculated as $7,473 million of operating income over $33,336 million of total operating revenues.",
+   "claims": [
+    {
+     "text": "Verizon's operating income for the three months ended September 30, 2023 was $7,473 million.",
+     "citations": [
+      "3818"
+     ],
+     "quote": "Operating Income | 7,473 | 7,894 | 22,277 | 23,242"
+    },
+    {
+     "text": "Verizon's total operating revenues for the three months ended September 30, 2023 were $33,336 million.",
+     "citations": [
+      "3818"
+     ],
+     "quote": "Total Operating Revenues | 33,336 | 34,241 | 98,844 | 101,584"
+    }
+   ],
+   "calculations": [
+    {
+     "id": "c1",
+     "label": "Q3 2023 operating income as a percentage of total operating revenues",
+     "expression": "operating_income / revenue",
+     "inputs": [
+      {
+       "name": "operating_income",
+       "value": "7,473",
+       "unit": "USD millions",
+       "chunk_id": "3818"
+      },
+      {
+       "name": "revenue",
+       "value": "33,336",
+       "unit": "USD millions",
+       "chunk_id": "3818"
+      }
+     ],
+     "params": {},
+     "unit": "percent",
+     "value": "0.2241720662347012239020878330",
+     "display": "22.42%"
+    }
+   ],
+   "abstain_reason": null,
+   "sources": [
+    {
+     "chunk_id": 3818,
+     "doc": "VERIZON_2023Q3_10Q",
+     "section": null,
+     "type": "table"
+    }
+   ]
+  },
+  "server_timing": "model;dur=5332, parse;dur=0, retrieve;dur=138, tool;dur=0, validate;dur=8, total;dur=5480",
+  "stored": {
+   "id": 15,
+   "status": "answered",
+   "error": null,
+   "latency_ms": 5480,
+   "tokens_in": 39538,
+   "tokens_out": 1252,
+   "cost": 0.003022,
+   "config": "v3-fixed-k20-haiku55",
+   "llm": "claude-haiku-5-5",
+   "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed 0.9.1)",
+   "timing": {
+    "ms": {
+     "tool": 0.4,
+     "model": 5331.7,
+     "parse": 0.2,
+     "retrieve": 138.0,
+     "validate": 7.7
+    },
+    "calls": {
+     "tool": 1,
+     "model": 3,
+     "parse": 1,
+     "retrieve": 1,
+     "validate": 1
+    },
+    "total_ms": 5480
+   },
+   "filters": {
+    "parsed": {
+     "tickers": [
+      "VZ"
+     ],
+     "form_types": [
+      "10-Q"
+     ],
+     "fiscal_years": [
+      2023
+     ]
+    },
+    "applied": {
+     "tickers": [],
+     "doc_keys": [
+      "VERIZON_2023Q3_10Q"
+     ],
+     "form_types": [],
+     "fiscal_years": []
+    },
+    "year_relaxed": false,
+    "extra_queries": [
+     "operating income operating revenues operating income margin percentage of total operating revenues quarterly results",
+     "condensed consolidated statements of income total operating revenues operating income three months ended September 30 2023 wireless segment",
+     "Operating income for the three months ended September 30, 2023 was $X billion, representing X% of total operating revenues."
+    ]
+   }
+  }
+ },
+ {
+  "question_id": "v2-c25",
+  "http": 200,
+  "seconds": 5.66,
+  "body": {
+   "id": 16,
+   "question": "By how much did Verizon's total operating revenues increase from 2020 to 2022, in dollars?",
+   "status": "answered",
+   "cached": false,
+   "answer": "Verizon's total operating revenues increased by $8,543 million from 2020 to 2022, rising from $128,292 million to $136,835 million.",
+   "claims": [
+    {
+     "text": "Verizon's total operating revenues were $136,835 million in 2022.",
+     "citations": [
+      "2910"
+     ],
+     "quote": "Total Operating Revenues | 136,835 | 133,613 | 128,292"
+    },
+    {
+     "text": "Verizon's total operating revenues were $128,292 million in 2020.",
+     "citations": [
+      "2910"
+     ],
+     "quote": "Total Operating Revenues | 136,835 | 133,613 | 128,292"
+    }
+   ],
+   "calculations": [
+    {
+     "id": "c1",
+     "label": "Increase in total operating revenues, 2020 to 2022",
+     "expression": "revenue_2022 - revenue_2020",
+     "inputs": [
+      {
+       "name": "revenue_2022",
+       "value": "136,835",
+       "unit": "USD millions",
+       "chunk_id": "2910"
+      },
+      {
+       "name": "revenue_2020",
+       "value": "128,292",
+       "unit": "USD millions",
+       "chunk_id": "2910"
+      }
+     ],
+     "params": {},
+     "unit": "USD",
+     "value": "8543000000",
+     "display": "$8,543 million"
+    }
+   ],
+   "abstain_reason": null,
+   "sources": [
+    {
+     "chunk_id": 2910,
+     "doc": "VERIZON_2022_10K",
+     "section": null,
+     "type": "table"
+    }
+   ]
+  },
+  "server_timing": "model;dur=5478, parse;dur=0, retrieve;dur=159, tool;dur=0, validate;dur=4, total;dur=5643",
+  "stored": {
+   "id": 16,
+   "status": "answered",
+   "error": null,
+   "latency_ms": 5643,
+   "tokens_in": 48143,
+   "tokens_out": 1194,
+   "cost": 0.003575,
+   "config": "v3-fixed-k20-haiku55",
+   "llm": "claude-haiku-5-5",
+   "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed 0.9.1)",
+   "timing": {
+    "ms": {
+     "tool": 0.3,
+     "model": 5477.7,
+     "parse": 0.1,
+     "retrieve": 159.0,
+     "validate": 3.8
+    },
+    "calls": {
+     "tool": 1,
+     "model": 3,
+     "parse": 1,
+     "retrieve": 1,
+     "validate": 1
+    },
+    "total_ms": 5643
+   },
+   "filters": {
+    "parsed": {
+     "tickers": [
+      "VZ"
+     ],
+     "form_types": [],
+     "fiscal_years": [
+      2020,
+      2022
+     ]
+    },
+    "applied": {
+     "tickers": [],
+     "doc_keys": [
+      "VERIZON_2020_10K",
+      "VERIZON_2022_10K"
+     ],
+     "form_types": [],
+     "fiscal_years": []
+    },
+    "year_relaxed": false,
+    "extra_queries": [
+     "total operating revenues wireless service consumer business segment increase year over year",
+     "consolidated statements of income total operating revenues cost of services and sales operating income line items",
+     "Total operating revenues were $X million in 2022 compared to $X million in 2020, an increase of $X million"
+    ]
+   }
+  }
+ },
+ {
+  "question_id": "v2-c26",
+  "http": 200,
+  "seconds": 8.19,
+  "body": {
+   "id": 17,
+   "question": "How much did Verizon's cash and cash equivalents fall during 2021, as a percentage of the balance at the start of the year?",
+   "status": "answered",
+   "cached": false,
+   "answer": "Verizon's cash and cash equivalents fell 86.83% during 2021, from $22,171 million at the start of the year (December 31, 2020) to $2,921 million at December 31, 2021.",
+   "claims": [
+    {
+     "text": "Cash and cash equivalents were $22,171 million at December 31, 2020 and $2,921 million at December 31, 2021.",
+     "citations": [
+      "3257"
+     ],
+     "quote": "Cash and cash equivalents | $2,921 | $22,171"
+    },
+    {
+     "text": "Cash and cash equivalents at December 31, 2021 totaled $2.9 billion, a $19.3 billion decrease compared to December 31, 2020.",
+     "citations": [
+      "3225"
+     ],
+     "quote": "a $19.3 billion decrease compared to December 31, 2020"
+    },
+    {
+     "text": "Verizon's cash and cash equivalents were $2,921 million at December 31, 2021 and $22,171 million at December 31, 2020.",
+     "citations": [
+      "3257"
+     ],
+     "quote": "Cash and cash equivalents | $2,921 | $22,171"
+    }
+   ],
+   "calculations": [
+    {
+     "id": "c1",
+     "label": "Percentage change in cash and cash equivalents during 2021",
+     "expression": "(end_2021 - begin_2020) / begin_2020",
+     "inputs": [
+      {
+       "name": "end_2021",
+       "value": "2,921",
+       "unit": "USD millions",
+       "chunk_id": "3257"
+      },
+      {
+       "name": "begin_2020",
+       "value": "22,171",
+       "unit": "USD millions",
+       "chunk_id": "3257"
+      }
+     ],
+     "params": {},
+     "unit": "percent",
+     "value": "-0.8682513192909656758829101078",
+     "display": "-86.83%"
+    }
+   ],
+   "abstain_reason": null,
+   "sources": [
+    {
+     "chunk_id": 3257,
+     "doc": "VERIZON_2021_10K",
+     "section": null,
+     "type": "table"
+    },
+    {
+     "chunk_id": 3225,
+     "doc": "VERIZON_2021_10K",
+     "section": null,
+     "type": "text"
+    }
+   ]
+  },
+  "server_timing": "model;dur=8009, parse;dur=0, retrieve;dur=158, tool;dur=0, validate;dur=7, total;dur=8176",
+  "stored": {
+   "id": 17,
+   "status": "answered",
+   "error": null,
+   "latency_ms": 8176,
+   "tokens_in": 39418,
+   "tokens_out": 1782,
+   "cost": 0.00328,
+   "config": "v3-fixed-k20-haiku55",
+   "llm": "claude-haiku-5-5",
+   "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed 0.9.1)",
+   "timing": {
+    "ms": {
+     "tool": 0.3,
+     "model": 8008.8,
+     "parse": 0.2,
+     "retrieve": 157.9,
+     "validate": 6.8
+    },
+    "calls": {
+     "tool": 1,
+     "model": 3,
+     "parse": 1,
+     "retrieve": 1,
+     "validate": 1
+    },
+    "total_ms": 8176
+   },
+   "filters": {
+    "parsed": {
+     "tickers": [
+      "VZ"
+     ],
+     "form_types": [],
+     "fiscal_years": [
+      2021
+     ]
+    },
+    "applied": {
+     "tickers": [],
+     "doc_keys": [
+      "VERIZON_2021_10K"
+     ],
+     "form_types": [],
+     "fiscal_years": []
+    },
+    "year_relaxed": false,
+    "extra_queries": [
+     "cash and cash equivalents beginning of period end of period net decrease in cash consolidated statements of cash flows",
+     "consolidated statements of cash flows net change in cash and cash equivalents cash and cash equivalents at beginning of year cash flows from operating investing financing activities",
+     "Cash and cash equivalents decreased by $X million to $X million at December 31, 2021 from $X million at December 31, 2020"
+    ]
+   }
+  }
+ },
+ {
+  "question_id": "v2-f03",
+  "http": 200,
+  "seconds": 4.07,
+  "body": {
+   "id": 18,
+   "question": "Why did AMD's Data Center segment revenue decline in the second quarter of 2023?",
+   "status": "answered",
+   "cached": false,
+   "answer": "AMD attributed the decline in Data Center segment revenue for the three months ended July 1, 2023 to lower sales of EPYC server processors, which it linked to lower enterprise demand. Revenue fell to $1.3 billion from $1.5 billion in the prior-year period.",
+   "claims": [
+    {
+     "text": "The Data Center segment's net revenue decline in the three months ended July 1, 2023 was primarily due to lower sales of EPYC server processors resulting from lower enterprise demand.",
+     "citations": [
+      "965"
+     ],
+     "quote": "primarily due to lower sales of EPYC server processors resulting from lower enterprise demand"
+    },
+    {
+     "text": "Data Center net revenue was $1.3 billion for the three months ended July 1, 2023, compared to $1.5 billion for the prior-year period.",
+     "citations": [
+      "965"
+     ],
+     "quote": "Data Center net revenue of $1.3 billion for the three months ended July 1, 2023 decreased by 11%"
+    }
+   ],
+   "calculations": [],
+   "abstain_reason": null,
+   "sources": [
+    {
+     "chunk_id": 965,
+     "doc": "AMD_2023Q2_10Q",
+     "section": null,
+     "type": "text"
+    }
+   ]
+  },
+  "server_timing": "model;dur=3912, parse;dur=0, retrieve;dur=141, validate;dur=2, total;dur=4058",
+  "stored": {
+   "id": 18,
+   "status": "answered",
+   "error": null,
+   "latency_ms": 4058,
+   "tokens_in": 21846,
+   "tokens_out": 832,
+   "cost": 0.002834,
+   "config": "v3-fixed-k20-haiku55",
+   "llm": "claude-haiku-5-5",
+   "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed 0.9.1)",
+   "timing": {
+    "ms": {
+     "model": 3912.5,
+     "parse": 0.3,
+     "retrieve": 140.9,
+     "validate": 2.0
+    },
+    "calls": {
+     "model": 2,
+     "parse": 1,
+     "retrieve": 1,
+     "validate": 1
+    },
+    "total_ms": 4058
+   },
+   "filters": {
+    "parsed": {
+     "tickers": [
+      "AMD"
+     ],
+     "form_types": [
+      "10-Q"
+     ],
+     "fiscal_years": [
+      2023
+     ]
+    },
+    "applied": {
+     "tickers": [],
+     "doc_keys": [
+      "AMD_2023Q2_10Q"
+     ],
+     "form_types": [],
+     "fiscal_years": []
+    },
+    "year_relaxed": false,
+    "extra_queries": [
+     "Data Center segment net revenue decreased due to lower Instinct GPU and EPYC processor sales, second quarter",
+     "consolidated statements of operations segment information Data Center Client Gaming Embedded net revenue three months ended July 1, 2023",
+     "Data Center segment net revenue decreased X% year over year primarily driven by lower EPYC server CPU sales to cloud and enterprise customers and reduced Instinct GPU shipments"
+    ]
+   }
+  }
+ },
+ {
+  "question_id": "v2-f13",
+  "http": 200,
+  "seconds": 2.27,
+  "body": {
+   "id": 19,
+   "question": "How much of PepsiCo's 2022 net revenue came from Walmart and its affiliates?",
+   "status": "answered",
+   "cached": false,
+   "answer": "Approximately 14% of PepsiCo's consolidated net revenue in 2022 came from sales to Walmart Inc. and its affiliates, including Sam's Club.",
+   "claims": [
+    {
+     "text": "In 2022, sales to Walmart Inc. and its affiliates, including Sam's Club, represented approximately 14% of PepsiCo's consolidated net revenue.",
+     "citations": [
+      "1341"
+     ],
+     "quote": "sales to Walmart Inc. (Walmart) and its affiliates, including Sam’s Club (Sam’s), represented approximately 14% of our consolidated net revenue"
+    }
+   ],
+   "calculations": [],
+   "abstain_reason": null,
+   "sources": [
+    {
+     "chunk_id": 1341,
+     "doc": "PEPSICO_2022_10K",
+     "section": null,
+     "type": "text"
+    }
+   ]
+  },
+  "server_timing": "model;dur=2112, parse;dur=0, retrieve;dur=136, validate;dur=1, total;dur=2251",
+  "stored": {
+   "id": 19,
+   "status": "answered",
+   "error": null,
+   "latency_ms": 2251,
+   "tokens_in": 19765,
+   "tokens_out": 356,
+   "cost": 0.002335,
+   "config": "v3-fixed-k20-haiku55",
+   "llm": "claude-haiku-5-5",
+   "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed 0.9.1)",
+   "timing": {
+    "ms": {
+     "model": 2111.6,
+     "parse": 0.1,
+     "retrieve": 136.1,
+     "validate": 1.2
+    },
+    "calls": {
+     "model": 2,
+     "parse": 1,
+     "retrieve": 1,
+     "validate": 1
+    },
+    "total_ms": 2251
+   },
+   "filters": {
+    "parsed": {
+     "tickers": [
+      "PEP"
+     ],
+     "form_types": [],
+     "fiscal_years": [
+      2022
+     ]
+    },
+    "applied": {
+     "tickers": [],
+     "doc_keys": [
+      "PEPSICO_2022_10K"
+     ],
+     "form_types": [],
+     "fiscal_years": []
+    },
+    "year_relaxed": false,
+    "extra_queries": [
+     "concentration of risk net revenue largest customer Walmart and its affiliates percentage of total net revenue",
+     "consolidated statements of income net revenue customer concentration disclosure Walmart affiliates percent of consolidated net revenue",
+     "Walmart and its affiliates accounted for approximately X% of the Company's consolidated net revenue in 2022"
+    ]
+   }
+  }
+ },
+ {
+  "question_id": "v2-f15",
+  "http": 200,
+  "seconds": 1.89,
+  "body": {
+   "id": 20,
+   "question": "How many employees did Verizon have at the end of 2022?",
+   "status": "answered",
+   "cached": false,
+   "answer": "Verizon had approximately 117,100 employees on a full-time equivalent basis as of December 31, 2022.",
+   "claims": [
+    {
+     "text": "Verizon had approximately 117,100 employees on a full-time equivalent basis as of December 31, 2022.",
+     "citations": [
+      "2795"
+     ],
+     "quote": "With approximately 117,100 employees on a full-time equivalent basis as of December 31, 2022"
+    }
+   ],
+   "calculations": [],
+   "abstain_reason": null,
+   "sources": [
+    {
+     "chunk_id": 2795,
+     "doc": "VERIZON_2022_10K",
+     "section": null,
+     "type": "text"
+    }
+   ]
+  },
+  "server_timing": "model;dur=1740, parse;dur=0, retrieve;dur=129, validate;dur=2, total;dur=1872",
+  "stored": {
+   "id": 20,
+   "status": "answered",
+   "error": null,
+   "latency_ms": 1872,
+   "tokens_in": 22062,
+   "tokens_out": 251,
+   "cost": 0.00257,
+   "config": "v3-fixed-k20-haiku55",
+   "llm": "claude-haiku-5-5",
+   "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed 0.9.1)",
+   "timing": {
+    "ms": {
+     "model": 1739.8,
+     "parse": 0.1,
+     "retrieve": 128.6,
+     "validate": 1.6
+    },
+    "calls": {
+     "model": 2,
+     "parse": 1,
+     "retrieve": 1,
+     "validate": 1
+    },
+    "total_ms": 1872
+   },
+   "filters": {
+    "parsed": {
+     "tickers": [
+      "VZ"
+     ],
+     "form_types": [],
+     "fiscal_years": [
+      2022
+     ]
+    },
+    "applied": {
+     "tickers": [],
+     "doc_keys": [
+      "VERIZON_2022_10K"
+     ],
+     "form_types": [],
+     "fiscal_years": []
+    },
+    "year_relaxed": false,
+    "extra_queries": [
+     "number of employees headcount full-time part-time total workforce",
+     "human capital employees table of workforce composition consolidated headcount year-end",
+     "As of December 31, 2022, Verizon had approximately X employees, of which X were represented by unions."
+    ]
+   }
+  }
+ }
+]

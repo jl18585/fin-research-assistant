@@ -1,0 +1,121 @@
+{"documents": 21, "succeeded": 21, "failed": 0, "not_finished": 0, "megabytes": 64.0, "seconds": 34.7}
+smoke  1/20 v3-m04 http=200 status=answered 8.37 s 
+smoke  2/20 v3-m09 http=200 status=answered 4.66 s 
+smoke  3/20 v3-m22 http=200 status=answered 7.06 s 
+smoke  4/20 v3-m24 http=200 status=answered 5.12 s 
+smoke  5/20 v3-m25 http=200 status=answered 9.51 s 
+smoke  6/20 v3-m26 http=200 status=answered 10.2 s 
+smoke  7/20 v3-m29 http=200 status=answered 7.62 s 
+smoke  8/20 v3-m30 http=200 status=answered 7.52 s 
+smoke  9/20 v3-m31 http=200 status=answered 8.71 s 
+smoke 10/20 v2-c04 http=200 status=answered 5.66 s 
+smoke 11/20 v2-c05 http=200 status=answered 5.17 s 
+smoke 12/20 v2-c06 http=200 status=answered 5.36 s 
+smoke 13/20 v2-c20 http=200 status=answered 7.22 s 
+smoke 14/20 v2-c21 http=200 status=answered 3.92 s 
+smoke 15/20 v2-c24 http=200 status=answered 5.5 s 
+smoke 16/20 v2-c25 http=200 status=answered 5.66 s 
+smoke 17/20 v2-c26 http=200 status=answered 8.19 s 
+smoke 18/20 v2-f03 http=200 status=answered 4.07 s 
+smoke 19/20 v2-f13 http=200 status=answered 2.27 s 
+smoke 20/20 v2-f15 http=200 status=answered 1.89 s 
+users    req     ok   err%     rps   p50 s   p95 s   max s  segments (mean ms)
+    1     17     17   0.00    0.14    5.97   12.48   15.41  {'model': 6875.2, 'parse': 0.0, 'retrieve': 163.8, 'tool': 0.0, 'total': 7048.5, 'validate': 6.6}
+    5    106    106   0.00    0.88    5.22    9.63   17.98  {'model': 5567.1, 'parse': 0.0, 'retrieve': 203.1, 'tool': 0.1, 'total': 5781.4, 'validate': 7.8}
+{
+ "embedding_cache_file": true,
+ "cpus": 2,
+ "compose_up_seconds": 59.5,
+ "embedding": {
+  "seconds": 11.4,
+  "chunks": 4503,
+  "jobs": "embed/succeeded=21, parse/succeeded=21"
+ },
+ "smoke": {
+  "questions": 20,
+  "http_200": 20,
+  "statuses": {
+   "answered": 20,
+   "abstained": 0,
+   "failed": 0
+  },
+  "answers": 20,
+  "answered": 20,
+  "abstained": 0,
+  "failed": 0,
+  "cost_usd": 0.067558,
+  "tokens_in": 808993,
+  "tokens_out": 26824,
+  "errors": {},
+  "cost_per_answered_usd": 0.003378
+ },
+ "load": {
+  "levels": [
+   {
+    "users": 1,
+    "seconds": 120.1,
+    "requests": 17,
+    "ok": 17,
+    "error_rate": 0.0,
+    "errors": {},
+    "throughput_rps": 0.142,
+    "statuses": {
+     "answered": 17
+    },
+    "latency_s": {
+     "p50": 5.973283767700195,
+     "p95": 12.476542854309079,
+     "p99": 14.822167091369629,
+     "max": 15.408573150634766,
+     "mean": 7.065895697649787
+    },
+    "segments_mean_ms": {
+     "model": 6875.2,
+     "parse": 0.0,
+     "retrieve": 163.8,
+     "tool": 0.0,
+     "total": 7048.5,
+     "validate": 6.6
+    }
+   },
+   {
+    "users": 5,
+    "seconds": 124.8,
+    "requests": 106,
+    "ok": 106,
+    "error_rate": 0.0,
+    "errors": {},
+    "throughput_rps": 0.883,
+    "statuses": {
+     "answered": 106
+    },
+    "latency_s": {
+     "p50": 5.2224202156066895,
+     "p95": 9.630794882774353,
+     "p99": 17.28720535039902,
+     "max": 17.979771375656128,
+     "mean": 5.801858971703727
+    },
+    "segments_mean_ms": {
+     "model": 5567.1,
+     "parse": 0.0,
+     "retrieve": 203.1,
+     "tool": 0.1,
+     "total": 5781.4,
+     "validate": 7.8
+    }
+   }
+  ],
+  "requests_left_in_budget": 17,
+  "answers": 123,
+  "answered": 123,
+  "abstained": 0,
+  "failed": 0,
+  "cost_usd": 0.175083,
+  "tokens_in": 3917791,
+  "tokens_out": 171376,
+  "errors": {},
+  "cost_per_answered_usd": 0.001423
+ },
+ "total_cost_usd": 0.242641
+}
