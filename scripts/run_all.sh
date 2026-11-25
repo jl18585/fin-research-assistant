@@ -13,6 +13,7 @@
 #   WINDOWS             1: also embed sentence windows of the text chunks (needed by the "-win" configurations)
 #   RETRIEVAL_REPEATS   how many times to run the retrieval comparison (default 1)
 #   SPLIT               evaluate only this split of the test set: dev | holdout (default: all questions)
+#   LIMIT               generation on the first N questions only (a pilot to measure cost)
 #   EDGAR_CACHE         checkout of the corpus-raw branch; EDGAR filings are read from it instead of downloaded
 #   FRA_DATABASE_URL    PostgreSQL with an EMPTY database (default postgresql://fra:fra@127.0.0.1:5432/fra)
 #   FB_CLONE            local clone of the FinanceBench repository; without it files are downloaded
@@ -42,6 +43,7 @@ SPLIT="${SPLIT:-}"
 case "$CORPUS" in /*) ;; *) CORPUS="$ROOT/$CORPUS";; esac
 case "$TESTSET" in /*) ;; *) TESTSET="$ROOT/$TESTSET";; esac
 SPLIT_ARGS=(); if [ -n "$SPLIT" ]; then SPLIT_ARGS=(--split "$SPLIT"); fi
+LIMIT_ARGS=(); if [ -n "${LIMIT:-}" ]; then LIMIT_ARGS=(--limit "$LIMIT"); fi      # generation only: the first N questions
 HAS_PDF="$("$PY" -c "import json,sys; print(int(any(d['source_format']=='pdf' for d in json.load(open(sys.argv[1]))['documents'])))" "$CORPUS")"
 SHA="$(git -C "$ROOT" rev-parse HEAD)"
 DIRTY="$(git -C "$ROOT" status --porcelain | wc -l | tr -d ' ')"
@@ -107,7 +109,7 @@ if [ -n "${ANTHROPIC_API_KEY:-}" ] && [ -n "$PIPELINES" ]; then
     for rep in $(seq 1 "$REPEATS"); do
       TAG=""; if [ "$REPEATS" -gt 1 ]; then TAG="r$rep"; fi
       "$PY" "$ROOT/eval/run_eval.py" --config "$cfg" --testset "$TESTSET" --corpus-manifest "$CORPUS" \
-          "${SPLIT_ARGS[@]}" --embedder "$EMBEDDER" --budget-usd "$BUDGET_USD" --tag "$TAG" --out-dir "$OUT" \
+          "${SPLIT_ARGS[@]}" "${LIMIT_ARGS[@]}" --embedder "$EMBEDDER" --budget-usd "$BUDGET_USD" --tag "$TAG" --out-dir "$OUT" \
           || { GEN_RC=$?; GENERATION="$GENERATION ($cfg $TAG exited $GEN_RC)"; }
     done
   done

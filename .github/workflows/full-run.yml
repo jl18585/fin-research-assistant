@@ -79,6 +79,7 @@ jobs:
           ex("CORPUS", r.get("corpus", "corpus/v0.json"))
           ex("TESTSET", r.get("testset", "eval/testset/v0.jsonl"))
           ex("SPLIT", r.get("split", ""))
+          ex("LIMIT", r.get("limit", ""))
           ex("LABEL", r.get("label", "v0"))
           PY
           )"
