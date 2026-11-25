@@ -200,6 +200,18 @@ the table, the table, text after it), a calculation program and its result. Buil
   the numbers the program uses are on the parsed page for 648 of the 650 dev and holdout questions;
   the search returns only the named page for 650 of 650; the evaluation runs end to end on the 150
   dev questions with a stub model.
+- Checked in CI without the model (run `ext-finqa-check/20261125T032331Z_5484d26`): pages rebuilt from
+  the pinned dataset equal their sha256 (428 / 428), ingested twice with no new rows, embedded; with
+  the page named the evidence page is in the context for 150 / 150 development questions.
+- Pilot with the model, development questions only (run `ext-finqa-pilot/20261125T033346Z_221bd51`,
+  default fixed pipeline, the first 30 of the 150 in id order, one round, automatic grading only):
+  17 graded right, 7 answered and graded wrong, 6 abstained; 0.032 USD, 0.0011 USD per question.
+  Thirty questions in alphabetical order of company are a cost measurement and a first look, not an
+  accuracy figure. Reading the 13 that were not graded right: 2 were stopped by the period-coverage
+  check, which does not apply when the page is named (fixed after the pilot); 3 look like reference
+  conventions one can argue with (a percentage change divided by the later value; a question that
+  asks for a year the page does not show); the rest are misreadings of the question or abstentions
+  where the reference expects an answer (for instance when the table states no unit).
 - Limits: annotation noise (S2 removed 9% of the questions, and some wrong references surely
   remain); questions are terse and lower-cased; reports from 1999 to 2019; a page, not a filing.
 - While preparing the set, a search command displayed the wording (not the references) of 33 holdout
@@ -240,8 +252,8 @@ counts and the no-model measurements are in `aug_v1_report.json`. 1,123 rows, ea
 | kind | rows | reference | split |
 |---|---|---|---|
 | rewordings of the 198 questions: company as ticker (161), company with its registered name (172), fiscal-year form (85), inside a sentence a user would type (198), lower case without the question mark (198), two transposed letters (146) | 960 | the parent's, unchanged | `dev`; the parent's split is in `parent_split` (538 come from held-out parents, whose single run is already spent) |
-| the forms of the self-written calculation questions asked of every company and year the corpus allows: net margin (27), operating margin (20), equity share of assets (23), revenue growth (28), higher net margin of two companies (23), operating margin first and last year (7), fourth-quarter revenue from the 10-K and the Q3 10-Q (9) | 137 | recomputed from XBRL facts with the builders' checks: the figure must be printed in a table of the filing, and a figure restated in another filing is refused (24 candidates dropped for these reasons, 3 for repeating an existing question) | 68 `dev`, 69 `holdout` (new, not run) |
-| unanswerable counterparts: a company outside the corpus (16), a year before the corpus (10) | 26 | the system should abstain | 12 `dev`, 14 `holdout` |
+| the forms of the self-written calculation questions asked of every company and year the corpus allows: net margin (27), operating margin (20), equity share of assets (23), revenue growth (28), higher net margin of two companies (23), operating margin first and last year (7), fourth-quarter revenue from the 10-K and the Q3 10-Q (9) | 137 | recomputed from XBRL facts with the builders' checks: the figure must be printed in a table of the filing, and a figure restated in another filing is refused (28 candidates dropped: 18 because the company does not report the concept, 10 because the figure was restated; 3 more for repeating an existing question) | 67 `dev`, 70 `holdout` (new, not run) |
+| unanswerable counterparts: a company outside the corpus (16), a year before the corpus (10) | 26 | the system should abstain | 13 `dev`, 13 `holdout` |
 
 What this is for and what it is not:
 

@@ -552,8 +552,11 @@ def answer_question(db: Database, llm: LLMClient, question: str, cfg: PipelineCo
     def run_validation(obj: dict[str, Any]) -> ValidationResult:
         records = {str(h.chunk_id): to_record(h) for h in hits}      # only what the model was shown
         with span("validate"):
+            # When the caller names the filings (cfg.search.docs), the question of whether the right company
+            # and year were retrieved does not arise, and a single page's own year says nothing about the
+            # years in its tables - the coverage check is for searches over the whole corpus.
             return validate_answer(obj, records.get, question=question,
-                                   requested=Requested.from_parsed(found.parsed),
+                                   requested=None if cfg.search.docs else Requested.from_parsed(found.parsed),
                                    retrieved=list(records.values()))
 
     def stray_numbers(v: ValidationResult) -> list[str]:

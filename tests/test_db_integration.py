@@ -413,6 +413,14 @@ def test_year_filter_is_relaxed_but_coverage_still_decides(db, migrated):
     assert res.status == "abstained" and any(i["code"] == "MISSING_PERIOD" for i in res.issues)
 
 
+def test_named_filing_is_not_subject_to_the_period_coverage_check(db, migrated):
+    # a question about a year the filing's own label does not carry: over the corpus the validator abstains
+    # (previous test); with the filing named by the caller the answer is judged on its citations alone
+    res, _ = _ask(db, [_reply(db)], question="What will Acme's revenue be in 2031?", search=SearchConfig(docs=("ACME_2022_10K",)))
+    assert not any(i["code"] == "MISSING_PERIOD" for i in res.issues)
+    assert res.retrieved and {r["doc"] for r in res.retrieved} == {"ACME_2022_10K"}
+
+
 def test_model_abstention_is_passed_through(db, migrated):
     res, _ = _ask(db, [{"status": "abstained", "answer": "", "claims": [], "calculations": [],
                         "abstain_reason": "headcount by country is not disclosed"}])

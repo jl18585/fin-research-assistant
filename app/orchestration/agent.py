@@ -320,7 +320,7 @@ def run_agent(db: Database, llm: LLMClient, question: str, cfg: PipelineConfig, 
     def check(obj: dict[str, Any]) -> ValidationResult:
         with span("validate"):
             return validate_answer(obj, records.get, question=question,
-                                   requested=Requested.from_parsed(parsed),
+                                   requested=None if cfg.search.docs else Requested.from_parsed(parsed),
                                    retrieved=list(records.values()))
 
     final = assemble(reply)
