@@ -17,6 +17,7 @@ upstream repository.  Questions about 8-K filings and earnings releases are kept
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import subprocess
@@ -83,8 +84,10 @@ def main() -> int:
             "split": "exposed" if q["financebench_id"] in EXPOSED else "holdout", "in_scope": form in ("10-K", "10-Q"), "doc": q["doc_name"], "form_type": form,
             "fb_question_type": q["question_type"], "fb_reasoning": q.get("question_reasoning"),
             "gold_answer": q["answer"], "gold_justification": q.get("justification"),
-            "gold_evidence": [{"doc": e.get("doc_name", q["doc_name"]), "page": e.get("evidence_page_num"),
-                               "quote": e.get("evidence_text")} for e in q.get("evidence", [])],
+            # the same form as the FinanceBench rows of v0: our pages count from 1, FinanceBench's from 0
+            "gold_evidence": [{"doc": e.get("doc_name", q["doc_name"]),
+                               "page": None if e.get("evidence_page_num") is None else int(e["evidence_page_num"]) + 1,
+                               "quote": "", "evidence_text": e.get("evidence_text")} for e in q.get("evidence", [])],
         })
         period = re.search(r"_(\d{4})(Q[1-4])?_", q["doc_name"])
         docs[q["doc_name"]] = {
@@ -92,14 +95,22 @@ def main() -> int:
             "aliases": [d["company"]], "match_ticker": False, "form_type": form, "in_scope": form in ("10-K", "10-Q"),
             "fiscal_year": int(d["doc_period"]) if str(d["doc_period"]).isdigit() else (int(period.group(1)) if period else None),
             "fiscal_period": (period.group(2) if period and period.group(2) else "FY"), "source_format": "pdf",
-            "source": "financebench", "upstream_path": f"pdfs/{q['doc_name']}.pdf", "source_url": d.get("doc_link"),
-            "gics_sector": d.get("gics_sector")}
+            "report_date": None, "source": "financebench", "source_path": f"pdfs/{q['doc_name']}.pdf",
+            "source_url": d.get("doc_link"), "gics_sector": d.get("gics_sector")}
+    for key, doc in sorted(docs.items()):      # the fetch step compares each file with this (fetches the blob if absent)
+        blob = subprocess.run(["git", "-C", clone, "-c", "gc.auto=0", "cat-file", "blob", f"{PINNED}:{doc['source_path']}"],
+                              capture_output=True)
+        if blob.returncode != 0 or not blob.stdout.startswith(b"%PDF"):
+            print(f"cannot read {doc['source_path']} from the clone", file=sys.stderr)
+            return 2
+        doc["sha256"] = hashlib.sha256(blob.stdout).hexdigest()
+        doc["bytes"] = len(blob.stdout)
     testset = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
     manifest = json.dumps({
         "corpus_version": "ext-financebench-1.0",
         "note": "Source documents of the FinanceBench questions in eval/testset/ext_financebench.jsonl. The PDFs are in the "
-                "FinanceBench repository at the pinned commit (upstream_path); they are not stored here.",
-        "sources": {"financebench": {"site": UPSTREAM, "commit": PINNED, "licence": "CC BY-NC 4.0 (open sample)"}},
+                "FinanceBench repository at the pinned commit (source_path); they are not stored here.",
+        "sources": {"financebench": {"repo": UPSTREAM, "commit": PINNED, "licence": "CC BY-NC 4.0 (open sample)"}},
         "documents": sorted(docs.values(), key=lambda d: d["doc_key"])}, indent=1, ensure_ascii=False) + "\n"
     print(f"upstream {len(questions)}; used before {len(questions) - len(rows)}; written {len(rows)} "
           f"(in scope {sum(r['in_scope'] for r in rows)}); documents {len(docs)} (in scope {sum(d['in_scope'] for d in docs.values())})")

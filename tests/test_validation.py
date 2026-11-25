@@ -291,6 +291,37 @@ def test_quote_in_text(quote, ok, chunks):
     assert quote_in_text(quote, chunks["c2"].text)[0] is ok
 
 
+def test_a_whole_table_row_of_two_tokens_is_a_quote():
+    table = "Minimum annual rental payments\n| 2010 | 3160 |\n| 2011 | 3200 |\n| thereafter | 9,100 | 8,700 |"
+    assert quote_in_text("| 2010 | 3160 |", table)[0]                 # label and one figure: the whole row
+    assert quote_in_text("2011 | 3200", table)[0]
+    assert not quote_in_text("thereafter | 9,100", table)[0]          # part of a longer row
+    assert not quote_in_text("| 3160 |", table)[0]                    # one token
+    assert not quote_in_text("2010 3160", "In 2010 3160 units were sold.")[0]     # not a table row
+
+
+def test_a_computed_result_may_be_written_in_the_scale_of_its_inputs(lookup):
+    # found on FinQA development questions: the difference of 12,500 and 11,600 (a table in millions) written
+    # "900" was refused, the model was asked to rewrite, and it spelled the number out in words
+    calc = {"expression": "a - b", "unit": "USD", "result": 900000000,
+            "inputs": [calc_inp("a", "12,500"), calc_inp("b", "11,600")]}
+    table_claim = claim("Revenue was 12,500 in 2022 and 11,600 in 2021, in millions.", ["c1"], TABLE_QUOTE)
+    for text in ("Revenue rose by 900, from 11,600 to 12,500 (in millions).", "Revenue rose by $900 million."):
+        res = validate_answer({"answer": text, "claims": [table_claim], "calculations": [calc]}, lookup)
+        assert res.status == "answered" and res.answer == text and not res.issues, res.issues
+    res = validate_answer({"answer": "Revenue rose by 950 (in millions).", "claims": [table_claim], "calculations": [calc]}, lookup)
+    assert any(i.code == "ANSWER_NUMBER_UNSUPPORTED" for i in res.issues)
+
+
+def test_no_answer_is_rebuilt_when_every_calculation_is_voided(lookup):
+    # the calculation's inputs come from c1, which no claim cites; the one claim that stands is beside the point
+    calc = {"expression": "a - b", "unit": "USD", "result": 900000000,
+            "inputs": [calc_inp("a", "12,500"), calc_inp("b", "11,600")]}
+    res = validate_answer({"answer": "Revenue rose by $900 million.", "claims": [GOOD_CLAIM], "calculations": [calc]}, lookup)
+    assert res.status == "abstained" and res.answer == ""
+    assert [i.code for i in res.issues][-1] == "NO_VERIFIED_CALCULATION"
+
+
 # ------------------------------------------------- scale handling regressions
 
 def test_bare_number_in_prose_never_supports_a_scaled_amount(lookup):

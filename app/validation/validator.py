@@ -50,8 +50,19 @@ class _VerifiedCalc:
         self.is_ratio = is_ratio
         self.inputs = inputs          # (value as written, base value, is percent)
 
+    def _written_scale(self) -> Decimal | None:
+        """The scale every input is written in, when they share one: for 782 and 538 from a table in
+        millions it is 1e6, and the difference may be written "244" as well as "$244 million"."""
+        if self.is_ratio:
+            return None
+        scales = {base / written for written, base, pct in self.inputs if not pct and written}
+        return scales.pop() if len(scales) == 1 and len(self.inputs) > 0 else None
+
     def supports(self, n: ParsedNumber) -> bool:
         if num.supported_by_exact(n, self.value, is_ratio=self.is_ratio):
+            return True
+        scale = self._written_scale()
+        if scale and scale > 1 and not n.has_scale and not n.is_percent and num._close(n, self.value / scale):
             return True
         return any(
             num.supported_by_exact(n, base, is_ratio=pct, written=None if pct else written)
@@ -250,6 +261,18 @@ def validate_answer(
         if vc is not None:
             verified_calcs.append(vc)
             kept_calcs.append(calc.model_dump())
+
+    # ---- check 2a': an answer built on calculations, none of which could be verified
+    # The claims that survive are then the incidental ones ("amounts are in thousands"), and an answer
+    # rebuilt from them does not answer the question: 7 of 150 FinQA development questions came out
+    # "answered" this way, all wrong.  Abstaining says what happened.
+    if ans.calculations and not verified_calcs:
+        return ValidationResult(
+            status="failed" if on_failure == "fail" else "abstained", answer="",
+            issues=issues + [Issue("NO_VERIFIED_CALCULATION", "no calculation passed the input and result checks")],
+            dropped_claims=list(range(len(ans.claims))),
+            abstain_reason="the calculation behind the answer could not be verified against the cited excerpts",
+        )
 
     # ---- check 2b: numbers in each claim
     surviving: list[int] = []

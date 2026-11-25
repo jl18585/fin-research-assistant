@@ -24,6 +24,8 @@ _DURATION_UNITS = frozenset({"year", "years", "period", "periods", "quarter", "q
                              "week", "weeks", "day", "days", "count", "number", "n"})
 _PLAIN_COUNT = re.compile(r"^\d{1,3}(?:\.\d+)?$")
 _HUNDRED = re.compile(r"(?<![\w.])100(?:\.0+)?(?![\w.])")
+_RESCALE = re.compile(r"(?<![\w.])(?:1000|1000000|1000000000|1e3|1e6|1e9)(?:\.0+)?(?![\w.])", re.IGNORECASE)
+_SCALED_UNIT = re.compile(r"thousand|million|billion", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -116,6 +118,14 @@ def run_plan(calculations: Any) -> tuple[list[Computed], list[str]]:
             errors.append(f"{cid}: do not write 100 in the expression. A percent input is already a fraction "
                           f"(85 percent enters as 0.85, so the rest is 1 - p), and a result with unit "
                           f"\"percent\" is the plain ratio a / b, which the program prints as a percentage.")
+            continue
+        scaled = [str(i["name"]) for i in inputs if _SCALED_UNIT.search(str(i.get("unit") or ""))]
+        if expression and scaled and _RESCALE.search(str(expression)):
+            # "a / (b / 1000)" with a in millions and b in thousands is off by a factor of 1,000: the program
+            # has already converted both (twice among 150 FinQA development questions)
+            errors.append(f"{cid}: do not multiply or divide by 1000 (or 1000000) in the expression. Every input is "
+                          f"converted to plain units from its unit (149 with unit \"USD millions\" enters as "
+                          f"149,000,000), so inputs written in different scales are combined directly.")
             continue
         try:
             result = compute(formula=formula if not expression else None,

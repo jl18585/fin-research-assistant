@@ -25,3 +25,10 @@ def test_yes_no():
     assert yes_no_correct("Yes, it is higher.", "yes") is True
     assert yes_no_correct("No. The 2018 figure is lower.", "yes") is False
     assert yes_no_correct("The ratio is higher in 2018.", "yes") is None      # left to a person
+
+
+def test_scaled_and_rounded_amount():
+    assert loose_numeric_correct("The buyout cost about $0.45 million per locomotive.", "454545", "number")
+    assert loose_numeric_correct("About $1.77 billion is due.", "1766.8", "number")          # reference in millions
+    assert not loose_numeric_correct("The buyout cost about $0.5 million per locomotive.", "454545", "number")   # one digit
+    assert not loose_numeric_correct("The buyout cost about $0.46 million per locomotive.", "454545", "number")

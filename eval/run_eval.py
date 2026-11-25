@@ -108,6 +108,12 @@ def loose_numeric_correct(answer: str, gold_value: str | float | int, gold_unit:
             continue
         if _numeric_match(n.mantissa, n.decimals, gold):
             return True
+        # an amount written with its scale and rounded: "$0.45 million" for 454,545 - equal after rounding to
+        # the decimals the answer gives, when it gives at least two significant digits
+        digits = len(str(abs(n.mantissa)).replace(".", "").lstrip("0"))
+        if n.scale != 1 and digits >= 2 and any(_numeric_match(n.mantissa, n.decimals, gold * Decimal(10) ** k / n.scale)
+                                                for k in (0, 3, 6, 9)):
+            return True
         value = abs(n.mantissa * n.scale)             # the amount written out in full, or the other way round
         for power in (3, 6, 9):
             for ref in (abs(gold) * 10 ** power, abs(gold) / Decimal(10) ** power):

@@ -577,7 +577,7 @@ def answer_question(db: Database, llm: LLMClient, question: str, cfg: PipelineCo
                     + "\n\nA checker found numbers in \"answer\" that are neither written in a cited chunk nor among "
                       "the computed results: " + ", ".join(stray) + ". Reply with the same JSON object, changing only "
                       "\"answer\": take those numbers out, or use a computed result listed above in their place. "
-                      "Add no other number. Keep \"calculations\" empty.")
+                      "Add no other number, and do not write a number out in words instead. Keep \"calculations\" empty.")
             except LLMError:
                 again = None
             if again is not None and str(again.get("status")) == "answered":

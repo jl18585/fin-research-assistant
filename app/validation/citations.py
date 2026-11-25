@@ -35,8 +35,13 @@ def quote_in_text(quote: str, text: str, *, min_tokens: int = MIN_QUOTE_TOKENS) 
     segments = [s for s in segments if s]
     if not segments:
         return False, "empty quote"
-    if any(len(s) < min_tokens for s in segments):
-        return False, f"quote segment shorter than {min_tokens} tokens"
+    short = [s for s in segments if len(s) < min_tokens]
+    if short:
+        # A table row with a label and one figure ("| 2010 | 3160 |") has two tokens.  Quoted whole it is
+        # as exact as evidence gets, so it is accepted; a shorter or partial fragment is still refused.
+        rows = {tuple(tokens(line)) for line in text.splitlines() if "|" in line}
+        if not all(len(s) >= 2 and tuple(s) in rows for s in short):
+            return False, f"quote segment shorter than {min_tokens} tokens"
     haystack = " " + " ".join(tokens(text)) + " "
     cursor = 0
     for seg in segments:

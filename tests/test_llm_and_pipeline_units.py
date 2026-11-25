@@ -235,6 +235,21 @@ def test_calculation_results_are_displayed_the_way_a_filing_prints_them():
     assert run_plan([]) == ([], ["no calculation was given"])
 
 
+def test_manual_rescaling_is_rejected_when_inputs_carry_their_scale():
+    from app.orchestration.calc_stage import run_plan
+
+    def inp(name, value, unit):
+        return {"name": name, "value": value, "unit": unit, "chunk_id": "7"}
+    mixed = [inp("lease", "149", "USD millions"), inp("debt", "385373", "USD thousands")]
+    done, errors = run_plan([{"id": "c1", "expression": "lease / (debt / 1000)", "inputs": mixed, "unit": "percent"}])
+    assert not done and "do not multiply or divide by 1000" in errors[0]
+    done, errors = run_plan([{"id": "c1", "expression": "lease / debt", "inputs": mixed, "unit": "percent"}])
+    assert not errors and done[0].display == "38.66%"
+    # a literal 1000 with plain counts is arithmetic, not rescaling
+    done, errors = run_plan([{"id": "c1", "expression": "cost / cars * 1000", "inputs": [inp("cost", "75", "USD"), inp("cars", "165", "")]}])
+    assert not errors and len(done) == 1
+
+
 def test_numeric_grading_accepts_one_percent_or_equal_after_rounding():
     from eval.run_eval import numeric_answer_correct as ok
     assert ok("Adobe's net margin was 27.01% in fiscal 2022.", "27.01", "percent")
