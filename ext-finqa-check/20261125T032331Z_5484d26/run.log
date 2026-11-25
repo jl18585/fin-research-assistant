@@ -1,0 +1,28 @@
+code=5484d26ef2941f3c3efeac1d8e7779a4fdc5695e dirty_files=0 out=/home/runner/work/_temp/data/results/20261125T032331Z_5484d26 corpus=ext_finqa.json testset=ext_finqa.jsonl split=dev embedder=fastembed pipelines=[]
+ok (rebuilt)   428 FinQA pages, each equal to its sha256 in the manifest
+ingested           FINQA_WRK_2018_P107          chunks=    4    0.0s
+ingested           FINQA_ZBH_2008_P57           chunks=    5    0.0s
+ingested           FINQA_ZBH_2009_P58           chunks=    4    0.0s
+ingested           FINQA_ZBH_2015_P57           chunks=    5    0.0s
+ingested           FINQA_ZBH_2017_P71           chunks=    5    0.0s
+totals: {'documents': 428, 'ready': 428, 'failed': 0, 'chunks': 1593}
+totals: {'documents': 428, 'ready': 428, 'failed': 0, 'chunks': 1593}
+repeat ingest: no new rows {'documents': 428, 'ready': 428, 'failed': 0, 'chunks': 1593}
+[0;93m2026-11-25 03:23:39.189817642 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 5 files:  20%|██        | 1/5 [00:00<00:00,  9.50it/s]Fetching 5 files: 100%|██████████| 5/5 [00:02<00:00,  2.25it/s]Fetching 5 files: 100%|██████████| 5/5 [00:02<00:00,  2.36it/s]
+  embedded 640 / 1593
+  embedded 1280 / 1593
+embedding cache: 0 reused, 1593 computed
+embedded 1593 chunks with BAAI/bge-small-en-v1.5 (fastembed 0.9.1) in 296.9s; table now: {'n': 1593, 'with_embedding': 1593}
+[0;93m2026-11-25 03:28:39.623156908 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+keyword-bm25               run_id=1 n_answerable=150 passage={'recall@5': 1.0, 'recall@10': 1.0, 'recall@20': 1.0, 'recall@50': 1.0} page={'recall@5': 1.0, 'recall@10': 1.0, 'recall@20': 1.0, 'recall@50': 1.0}
+    calculation passage {'n': 150, 'recall@5': 1.0, 'recall@10': 1.0, 'recall@20': 1.0, 'recall@50': 1.0}
+    unanswerable with zero hits: 0/0  median latency 1.6 ms
+hybrid-bm25-rrf10-report-x-st-multi run_id=2 n_answerable=150 passage={'recall@5': 1.0, 'recall@10': 1.0, 'recall@20': 1.0, 'recall@50': 1.0} page={'recall@5': 1.0, 'recall@10': 1.0, 'recall@20': 1.0, 'recall@50': 1.0}
+    calculation passage {'n': 150, 'recall@5': 1.0, 'recall@10': 1.0, 'recall@20': 1.0, 'recall@50': 1.0}
+    unanswerable with zero hits: 0/0  median latency 1051.7 ms
+query expansion: {"model": "claude-haiku-5-5", "prompt_version": "x1", "calls": 150, "unusable_replies": 0, "tokens_in": 49270, "tokens_out": 23033, "cost_usd": 0.016443}
+generation: skipped: no pipeline requested
+{'code_sha': '5484d26ef2941f3c3efeac1d8e7779a4fdc5695e', 'dirty_files': 0, 'python': '3.11.18', 'packages': {'pdfplumber': '0.11.11', 'psycopg': '3.3.9', 'fastembed': '0.9.1', 'onnxruntime': '1.32.0', 'pydantic': '2.14.4', 'numpy': '2.4.6'}, 'psql': 'psql (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg26.04+2)', 'corpus': 'ext-finqa-1.0', 'db_backend': 'psycopg', 'embedder': 'fastembed', 'generation': 'skipped: no pipeline requested', 'testset': 'ext_finqa.jsonl', 'split': 'dev'}
+done: /home/runner/work/_temp/data/results/20261125T032331Z_5484d26

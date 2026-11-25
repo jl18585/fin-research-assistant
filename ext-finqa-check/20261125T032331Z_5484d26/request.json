@@ -1,0 +1,15 @@
+{
+  "note": "No model, no cost: the FinQA pages (corpus/ext_finqa.json, 428 one-page documents rebuilt from the pinned dataset) fetched, ingested and embedded in CI, and retrieval on the 150 development questions of eval/testset/ext_finqa.jsonl with the question's page named. Checks the path before any paid run. The holdout split is not touched.",
+  "label": "ext-finqa-check",
+  "corpus": "corpus/ext_finqa.json",
+  "testset": "eval/testset/ext_finqa.jsonl",
+  "split": "dev",
+  "pipelines": [],
+  "embedder": "fastembed",
+  "budget_usd": 0.0,
+  "repeats": 1,
+  "retrieval_configs": [
+    "keyword-bm25",
+    "hybrid-bm25-rrf10-report-x-st-multi"
+  ]
+}

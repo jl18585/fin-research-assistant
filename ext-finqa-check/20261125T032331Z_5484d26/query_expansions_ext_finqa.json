@@ -1,0 +1,763 @@
+{
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "prompt_version": "x1",
+    "calls": 150,
+    "unusable_replies": 0,
+    "tokens_in": 49270,
+    "tokens_out": 23033,
+    "cost_usd": 0.016443
+  },
+  "queries": {
+    "what is the ratio of the total flight attendants to pilots": [
+      "flight attendants pilots headcount employee groups number of employees by work group",
+      "consolidated statements of operations employee groups pilots flight attendants mechanics full-time equivalent headcount",
+      "As of December 31, X, we employed X pilots and X flight attendants, representing X% and X% of our total workforce"
+    ],
+    "compared to the lowest stock price , how much did advanced auto parts outperform the overall market?": [
+      "cumulative total stockholder return performance graph S&P 500 index comparison common stock",
+      "stock performance graph indexed value $100 investment cumulative total return S&P 500 peer group market price high low",
+      "A $100 investment in our common stock on December X, X would have been worth $X on December X, compared with $X for the S&P 500 Index"
+    ],
+    "what was the average change in unrealized gains on derivative instruments?": [
+      "average change in unrealized gains on derivative instruments other comprehensive income reclassification",
+      "consolidated statements of comprehensive income derivative instruments unrealized gains losses net of tax cash flow hedges",
+      "The average change in unrealized gains on derivative instruments was $X million for the year."
+    ],
+    "total future minimum lease payments due after 5 years are what percent of the total remaining?": [
+      "future minimum lease payments operating leases thereafter after five years total maturities percentage",
+      "lease maturity analysis table consolidated balance sheets notes leases 2026 2027 2028 2029 2030 thereafter total undiscounted lease payments less imputed interest",
+      "Thereafter, future minimum lease payments due after five years were $X, representing X% of total remaining future minimum lease payments"
+    ],
+    "the non-recurring charge for the office facility closing was what percent of lease expense in 2006?": [
+      "office facility closing charge non-recurring lease expense percentage",
+      "consolidated statements of operations restructuring charges facility closing lease expense rent expense note leases",
+      "office facility closing charge of $X million represented X% of total lease expense for 2006"
+    ],
+    "what portion of contractual obligations is expected to be paid within 12 months?": [
+      "contractual obligations due within one year less than 1 year current portion payments by period",
+      "table of contractual obligations total less than 1 year 1-3 years 3-5 years more than 5 years purchase obligations long-term debt operating leases",
+      "Contractual obligations as of year end: X million of total contractual obligations is expected to be paid within the next 12 months"
+    ],
+    "for fiscal 2018 , what percentage of the total change in the valuation allowance was due to settlements with taxing authorities?": [
+      "valuation allowance rollforward change due to settlements with taxing authorities income taxes",
+      "income tax note valuation allowance rollforward additions deductions settlements with taxing authorities total change",
+      "The total change in the valuation allowance for 2018 included a decrease of $X million attributable to settlements with taxing authorities."
+    ],
+    "what is the percentage change in total gross amount of unrecognized tax benefits from 2016 to 2017?": [
+      "unrecognized tax benefits rollforward gross amount beginning of year additions for tax positions of current year reductions settlements",
+      "income taxes note unrecognized tax benefits tabular reconciliation balance at beginning of period balance at end of period",
+      "The total gross amount of unrecognized tax benefits was $X million as of December 31, 2017, compared to $X million as of December 31, 2016."
+    ],
+    "what is the percentage change in fair value of forward exchange contracts asset from 2010 to 2011?": [
+      "fair value forward exchange contracts assets derivative instruments foreign currency hedges",
+      "derivative instruments fair value table forward foreign exchange contracts other current assets prepaid expenses and other current liabilities accrued liabilities",
+      "The fair value of forward exchange contracts recorded as assets was $X million at year end 2011 compared to $X million at year end 2010"
+    ],
+    "what is the net change in the total investment from 2010 to 2011?": [
+      "total investments net change in investments 2011 2010 fair value portfolio",
+      "consolidated statements of cash flows purchases and sales of investments net change in total investments balance sheet",
+      "Total investments increased by $X million from 2010 to 2011, a net change of $X million"
+    ],
+    "for the three months ended december 2003 what were the total sales proceeds for subsidiaries assets in millions?": [
+      "proceeds from sale of subsidiaries assets divestiture net proceeds disposal of businesses",
+      "consolidated statements of cash flows proceeds from sale of subsidiaries net of cash divested investing activities dispositions",
+      "Proceeds from the sale of subsidiaries and related assets were $X million for the three months ended December 31, 2003"
+    ],
+    "as of december 31 , 2015 , what was the maximum premium on the dp&l preferred stock?": [
+      "DP&L preferred stock redemption provisions maximum premium redeemable at option of company",
+      "consolidated statements of shareholders equity cumulative preferred stock redemption price premium DP&L",
+      "DP&L cumulative preferred stock redeemable at premium per share as of December 31, 2015 was $X maximum redemption price"
+    ],
+    "what was the change in millions of total redeemable stock of subsidiaries from 2015 to 2016?": [
+      "redeemable noncontrolling interests subsidiaries redeemable stock rollforward balance beginning of year end of year",
+      "consolidated balance sheets mezzanine redeemable noncontrolling interest total redeemable stock of subsidiaries temporary equity",
+      "Total redeemable stock of subsidiaries was $X million at December 31, 2016 compared with $X million at December 31, 2015"
+    ],
+    "what was the percentage change in the unrecognized tax benefits from 2015 to 2016?": [
+      "unrecognized tax benefits rollforward beginning balance additions for tax positions of prior years reductions settlements ending balance",
+      "income taxes note unrecognized tax benefits reconciliation gross unrecognized tax benefits 2016 2015 table",
+      "The total gross unrecognized tax benefits increased from $X million at December 31, 2015 to $X million at December 31, 2016, an increase of X%."
+    ],
+    "what is the percent change in minimum annual rental payment between 2010 and 2011?": [
+      "minimum annual rental payments operating leases future minimum lease payments table 2010 2011",
+      "commitments and contingencies note future minimum rental payments under noncancelable operating leases schedule by year",
+      "The minimum annual rental payments under operating leases were $X in 2011 compared to $X in 2010, an increase of X%."
+    ],
+    "what is percentage change in rd&e spendings from 2013 to 2014?": [
+      "research and development expenses RD&E spending increase decrease percent change 2014 compared to 2013",
+      "consolidated statements of operations research development and engineering expense selling general administrative line items",
+      "Research, development and engineering expenses were $X million in 2014 compared to $X million in 2013, an increase of X percent"
+    ],
+    "what is the average number of common stock shares per register holder as of february 13 , 2009?": [
+      "holders of record common stock number of registered shareholders shares outstanding as of February 13, 2009",
+      "market for registrant's common equity related stockholder matters holders of record shares of common stock outstanding February 13, 2009 transfer agent",
+      "As of February 13, 2009, there were X holders of record of the Company's common stock and X shares of common stock outstanding"
+    ],
+    "what is the growth rate in the price of shares from the highest value during the quarter ended december 31 , 2008 and the closing price on february 13 , 2009?": [
+      "stock price performance high low sales prices fourth quarter 2008 market for registrant's common equity",
+      "market price of common stock quarterly high low closing sales prices stock performance graph",
+      "closing price of common stock on February 13, 2009 was $X, compared to quarterly high of $X for the quarter ended December 31, 2008"
+    ],
+    "for the quarter ended september 302010 what was the percentage change in the share price from the highest to the lowest": [
+      "high low sales prices common stock quarterly market information stock price range third quarter",
+      "market for registrant's common equity quarterly high low closing stock prices fiscal 2010 quarter ended september 30",
+      "during the quarter ended September 30, 2010 the common stock traded at a high of $X and a low of $X per share"
+    ],
+    "what percentage of total contractual obligations comes from global headquarters operating leases?": [
+      "contractual obligations table operating lease payments headquarters total percentage of total contractual obligations",
+      "contractual obligations schedule commitments operating leases long-term debt purchase obligations total future payments by period note leases maturity analysis",
+      "Operating lease payments for our global headquarters represent approximately X% of total contractual obligations of $X million"
+    ],
+    "what is the lowest segment operating income?": [
+      "segment operating income reportable segments lowest operating income by segment",
+      "segment information note reportable segments operating income total segment profit reconciliation to consolidated income before taxes",
+      "Operating income for the segment was $X million, the lowest of our reportable segments for the year."
+    ],
+    "what was the percent of the change in the consulting segment revenue from 2008 2009\\\\n": [
+      "consulting segment revenue percentage change 2009 compared to 2008 increase decrease",
+      "segment results consulting segment revenues operating income statements of operations comparison of years ended 2009 and 2008",
+      "Consulting segment revenues increased X% to $X million in 2009 from $X million in 2008"
+    ],
+    "considering the year 2009 , what is the percentage of the segment's operating income among the total operating income?": [
+      "segment operating income percentage of total operating income segment information",
+      "segment information operating income by reportable segment total consolidated operating income reconciliation corporate unallocated",
+      "Operating income for the segment was $X million, representing X% of total consolidated operating income for 2009"
+    ],
+    "considering the year 2012 , what is the sales to operating income ratio?": [
+      "net sales operating income segment results ratio of operating income to net sales 2012",
+      "consolidated statements of operations net sales cost of sales selling general administrative operating income 2012",
+      "For the year ended 2012, net sales were $X million and operating income was $X million, resulting in an operating margin of X%"
+    ],
+    "considering the year 2016 , what is the short-term debt as a percent of total debt?": [
+      "short-term debt current portion of long-term debt notes payable total debt percentage",
+      "consolidated balance sheets short-term debt current portion of long-term debt long-term debt less current maturities total debt",
+      "Short-term debt was $X million, representing X% of total debt at December 31, 2016"
+    ],
+    "considering the year 2018 , what is the cash flow result?": [
+      "net cash provided by operating activities investing financing cash flow total net change in cash",
+      "consolidated statements of cash flows net increase decrease in cash and cash equivalents operating investing financing activities",
+      "Net cash provided by operating activities was $X million in 2018, compared to $X million in 2017, and net increase in cash and cash equivalents was $X million"
+    ],
+    "what is the lowest return for the first month of the investment?": [
+      "monthly returns lowest month worst monthly return first month since inception net asset value per unit",
+      "statements of financial highlights total return monthly performance table initial investment inception month",
+      "The lowest monthly return for the first month of the investment was X%."
+    ],
+    "based on the information provided what is the ratio of the post retirement benefit obligation to the service and interest one-point percentage increase": [
+      "postretirement benefit obligation one percentage point increase health care cost trend rate effect on service and interest cost components",
+      "postretirement benefits note health care cost trend sensitivity table accumulated postretirement benefit obligation service cost interest cost one-percentage-point increase decrease",
+      "A one percentage point increase in the assumed health care cost trend rate would increase the accumulated postretirement benefit obligation by $X and the sum of service and interest cost components by $X"
+    ],
+    "what was the average pension service cost from 2016 to 2018 in millions": [
+      "pension service cost net periodic benefit cost defined benefit plans average 2016 2017 2018",
+      "consolidated statements of operations net periodic pension cost service cost interest cost expected return on plan assets amortization",
+      "Service cost for the defined benefit pension plans was $X million, $X million and $X million in 2018, 2017 and 2016, respectively."
+    ],
+    "what is the expense which relates to the acceleration of equity awards upon termination of employment of baker hughes employees as a percentage of stock based compensation expense?": [
+      "accelerated vesting of equity awards upon termination of employment severance stock-based compensation expense percentage",
+      "consolidated statements of income stock-based compensation expense note share-based payments accelerated vesting restructuring charges termination benefits",
+      "Stock-based compensation expense included $X million related to accelerated vesting of equity awards for employees whose employment was terminated, representing X% of total stock-based compensation expense"
+    ],
+    "what is the long-term retail/hnw in americas as a percentage of the total long-term retail/hnw?": [
+      "long-term net flows retail HNW Americas EMEA Asia Pacific client segment table",
+      "net new assets long-term retail high net worth HNW by region Americas total",
+      "assets under management by client segment retail HNW institutional Americas percentage of total long-term flows"
+    ],
+    "what is the carrying value of notes due by 2017 ? in millions $ .": [
+      "carrying value of notes due 2017 long-term debt maturities schedule",
+      "consolidated balance sheets long-term debt notes payable current portion carrying amount fair value 2017 maturities table",
+      "The carrying value of notes due in 2017 was $X million."
+    ],
+    "what are the future minimum commitments under the operating leases in 2014 as a percentage of the total future minimum commitments?": [
+      "future minimum lease payments operating leases maturity schedule total thereafter less imputed interest",
+      "consolidated notes commitments and contingencies operating lease obligations table 2014 2015 2016 thereafter total minimum lease payments",
+      "The future minimum lease payments under non-cancelable operating leases are $X in 2014, representing X% of total future minimum commitments of $X"
+    ],
+    "what portion of total long-term borrowings is due in the next 24 months?": [
+      "long-term debt maturities next twenty-four months current portion of long-term borrowings scheduled principal payments",
+      "consolidated balance sheets long-term borrowings debt maturity schedule current portion of long-term debt notes payable future minimum payments",
+      "Total long-term borrowings of $X million, of which $X million is due within the next 24 months, including current portion"
+    ],
+    "what portion of total long-term borrowings is due in the next 36 months?": [
+      "long-term debt maturities next three years total long-term borrowings principal payments due 2025 2026 2027 thereafter",
+      "consolidated balance sheets long-term borrowings current portion of long-term debt maturities of long-term debt schedule aggregate principal",
+      "scheduled maturities of long-term borrowings for the next 36 months were $X of total long-term borrowings of $X"
+    ],
+    "payments to participants in the unfunded german plans are expected to be total approximately how much , in millions , for the years 2008 through 2012?": [
+      "unfunded German pension plans expected benefit payments 2008 through 2012 defined benefit obligation",
+      "pension benefits note estimated future benefit payments table unfunded plans Germany aggregate 2008-2012 in millions",
+      "Expected benefit payments to participants in the unfunded German plans for the years 2008 through 2012 are approximately $X million in total."
+    ],
+    "what is the number of shares outstanding based on the cash dividends paid during 2006 , in millions?": [
+      "shares of common stock outstanding cash dividends paid per share dividends declared 2006",
+      "consolidated statements of stockholders equity cash dividends declared common stock shares outstanding balance end of year",
+      "As of December 31, 2006, there were X million shares of common stock outstanding, and cash dividends paid during 2006 totaled $X million."
+    ],
+    "what is the rate of return of an investment in s&p500 inc from 2001 to 2005?": [
+      "stock performance graph cumulative total return S&P 500 Index dividends reinvested indexed returns",
+      "Item 5 market for registrant's common equity stock performance graph comparison of five-year cumulative total return",
+      "The graph assumes $100 invested on December 31, 2001 in the Company's common stock and the S&P 500 Index with dividends reinvested, and the cumulative total return at December 31, 2005 was $X"
+    ],
+    "what is the roi of nasdaq composite from 2008 to 2012?": [
+      "stock performance graph cumulative total return Nasdaq Composite index comparison five-year",
+      "comparison of cumulative total return performance graph Nasdaq Composite Index market value of initial investment dividends reinvested",
+      "The graph assumes $100 invested on December 31, 2007 in our common stock and in the Nasdaq Composite Index, with cumulative total return of $X at December 31, 2012"
+    ],
+    "what was the difference in percentage cumulative 5-year total stockholder return for cadence design systems inc . compared to the nasdaq composite for the period ending 12/29/2018?": [
+      "stock performance graph cumulative total stockholder return five-year comparison Nasdaq Composite index common stock",
+      "performance graph cumulative total return assumes $100 invested December 2013 Nasdaq Composite Index Nasdaq Computer Index market value",
+      "Cadence cumulative total stockholder return 5-year period ended December 29, 2018 was $X compared to Nasdaq Composite $X"
+    ],
+    "what would the investment income ( loss ) have been in 2014 without the gain from the sale of the investment in clearwire corporation in 2013?": [
+      "investment income loss excluding gain on sale of Clearwire Corporation investment 2013 2014",
+      "consolidated statements of operations investment income (loss) gain on sale of investment Clearwire Corporation other income",
+      "Investment income (loss) for 2014 was $X compared to 2013 which included a gain of $X from the sale of our investment in Clearwire Corporation"
+    ],
+    "what portion of the minimum total assets available for default is related to assessment powers?": [
+      "minimum total assets available for default special assessment powers percentage",
+      "special assessment bonds assets available for debt service default assessment powers schedule",
+      "Assessment powers represent X% of minimum total assets available for default"
+    ],
+    "what was the percent of minimum total assets available for default that was guaranty fund contributions ( 2 )": [
+      "minimum total assets available for default guaranty fund contributions percentage clearing house financial resources",
+      "financial resources available for default table guaranty fund contributions performance bonds default fund minimum total assets",
+      "Guaranty fund contributions represented X% of the minimum total assets available for default"
+    ],
+    "what is the difference in millions of international subscribers between discovery channel and tlc real time and travel & living?": [
+      "international subscribers by network Discovery Channel TLC Travel & Living Real Time millions of subscribers",
+      "consolidated subscribers international distribution table networks Discovery Channel TLC Real Time Travel Living subscriber counts in millions",
+      "Discovery Channel had approximately X million international subscribers compared with X million for TLC and Travel & Living"
+    ],
+    "what were 2012 total consolidated revenues in millions?": [
+      "total revenues net sales consolidated revenues in millions",
+      "consolidated statements of operations total revenues cost of revenues operating income net income",
+      "Total consolidated revenues for 2012 were $X million."
+    ],
+    "what was the value of the rsu's granted": [
+      "restricted stock units granted weighted average grant date fair value unvested RSUs rollforward",
+      "stock-based compensation note RSU activity table granted vested forfeited outstanding consolidated statements of operations share-based compensation expense",
+      "During the year, the Company granted X restricted stock units with a weighted-average grant date fair value of $X per unit, for an aggregate grant date fair value of $X million."
+    ],
+    "in 2014 , what percentage of the total amortization amount was from intangibles?": [
+      "amortization expense intangible assets total amortization finite-lived intangibles",
+      "intangible assets note amortization expense by category; consolidated statements of cash flows depreciation and amortization; estimated future amortization expense",
+      "Amortization expense related to intangible assets was $X million in 2014, representing X% of total amortization expense."
+    ],
+    "what was the ratio of the s&p index to the e*trade financial corporation cumulative total return to a holder of the company 2019s common stock compared as of 2014": [
+      "stock performance graph cumulative total return E*TRADE common stock S&P 500 index comparison",
+      "performance graph cumulative total shareholder return assuming $100 invested S&P 500 financial index statement of stockholders equity market information",
+      "E*TRADE cumulative total return $100 investment December 31 2009 S&P 500 index value X compared to E*TRADE common stock value X"
+    ],
+    "what is the percent change in annual long-term debt maturities ( excluding lease obligations ) and annual cash sinking fund requirements for debt outstanding from 2005 to 2004?": [
+      "annual maturities of long-term debt excluding capital lease obligations sinking fund requirements 2006 2007 2008",
+      "long-term debt note maturities schedule table sinking fund requirements next five years capital lease obligations excluded",
+      "Annual maturities of long-term debt, excluding capital lease obligations, and sinking fund requirements for debt outstanding were $X in 2005 and $X in 2004"
+    ],
+    "what is the net change in net revenue during 2003 for entergy louisiana , inc.?": [
+      "net revenue change electric operating revenues retail residential commercial industrial 2003 compared to 2002 Entergy Louisiana",
+      "Entergy Louisiana consolidated statements of income operating revenues electric net revenue variance analysis 2003 2002",
+      "Entergy Louisiana net revenue increased by $X million in 2003 compared to 2002 primarily due to rate increases and volume"
+    ],
+    "what percentage of entergy's total employees are employed in entergy arkansas?": [
+      "number of employees by subsidiary Entergy Arkansas employees percentage of total workforce",
+      "human capital employees utility operating companies Entergy Arkansas Entergy Louisiana Entergy Mississippi headcount table",
+      "Entergy Arkansas employed approximately X employees representing X% of Entergy total employees"
+    ],
+    "in december 2011 what was the ratio of the receivables to the credit facility outstanding": [
+      "accounts receivable borrowing base credit facility outstanding borrowings ratio advance rate",
+      "consolidated balance sheets accounts receivable net short-term borrowings revolving credit facility outstanding borrowing base certificate",
+      "As of December 31, 2011, eligible receivables were $X and outstanding borrowings under the credit facility were $X, a ratio of X to 1.0"
+    ],
+    "what amount of long-term debt is due in the next 36 months for entergy corporation as of december 31 , 2013 , in millions?": [
+      "long-term debt maturities next three years 2014 2015 2016 contractual obligations payments due by period",
+      "contractual obligations table long-term debt principal payments less than 1 year 1-3 years schedule of maturities consolidated statements",
+      "Entergy long-term debt maturities 2014 2015 2016 totaled $X million in millions"
+    ],
+    "what are the lease obligations to entergy louisiana as a percentage of long-term debt maturities in 2014?": [
+      "Entergy Louisiana lease obligations long-term debt maturities 2014 percentage schedule of contractual obligations",
+      "consolidated statements of contractual obligations operating lease payments long-term debt principal maturities 2014 sale-leaseback Entergy Louisiana",
+      "Entergy Louisiana future minimum lease payments and long-term debt maturities for 2014 totaled $X million, representing X% of total long-term debt"
+    ],
+    "what is the percent change in annual long-term debt maturities from 2016 to 2017?": [
+      "long-term debt maturities schedule annual principal payments 2016 2017 thereafter",
+      "notes to consolidated financial statements long-term debt maturities table fiscal 2017 2018 2019 2020 2021 thereafter total debt",
+      "Scheduled maturities of long-term debt are $X million in 2016 and $X million in 2017, with the remainder due thereafter."
+    ],
+    "was the change in net revenue from changes in transmission revenue more significant than the change due to the retail electric price change?": [
+      "net revenue change transmission revenue retail electric price effect variance analysis",
+      "electric operating revenues rate variance table transmission revenues retail electric price changes net revenue consolidated statements of income",
+      "Net revenue increased due to higher transmission revenue of $X million, partially offset by the retail electric price effect of $X million"
+    ],
+    "what percentage of the total cash purchase price net of cash acquired was represented by goodwill?": [
+      "business combination purchase price allocation goodwill percentage net of cash acquired",
+      "purchase price allocation table cash consideration net of cash acquired goodwill identifiable intangible assets net assets acquired",
+      "The total cash purchase price, net of cash acquired, was $X million, of which $X million was allocated to goodwill."
+    ],
+    "what percentage of the total cash purchase price net of cash acquired was represented by ipr&d?": [
+      "acquisition purchase price allocation IPR&D in-process research and development net of cash acquired percentage",
+      "business combinations purchase price allocation table in-process research and development goodwill intangible assets net tangible assets cash acquired",
+      "In-process research and development represented X% of the total cash purchase price, net of cash acquired"
+    ],
+    "what is the percentage difference in the fair value per share between 2015 and 2016?": [
+      "fair value per share weighted average grant date stock options assumptions volatility risk-free rate 2016 2015",
+      "stock-based compensation note weighted-average fair value per option granted Black-Scholes assumptions table",
+      "The weighted-average fair value per share was $X in 2016 compared to $X in 2015, a decrease of X%"
+    ],
+    "in 2017 what was amount net sales applicable to international market in millions": [
+      "net sales international markets geographic information outside United States millions",
+      "consolidated statements of operations net sales by geographic area international segment revenue",
+      "Net sales from international markets were $X million in 2017, compared to $X million in 2016."
+    ],
+    "what is the net change in unrecognized tax benefits during 2007?": [
+      "unrecognized tax benefits rollforward additions for tax positions of prior years reductions settlements lapse of statute of limitations",
+      "income taxes note reconciliation of beginning and ending amount of unrecognized tax benefits gross unrecognized tax benefits 2007",
+      "The net change in unrecognized tax benefits during 2007 was $X million, resulting in a balance of $X million at December 31, 2007."
+    ],
+    "what percentage of total future minimum operating lease payments for leases with remaining terms greater than one year are due in 2009?": [
+      "future minimum operating lease payments remaining terms greater than one year percentage due 2009 maturities",
+      "commitments and contingencies note operating leases schedule of future minimum lease payments 2009 2010 2011 thereafter total",
+      "Future minimum operating lease payments for leases with remaining terms greater than one year: 2009 $X, representing X% of total future minimum lease payments"
+    ],
+    "what portion of the total notes payable comes from u.s . commercial paper?": [
+      "notes payable commercial paper U.S. commercial paper total notes payable short-term borrowings",
+      "consolidated balance sheets notes payable commercial paper current portion long-term debt short-term borrowings table",
+      "Total notes payable was $X million, of which U.S. commercial paper accounted for $X million"
+    ],
+    "what percent of assets acquired by the acquisition are non-tangible assets?": [
+      "purchase price allocation intangible assets acquired percentage of total assets acquired goodwill identifiable intangible assets",
+      "business combination allocation of purchase price consolidated balance sheet acquired assets property and equipment identifiable intangible assets goodwill",
+      "The purchase price was allocated to tangible assets of $X and identifiable intangible assets and goodwill of $X, representing X% of total assets acquired"
+    ],
+    "how much money can the company deduct on the income tax in the future after this acquisition?": [
+      "acquired net operating loss carryforwards Section 382 limitation deferred tax assets acquisition income taxes",
+      "income taxes note deferred tax assets net operating loss carryforwards valuation allowance business combination acquired tax attributes",
+      "As a result of the acquisition, the Company acquired federal net operating loss carryforwards of approximately $X million, which may be used to reduce future taxable income, subject to annual limitations under Section 382"
+    ],
+    "what percentage of total other assets in 2011 was comprised of goodwill and identifiable intangible assets?": [
+      "goodwill and identifiable intangible assets other assets total percentage balance sheet",
+      "consolidated balance sheets other assets goodwill identifiable intangible assets net total other assets",
+      "Goodwill and identifiable intangible assets represented X% of total other assets as of December 31, 2011"
+    ],
+    "what is the net change in the number of staff in 2016?": [
+      "number of employees headcount full-time part-time total workforce end of period",
+      "human capital employees table headcount by segment 2016 2015 net increase decrease in employees",
+      "As of December 31, 2016, we had X employees, compared to X employees as of December 31, 2015, a net increase of X employees."
+    ],
+    "what was change in millions for the estimated sensitivity to a one basis point increase in credit spreads on derivatives ( including hedges ) between 2017 and 2016?": [
+      "credit spread sensitivity one basis point increase derivatives including hedges fair value change",
+      "market risk sensitivity analysis credit spreads derivative instruments hedges value at risk table 2017 2016 consolidated statements of financial condition",
+      "A one basis point increase in credit spreads would change the estimated fair value of derivatives including hedges by $X million at December 31, 2017 compared with $X million at December 31, 2016"
+    ],
+    "in 2008 what was the percent of the total gaap stockholders 2019 equity and aggregate statutory capital associated with life operations": [
+      "GAAP stockholders equity statutory capital life insurance operations percent of total allocated",
+      "statutory capital and surplus GAAP equity by segment life insurance subsidiaries reconciliation",
+      "consolidated statements of stockholders equity segment statutory capital life operations percentage of total 2008 capital allocation"
+    ],
+    "what is the net change in total statutory capital from 2007 to 2008?": [
+      "statutory capital and surplus net change total statutory capital insurance subsidiaries",
+      "statutory capital and surplus reconciliation statutory net income policyholder surplus statutory basis financial statements insurance subsidiaries",
+      "Total statutory capital and surplus increased from $X million at December 31, 2007 to $X million at December 31, 2008"
+    ],
+    "what is the percentage change in the unamortized debt issuance costs associated with the senior notes from 2016 to 2017?": [
+      "unamortized debt issuance costs senior notes deferred financing costs net of accumulated amortization",
+      "consolidated balance sheets long-term debt senior notes net of unamortized debt issuance costs total debt",
+      "Unamortized debt issuance costs associated with the senior notes were $X million and $X million as of December 31, 2017 and 2016, respectively"
+    ],
+    "what is the ratio of the deffered tax assets for the state income tax credit carry-forwards to the net operating loss carry-forward": [
+      "deferred tax assets state income tax credit carryforwards net operating loss carryforward valuation allowance",
+      "income taxes note deferred tax assets and liabilities table state tax credit carryforwards federal net operating loss carryforwards",
+      "Deferred tax assets include state income tax credit carryforwards of $X and net operating loss carryforwards of $X, net of valuation allowance"
+    ],
+    "what portion of the equity compensation plan approved by security holders remains available for future issuance?": [
+      "equity compensation plan information approved by security holders number of securities remaining available for future issuance under equity compensation plans",
+      "item 5 market for registrant's common equity equity compensation plan information weighted-average exercise price of outstanding options warrants and rights securities remaining available",
+      "The number of securities remaining available for future issuance under the equity compensation plans approved by security holders was X shares, representing X% of outstanding common stock"
+    ],
+    "in the number of securities to be issued what is the ratio of the stock rights from the 2012 plan to the 2011 plan included in these securities": [
+      "equity compensation plans approved by security holders number of securities to be issued upon exercise of outstanding options warrants and rights 2011 plan 2012 plan",
+      "equity compensation plan information table securities authorized for issuance under equity compensation plans weighted-average exercise price outstanding options restricted stock units",
+      "The number of securities to be issued upon exercise of outstanding options, warrants and rights under the 2012 Plan was X and under the 2011 Plan was X."
+    ],
+    "what portion of the gen-probe's purchase price is paid in cash?": [
+      "Gen-Probe acquisition purchase price consideration paid in cash merger consideration per share",
+      "business combination purchase consideration allocation cash paid total purchase price Gen-Probe Hologic net cash consideration",
+      "The aggregate purchase price of approximately $X billion consisted of cash of $X million and shares of common stock valued at $X million"
+    ],
+    "what is the percentage of the common stock repurchase among the total program of repurchases?": [
+      "common stock repurchase program percentage of total authorized repurchase amount remaining share repurchase program",
+      "consolidated statements of stockholders equity treasury stock repurchases of common stock shares repurchased average price paid per share",
+      "The Company repurchased X shares of common stock for $X million, representing X% of the total authorized repurchase program"
+    ],
+    "of the square feet in the us what was the percent of the owned facility of the us total": [
+      "properties owned leased square feet United States total percentage owned facilities",
+      "item 2 properties table square footage owned leased United States total manufacturing distribution office",
+      "Of the total square feet of facilities in the United States, X% are owned and X% are leased."
+    ],
+    "what was the percent of the change in the net revenues from dec . 282012 dec . 29 2013": [
+      "net revenues percentage change increase decrease fiscal 2013 compared to fiscal 2012 52-week year",
+      "consolidated statements of operations net revenues cost of revenues gross profit operating income",
+      "Net revenues for fiscal 2013 were $X million, an increase of X% compared to net revenues of $X million for fiscal 2012."
+    ],
+    "what was the percent of the impairment charges to the net revenue in 2013": [
+      "impairment charges as a percentage of net revenue goodwill long-lived assets impairment",
+      "consolidated statements of operations net revenue impairment charges operating income loss table",
+      "impairment charges were X% of net revenue in 2013 compared to prior year"
+    ],
+    "what was the change in industry segment operating profits between 2003 and 2004?": [
+      "industry segment operating profit change 2004 compared to 2003 segment results",
+      "segment information consolidated statements of operations operating profit by industry segment 2004 2003 reconciliation",
+      "Operating profit for the industry segments increased to $X million in 2004 from $X million in 2003"
+    ],
+    "what is the change in total debt to be repaid in the contractual obligations for future payments under existing debt and lease commitments and purchase obligations at december 31 , 2005 between 2008 and 2007?": [
+      "contractual obligations table debt and capital lease obligations operating leases purchase obligations payments due by period 2008 2007",
+      "schedule of contractual obligations future payments long-term debt capital leases operating lease commitments purchase obligations total",
+      "The following table summarizes our contractual obligations at December 31, 2005: payments due in 2007 and 2008 for long-term debt, capital leases, operating leases and purchase obligations totaled $X and $X"
+    ],
+    "what was the percent of the total contractual obligations for future payments for total debt in 2005": [
+      "contractual obligations total debt percent of total future payments table long-term debt capital lease obligations operating leases purchase obligations",
+      "contractual obligations table long-term debt principal payments by period total less than 1 year 1-3 years 3-5 years thereafter 2005",
+      "total contractual obligations debt represented X% of total future payments as of December 31, 2005"
+    ],
+    "what percentage of industrial packaging sales where represented by european industrial packaging net sales in 2006?": [
+      "industrial packaging segment net sales by geographic region Europe percentage of total",
+      "consolidated statements of operations segment information industrial packaging net sales Europe North America Latin America",
+      "European industrial packaging net sales represented X% of total industrial packaging net sales in 2006"
+    ],
+    "what is the cash outflow for the repurchase of shares during october 2008?": [
+      "repurchases of common stock share repurchase program October 2008 cash paid for treasury stock",
+      "consolidated statements of cash flows financing activities repurchase of common stock treasury stock purchases",
+      "During October 2008, the company repurchased X shares of its common stock for an aggregate cost of $X million in cash."
+    ],
+    "what is the change in the balance of liability for all restructuring from 2006 to 2008 , ( in millions ) ?": [
+      "restructuring liability rollforward beginning balance charges cash payments ending balance",
+      "restructuring reserve activity table accrued liability 2006 2007 2008 severance facility exit costs",
+      "The restructuring liability balance was $X million at December 31, 2008 compared with $X million at December 31, 2006"
+    ],
+    "what was the change in the annual performance of the jkhy stock from 2009 to 2010": [
+      "stock performance graph cumulative total return indexed value common stock market for registrant's common equity",
+      "Item 5 market for registrant's common equity performance graph comparison NASDAQ Composite index dividends reinvested fiscal year end",
+      "The graph below compares the cumulative total stockholder return on the Company's common stock with the NASDAQ Composite index, assuming $100 invested on June 30, 2009, with X% change through June 30, 2010"
+    ],
+    "what was the difference in total additions between 2006 and 2007 in millions?": [
+      "valuation and qualifying accounts additions charged to costs and expenses charged to other accounts deductions balance at beginning of year",
+      "schedule II valuation and qualifying accounts allowance for doubtful accounts additions deductions balance at end of year",
+      "Additions charged to costs and expenses; total additions; balance at beginning of period; write-offs; balance at end of period (in millions) 2007 2006"
+    ],
+    "tier 2 capital is what percent of total capital for 2008?": [
+      "Tier 2 capital total risk-based capital ratio percent of total capital regulatory capital components",
+      "consolidated regulatory capital table Tier 1 capital Tier 2 capital total capital risk-weighted assets capital ratios",
+      "Tier 2 capital represented X% of total capital at December 31, 2008"
+    ],
+    "what is the average of the afs investment securities during the years 2016-2018?": [
+      "available-for-sale investment securities average balance amortized cost fair value",
+      "average balance sheet investment securities available for sale average yield consolidated statements of condition",
+      "Average available-for-sale investment securities were $X million, $X million and $X million for 2018, 2017 and 2016, respectively."
+    ],
+    "what portion of the company owned facilities are located in the rest of the world?": [
+      "properties owned facilities location square feet rest of world Europe Asia Americas",
+      "Item 2 properties table owned leased facilities by geographic region total square footage",
+      "Approximately X% of the company's owned facilities are located outside the United States and Canada in the rest of the world"
+    ],
+    "what was the overall growth of the s&p 500 index from 2010 to 2015": [
+      "stock performance graph cumulative total return S&P 500 index comparison",
+      "market for registrant's common equity cumulative total shareholder return S&P 500 index $100 invested 2010 2015",
+      "The S&P 500 Index cumulative total return increased from $100.00 at December 31, 2010 to $XXX.XX at December 31, 2015"
+    ],
+    "in 2010 what was the sum of the future minimum lease commitments due in 2014": [
+      "future minimum lease payments operating leases 2014 total minimum lease commitments",
+      "commitments and contingencies note operating lease obligations schedule future minimum rental payments five years thereafter",
+      "Future minimum lease payments for operating leases are $X in 2011, $X in 2012, $X in 2013, $X in 2014, $X in 2015 and $X thereafter"
+    ],
+    "what was the change in the warranty reserve in 2017 in thousands": [
+      "product warranty reserve rollforward beginning balance accruals for warranties settlements made changes in estimate ending balance",
+      "consolidated balance sheets accrued warranty reserve note product warranties roll-forward of warranty liability",
+      "The warranty reserve increased by $X thousand during 2017 due to warranty accruals net of settlements made in 2017"
+    ],
+    "what was the percentage change in raw materials and supplies between 2017 and 2018?": [
+      "raw materials and supplies inventory percentage change 2018 compared to 2017 current assets",
+      "consolidated balance sheets inventories raw materials and supplies work in process finished goods total inventories",
+      "Raw materials and supplies increased X% from 2017 to 2018 primarily due to"
+    ],
+    "what was the percent of the finished products to the total inventory": [
+      "inventory components raw materials work in process finished goods percentage of total inventories",
+      "consolidated balance sheets inventories finished goods work in process raw materials total inventories note inventories table",
+      "Finished goods represented approximately X% of total inventories at year end"
+    ],
+    "what percentage of future minimum lease commitments at december 31 , 2006 for all operating leases that have a remaining term of more than one year are due in 2007?": [
+      "future minimum lease payments operating leases remaining terms more than one year 2007 2008 2009 thereafter",
+      "commitments under non-cancelable operating leases schedule of minimum rental payments total future minimum lease payments",
+      "The future minimum lease payments under non-cancelable operating leases with remaining terms in excess of one year are approximately $X in 2007, $X in 2008, and $X thereafter"
+    ],
+    "what percentage of future minimum lease commitments at december 31 , 2006 for all operating leases that have a remaining term of more than one year are due in 2008?": [
+      "future minimum lease payments operating leases remaining terms more than one year 2007 2008 2009 thereafter",
+      "commitments and contingencies note operating leases future minimum rental payments schedule total minimum lease payments",
+      "The future minimum lease payments under non-cancelable operating leases with remaining terms in excess of one year are approximately $X in 2008, representing X% of total minimum lease commitments at December 31, 2006."
+    ],
+    "what is the percentage increase in the net cash provided by operating activities in 2010 compare to 2009?": [
+      "net cash provided by operating activities 2010 compared to 2009 increase operating cash flow",
+      "consolidated statements of cash flows net cash provided by operating activities net income depreciation changes in working capital",
+      "Net cash provided by operating activities was $X million in 2010 compared to $X million in 2009, an increase of X%"
+    ],
+    "what is the net change in cash in 2010?": [
+      "net increase decrease in cash and cash equivalents beginning of period end of period",
+      "consolidated statements of cash flows net cash provided by operating investing financing activities net change in cash",
+      "Net increase (decrease) in cash and cash equivalents during 2010 was $X million compared to $X million in 2009"
+    ],
+    "what was the average weighted average common shares outstanding for diluted computations from 2015 to 2017": [
+      "weighted average common shares outstanding diluted earnings per share computation dilutive effect of stock options restricted stock units",
+      "consolidated statements of operations net income per share basic and diluted weighted average shares outstanding diluted 2017 2016 2015",
+      "Weighted average diluted common shares outstanding were X million, X million and X million for 2017, 2016 and 2015, respectively."
+    ],
+    "what was the difference in operating profit margins as adjusted between 2016 and 2017?": [
+      "adjusted operating profit margin non-GAAP reconciliation percentage of net sales 2017 2016",
+      "reconciliation of GAAP operating income to adjusted operating income segment results non-GAAP measures operating margin special items",
+      "Adjusted operating margin was X% in 2017 compared with X% in 2016, an increase of X basis points"
+    ],
+    "what are the higher charges related to tobacco and health judgments as a percentage of the operating companies income increase?": [
+      "tobacco and health judgments charges operating companies income increase percentage",
+      "operating companies income segment results tobacco and health judgments consolidated statements of earnings line items",
+      "Operating companies income changed $X million or X%, due to higher tobacco and health judgments of $X million"
+    ],
+    "what are the cost reduction initiatives as a percentage of the operating companies income increase?": [
+      "cost reduction program initiatives operating companies income increase percentage",
+      "segment reporting operating companies income cost reduction program charges consolidated statements of earnings",
+      "Operating companies income increased $X million, or X%, reflecting savings from the cost reduction program initiatives"
+    ],
+    "if current development costs increased in 2008 as much as in 2007 , what would the 2008 total be , in millions?": [
+      "current development costs capitalized software research and development expense increase",
+      "consolidated statements of operations research and development expenses product development costs total operating expenses",
+      "Research and development expenses increased to $X million in 2008 from $X million in 2007, primarily due to higher current development costs"
+    ],
+    "what is the difference between the high wti crude oil and western canadian select prices?": [
+      "WTI crude oil price high low spread Western Canadian Select WCS differential average realized price per barrel",
+      "consolidated statements of operations oil price benchmarks WTI WCS differential realized crude oil prices per barrel",
+      "WTI averaged $X per barrel while Western Canadian Select averaged $X per barrel, a differential of $X per barrel"
+    ],
+    "what was the change in wti crude oil ( dollars per barrel ) between july 3 and december 19 , 2008?": [
+      "WTI crude oil spot price dollars per barrel July 3 2008 December 19 2008 change",
+      "oil and gas market prices selected commodity prices West Texas Intermediate average daily spot price per barrel table",
+      "West Texas Intermediate crude oil price decreased from $X per barrel on July 3, 2008 to $X per barrel on December 19, 2008"
+    ],
+    "what was highest net rental expense in millions?": [
+      "rental expense operating leases net rental expense minimum rentals sublease rentals",
+      "lease cost note operating lease expense rental expense net of sublease income total rent expense",
+      "Net rental expense was $X million in the highest year, compared with $X million in prior years, as shown in the lease commitments note"
+    ],
+    "by what percentage did the average henry hub natural gas benchmark decrease from 2007 to 2009?": [
+      "average Henry Hub natural gas price per MMBtu decreased percent 2009 compared to 2007",
+      "natural gas prices selected operating data average realized price Henry Hub benchmark per MMBtu 2009 2008 2007",
+      "The average Henry Hub natural gas benchmark price decreased X percent from $X per MMBtu in 2007 to $X per MMBtu in 2009"
+    ],
+    "in 2017 , what percentage of undeveloped acres were located in africa?": [
+      "undeveloped acreage gross net acres by geographic area Africa developed and undeveloped oil and gas properties",
+      "oil and gas reserves supplemental information undeveloped acreage table Africa Europe Asia North America gross net acres 2017",
+      "Undeveloped acreage at December 31, 2017 in Africa totaled X gross acres, or X% of total undeveloped acreage"
+    ],
+    "what percentage of average common equity attribution in 2016 is made up of institutional securities?": [
+      "average common equity attributed by business segment institutional securities percentage of total average common equity",
+      "business segment results allocated common equity average attributed equity institutional securities wealth management investment management consolidated statements",
+      "Institutional Securities average common equity attributed was $X billion or X% of total average common equity in 2016"
+    ],
+    "in 2009 what was the company 2019s consolidated net sales in billions": [
+      "consolidated net sales total net sales fiscal 2009 billion",
+      "consolidated statements of operations net sales cost of sales gross margin operating income 2009",
+      "Net sales for 2009 were $X billion compared to prior year"
+    ],
+    "as of may 31 , 2016 what percentage of cash and cash equivalents was held in foreign subsidiaries?": [
+      "cash and cash equivalents held by foreign subsidiaries percentage outside United States undistributed earnings repatriation",
+      "income taxes note undistributed foreign earnings cash held by foreign subsidiaries liquidity and capital resources balance sheet cash and cash equivalents",
+      "As of May 31, 2016, approximately X% of our cash and cash equivalents was held by our foreign subsidiaries"
+    ],
+    "what on the net interest reduction of 13 million or 23% ( 23 % ) compared to 2015 what was the interest amount in 2016 in millions": [
+      "net interest expense decreased $13 million 23% compared to 2015 interest expense",
+      "consolidated statements of operations interest expense net interest income line items 2016 2015",
+      "Net interest expense was $X million in 2016, a decrease of $13 million, or 23%, compared to $X million in 2015"
+    ],
+    "what was the total net change in net fair value of derivatives outstanding at between 2007 and 2008 in thousands?": [
+      "net change in fair value of derivatives outstanding total unrealized gain loss",
+      "consolidated statements of comprehensive income derivative instruments fair value changes cash flow hedges reclassification adjustments",
+      "The total net change in the fair value of derivatives outstanding for 2008 was $X thousand compared to $X thousand in 2007."
+    ],
+    "what is the percentage change in the weighted-average discount rate for non-u.s . pension plans from 2014 to 2015?": [
+      "weighted-average discount rate non-U.S. pension plans projected benefit obligation assumptions",
+      "pension and postretirement benefits assumptions used to determine benefit obligations non-U.S. plans discount rate rate of compensation increase",
+      "The weighted-average discount rate used to determine the benefit obligation for non-U.S. pension plans was X% in 2015 compared with X% in 2014"
+    ],
+    "what was the change in millions of operating income from 2016 to 2017?": [
+      "operating income increase decrease change 2017 compared to 2016 millions segment results",
+      "consolidated statements of operations operating income income from operations selling general administrative expenses net sales",
+      "Operating income increased $X million in 2017 compared to 2016 primarily due to higher net sales and lower operating expenses"
+    ],
+    "what was the percentage return for pmi common stock for the five years ended 2018?": [
+      "stock performance graph cumulative total return common stock five-year period S&P 500 index",
+      "market for registrant's common equity performance graph cumulative total shareholder return $100 invested comparison table",
+      "The graph compares the cumulative five-year total return on PMI common stock with the S&P 500 index, assuming $100 invested on December 31, 2013, was $X at December 31, 2018"
+    ],
+    "by what percentage will the 2019 pre-tax pension and postretirement expense be higher than that of 2018?": [
+      "pension and postretirement benefit expense net periodic benefit cost income before income taxes 2019 compared to 2018 increase",
+      "net periodic benefit cost components service cost interest cost expected return on plan assets amortization of actuarial loss postretirement benefits table",
+      "Net periodic pension and postretirement benefit cost for 2019 was $X million compared to $X million in 2018, an increase of X%"
+    ],
+    "what percentage of total commercial mortgages were at fair value?": [
+      "commercial mortgage loans fair value percentage of total commercial mortgages carrying value",
+      "consolidated balance sheets commercial mortgage loans held for investment at fair value total commercial mortgage loans allowance",
+      "Commercial mortgages at fair value represented X% of total commercial mortgages as of December 31"
+    ],
+    "if there were 50 facilities being rated in 2009 , how many were bbb/baa?": [
+      "facilities credit rating distribution BBB Baa investment grade number of facilities rated",
+      "consolidated schedule of facility credit ratings Moody's Baa S&P BBB number of facilities table",
+      "As of December 31, 2009, of the 50 facilities rated, X were rated BBB/Baa, representing investment grade credit ratings"
+    ],
+    "did the share of securities rated aaa/aaa increase between 2008 and 2009?": [
+      "securities rated AAA credit ratings distribution percentage of portfolio investment grade",
+      "consolidated schedule of investment securities credit quality ratings AAA AA A BBB table 2009 2008",
+      "The percentage of our securities rated AAA was X% at December 31, 2009 compared to X% at December 31, 2008."
+    ],
+    "for december 31 , 2011 and december 31 , 2010 , what was the average unpaid principal balance outstanding of loans sold as a participant in these programs , in billions?": [
+      "average unpaid principal balance outstanding loans sold as participant in programs servicing portfolio",
+      "servicing portfolio unpaid principal balance loans sold participant table December 31 2011 2010 consolidated balance sheets off-balance sheet",
+      "The average unpaid principal balance of loans sold as a participant in these programs was $X billion and $X billion as of December 31, 2011 and 2010, respectively."
+    ],
+    "between december 31 , 2011 and december 31 , 2010 , what was the change in the unpaid principal balance outstanding of loans sold as a participant in these programs in billions?": [
+      "unpaid principal balance loans sold as participant government-sponsored programs servicing portfolio billions",
+      "consolidated statements of loans serviced for others unpaid principal balance rollforward mortgage servicing rights sold participant programs",
+      "As of December 31, 2011 the unpaid principal balance of loans sold as a participant in these programs was $X billion, compared with $X billion at December 31, 2010."
+    ],
+    "for 2012 , what percent of the home equity lines of credit interest only product was due to home equity lines of credit with balloon payments?": [
+      "home equity lines of credit interest only balloon payments percentage of total HELOC portfolio",
+      "home equity lines of credit loan portfolio composition interest-only draw period repayment period balloon payments table",
+      "Home equity lines of credit interest-only balloon payments represented X% of the home equity line of credit portfolio at December 31, 2012"
+    ],
+    "in these equity investment balances , what is the percent of unfunded commitments at december 31 , 2012?": [
+      "equity method investments unfunded commitments percentage of total investment balance December 31 2012",
+      "schedule of equity investments unfunded commitments limited partnerships fair value carrying amount consolidated balance sheet notes",
+      "As of December 31, 2012, unfunded commitments to equity investments were X million, or X% of the total equity investment balance."
+    ],
+    "at december 31 , 2015 what was the net change from december 31 , 2014 on alll on total purchased impaired loans in billions?": [
+      "allowance for loan and lease losses purchased impaired loans PCI net change balance",
+      "allowance for loan losses rollforward purchased credit-impaired loans beginning balance provision for credit losses charge-offs ending balance",
+      "The allowance for loan losses on purchased impaired loans was $X billion at December 31, 2015, compared with $X billion at December 31, 2014, a net change of $X billion."
+    ],
+    "as of december 31 , 2016 what was the percent of the total commercial lending of the total commitments to extend credit and other commitments": [
+      "commercial lending commitments to extend credit total commitments percent of total off-balance sheet",
+      "commitments to extend credit standby letters of credit commercial lending total commitments table December 31 2016 unfunded commitments",
+      "As of December 31, 2016, commercial lending commitments represented X% of total commitments to extend credit and other commitments"
+    ],
+    "what was the percentage increase total commitments to extend credit and other commitments": [
+      "total commitments to extend credit percentage increase other commitments unfunded loan commitments letters of credit",
+      "off-balance sheet commitments table commitments to extend credit standby letters of credit total commitments note commitments and contingencies",
+      "Total commitments to extend credit and other commitments increased X% to $X million at December 31"
+    ],
+    "what was the percentage change in research and development net from 2011 to 2012?": [
+      "research and development expense net increase decrease percentage change 2012 compared to 2011",
+      "consolidated statements of operations research and development selling general and administrative total operating expenses",
+      "Research and development expenses, net increased X% to $X million in 2012 from $X million in 2011, primarily due to higher personnel costs"
+    ],
+    "what was the ratio of the 2016 hedged gallons to 2017": [
+      "hedged gallons fuel hedging program notional gallons outstanding 2016 2017 percent of anticipated consumption",
+      "derivative instruments fuel hedges schedule of hedged gallons by year consolidated financial statements notes",
+      "As of December 31, 2016, the Company had hedged approximately X million gallons for 2017, compared to X million gallons hedged for 2016"
+    ],
+    "what is the percentage growth of the aggregate fair values of our outstanding fuel hedge for 2014 to 2015": [
+      "fuel hedging contracts aggregate fair value derivative instruments fuel swaps collars",
+      "derivative instruments fair value table fuel hedges notes to consolidated financial statements fair value of derivatives assets liabilities",
+      "The aggregate fair value of our outstanding fuel hedge contracts was $X million at December 31, 2015 compared to $X million at December 31, 2014."
+    ],
+    "in 2017 what was the debt to equity based on the 2017 actual asset allocation": [
+      "pension plan assets actual asset allocation debt securities equity securities percentage of plan assets",
+      "defined benefit pension plan target allocation actual allocation fixed income equity securities 2017 plan assets fair value table",
+      "At December 31, 2017, the actual asset allocation was X% equity securities and X% debt securities of total pension plan assets"
+    ],
+    "what was the percent change in the weighted average cost per share from 2016 to 2017": [
+      "weighted average grant date fair value per share stock options granted percent change 2017 2016",
+      "stock option activity table weighted average exercise price per share outstanding granted exercised forfeited consolidated statements of stockholders equity",
+      "The weighted average cost per share was $X in 2017 compared to $X in 2016, an increase of X%."
+    ],
+    "what was the ratio of the pension trust assets for 2017 to 2018": [
+      "pension plan trust assets fair value plan assets beginning of year end of year reconciliation",
+      "defined benefit pension plan changes in fair value of plan assets funded status note retirement benefits",
+      "The fair value of pension plan trust assets was $X million at December 31, 2018 compared with $X million at December 31, 2017"
+    ],
+    "what was the percentage change in the amortized cost in 2009": [
+      "amortized cost percentage change year over year held-to-maturity securities",
+      "consolidated schedule of investments amortized cost fair value unrealized gains losses note marketable securities",
+      "The amortized cost of investments increased X% from 2008 to 2009, compared to X% in the prior year."
+    ],
+    "what portion of the robert mondavi's total assets acquired is related to goodwill?": [
+      "Robert Mondavi acquisition purchase price allocation goodwill total assets acquired",
+      "business combination purchase price allocation table current assets property plant equipment goodwill intangible assets total assets acquired",
+      "The purchase price allocation resulted in goodwill of $X million, representing X% of the total assets acquired from Robert Mondavi"
+    ],
+    "what was the change in the percentage of sales to restaurants from 2017 to 2018?": [
+      "sales to restaurants percentage of net sales by customer channel foodservice concentration",
+      "consolidated statements of operations net sales by channel restaurants percentage of total net sales 2018 2017",
+      "Sales to restaurants represented X% of net sales in 2018 compared to X% in 2017"
+    ],
+    "what percentage of tangible book value at december 31 , 2010 is due to cash and cash equivalents and mutual fund investment holdings?": [
+      "tangible book value per share cash and cash equivalents mutual fund investments percentage of tangible assets",
+      "consolidated statements of financial condition cash and cash equivalents mutual funds total assets tangible book value reconciliation non-GAAP",
+      "Tangible book value at December 31, 2010 was $X per share, of which cash and cash equivalents and mutual fund investments represented X% of tangible book value"
+    ],
+    "as of as of december 31 , 2007 what was the percent of the total debt maturities that was due in 2009": [
+      "debt maturities schedule percent of total debt due 2009 long-term debt payments by year",
+      "contractual obligations long-term debt maturities table 2008 2009 2010 thereafter consolidated balance sheets notes payable",
+      "As of December 31, 2007, X% of total debt matures in 2009, with aggregate principal maturities of $X million due in 2009"
+    ],
+    "what percentage of total debt is due in 2011?": [
+      "debt maturities schedule principal payments due in 2011 total long-term debt",
+      "contractual obligations table long-term debt maturities 2011 2012 2013 thereafter consolidated balance sheet current portion of long-term debt",
+      "Approximately X% of our total debt is due in 2011, with the remainder maturing in later years"
+    ],
+    "what was the percent of the value of the interest retained by upri from 2007 to 2008 was $ 431 million and $ 471 million , respectively .": [
+      "retained interest fair value percent of receivables sold securitization retained interest in transferred assets",
+      "consolidated balance sheets retained interest in securitized receivables fair value table 2008 2007",
+      "retained interest fair value of $471 million 2008 and $431 million 2007 percentage of retained interest"
+    ],
+    "as of december 312012 what was the percent of the total total freight revenues from agriculture": [
+      "freight revenues by commodity group agricultural products percent of total freight revenues",
+      "consolidated statements of operations freight revenues agricultural products coal chemicals automotive intermodal line items",
+      "As of December 31, 2012, agricultural products accounted for X% of total freight revenues."
+    ],
+    "what percentage of total freight revenues was automotive in 2013?": [
+      "freight revenues by commodity type automotive percentage of total freight revenues",
+      "consolidated statements of operations freight revenues automotive chemicals agricultural products intermodal coal line items",
+      "Automotive freight revenues represented X% of total freight revenues in 2013"
+    ],
+    "what was the percentage change in fuel surcharge program freight revenue from 2012 to 2013?": [
+      "fuel surcharge revenue freight revenue percentage change increase decrease 2013 compared to 2012",
+      "consolidated statements of operations freight revenue fuel surcharge revenue operating revenues comparison table",
+      "Fuel surcharge revenues increased X% in 2013 compared to 2012, primarily due to higher fuel prices and increased freight volume."
+    ],
+    "what was the cost per car for the buyout of locomotives in 2012?": [
+      "locomotive buyout lease termination purchase cost per car railcar acquisition",
+      "consolidated statements of cash flows purchases of locomotives railcars equipment lease buyout capital expenditures",
+      "In 2012, we purchased X locomotives under the lease buyout at a cost of $X per car, totaling $X million."
+    ],
+    "what was the percentage change in free cash flow from 2014 to 2015?": [
+      "free cash flow non-GAAP reconciliation net cash provided by operating activities less capital expenditures",
+      "consolidated statements of cash flows net cash provided by operating activities purchases of property and equipment capital expenditures",
+      "Free cash flow increased X% to $X million in 2015 compared to $X million in 2014"
+    ],
+    "what is the average payment volume per transaction for american express?": [
+      "average discount rate average transaction size billed business card member spending metrics",
+      "consolidated statements of income discount revenue card member services key metrics card billed business number of cards in force average spend per card",
+      "average billed business per transaction was $X for the year, compared with $X in the prior year"
+    ],
+    "for the fourth quarter ended december 312018 what was the total number of shares purchased in november": [
+      "issuer purchases of equity securities total number of shares purchased November 2018 average price paid per share",
+      "Item 5 market for registrant's common equity repurchases fourth quarter period October November December average price paid under publicly announced plans",
+      "During the month of November 2018 the Company purchased X shares of its common stock at an average price of $X per share under the share repurchase program"
+    ],
+    "what was the value of the treasury stock as of december 312007": [
+      "treasury stock at cost shares held in treasury total stockholders equity",
+      "consolidated balance sheets stockholders equity treasury stock at cost common stock additional paid-in capital retained earnings",
+      "As of December 31, 2007, treasury stock at cost was $X million representing X shares held in treasury."
+    ],
+    "percent change in fair value of beginning assets in this time period?": [
+      "fair value of assets beginning balance change in fair value unrealized gains losses purchases sales ending balance rollforward",
+      "fair value measurements Level 3 reconciliation table beginning of period purchases sales settlements transfers ending balance of plan assets",
+      "The fair value of assets at the beginning of the period was $X million and at the end of the period was $X million, an increase of X%."
+    ]
+  }
+}
