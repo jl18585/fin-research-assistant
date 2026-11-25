@@ -5,7 +5,8 @@
 #   smoke   (profile "smoke")      the V0 check: ingest a small filing, search, validate; then exits
 #
 # Defaults need no secret: the model is the stub (FRA_LLM=stub), retrieval is keyword-only.
-# For real answers set FRA_LLM=anthropic and ANTHROPIC_API_KEY in the environment of `api`.
+# For real answers set FRA_LLM=anthropic and ANTHROPIC_API_KEY; for vector retrieval FRA_EMBEDDER=fastembed and
+# FRA_EXTRA_PIP="fastembed>=0.4" (installed into the image at build time).
 # The database password and the API key below are local development defaults, not secrets.
 x-app-env: &app-env
   FRA_DATABASE_URL: ${FRA_DATABASE_URL:-postgresql://fra:fra@db:5432/fra}
@@ -17,6 +18,7 @@ x-app-env: &app-env
   FRA_EMBEDDER: ${FRA_EMBEDDER:-none}
   FRA_CACHE: ${FRA_CACHE:-1}
   FRA_BM25: ${FRA_BM25:-terms}
+  FRA_EMBED_CACHE: ${FRA_EMBED_CACHE:-}
   FRA_JOB_TIMEOUT_SECONDS: ${FRA_JOB_TIMEOUT_SECONDS:-600}
   FRA_WEB_WORKERS: ${FRA_WEB_WORKERS:-1}
   FRA_MAX_UPLOAD_MB: ${FRA_MAX_UPLOAD_MB:-50}
@@ -41,7 +43,10 @@ services:
       - fra-db:/var/lib/postgresql/data
 
   api:
-    build: .
+    build:
+      context: .
+      args:
+        EXTRA_PIP: ${FRA_EXTRA_PIP:-}
     command: ["python", "-m", "app.api"]
     environment: *app-env
     ports:
@@ -58,7 +63,10 @@ services:
       - fra-uploads:/srv/fra/data/uploads
 
   worker:
-    build: .
+    build:
+      context: .
+      args:
+        EXTRA_PIP: ${FRA_EXTRA_PIP:-}
     command: ["python", "-m", "app.worker"]
     environment: *app-env
     depends_on:
@@ -66,9 +74,13 @@ services:
         condition: service_healthy          # the API applies the migrations
     volumes:
       - fra-uploads:/srv/fra/data/uploads
+      - ${FRA_EMBED_CACHE_DIR:-./data/embcache}:/srv/fra/embcache:ro   # vectors computed by earlier runs (optional)
 
   smoke:
-    build: .
+    build:
+      context: .
+      args:
+        EXTRA_PIP: ${FRA_EXTRA_PIP:-}
     profiles: ["smoke"]
     environment:
       FRA_DATABASE_URL: postgresql://fra:fra@db:5432/fra

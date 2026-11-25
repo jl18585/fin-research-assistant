@@ -1,8 +1,9 @@
 name: service-run
 # Load tests (and, later, fault injection) of the compose stack.  Starts when
 # runs/service/request.json changes on dev, or manually.  Results are committed to the
-# ci-results branch under <label>/<timestamp>_<sha>/.  No model is called: the service runs
-# with the stub model, so a run costs nothing.
+# ci-results branch under <label>/<timestamp>_<sha>/.  Kinds "load" and "faults" call no model (stub);
+# kind "real" runs the evaluated configuration with the real model and costs money, with a ceiling
+# on the number of requests.
 on:
   workflow_dispatch:
   push:
@@ -16,7 +17,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,7 +27,15 @@ jobs:
         run: |
           git clone --quiet --depth 1 --branch corpus-raw "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/corpus-raw"
           ls "$RUNNER_TEMP/corpus-raw/edgar" | wc -l
+      - name: restore cached embedding vectors (written by the evaluation runs)
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/embcache
+          key: emb-bge-small-en-v1.5-${{ github.run_id }}
+          restore-keys: emb-bge-small-en-v1.5-
       - name: run
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           LABEL=$(python -c "import json; print(json.load(open('runs/service/request.json')).get('label', 'v4-service'))")
           OUT="$RUNNER_TEMP/out/$(date -u +%Y%m%dT%H%M%SZ)_${GITHUB_SHA::7}"
@@ -34,7 +43,11 @@ jobs:
           nproc; free -m | head -2
           KIND=$(python -c "import json; print(json.load(open('runs/service/request.json')).get('kind', 'load'))")
           set -o pipefail
-          if [ "$KIND" = "faults" ]; then
+          if [ "$KIND" = "real" ]; then
+            # the evaluated configuration with the real model: this spends money, bounded by the request ceiling
+            MAXREQ=$(python -c "import json; print(json.load(open('runs/service/request.json')).get('max_requests', 140))")
+            python loadtest/real_model.py --raw "$RUNNER_TEMP/corpus-raw" --out "$OUT" --embed-cache-dir "$RUNNER_TEMP/embcache" --max-requests "$MAXREQ" 2>&1 | tee "$RUNNER_TEMP/run.log"
+          elif [ "$KIND" = "faults" ]; then
             pip install --quiet pypdf
             python loadtest/faults.py --raw "$RUNNER_TEMP/corpus-raw" --out "$OUT" 2>&1 | tee "$RUNNER_TEMP/run.log"
           else

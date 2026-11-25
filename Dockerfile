@@ -12,6 +12,10 @@ COPY pyproject.toml ./
 RUN pip install --no-cache-dir "pydantic>=2.6" "numpy>=1.26" "psycopg[binary]>=3.1" "pdfplumber>=0.11" \
         "beautifulsoup4>=4.12" "lxml>=5" "fastapi>=0.110" "uvicorn>=0.29" "python-multipart>=0.0.9"
 
+# optional extras, e.g. --build-arg EXTRA_PIP="fastembed>=0.4" for vector retrieval
+ARG EXTRA_PIP=""
+RUN if [ -n "$EXTRA_PIP" ]; then pip install --no-cache-dir $EXTRA_PIP; fi
+
 COPY app ./app
 COPY eval ./eval
 COPY scripts ./scripts

@@ -21,6 +21,22 @@ class ConnectionLost(RuntimeError):
     """The worker's database connection stopped working; the caller should open a new one."""
 
 
+_CACHE: list[Any] = []
+
+
+def _embedding_cache() -> Any:
+    """Vectors computed by earlier runs (FRA_EMBED_CACHE, a file written by EmbeddingCache), read once
+    per process.  Optional: without it every chunk is embedded here."""
+    if not _CACHE:
+        path = os.environ.get("FRA_EMBED_CACHE", "")
+        cache = None
+        if path and os.path.exists(path):
+            from app.retrieval.vector import EmbeddingCache
+            cache = EmbeddingCache(path)
+        _CACHE.append(cache)
+    return _CACHE[0]
+
+
 def readable_parse_error(error: str | None) -> str:
     """The parser's exception, with a plain sentence in front for the cases a user can act on."""
     detail = error or "no detail"
@@ -76,7 +92,10 @@ def run_job(db: Database, job: Job, worker: str, *, embedder: Embedder | None = 
                 if embedder is None:
                     status = jobs.fail(db, job.id, worker, "no embedding model is configured for this worker", retryable=False)
                 else:
-                    embed_missing(db, embedder)
+                    cache = _embedding_cache()
+                    embed_missing(db, embedder, cache=cache)
+                    if cache is not None:
+                        log("embedding_cache", hits=cache.hits, misses=cache.misses)
                     status = "succeeded" if jobs.succeed(db, job.id, worker) else None
             else:
                 status = jobs.fail(db, job.id, worker, f"unknown job kind {job.kind!r}", retryable=False)

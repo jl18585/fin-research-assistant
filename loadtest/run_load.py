@@ -51,13 +51,19 @@ def percentile(sorted_values: list[float], p: float) -> float | None:
     return sorted_values[lo] + (sorted_values[hi] - sorted_values[lo]) * (k - lo)
 
 
-def run_level(client: Client, questions: list[dict[str, str]], users: int, seconds: float) -> dict[str, Any]:
+def run_level(client: Client, questions: list[dict[str, str]], users: int, seconds: float,
+              budget: list[int] | None = None) -> dict[str, Any]:
+    """budget: [requests left]; shared across levels, so a run with a paid model has a hard ceiling."""
     lock, samples, counter = threading.Lock(), [], [0]
     stop_at = time.time() + seconds
 
     def user() -> None:
         while time.time() < stop_at:
             with lock:
+                if budget is not None:
+                    if budget[0] <= 0:
+                        return
+                    budget[0] -= 1
                 q = questions[counter[0] % len(questions)]
                 counter[0] += 1
             t0 = time.time()
@@ -117,6 +123,8 @@ def main() -> int:
     ap.add_argument("--seconds", type=float, default=120.0)
     ap.add_argument("--pause", type=float, default=5.0)
     ap.add_argument("--label", default="")
+    ap.add_argument("--max-requests", type=int, help="stop sending when this many requests were sent in all (paid model)")
+    ap.add_argument("--no-warmup", action="store_true")
     ap.add_argument("--out")
     args = ap.parse_args()
     client = Client(args.base, args.key)
@@ -124,13 +132,16 @@ def main() -> int:
     if len(questions) < 5:
         print("too few questions for these companies", file=sys.stderr)
         return 1
-    status, warm, _ = client.ask(questions[0]["question"])                 # one request before the clock starts
+    budget = [args.max_requests] if args.max_requests else None
+    status, warm = None, {}
+    if not args.no_warmup:
+        status, warm, _ = client.ask(questions[0]["question"])             # one request before the clock starts
     report: dict[str, Any] = {"label": args.label, "base": args.base, "cpus": os.cpu_count(), "questions": len(questions),
                               "question_ids": [q["id"] for q in questions], "warmup": {"http": status, "status": warm.get("status")},
                               "levels": []}
     print(f"{'users':>5} {'req':>6} {'ok':>6} {'err%':>6} {'rps':>7} {'p50 s':>7} {'p95 s':>7} {'max s':>7}  segments (mean ms)")
     for users in args.levels:
-        level = run_level(client, questions, users, args.seconds)
+        level = run_level(client, questions, users, args.seconds, budget)
         report["levels"].append(level)
         lat = level["latency_s"]
         fmt = lambda v: "   -   " if v is None else f"{v:7.2f}"     # noqa: E731
@@ -138,6 +149,7 @@ def main() -> int:
               f"{level['throughput_rps']:7.2f} {fmt(lat['p50'])} {fmt(lat['p95'])} {fmt(lat['max'])}  {level['segments_mean_ms']}"
               + (f"  errors={level['errors']}" if level["errors"] else ""), flush=True)
         time.sleep(args.pause)
+    report["requests_left_in_budget"] = budget[0] if budget is not None else None
     if args.out:
         Path(args.out).write_text(json.dumps(report) + "\n")
     return 0

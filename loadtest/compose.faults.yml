@@ -15,7 +15,8 @@ services:
         condition: service_healthy
 
   fakemodel:
-    build: .
+    build:
+      context: .
     command: ["python", "loadtest/fake_model.py", "--port", "9000"]
     ports:
       - "9000:9000"

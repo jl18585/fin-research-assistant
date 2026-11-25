@@ -1,5 +1,6 @@
 {
-  "note": "V4a fault injection (plan A7): model endpoint hanging (and 429 / 500), database cut off (idle and during an ingest), unacceptable files, worker killed mid-ingest. PostgreSQL behind Toxiproxy; a stand-in model endpoint behind the service's real HTTP client. No model spend. The load-test request that ran before this one is kept as runs/service/load-request-5c98b79.json.",
-  "kind": "faults",
-  "label": "v4-faults"
+  "note": "V4b items 1a and 1b, approved by the project lead on 2026-11-24: the evaluated V3 configuration (hybrid retrieval with bge-small vectors, query variants, statements pinned, Claude Haiku 5.5, prompt v0.5, validation on) through the service. Seed 21 filings of PepsiCo, Verizon and AMD through the API, embed them in the worker (vectors reused from the evaluation runs' cache when present). (a) Smoke: 20 test-set questions through POST /v1/questions, graded afterwards against the references and against the evaluation runs of the same questions. (b) Load: concurrency 1 and 5, closed loop, 120 s each, answer cache off. THIS RUN SPENDS MONEY: about 0.004 USD per question; the load phase stops at 140 requests, so the ceiling is roughly 1 USD and the expectation about 0.5 USD.",
+  "kind": "real",
+  "label": "v4-real",
+  "max_requests": 140
 }
