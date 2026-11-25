@@ -1,0 +1,88 @@
+code=221bd51599d8ade9bfa007aacda685c8eab15112 dirty_files=0 out=/home/runner/work/_temp/data/results/20261125T033346Z_221bd51 corpus=ext_finqa.json testset=ext_finqa.jsonl split=dev embedder=fastembed pipelines=[v3-fixed-k20-haiku55]
+ok (rebuilt)   428 FinQA pages, each equal to its sha256 in the manifest
+ingested           FINQA_WRK_2018_P107          chunks=    4    0.0s
+ingested           FINQA_ZBH_2008_P57           chunks=    5    0.0s
+ingested           FINQA_ZBH_2009_P58           chunks=    4    0.0s
+ingested           FINQA_ZBH_2015_P57           chunks=    5    0.0s
+ingested           FINQA_ZBH_2017_P71           chunks=    5    0.0s
+totals: {'documents': 428, 'ready': 428, 'failed': 0, 'chunks': 1593}
+totals: {'documents': 428, 'ready': 428, 'failed': 0, 'chunks': 1593}
+repeat ingest: no new rows {'documents': 428, 'ready': 428, 'failed': 0, 'chunks': 1593}
+[0;93m2026-11-25 03:33:56.140087763 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 5 files: 100%|██████████| 5/5 [00:02<00:00,  1.96it/s]Fetching 5 files: 100%|██████████| 5/5 [00:02<00:00,  1.96it/s]
+embedding cache: 1593 reused, 0 computed
+embedded 1593 chunks with BAAI/bge-small-en-v1.5 (fastembed 0.9.1) in 5.5s; table now: {'n': 1593, 'with_embedding': 1593}
+[0;93m2026-11-25 03:34:05.439752491 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+hybrid-bm25-rrf10-report-x-st-multi run_id=1 n_answerable=150 passage={'recall@5': 1.0, 'recall@10': 1.0, 'recall@20': 1.0, 'recall@50': 1.0} page={'recall@5': 1.0, 'recall@10': 1.0, 'recall@20': 1.0, 'recall@50': 1.0}
+    calculation passage {'n': 150, 'recall@5': 1.0, 'recall@10': 1.0, 'recall@20': 1.0, 'recall@50': 1.0}
+    unanswerable with zero hits: 0/0  median latency 1072.8 ms
+query expansion: {"model": "claude-haiku-5-5", "prompt_version": "x1", "calls": 150, "unusable_replies": 0, "tokens_in": 49270, "tokens_out": 22600, "cost_usd": 0.016227}
+[0;93m2026-11-25 03:37:04.617890486 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+fq-AAL-2013-p15-1 answered  auto=True  in=  7562 out= 1161   5895ms  'The ratio of total flight attendants to total pilots is 1.61, using the company-wide total'
+fq-AAP-2011-p28-3 answered  auto=False in= 20071 out= 5981  27778ms  "Measured against the lowest AAP value, AAP's indexed value was 97.26 on January 3, 2009, w"
+fq-AAPL-2008-p78-2 answered  auto=True  in=  9069 out= 2065   9459ms  'The average change in unrealized gains on derivative instruments over 2006 to 2008 was $5 '
+fq-ABMD-2004-p26-2 answered  auto=True  in=  9413 out= 1332   7169ms  "Yes, the calculation can be answered: payments due after five years ('thereafter') are abo"
+fq-ABMD-2006-p75-2 answered  auto=True  in=  9008 out= 1755   8130ms  'The office facility closing charge of about $58,000 was approximately 4.6 percent of fisca'
+fq-ABMD-2009-p56-2 answered  auto=False in= 10120 out= 1517   7557ms  'About 34.41% of total contractual obligations are due within one year: $6,932 thousand of '
+fq-ADBE-2018-p86-2 abstained auto=False in=  4868 out=  563   3369ms  ''
+fq-ADBE-2018-p86-3 abstained auto=False in=  9690 out= 1769   8699ms  ''
+fq-ADI-2011-p50-1 answered  auto=True  in= 14236 out= 2249  10568ms  'The fair value of forward exchange contracts asset fell by 65.93% from 2010 to 2011, from '
+fq-ADI-2011-p81-2 abstained auto=False in=  9046 out= 1578   8520ms  ''
+fq-AES-2003-p52-2 answered  auto=False in=  9101 out= 2148   9929ms  'Total sales proceeds for the subsidiaries sold in the October to December 2003 period were'
+fq-AES-2016-p185-3 answered  auto=False in=  5023 out= 1239   6269ms  'The excerpts give a maximum per-share redemption price of $103 for the DP&L preferred stoc'
+fq-AES-2016-p185-4 answered  auto=True  in= 10004 out=  938   4770ms  'Total redeemable stock of subsidiaries rose by $244 million, from $538 million at December'
+fq-AES-2016-p191-2 answered  auto=True  in= 10107 out= 1212   5735ms  'Unrecognized tax benefits fell by about 1.07% from $373 million at December 31, 2015 to $3'
+fq-ALXN-2007-p104-2 abstained auto=False in=  8306 out= 1663   8276ms  ''
+fq-AMAT-2013-p18-1 abstained auto=False in=  4789 out=  259   2141ms  ''
+fq-AMT-2008-p32-1 answered  auto=True  in=  8394 out=  899   4577ms  'As of February 13, 2009, AMT had about 795,786.93 common shares outstanding per registered'
+fq-AMT-2008-p32-4 answered  auto=False in=  8471 out= 1655   7455ms  'The share price fell about 22.61% from the Q4 2008 high of $37.28 to the $28.85 closing pr'
+fq-AMT-2010-p34-4 answered  auto=False in=  8008 out= 1378   6740ms  'In the third quarter of 2010 (quarter ended September 30), the share price fell by 16.14% '
+fq-ANSS-2013-p55-3 answered  auto=True  in=  8501 out= 1175   5904ms  'Global headquarters operating leases make up 47.32% of total contractual obligations, base'
+fq-AON-2009-p46-2 answered  auto=True  in=  4569 out=  524   3349ms  'The lowest segment operating income is 846, in the 2008 column. It is below the 900 for 20'
+fq-AON-2009-p48-1 answered  auto=True  in=  8911 out= 1437   7198ms  "The consulting segment's revenue fell by about 6.56% from 2008 to 2009, going from $1356 m"
+fq-AON-2009-p48-4 abstained auto=False in=  4479 out=  456   3011ms  ''
+fq-APD-2013-p36-2 answered  auto=True  in=  7693 out= 1190   6050ms  'For 2012, the sales to operating income ratio is 9.42, based on sales of 420.1 and operati'
+fq-APD-2016-p96-2 answered  auto=True  in=  7411 out= 2230  10110ms  'Short-term debt was about 21% of total debt at 30 September 2016, counting short-term borr'
+fq-APD-2019-p48-2 answered  auto=True  in=  9832 out= 2155  10244ms  'The 2018 net cash flow across operating, investing and financing activities is -454.2 (as '
+fq-APTV-2014-p49-1 answered  auto=False in=  4058 out= 1155   5873ms  'At December 31, 2011 the automotive supplier peer group value was 89.27, the lowest of the'
+fq-AWK-2013-p132-1 answered  auto=True  in=  7565 out= 1573   7433ms  'The ratio of the other postretirement benefit obligation effect to the service and interes'
+fq-BDX-2018-p82-1 answered  auto=True  in=  7931 out= 1140   5839ms  'The average pension service cost over 2016 to 2018 was $109 million, based on service cost'
+fq-BKR-2017-p103-1 answered  auto=True  in=  8881 out= 1174   6069ms  'The expense relating to the acceleration of equity awards was 40.54% of 2017 stock-based c'
+{
+  "state": "complete",
+  "abort_reason": null,
+  "n_questions": 30,
+  "n_planned": 30,
+  "status_counts": {
+    "answered": 24,
+    "abstained": 6,
+    "failed": 0
+  },
+  "by_type": {
+    "calculation": {
+      "n": 30,
+      "answered": 24,
+      "abstained": 6,
+      "failed": 0,
+      "auto_correct": 17,
+      "auto_ungraded": 0
+    }
+  },
+  "abstain_recall_unanswerable": null,
+  "model_abstained_then_validator": {
+    "model_answered_validator_blocked": 2,
+    "model_abstained": 4
+  },
+  "tokens_in": 255117,
+  "tokens_out": 45570,
+  "cache_read_tokens": 189765,
+  "cache_write_tokens": 44570,
+  "cost_usd": 0.032334,
+  "median_latency_ms_total": 7169,
+  "median_latency_ms_model": 5761,
+  "median_tokens_in": 8501
+}
+generation: ran: v3-fixed-k20-haiku55
+{'code_sha': '221bd51599d8ade9bfa007aacda685c8eab15112', 'dirty_files': 0, 'python': '3.11.18', 'packages': {'pdfplumber': '0.11.11', 'psycopg': '3.3.9', 'fastembed': '0.9.1', 'onnxruntime': '1.32.0', 'pydantic': '2.14.4', 'numpy': '2.4.6'}, 'psql': 'psql (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg26.04+2)', 'corpus': 'ext-finqa-1.0', 'db_backend': 'psycopg', 'embedder': 'fastembed', 'generation': 'ran: v3-fixed-k20-haiku55', 'testset': 'ext_finqa.jsonl', 'split': 'dev'}
+done: /home/runner/work/_temp/data/results/20261125T033346Z_221bd51

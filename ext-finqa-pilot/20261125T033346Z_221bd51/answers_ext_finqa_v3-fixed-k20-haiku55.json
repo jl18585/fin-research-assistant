@@ -1,0 +1,4043 @@
+{
+  "run_id": 2,
+  "config": "v3-fixed-k20-haiku55",
+  "pipeline": {
+    "retrieval": "hybrid-bm25-rrf10-report-x-st-multi",
+    "llm": "claude-haiku-5-5",
+    "validate": true,
+    "prompt": "v0.5",
+    "k": 20,
+    "cache": true,
+    "max_context_tokens": 40000
+  },
+  "search": {
+    "mode": "hybrid",
+    "use_filters": true,
+    "k": 20,
+    "candidates": 50,
+    "rrf_k": 10,
+    "normalization": 0,
+    "relax_year": true,
+    "ranker": "bm25",
+    "scope": "report",
+    "dense": "chunk",
+    "expand": true,
+    "rerank": null,
+    "rerank_candidates": 50,
+    "statements": true,
+    "statement_docs": 6,
+    "across_filings": true,
+    "docs": [],
+    "per_doc": true
+  },
+  "prompt_version": "v0.5",
+  "llm": "claude-haiku-5-5",
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed 0.9.1)",
+  "git_sha": "221bd51599d8ade9bfa007aacda685c8eab15112",
+  "git_dirty": false,
+  "testset": "ext_finqa.jsonl",
+  "testset_sha256": "b216bbcfa25bfd71fb6d6336b35e6f5424a06aae6fb42d90ac0d80bae70e83a4",
+  "corpus_version": "ext-finqa-1.0",
+  "db_backend": "psycopg",
+  "summary": {
+    "state": "complete",
+    "abort_reason": null,
+    "n_questions": 30,
+    "n_planned": 30,
+    "status_counts": {
+      "answered": 24,
+      "abstained": 6,
+      "failed": 0
+    },
+    "by_type": {
+      "calculation": {
+        "n": 30,
+        "answered": 24,
+        "abstained": 6,
+        "failed": 0,
+        "auto_correct": 17,
+        "auto_ungraded": 0
+      }
+    },
+    "abstain_recall_unanswerable": null,
+    "model_abstained_then_validator": {
+      "model_answered_validator_blocked": 2,
+      "model_abstained": 4
+    },
+    "tokens_in": 255117,
+    "tokens_out": 45570,
+    "cache_read_tokens": 189765,
+    "cache_write_tokens": 44570,
+    "cost_usd": 0.032334,
+    "median_latency_ms_total": 7169,
+    "median_latency_ms_model": 5761,
+    "median_tokens_in": 8501
+  },
+  "per_question": [
+    {
+      "question_id": "fq-AAL-2013-p15-1",
+      "type": "calculation",
+      "answerable": true,
+      "question": "what is the ratio of the total flight attendants to pilots",
+      "gold_answer": "1.62",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "The ratio of total flight attendants to total pilots is 1.61, using the company-wide totals of 24,800 flight attendants and 15,400 pilots.",
+      "claims": [
+        {
+          "text": "Total flight attendants are 24,800 across American, US Airways and wholly-owned regional carriers.",
+          "citations": [
+            "2"
+          ],
+          "quote": "| flight attendants | 15000 | 7700 | 2100 | 24800 |"
+        },
+        {
+          "text": "Total pilots are 15,400 across American, US Airways and wholly-owned regional carriers.",
+          "citations": [
+            "2"
+          ],
+          "quote": "| pilots | 7900 | 4100 | 3400 | 15400 |"
+        },
+        {
+          "text": "Total flight attendants is 24,800 in the total column.",
+          "citations": [
+            "2"
+          ],
+          "quote": "| flight attendants | 15000 | 7700 | 2100 | 24800 |"
+        },
+        {
+          "text": "Total pilots is 15,400 in the total column.",
+          "citations": [
+            "2"
+          ],
+          "quote": "| pilots | 7900 | 4100 | 3400 | 15400 |"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": true,
+      "calculations": [
+        {
+          "id": "c1",
+          "label": "Ratio of total flight attendants to total pilots",
+          "expression": "flight_attendants / pilots",
+          "inputs": [
+            {
+              "name": "flight_attendants",
+              "value": "24800",
+              "unit": "not stated",
+              "chunk_id": "2"
+            },
+            {
+              "name": "pilots",
+              "value": "15400",
+              "unit": "not stated",
+              "chunk_id": "2"
+            }
+          ],
+          "params": {},
+          "unit": "ratio",
+          "value": "1.610389610389610389610389610",
+          "display": "1.61"
+        }
+      ],
+      "raw_calc_plan": "{\"status\": \"calculate\", \"answer\": \"\", \"claims\": [{\"text\": \"Total flight attendants is 24,800 in the total column.\", \"citations\": [\"2\"], \"quote\": \"| flight attendants | 15000 | 7700 | 2100 | 24800 |\"}, {\"text\": \"Total pilots is 15,400 in the total column.\", \"citations\": [\"2\"], \"quote\": \"| pilots | 7900 | 4100 | 3400 | 15400 |\"}], \"calculations\": [{\"id\": \"c1\", \"label\": \"Ratio of total flight attendants to total pilots\", \"expression\": \"flight_attendants / pilots\", \"inputs\": [{\"name\": \"flight_attendants\", \"value\": \"24800\", \"unit\": \"not stated\", \"chunk_id\": \"2\"}, {\"name\": \"pilots\", \"value\": \"15400\", \"unit\": \"not stated\", \"chunk_id\": \"2\"}], \"unit\": \"ratio\"}], \"abstain_reason\": null}",
+      "model_calls": 3,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": true,
+      "n_context_chunks": 2,
+      "retrieved": [
+        {
+          "chunk_id": 2,
+          "doc": "FINQA_AAL_2013_P15",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.70455
+        },
+        {
+          "chunk_id": 1,
+          "doc": "FINQA_AAL_2013_P15",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.68939
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "FINQA_AAL_2013_P15"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "number of flight attendants pilots employee groups headcount full-time equivalent",
+          "consolidated statements of operations employee costs wages salaries pilots flight attendants aircraft fuel",
+          "As of December 31, X, we employed X pilots and X flight attendants, representing X% and X% of our total workforce"
+        ]
+      },
+      "tokens_in": 7562,
+      "tokens_out": 1161,
+      "cost_usd": 0.001113,
+      "cache_read_tokens": 3443,
+      "cache_write_tokens": 3443,
+      "latency_ms": {
+        "search": 1035,
+        "model": 4860,
+        "validate": 0,
+        "total": 5895
+      },
+      "answer_id": 1,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"The ratio of total flight attendants to total pilots is 1.61, using the company-wide totals of 24,800 flight attendants and 15,400 pilots.\", \"claims\": [{\"text\": \"Total flight attendants are 24,800 across American, US Airways and wholly-owned regional carriers.\", \"citations\": [\"2\"], \"quote\": \"| flight attendants | 15000 | 7700 | 2100 | 24800 |\"}, {\"text\": \"Total pilots are 15,400 across American, US Airways and wholly-owned regional carriers.\", \"citations\": [\"2\"], \"quote\": \"| pilots | 7900 | 4100 | 3400 | 15400 |\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "fq-AAP-2011-p28-3",
+      "type": "calculation",
+      "answerable": true,
+      "question": "compared to the lowest stock price , how much did advanced auto parts outperform the overall market?",
+      "gold_answer": "71.8%",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "Measured against the lowest AAP value, AAP's indexed value was 97.26 on January 3, 2009, while the S&P 500 index was 65.70 on that date, a gap of $31.56 in the $100-based index. The table shows both values for that date.",
+      "claims": [
+        {
+          "text": "AAP's indexed value was $97.26 on January 3, 2009, its lowest point in the table.",
+          "citations": [
+            "40"
+          ],
+          "quote": "| advance auto parts | $100.00 | $108.00 | $97.26 | $116.01 | $190.41 | $201.18 |"
+        },
+        {
+          "text": "The S&P 500 index was 65.70 on January 3, 2009.",
+          "citations": [
+            "40"
+          ],
+          "quote": "| s&p 500 index | 100.00 | 104.24 | 65.70 | 78.62 | 88.67 | 88.67 |"
+        },
+        {
+          "text": "Advance Auto Parts' lowest cumulative total return value in the table is 97.26, at January 3, 2009.",
+          "citations": [
+            "40"
+          ],
+          "quote": "| advance auto parts | $100.00 | $108.00 | $97.26 | $116.01 | $190.41 | $201.18 |"
+        },
+        {
+          "text": "The S&P 500 index value on January 3, 2009 is 65.70.",
+          "citations": [
+            "40"
+          ],
+          "quote": "| s&p 500 index | 100.00 | 104.24 | 65.70 | 78.62 | 88.67 | 88.67 |"
+        },
+        {
+          "text": "AAP's indexed value on January 3, 2009 was $97.26, its lowest point in the table.",
+          "citations": [
+            "40"
+          ],
+          "quote": "| advance auto parts | $100.00 | $108.00 | $97.26 |"
+        },
+        {
+          "text": "The S&P 500 index value on the same date, January 3, 2009, was 65.70.",
+          "citations": [
+            "40"
+          ],
+          "quote": "| s&p 500 index | 100.00 | 104.24 | 65.70 |"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": false,
+      "calculations": [
+        {
+          "id": "c1",
+          "label": "Gap between AAP's lowest indexed value and the S&P 500 index value on the same date",
+          "expression": "aap_low - sp500_same_date",
+          "inputs": [
+            {
+              "name": "aap_low",
+              "value": "97.26",
+              "unit": "USD",
+              "chunk_id": "40"
+            },
+            {
+              "name": "sp500_same_date",
+              "value": "65.70",
+              "unit": "USD",
+              "chunk_id": "40"
+            }
+          ],
+          "params": {},
+          "unit": "USD",
+          "value": "31.56",
+          "display": "$31.56"
+        }
+      ],
+      "raw_calc_plan": "{\"status\": \"calculate\", \"answer\": \"\", \"claims\": [{\"text\": \"AAP's indexed value on January 3, 2009 was $97.26, its lowest point in the table.\", \"citations\": [\"40\"], \"quote\": \"| advance auto parts | $100.00 | $108.00 | $97.26 |\"}, {\"text\": \"The S&P 500 index value on the same date, January 3, 2009, was 65.70.\", \"citations\": [\"40\"], \"quote\": \"| s&p 500 index | 100.00 | 104.24 | 65.70 |\"}], \"calculations\": [{\"id\": \"c1\", \"label\": \"Gap between AAP's lowest indexed value and the S&P 500 index value on the same date\", \"expression\": \"aap_low - sp500_same_date\", \"inputs\": [{\"name\": \"aap_low\", \"value\": \"97.26\", \"unit\": \"USD\", \"chunk_id\": \"40\"}, {\"name\": \"sp500_same_date\", \"value\": \"65.70\", \"unit\": \"USD\", \"chunk_id\": \"40\"}], \"unit\": \"USD\"}], \"abstain_reason\": null}",
+      "model_calls": 6,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": true,
+      "n_context_chunks": 3,
+      "retrieved": [
+        {
+          "chunk_id": 41,
+          "doc": "FINQA_AAP_2011_P28",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.71329
+        },
+        {
+          "chunk_id": 39,
+          "doc": "FINQA_AAP_2011_P28",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.66667
+        },
+        {
+          "chunk_id": 40,
+          "doc": "FINQA_AAP_2011_P28",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.62937
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "FINQA_AAP_2011_P28"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "cumulative total stockholder return S&P 500 index peer group stock performance graph",
+          "stock performance graph Item 5 market for registrant's common equity indexed value $100 investment dividends reinvested",
+          "The graph compares the cumulative total return on the Company's common stock with the S&P 500 Index, assuming $100 invested on X, with the value at year-end X and a low of $X"
+        ]
+      },
+      "tokens_in": 20071,
+      "tokens_out": 5981,
+      "cost_usd": 0.003458,
+      "cache_read_tokens": 17401,
+      "cache_write_tokens": 1069,
+      "latency_ms": {
+        "search": 2262,
+        "model": 25515,
+        "validate": 0,
+        "total": 27778
+      },
+      "answer_id": 2,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"Measured against the lowest AAP value, AAP's indexed value was 97.26 on January 3, 2009, while the S&P 500 index was 65.70 on that date, a gap of $31.56 in the $100-based index. The table shows both values for that date.\", \"claims\": [{\"text\": \"AAP's indexed value was $97.26 on January 3, 2009, its lowest point in the table.\", \"citations\": [\"40\"], \"quote\": \"| advance auto parts | $100.00 | $108.00 | $97.26 | $116.01 | $190.41 | $201.18 |\"}, {\"text\": \"The S&P 500 index was 65.70 on January 3, 2009.\", \"citations\": [\"40\"], \"quote\": \"| s&p 500 index | 100.00 | 104.24 | 65.70 | 78.62 | 88.67 | 88.67 |\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "fq-AAPL-2008-p78-2",
+      "type": "calculation",
+      "answerable": true,
+      "question": "what was the average change in unrealized gains on derivative instruments?",
+      "gold_answer": "5",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "The average change in unrealized gains on derivative instruments over 2006 to 2008 was $5 million, based on yearly changes of $19 million (2008), $-3 million (2007) and $-1 million (2006).",
+      "claims": [
+        {
+          "text": "The change in unrealized gains on derivative instruments was $19 million in 2008, $-3 million in 2007 and $-1 million in 2006.",
+          "citations": [
+            "38"
+          ],
+          "quote": "change in unrealized gains on derivative instruments | $19 | $-3 (3) | $-1 (1)"
+        },
+        {
+          "text": "The change in unrealized gains on derivative instruments was $19 for 2008.",
+          "citations": [
+            "38"
+          ],
+          "quote": "change in unrealized gains on derivative instruments | $19 | $-3 (3) | $-1 (1)"
+        },
+        {
+          "text": "The change in unrealized gains on derivative instruments was $-3 for 2007.",
+          "citations": [
+            "38"
+          ],
+          "quote": "change in unrealized gains on derivative instruments | $19 | $-3 (3) | $-1 (1)"
+        },
+        {
+          "text": "The change in unrealized gains on derivative instruments was $-1 for 2006.",
+          "citations": [
+            "38"
+          ],
+          "quote": "change in unrealized gains on derivative instruments | $19 | $-3 (3) | $-1 (1)"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": true,
+      "calculations": [
+        {
+          "id": "c1",
+          "label": "Average change in unrealized gains on derivative instruments, 2006 to 2008",
+          "expression": "avg(change_2008, change_2007, change_2006)",
+          "inputs": [
+            {
+              "name": "change_2008",
+              "value": "$19",
+              "unit": "USD millions",
+              "chunk_id": "38"
+            },
+            {
+              "name": "change_2007",
+              "value": "$-3",
+              "unit": "USD millions",
+              "chunk_id": "38"
+            },
+            {
+              "name": "change_2006",
+              "value": "$-1",
+              "unit": "USD millions",
+              "chunk_id": "38"
+            }
+          ],
+          "params": {},
+          "unit": "USD",
+          "value": "5000000",
+          "display": "$5 million"
+        }
+      ],
+      "raw_calc_plan": "{\"status\": \"calculate\", \"answer\": \"\", \"claims\": [{\"text\": \"The change in unrealized gains on derivative instruments was $19 for 2008.\", \"citations\": [\"38\"], \"quote\": \"change in unrealized gains on derivative instruments | $19 | $-3 (3) | $-1 (1)\"}, {\"text\": \"The change in unrealized gains on derivative instruments was $-3 for 2007.\", \"citations\": [\"38\"], \"quote\": \"change in unrealized gains on derivative instruments | $19 | $-3 (3) | $-1 (1)\"}, {\"text\": \"The change in unrealized gains on derivative instruments was $-1 for 2006.\", \"citations\": [\"38\"], \"quote\": \"change in unrealized gains on derivative instruments | $19 | $-3 (3) | $-1 (1)\"}], \"calculations\": [{\"id\": \"c1\", \"label\": \"Average change in unrealized gains on derivative instruments, 2006 to 2008\", \"expression\": \"avg(change_2008, change_2007, change_2006)\", \"inputs\": [{\"name\": \"change_2008\", \"value\": \"$19\", \"unit\": \"USD millions\", \"chunk_id\": \"38\"}, {\"name\": \"change_2007\", \"value\": \"$-3\", \"unit\": \"USD millions\", \"chunk_id\": \"38\"}, {\"name\": \"change_2006\", \"value\": \"$-1\", \"unit\": \"USD millions\", \"chunk_id\": \"38\"}], \"unit\": \"USD millions\"}], \"abstain_reason\": null}",
+      "model_calls": 3,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": true,
+      "n_context_chunks": 3,
+      "retrieved": [
+        {
+          "chunk_id": 38,
+          "doc": "FINQA_AAPL_2008_P78",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.7197
+        },
+        {
+          "chunk_id": 36,
+          "doc": "FINQA_AAPL_2008_P78",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.67424
+        },
+        {
+          "chunk_id": 37,
+          "doc": "FINQA_AAPL_2008_P78",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.38462
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "FINQA_AAPL_2008_P78"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "average change in unrealized gains losses on derivative instruments fair value hedges cash flow hedges",
+          "consolidated statements of comprehensive income derivative instruments unrealized gains losses reclassification adjustments other comprehensive income",
+          "Unrealized gains on derivative instruments increased by $X million on average during the year, compared with $X million in the prior year"
+        ]
+      },
+      "tokens_in": 9069,
+      "tokens_out": 2065,
+      "cost_usd": 0.001366,
+      "cache_read_tokens": 6795,
+      "cache_write_tokens": 1545,
+      "latency_ms": {
+        "search": 1082,
+        "model": 8376,
+        "validate": 0,
+        "total": 9459
+      },
+      "answer_id": 3,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"The average change in unrealized gains on derivative instruments over 2006 to 2008 was $5 million, based on yearly changes of $19 million (2008), $-3 million (2007) and $-1 million (2006).\", \"claims\": [{\"text\": \"The change in unrealized gains on derivative instruments was $19 million in 2008, $-3 million in 2007 and $-1 million in 2006.\", \"citations\": [\"38\"], \"quote\": \"change in unrealized gains on derivative instruments | $19 | $-3 (3) | $-1 (1)\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "fq-ABMD-2004-p26-2",
+      "type": "calculation",
+      "answerable": true,
+      "question": "total future minimum lease payments due after 5 years are what percent of the total remaining?",
+      "gold_answer": "15%",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "Yes, the calculation can be answered: payments due after five years ('thereafter') are about 15.47% of total future minimum operating lease payments. The figures are $708 thousand thereafter against a $4,578 thousand total, as of March 31, 2004.",
+      "claims": [
+        {
+          "text": "Total future minimum lease payments under non-cancelable operating leases are $4578 in thousands.",
+          "citations": [
+            "48"
+          ],
+          "quote": "| total future minimum lease payments | $4578 |"
+        },
+        {
+          "text": "Total future minimum lease payments are 4578 in thousands.",
+          "citations": [
+            "48"
+          ],
+          "quote": "| total future minimum lease payments | $4578 |"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [
+        {
+          "code": "QUOTE_TOO_SHORT",
+          "message": "quote segment shorter than 3 tokens",
+          "claim_index": 0,
+          "calc_index": null
+        },
+        {
+          "code": "QUOTE_TOO_SHORT",
+          "message": "quote segment shorter than 3 tokens",
+          "claim_index": 2,
+          "calc_index": null
+        }
+      ],
+      "auto_correct": true,
+      "calculations": [
+        {
+          "id": "c1",
+          "label": "Payments due after 5 years as a percent of total future minimum lease payments",
+          "expression": "thereafter / total",
+          "inputs": [
+            {
+              "name": "thereafter",
+              "value": "708",
+              "unit": "thousands",
+              "chunk_id": "48"
+            },
+            {
+              "name": "total",
+              "value": "4578",
+              "unit": "thousands",
+              "chunk_id": "48"
+            }
+          ],
+          "params": {},
+          "unit": "percent",
+          "value": "0.1546526867627785058977719528",
+          "display": "15.47%"
+        }
+      ],
+      "raw_calc_plan": "{\"status\": \"calculate\", \"answer\": \"\", \"claims\": [{\"text\": \"The 'thereafter' row (payments due after the fifth year) is 708 in thousands.\", \"citations\": [\"48\"], \"quote\": \"| thereafter | 708 |\"}, {\"text\": \"Total future minimum lease payments are 4578 in thousands.\", \"citations\": [\"48\"], \"quote\": \"| total future minimum lease payments | $4578 |\"}], \"calculations\": [{\"id\": \"c1\", \"label\": \"Payments due after 5 years as a percent of total future minimum lease payments\", \"expression\": \"thereafter / total\", \"inputs\": [{\"name\": \"thereafter\", \"value\": \"708\", \"unit\": \"thousands\", \"chunk_id\": \"48\"}, {\"name\": \"total\", \"value\": \"4578\", \"unit\": \"thousands\", \"chunk_id\": \"48\"}], \"unit\": \"percent\"}], \"abstain_reason\": null}",
+      "model_calls": 3,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": true,
+      "n_context_chunks": 4,
+      "retrieved": [
+        {
+          "chunk_id": 48,
+          "doc": "FINQA_ABMD_2004_P26",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.72727
+        },
+        {
+          "chunk_id": 47,
+          "doc": "FINQA_ABMD_2004_P26",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.66667
+        },
+        {
+          "chunk_id": 46,
+          "doc": "FINQA_ABMD_2004_P26",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.61538
+        },
+        {
+          "chunk_id": 49,
+          "doc": "FINQA_ABMD_2004_P26",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.28571
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "FINQA_ABMD_2004_P26"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "future minimum lease payments operating leases thereafter after five years total remaining percentage",
+          "lease maturity analysis table commitments 2025 2026 2027 2028 2029 thereafter total lease payments less imputed interest",
+          "total future minimum lease payments due thereafter were $X, of which $X or X% is due after five years"
+        ]
+      },
+      "tokens_in": 9413,
+      "tokens_out": 1332,
+      "cost_usd": 0.001023,
+      "cache_read_tokens": 6976,
+      "cache_write_tokens": 1726,
+      "latency_ms": {
+        "search": 1052,
+        "model": 6116,
+        "validate": 0,
+        "total": 7169
+      },
+      "answer_id": 4,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"Yes, the calculation can be answered: payments due after five years ('thereafter') are about 15.47% of total future minimum operating lease payments. The figures are $708 thousand thereafter against a $4,578 thousand total, as of March 31, 2004.\", \"claims\": [{\"text\": \"Future minimum lease payments due thereafter (after 2009) are 708 in thousands.\", \"citations\": [\"48\"], \"quote\": \"| thereafter | 708 |\"}, {\"text\": \"Total future minimum lease payments under non-cancelable operating leases are $4578 in thousands.\", \"citations\": [\"48\"], \"quote\": \"| total future minimum lease payments | $4578 |\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "fq-ABMD-2006-p75-2",
+      "type": "calculation",
+      "answerable": true,
+      "question": "the non-recurring charge for the office facility closing was what percent of lease expense in 2006?",
+      "gold_answer": "4.6%",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "The office facility closing charge of about $58,000 was approximately 4.6 percent of fiscal 2006 rent expense of about $1,262,000. The charge was recorded when the Netherlands office closed in December 2005.",
+      "claims": [
+        {
+          "text": "The company recorded a charge of approximately $58000 for closing its Netherlands office facility in December 2005.",
+          "citations": [
+            "57"
+          ],
+          "quote": "recording a charge of approximately $58000 for the remaining lease term"
+        },
+        {
+          "text": "Total rent expense under the leases was approximately $1262000 for fiscal year 2006.",
+          "citations": [
+            "58"
+          ],
+          "quote": "approximated $821000, $824000 and $1262000 for the fiscal years ended march 31, 2004, 2005 and 2006, respectively"
+        },
+        {
+          "text": "The office closing charge was 4.6 percent of fiscal 2006 rent expense.",
+          "citations": [
+            "57",
+            "58"
+          ],
+          "quote": "recording a charge of approximately $58000 for the remaining lease term"
+        },
+        {
+          "text": "The company recorded a charge of approximately $58000 for the remaining lease term when it closed its Netherlands office facility in December 2005.",
+          "citations": [
+            "57"
+          ],
+          "quote": "recording a charge of approximately $58000 for the remaining lease term"
+        },
+        {
+          "text": "Total rent expense under these leases approximated $1262000 for the fiscal year ended March 31, 2006.",
+          "citations": [
+            "58"
+          ],
+          "quote": "total rent expense under these leases"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": true,
+      "calculations": [
+        {
+          "id": "c1",
+          "label": "Office closing charge as a percent of fiscal 2006 rent expense",
+          "expression": "charge / rent_expense",
+          "inputs": [
+            {
+              "name": "charge",
+              "value": "58000",
+              "unit": "dollars",
+              "chunk_id": "57"
+            },
+            {
+              "name": "rent_expense",
+              "value": "1262000",
+              "unit": "dollars",
+              "chunk_id": "58"
+            }
+          ],
+          "params": {},
+          "unit": "percent",
+          "value": "0.04595879556259904912836767036",
+          "display": "4.6%"
+        }
+      ],
+      "raw_calc_plan": "{\"status\": \"calculate\", \"answer\": \"\", \"claims\": [{\"text\": \"The company recorded a charge of approximately $58000 for the remaining lease term when it closed its Netherlands office facility in December 2005.\", \"citations\": [\"57\"], \"quote\": \"recording a charge of approximately $58000 for the remaining lease term\"}, {\"text\": \"Total rent expense under these leases approximated $1262000 for the fiscal year ended March 31, 2006.\", \"citations\": [\"58\"], \"quote\": \"total rent expense under these leases\"}], \"calculations\": [{\"id\": \"c1\", \"label\": \"Office closing charge as a percent of fiscal 2006 rent expense\", \"expression\": \"charge / rent_expense\", \"inputs\": [{\"name\": \"charge\", \"value\": \"58000\", \"unit\": \"dollars\", \"chunk_id\": \"57\"}, {\"name\": \"rent_expense\", \"value\": \"1262000\", \"unit\": \"dollars\", \"chunk_id\": \"58\"}], \"unit\": \"percent\"}], \"abstain_reason\": null}",
+      "model_calls": 3,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": true,
+      "n_context_chunks": 4,
+      "retrieved": [
+        {
+          "chunk_id": 58,
+          "doc": "FINQA_ABMD_2006_P75",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.69697
+        },
+        {
+          "chunk_id": 57,
+          "doc": "FINQA_ABMD_2006_P75",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.67133
+        },
+        {
+          "chunk_id": 59,
+          "doc": "FINQA_ABMD_2006_P75",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.62454
+        },
+        {
+          "chunk_id": 60,
+          "doc": "FINQA_ABMD_2006_P75",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.51648
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [
+            2006
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "FINQA_ABMD_2006_P75"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "office facility closing charge non-recurring lease expense percentage",
+          "consolidated statements of operations restructuring charges facility closing lease expense rent expense note leases",
+          "office facility closing charge of $X million represented X% of total lease expense for 2006"
+        ]
+      },
+      "tokens_in": 9008,
+      "tokens_out": 1755,
+      "cost_usd": 0.001207,
+      "cache_read_tokens": 6766,
+      "cache_write_tokens": 1516,
+      "latency_ms": {
+        "search": 868,
+        "model": 7262,
+        "validate": 0,
+        "total": 8130
+      },
+      "answer_id": 5,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"The office facility closing charge of about $58,000 was approximately 4.6 percent of fiscal 2006 rent expense of about $1,262,000. The charge was recorded when the Netherlands office closed in December 2005.\", \"claims\": [{\"text\": \"The company recorded a charge of approximately $58000 for closing its Netherlands office facility in December 2005.\", \"citations\": [\"57\"], \"quote\": \"recording a charge of approximately $58000 for the remaining lease term\"}, {\"text\": \"Total rent expense under the leases was approximately $1262000 for fiscal year 2006.\", \"citations\": [\"58\"], \"quote\": \"approximated $821000, $824000 and $1262000 for the fiscal years ended march 31, 2004, 2005 and 2006, respectively\"}, {\"text\": \"The office closing charge was 4.6 percent of fiscal 2006 rent expense.\", \"citations\": [\"57\", \"58\"], \"quote\": \"recording a charge of approximately $58000 for the remaining lease term\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "fq-ABMD-2009-p56-2",
+      "type": "calculation",
+      "answerable": true,
+      "question": "what portion of contractual obligations is expected to be paid within 12 months?",
+      "gold_answer": "48.8%",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "About 34.41% of total contractual obligations are due within one year: $6,932 thousand of $20,147 thousand total. The table's \"less than 1 year\" column is the closest match to the 12-month window in the question.",
+      "claims": [
+        {
+          "text": "Total contractual obligations at March 31, 2009 were $20,147 thousand, of which $6,932 thousand is due in less than 1 year.",
+          "citations": [
+            "71"
+          ],
+          "quote": "total obligations | $20147 | $6932 | $9105 | $2592 | $1518 |"
+        },
+        {
+          "text": "The filing's contractual obligations table shows payments due by fiscal year, with a column for less than 1 year.",
+          "citations": [
+            "71"
+          ],
+          "quote": "payments due by fiscal year (in $000 2019s) less than 1 year"
+        },
+        {
+          "text": "Total obligations due in less than 1 year are $6,932 thousand, out of total obligations of $20,147 thousand.",
+          "citations": [
+            "71"
+          ],
+          "quote": "total obligations | $20147 | $6932 | $9105 | $2592 | $1518 |"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": false,
+      "calculations": [
+        {
+          "id": "c1",
+          "label": "Share of total contractual obligations due within 12 months",
+          "expression": "less_than_1_year / total_obligations",
+          "inputs": [
+            {
+              "name": "less_than_1_year",
+              "value": "6932",
+              "unit": "USD thousands",
+              "chunk_id": "71"
+            },
+            {
+              "name": "total_obligations",
+              "value": "20147",
+              "unit": "USD thousands",
+              "chunk_id": "71"
+            }
+          ],
+          "params": {},
+          "unit": "percent",
+          "value": "0.3440710775797885541271653348",
+          "display": "34.41%"
+        }
+      ],
+      "raw_calc_plan": "{\"status\": \"calculate\", \"answer\": \"\", \"claims\": [{\"text\": \"Total obligations due in less than 1 year are $6,932 thousand, out of total obligations of $20,147 thousand.\", \"citations\": [\"71\"], \"quote\": \"total obligations | $20147 | $6932 | $9105 | $2592 | $1518 |\"}], \"calculations\": [{\"id\": \"c1\", \"label\": \"Share of total contractual obligations due within 12 months\", \"expression\": \"less_than_1_year / total_obligations\", \"inputs\": [{\"name\": \"less_than_1_year\", \"value\": \"6932\", \"unit\": \"USD thousands\", \"chunk_id\": \"71\"}, {\"name\": \"total_obligations\", \"value\": \"20147\", \"unit\": \"USD thousands\", \"chunk_id\": \"71\"}], \"unit\": \"percent\"}], \"abstain_reason\": null}",
+      "model_calls": 3,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": true,
+      "n_context_chunks": 4,
+      "retrieved": [
+        {
+          "chunk_id": 71,
+          "doc": "FINQA_ABMD_2009_P56",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.67865
+        },
+        {
+          "chunk_id": 70,
+          "doc": "FINQA_ABMD_2009_P56",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.6516
+        },
+        {
+          "chunk_id": 72,
+          "doc": "FINQA_ABMD_2009_P56",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.63786
+        },
+        {
+          "chunk_id": 69,
+          "doc": "FINQA_ABMD_2009_P56",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.61264
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "FINQA_ABMD_2009_P56"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "contractual obligations current portion due within one year less than 1 year total payments",
+          "contractual obligations table payments due by period less than 1 year 1-3 years 3-5 years more than 5 years long-term debt operating leases purchase obligations",
+          "Of the total contractual obligations, approximately $X million, or X%, is expected to be paid within the next 12 months."
+        ]
+      },
+      "tokens_in": 10120,
+      "tokens_out": 1517,
+      "cost_usd": 0.001163,
+      "cache_read_tokens": 7328,
+      "cache_write_tokens": 2078,
+      "latency_ms": {
+        "search": 1144,
+        "model": 6412,
+        "validate": 0,
+        "total": 7557
+      },
+      "answer_id": 6,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"About 34.41% of total contractual obligations are due within one year: $6,932 thousand of $20,147 thousand total. The table's \\\"less than 1 year\\\" column is the closest match to the 12-month window in the question.\", \"claims\": [{\"text\": \"Total contractual obligations at March 31, 2009 were $20,147 thousand, of which $6,932 thousand is due in less than 1 year.\", \"citations\": [\"71\"], \"quote\": \"total obligations | $20147 | $6932 | $9105 | $2592 | $1518 |\"}, {\"text\": \"The filing's contractual obligations table shows payments due by fiscal year, with a column for less than 1 year.\", \"citations\": [\"71\"], \"quote\": \"payments due by fiscal year (in $000 2019s) less than 1 year\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "fq-ADBE-2018-p86-2",
+      "type": "calculation",
+      "answerable": true,
+      "question": "for fiscal 2018 , what percentage of the total change in the valuation allowance was due to settlements with taxing authorities?",
+      "gold_answer": "0",
+      "status": "abstained",
+      "raw_status": "abstained",
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "The excerpts give the fiscal 2018 total change in the valuation allowance ($80.9 million, chunk 88), but they do not break that change down by cause. The 'settlements with taxing authorities' line in chunk 89 belongs to the table of unrecognized tax benefits, not the valuation allowance, so the excerpts do not show what share of the valuation allowance change came from settlements.",
+      "issues": [],
+      "auto_correct": false,
+      "calculations": [],
+      "raw_calc_plan": null,
+      "model_calls": 2,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": null,
+      "n_context_chunks": 3,
+      "retrieved": [
+        {
+          "chunk_id": 88,
+          "doc": "FINQA_ADBE_2018_P86",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.70455
+        },
+        {
+          "chunk_id": 89,
+          "doc": "FINQA_ADBE_2018_P86",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.67016
+        },
+        {
+          "chunk_id": 90,
+          "doc": "FINQA_ADBE_2018_P86",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.63462
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [
+            2018
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "FINQA_ADBE_2018_P86"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "valuation allowance change due to settlements with taxing authorities percentage of total change income tax reconciliation",
+          "income taxes note rollforward of valuation allowance settlements with taxing authorities additions deductions balance end of year",
+          "The total change in the valuation allowance in fiscal 2018 was $X million, of which $X million was attributable to settlements with taxing authorities."
+        ]
+      },
+      "tokens_in": 4868,
+      "tokens_out": 563,
+      "cost_usd": 0.000578,
+      "cache_read_tokens": 2625,
+      "cache_write_tokens": 1838,
+      "latency_ms": {
+        "search": 1131,
+        "model": 2237,
+        "validate": 0,
+        "total": 3369
+      },
+      "answer_id": 7,
+      "raw_model_output": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [], \"calculations\": [], \"abstain_reason\": \"The excerpts give the fiscal 2018 total change in the valuation allowance ($80.9 million, chunk 88), but they do not break that change down by cause. The 'settlements with taxing authorities' line in chunk 89 belongs to the table of unrecognized tax benefits, not the valuation allowance, so the excerpts do not show what share of the valuation allowance change came from settlements.\"}"
+    },
+    {
+      "question_id": "fq-ADBE-2018-p86-3",
+      "type": "calculation",
+      "answerable": true,
+      "question": "what is the percentage change in total gross amount of unrecognized tax benefits from 2016 to 2017?",
+      "gold_answer": "-3.1%",
+      "status": "abstained",
+      "raw_status": "answered",
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "no evidence retrieved for period(s): FY2016",
+      "issues": [
+        {
+          "code": "MISSING_PERIOD",
+          "message": "no evidence for * FY2016",
+          "claim_index": null,
+          "calc_index": null
+        }
+      ],
+      "auto_correct": false,
+      "calculations": [
+        {
+          "id": "c1",
+          "label": "Percentage change in total gross unrecognized tax benefits, 2016 to 2017",
+          "expression": "(ending_2017 - beginning_2017) / beginning_2017",
+          "inputs": [
+            {
+              "name": "ending_2017",
+              "value": "$172945",
+              "unit": "USD thousands",
+              "chunk_id": "89"
+            },
+            {
+              "name": "beginning_2017",
+              "value": "$178413",
+              "unit": "USD thousands",
+              "chunk_id": "89"
+            }
+          ],
+          "params": {},
+          "unit": "percent",
+          "value": "-0.03064799089752428354436055669",
+          "display": "-3.06%"
+        }
+      ],
+      "raw_calc_plan": "{\"status\": \"calculate\", \"answer\": \"\", \"claims\": [{\"text\": \"The 2017 ending balance of gross unrecognized tax benefits was $172,945 thousand.\", \"citations\": [\"89\"], \"quote\": \"ending balance | $196152 | $172945 |\"}, {\"text\": \"The 2017 beginning balance, which equals the 2016 year-end balance, was $178,413 thousand.\", \"citations\": [\"89\"], \"quote\": \"beginning balance | $172945 | $178413\"}], \"calculations\": [{\"id\": \"c1\", \"label\": \"Percentage change in total gross unrecognized tax benefits, 2016 to 2017\", \"expression\": \"(ending_2017 - beginning_2017) / beginning_2017\", \"inputs\": [{\"name\": \"ending_2017\", \"value\": \"$172945\", \"unit\": \"USD thousands\", \"chunk_id\": \"89\"}, {\"name\": \"beginning_2017\", \"value\": \"$178413\", \"unit\": \"USD thousands\", \"chunk_id\": \"89\"}], \"unit\": \"percent\"}], \"abstain_reason\": null}",
+      "model_calls": 3,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": null,
+      "n_context_chunks": 3,
+      "retrieved": [
+        {
+          "chunk_id": 89,
+          "doc": "FINQA_ADBE_2018_P86",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.70571
+        },
+        {
+          "chunk_id": 88,
+          "doc": "FINQA_ADBE_2018_P86",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.669
+        },
+        {
+          "chunk_id": 90,
+          "doc": "FINQA_ADBE_2018_P86",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.63462
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [
+            2016,
+            2017
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "FINQA_ADBE_2018_P86"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "unrecognized tax benefits rollforward gross amount beginning of year additions for tax positions of prior years reductions settlements",
+          "income taxes note unrecognized tax benefits reconciliation table ending balance gross unrecognized tax benefits 2017 2016",
+          "The total gross amount of unrecognized tax benefits was $X million as of December 31, 2017, compared to $X million as of December 31, 2016."
+        ]
+      },
+      "tokens_in": 9690,
+      "tokens_out": 1769,
+      "cost_usd": 0.001262,
+      "cache_read_tokens": 7088,
+      "cache_write_tokens": 1838,
+      "latency_ms": {
+        "search": 1171,
+        "model": 7527,
+        "validate": 0,
+        "total": 8699
+      },
+      "answer_id": 8,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"No, the total gross unrecognized tax benefits fell in 2017. They declined by 3.06%, from $178413 thousand at the start of 2017 to $172945 thousand at year-end 2017.\", \"claims\": [{\"text\": \"The 2017 column shows a beginning balance of $178413 thousand for unrecognized tax benefits.\", \"citations\": [\"89\"], \"quote\": \"| beginning balance | $172945 | $178413 |\"}, {\"text\": \"The 2017 column shows an ending balance of $172945 thousand for unrecognized tax benefits.\", \"citations\": [\"89\"], \"quote\": \"| ending balance | $196152 | $172945 |\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "fq-ADI-2011-p50-1",
+      "type": "calculation",
+      "answerable": true,
+      "question": "what is the percentage change in fair value of forward exchange contracts asset from 2010 to 2011?",
+      "gold_answer": "-65.9%",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "The fair value of forward exchange contracts asset fell by 65.93% from 2010 to 2011, from $7256 at October 30, 2010 to $2472 at October 29, 2011.",
+      "claims": [
+        {
+          "text": "The fair value of forward exchange contracts asset was $2472 as of October 29, 2011.",
+          "citations": [
+            "97"
+          ],
+          "quote": "fair value of forward exchange contracts asset | $2472 | $7256"
+        },
+        {
+          "text": "The fair value of forward exchange contracts asset was $7256 as of October 30, 2010.",
+          "citations": [
+            "97"
+          ],
+          "quote": "fair value of forward exchange contracts asset | $2472 | $7256"
+        },
+        {
+          "text": "The percentage change from 2010 to 2011 is -65.93%, computed as (2472 - 7256) / 7256.",
+          "citations": [
+            "97"
+          ],
+          "quote": "fair value of forward exchange contracts asset | $2472 | $7256"
+        },
+        {
+          "text": "The fair value of forward exchange contracts asset was $2472 at October 29, 2011 and $7256 at October 30, 2010.",
+          "citations": [
+            "97"
+          ],
+          "quote": "fair value of forward exchange contracts asset | $2472 | $7256"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": true,
+      "calculations": [
+        {
+          "id": "c1",
+          "label": "Percentage change in fair value of forward exchange contracts asset, 2010 to 2011",
+          "expression": "(current - prior) / prior",
+          "inputs": [
+            {
+              "name": "current",
+              "value": "2472",
+              "unit": "USD",
+              "chunk_id": "97"
+            },
+            {
+              "name": "prior",
+              "value": "7256",
+              "unit": "USD",
+              "chunk_id": "97"
+            }
+          ],
+          "params": {},
+          "unit": "percent",
+          "value": "-0.6593164277839029768467475193",
+          "display": "-65.93%"
+        }
+      ],
+      "raw_calc_plan": "{\"status\": \"calculate\", \"answer\": \"\", \"claims\": [{\"text\": \"The fair value of forward exchange contracts asset was $2472 at October 29, 2011 and $7256 at October 30, 2010.\", \"citations\": [\"97\"], \"quote\": \"fair value of forward exchange contracts asset | $2472 | $7256\"}], \"calculations\": [{\"id\": \"c1\", \"label\": \"Percentage change in fair value of forward exchange contracts asset, 2010 to 2011\", \"expression\": \"(current - prior) / prior\", \"inputs\": [{\"name\": \"current\", \"value\": \"2472\", \"unit\": \"USD\", \"chunk_id\": \"97\"}, {\"name\": \"prior\", \"value\": \"7256\", \"unit\": \"USD\", \"chunk_id\": \"97\"}], \"unit\": \"percent\"}], \"abstain_reason\": null}",
+      "model_calls": 4,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": true,
+      "n_context_chunks": 4,
+      "retrieved": [
+        {
+          "chunk_id": 97,
+          "doc": "FINQA_ADI_2011_P50",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.69056
+        },
+        {
+          "chunk_id": 96,
+          "doc": "FINQA_ADI_2011_P50",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.64977
+        },
+        {
+          "chunk_id": 98,
+          "doc": "FINQA_ADI_2011_P50",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.63761
+        },
+        {
+          "chunk_id": 95,
+          "doc": "FINQA_ADI_2011_P50",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.60281
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [
+            2010,
+            2011
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "FINQA_ADI_2011_P50"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "fair value of forward exchange contracts asset derivative instruments foreign currency forward contracts balance sheet",
+          "derivative instruments fair value table forward foreign exchange contracts other current assets prepaid expenses and other current assets notes to consolidated financial statements",
+          "The fair value of forward exchange contracts recorded as an asset was $X million at year-end 2011 compared with $X million at year-end 2010"
+        ]
+      },
+      "tokens_in": 14236,
+      "tokens_out": 2249,
+      "cost_usd": 0.001557,
+      "cache_read_tokens": 11519,
+      "cache_write_tokens": 1822,
+      "latency_ms": {
+        "search": 1089,
+        "model": 9478,
+        "validate": 0,
+        "total": 10568
+      },
+      "answer_id": 9,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"The fair value of forward exchange contracts asset fell by 65.93% from 2010 to 2011, from $7256 at October 30, 2010 to $2472 at October 29, 2011.\", \"claims\": [{\"text\": \"The fair value of forward exchange contracts asset was $2472 as of October 29, 2011.\", \"citations\": [\"97\"], \"quote\": \"fair value of forward exchange contracts asset | $2472 | $7256\"}, {\"text\": \"The fair value of forward exchange contracts asset was $7256 as of October 30, 2010.\", \"citations\": [\"97\"], \"quote\": \"fair value of forward exchange contracts asset | $2472 | $7256\"}, {\"text\": \"The percentage change from 2010 to 2011 is -65.93%, computed as (2472 - 7256) / 7256.\", \"citations\": [\"97\"], \"quote\": \"fair value of forward exchange contracts asset | $2472 | $7256\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "fq-ADI-2011-p81-2",
+      "type": "calculation",
+      "answerable": true,
+      "question": "what is the net change in the total investment from 2010 to 2011?",
+      "gold_answer": "17720",
+      "status": "abstained",
+      "raw_status": "abstained",
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "The deferred compensation plan table gives total investments of 26410 (2011) and 8690 (2010), but the excerpt states no unit for these figures, so the net change cannot be stated with a confirmed scale or currency. The excerpts do not state the unit anywhere else, so I cannot supply one.",
+      "issues": [],
+      "auto_correct": false,
+      "calculations": [],
+      "raw_calc_plan": "{\"status\": \"calculate\", \"answer\": \"\", \"claims\": [{\"text\": \"Total deferred compensation plan investments were $26410 in 2011.\", \"citations\": [\"105\"], \"quote\": \"| total deferred compensation plan investments | $26410 | $8690 |\"}, {\"text\": \"Total deferred compensation plan investments were $8690 in 2010.\", \"citations\": [\"105\"], \"quote\": \"| total deferred compensation plan investments | $26410 | $8690 |\"}], \"calculations\": [{\"id\": \"c1\", \"label\": \"Net change in total deferred compensation plan investments, 2010 to 2011\", \"expression\": \"investments_2011 - investments_2010\", \"inputs\": [{\"name\": \"investments_2011\", \"value\": \"26410\", \"unit\": \"as written in table (no unit stated)\", \"chunk_id\": \"105\"}, {\"name\": \"investments_2010\", \"value\": \"8690\", \"unit\": \"as written in table (no unit stated)\", \"chunk_id\": \"105\"}], \"unit\": \"as written in table (no unit stated)\"}], \"abstain_reason\": null}",
+      "model_calls": 3,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": null,
+      "n_context_chunks": 4,
+      "retrieved": [
+        {
+          "chunk_id": 105,
+          "doc": "FINQA_ADI_2011_P81",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.67865
+        },
+        {
+          "chunk_id": 106,
+          "doc": "FINQA_ADI_2011_P81",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.669
+        },
+        {
+          "chunk_id": 103,
+          "doc": "FINQA_ADI_2011_P81",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.63969
+        },
+        {
+          "chunk_id": 104,
+          "doc": "FINQA_ADI_2011_P81",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.59341
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [
+            2010,
+            2011
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "FINQA_ADI_2011_P81"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "total investments net change in investments 2011 compared to 2010 increase decrease",
+          "consolidated statements of cash flows purchases sales maturities of investments net change in total investments balance sheet investments at fair value",
+          "Total investments increased by $X million, or X%, from 2010 to 2011, primarily due to net purchases of investments"
+        ]
+      },
+      "tokens_in": 9046,
+      "tokens_out": 1578,
+      "cost_usd": 0.001114,
+      "cache_read_tokens": 6892,
+      "cache_write_tokens": 1642,
+      "latency_ms": {
+        "search": 1063,
+        "model": 7456,
+        "validate": 0,
+        "total": 8520
+      },
+      "answer_id": 10,
+      "raw_model_output": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [], \"calculations\": [], \"abstain_reason\": \"The deferred compensation plan table gives total investments of 26410 (2011) and 8690 (2010), but the excerpt states no unit for these figures, so the net change cannot be stated with a confirmed scale or currency. The excerpts do not state the unit anywhere else, so I cannot supply one.\"}"
+    },
+    {
+      "question_id": "fq-AES-2003-p52-2",
+      "type": "calculation",
+      "answerable": true,
+      "question": "for the three months ended december 2003 what were the total sales proceeds for subsidiaries assets in millions?",
+      "gold_answer": "396",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "Total sales proceeds for the subsidiaries sold in the October to December 2003 period were $373 million, the sum of the Haripur ($145 million), Medway ($78 million) and Oasis ($150 million) sales. The excerpts give completion dates by month, not quarter, so this assumes those three projects are the ones completed in that quarter.",
+      "claims": [
+        {
+          "text": "AES Haripur Private Ltd/AES Meghnaghat Ltd was completed in December 2003 with sales proceeds of $145 million.",
+          "citations": [
+            "118"
+          ],
+          "quote": "aes haripur private ltd/aes meghnaghat ltd | december 2003 | $145"
+        },
+        {
+          "text": "Medway Power Limited/AES Medway Operations Limited was completed in November 2003 with sales proceeds of $78 million.",
+          "citations": [
+            "118"
+          ],
+          "quote": "medway power limited/aes medway operations limited | november 2003 | a347/$78"
+        },
+        {
+          "text": "AES Oasis Limited was completed in December 2003 with sales proceeds of $150 million.",
+          "citations": [
+            "118"
+          ],
+          "quote": "aes oasis limited | december 2003 | $150"
+        },
+        {
+          "text": "AES Haripur/Meghnaghat sale proceeds of $145 million were completed in December 2003.",
+          "citations": [
+            "118"
+          ],
+          "quote": "december 2003 | $145 | bangladesh"
+        },
+        {
+          "text": "AES Medway sale proceeds of $78 million were completed in November 2003.",
+          "citations": [
+            "118"
+          ],
+          "quote": "november 2003 | a347/$78 | united kingdom"
+        },
+        {
+          "text": "AES Oasis sale proceeds of $150 million were completed in December 2003.",
+          "citations": [
+            "118"
+          ],
+          "quote": "december 2003 | $150 | pakistan/oman"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": false,
+      "calculations": [
+        {
+          "id": "c1",
+          "label": "Total sales proceeds for projects completed in Oct-Dec 2003",
+          "expression": "haripur + medway + oasis",
+          "inputs": [
+            {
+              "name": "haripur",
+              "value": "$145",
+              "unit": "USD millions",
+              "chunk_id": "118"
+            },
+            {
+              "name": "medway",
+              "value": "$78",
+              "unit": "USD millions",
+              "chunk_id": "118"
+            },
+            {
+              "name": "oasis",
+              "value": "$150",
+              "unit": "USD millions",
+              "chunk_id": "118"
+            }
+          ],
+          "params": {},
+          "unit": "USD",
+          "value": "373000000",
+          "display": "$373 million"
+        }
+      ],
+      "raw_calc_plan": "{\"status\": \"calculate\", \"answer\": \"\", \"claims\": [{\"text\": \"AES Haripur/Meghnaghat sale proceeds of $145 million were completed in December 2003.\", \"citations\": [\"118\"], \"quote\": \"december 2003 | $145 | bangladesh\"}, {\"text\": \"AES Medway sale proceeds of $78 million were completed in November 2003.\", \"citations\": [\"118\"], \"quote\": \"november 2003 | a347/$78 | united kingdom\"}, {\"text\": \"AES Oasis sale proceeds of $150 million were completed in December 2003.\", \"citations\": [\"118\"], \"quote\": \"december 2003 | $150 | pakistan/oman\"}], \"calculations\": [{\"id\": \"c1\", \"label\": \"Total sales proceeds for projects completed in Oct-Dec 2003\", \"expression\": \"haripur + medway + oasis\", \"inputs\": [{\"name\": \"haripur\", \"value\": \"$145\", \"unit\": \"USD millions\", \"chunk_id\": \"118\"}, {\"name\": \"medway\", \"value\": \"$78\", \"unit\": \"USD millions\", \"chunk_id\": \"118\"}, {\"name\": \"oasis\", \"value\": \"$150\", \"unit\": \"USD millions\", \"chunk_id\": \"118\"}], \"unit\": \"USD millions\"}], \"abstain_reason\": null}",
+      "model_calls": 3,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": true,
+      "n_context_chunks": 3,
+      "retrieved": [
+        {
+          "chunk_id": 118,
+          "doc": "FINQA_AES_2003_P52",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.68415
+        },
+        {
+          "chunk_id": 119,
+          "doc": "FINQA_AES_2003_P52",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.67016
+        },
+        {
+          "chunk_id": 117,
+          "doc": "FINQA_AES_2003_P52",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.65501
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [
+            2003
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "FINQA_AES_2003_P52"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "proceeds from sale of subsidiaries assets divestitures disposals net of cash divested",
+          "consolidated statements of cash flows proceeds from sale of subsidiaries net of cash disposed investing activities three months ended December 31 2003",
+          "Proceeds from the sale of subsidiaries' assets totaled $X million for the three months ended December 31, 2003."
+        ]
+      },
+      "tokens_in": 9101,
+      "tokens_out": 2148,
+      "cost_usd": 0.001411,
+      "cache_read_tokens": 6799,
+      "cache_write_tokens": 1549,
+      "latency_ms": {
+        "search": 1746,
+        "model": 8182,
+        "validate": 0,
+        "total": 9929
+      },
+      "answer_id": 11,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"Total sales proceeds for the subsidiaries sold in the October to December 2003 period were $373 million, the sum of the Haripur ($145 million), Medway ($78 million) and Oasis ($150 million) sales. The excerpts give completion dates by month, not quarter, so this assumes those three projects are the ones completed in that quarter.\", \"claims\": [{\"text\": \"AES Haripur Private Ltd/AES Meghnaghat Ltd was completed in December 2003 with sales proceeds of $145 million.\", \"citations\": [\"118\"], \"quote\": \"aes haripur private ltd/aes meghnaghat ltd | december 2003 | $145\"}, {\"text\": \"Medway Power Limited/AES Medway Operations Limited was completed in November 2003 with sales proceeds of $78 million.\", \"citations\": [\"118\"], \"quote\": \"medway power limited/aes medway operations limited | november 2003 | a347/$78\"}, {\"text\": \"AES Oasis Limited was completed in December 2003 with sales proceeds of $150 million.\", \"citations\": [\"118\"], \"quote\": \"aes oasis limited | december 2003 | $150\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "fq-AES-2016-p185-3",
+      "type": "calculation",
+      "answerable": true,
+      "question": "as of december 31 , 2015 , what was the maximum premium on the dp&l preferred stock?",
+      "gold_answer": "3%",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "The excerpts give a maximum per-share redemption price of $103 for the DP&L preferred stock, which is the highest figure the filing states. They do not state the par or stated value, so the premium over par cannot be determined from these excerpts.",
+      "claims": [
+        {
+          "text": "DP&L preferred stock was redeemable at per-share redemption prices between $101 and $103 per share.",
+          "citations": [
+            "126"
+          ],
+          "quote": "redemption prices between $101 and $103 per share"
+        },
+        {
+          "text": "The DP&L preferred stock was outstanding as of December 31, 2015, at $18 million of cumulative preferred stock.",
+          "citations": [
+            "126"
+          ],
+          "quote": "dpl had $18 million of cumulative preferred stock outstanding as of december 31, 2015"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": false,
+      "calculations": [],
+      "raw_calc_plan": null,
+      "model_calls": 2,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": true,
+      "n_context_chunks": 4,
+      "retrieved": [
+        {
+          "chunk_id": 126,
+          "doc": "FINQA_AES_2016_P185",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.7197
+        },
+        {
+          "chunk_id": 127,
+          "doc": "FINQA_AES_2016_P185",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.65385
+        },
+        {
+          "chunk_id": 125,
+          "doc": "FINQA_AES_2016_P185",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.6163
+        },
+        {
+          "chunk_id": 124,
+          "doc": "FINQA_AES_2016_P185",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.59091
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [
+            2015
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "FINQA_AES_2016_P185"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "DP&L cumulative preferred stock redemption price maximum premium per share",
+          "preferred stock not subject to mandatory redemption redemption price per share balance sheet notes to consolidated financial statements shareholders equity",
+          "DP&L preferred stock may be redeemed at the option of DP&L at a price not to exceed $X per share plus accrued and unpaid dividends"
+        ]
+      },
+      "tokens_in": 5023,
+      "tokens_out": 1239,
+      "cost_usd": 0.000936,
+      "cache_read_tokens": 2625,
+      "cache_write_tokens": 2006,
+      "latency_ms": {
+        "search": 2005,
+        "model": 4263,
+        "validate": 0,
+        "total": 6269
+      },
+      "answer_id": 12,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"The excerpts give a maximum per-share redemption price of $103 for the DP&L preferred stock, which is the highest figure the filing states. They do not state the par or stated value, so the premium over par cannot be determined from these excerpts.\", \"claims\": [{\"text\": \"DP&L preferred stock was redeemable at per-share redemption prices between $101 and $103 per share.\", \"citations\": [\"126\"], \"quote\": \"redemption prices between $101 and $103 per share\"}, {\"text\": \"The DP&L preferred stock was outstanding as of December 31, 2015, at $18 million of cumulative preferred stock.\", \"citations\": [\"126\"], \"quote\": \"dpl had $18 million of cumulative preferred stock outstanding as of december 31, 2015\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "fq-AES-2016-p185-4",
+      "type": "calculation",
+      "answerable": true,
+      "question": "what was the change in millions of total redeemable stock of subsidiaries from 2015 to 2016?",
+      "gold_answer": "244",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "Total redeemable stock of subsidiaries rose by $244 million, from $538 million at December 31, 2015 to $782 million at December 31, 2016.",
+      "claims": [
+        {
+          "text": "Total redeemable stock of subsidiaries was $782 million at December 31, 2016.",
+          "citations": [
+            "125"
+          ],
+          "quote": "| total redeemable stock of subsidiaries | $782 | $538 |"
+        },
+        {
+          "text": "Total redeemable stock of subsidiaries was $538 million at December 31, 2015.",
+          "citations": [
+            "125"
+          ],
+          "quote": "| total redeemable stock of subsidiaries | $782 | $538 |"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": true,
+      "calculations": [
+        {
+          "id": "c1",
+          "label": "Change in total redeemable stock of subsidiaries, 2015 to 2016",
+          "expression": "total_2016 - total_2015",
+          "inputs": [
+            {
+              "name": "total_2016",
+              "value": "782",
+              "unit": "USD millions",
+              "chunk_id": "125"
+            },
+            {
+              "name": "total_2015",
+              "value": "538",
+              "unit": "USD millions",
+              "chunk_id": "125"
+            }
+          ],
+          "params": {},
+          "unit": "USD",
+          "value": "244000000",
+          "display": "$244 million"
+        }
+      ],
+      "raw_calc_plan": "{\"status\": \"calculate\", \"answer\": \"\", \"claims\": [{\"text\": \"Total redeemable stock of subsidiaries was $782 million at December 31, 2016.\", \"citations\": [\"125\"], \"quote\": \"| total redeemable stock of subsidiaries | $782 | $538 |\"}, {\"text\": \"Total redeemable stock of subsidiaries was $538 million at December 31, 2015.\", \"citations\": [\"125\"], \"quote\": \"| total redeemable stock of subsidiaries | $782 | $538 |\"}], \"calculations\": [{\"id\": \"c1\", \"label\": \"Change in total redeemable stock of subsidiaries, 2015 to 2016\", \"expression\": \"total_2016 - total_2015\", \"inputs\": [{\"name\": \"total_2016\", \"value\": \"782\", \"unit\": \"USD millions\", \"chunk_id\": \"125\"}, {\"name\": \"total_2015\", \"value\": \"538\", \"unit\": \"USD millions\", \"chunk_id\": \"125\"}], \"unit\": \"USD millions\"}], \"abstain_reason\": null}",
+      "model_calls": 3,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": true,
+      "n_context_chunks": 4,
+      "retrieved": [
+        {
+          "chunk_id": 126,
+          "doc": "FINQA_AES_2016_P185",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.68415
+        },
+        {
+          "chunk_id": 124,
+          "doc": "FINQA_AES_2016_P185",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.669
+        },
+        {
+          "chunk_id": 125,
+          "doc": "FINQA_AES_2016_P185",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.64519
+        },
+        {
+          "chunk_id": 127,
+          "doc": "FINQA_AES_2016_P185",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.58242
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [
+            2015,
+            2016
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "FINQA_AES_2016_P185"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "redeemable noncontrolling interests redeemable stock of subsidiaries rollforward balance beginning of year end of year",
+          "consolidated balance sheets mezzanine redeemable stock of subsidiaries temporary equity noncontrolling interests total redeemable stock of subsidiaries",
+          "Total redeemable stock of subsidiaries was $X million at December 31, 2016 compared to $X million at December 31, 2015, an increase of $X million"
+        ]
+      },
+      "tokens_in": 10004,
+      "tokens_out": 938,
+      "cost_usd": 0.000867,
+      "cache_read_tokens": 7256,
+      "cache_write_tokens": 2006,
+      "latency_ms": {
+        "search": 1135,
+        "model": 3635,
+        "validate": 0,
+        "total": 4770
+      },
+      "answer_id": 13,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"Total redeemable stock of subsidiaries rose by $244 million, from $538 million at December 31, 2015 to $782 million at December 31, 2016.\", \"claims\": [{\"text\": \"Total redeemable stock of subsidiaries was $782 million at December 31, 2016.\", \"citations\": [\"125\"], \"quote\": \"| total redeemable stock of subsidiaries | $782 | $538 |\"}, {\"text\": \"Total redeemable stock of subsidiaries was $538 million at December 31, 2015.\", \"citations\": [\"125\"], \"quote\": \"| total redeemable stock of subsidiaries | $782 | $538 |\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "fq-AES-2016-p191-2",
+      "type": "calculation",
+      "answerable": true,
+      "question": "what was the percentage change in the unrecognized tax benefits from 2015 to 2016?",
+      "gold_answer": "-1%",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "Unrecognized tax benefits fell by about 1.07% from $373 million at December 31, 2015 to $369 million at December 31, 2016.",
+      "claims": [
+        {
+          "text": "Unrecognized tax benefits were $369 million at December 31, 2016.",
+          "citations": [
+            "129"
+          ],
+          "quote": "balance at december 31 | $369 | $373 | $394"
+        },
+        {
+          "text": "Unrecognized tax benefits were $373 million at December 31, 2015.",
+          "citations": [
+            "129"
+          ],
+          "quote": "balance at december 31 | $369 | $373 | $394"
+        },
+        {
+          "text": "Balance at December 31, 2016 was $369 million (unrecognized tax benefits).",
+          "citations": [
+            "129"
+          ],
+          "quote": "balance at december 31 | $369 | $373 | $394 |"
+        },
+        {
+          "text": "Balance at December 31, 2015 was $373 million (unrecognized tax benefits).",
+          "citations": [
+            "129"
+          ],
+          "quote": "balance at december 31 | $369 | $373 | $394 |"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": true,
+      "calculations": [
+        {
+          "id": "c1",
+          "label": "Percentage change in unrecognized tax benefits, 2015 to 2016",
+          "expression": "(current - prior) / prior",
+          "inputs": [
+            {
+              "name": "current",
+              "value": "369",
+              "unit": "USD millions",
+              "chunk_id": "129"
+            },
+            {
+              "name": "prior",
+              "value": "373",
+              "unit": "USD millions",
+              "chunk_id": "129"
+            }
+          ],
+          "params": {},
+          "unit": "percent",
+          "value": "-0.01072386058981233243967828418",
+          "display": "-1.07%"
+        }
+      ],
+      "raw_calc_plan": "{\"status\": \"calculate\", \"answer\": \"\", \"claims\": [{\"text\": \"Balance at December 31, 2016 was $369 million (unrecognized tax benefits).\", \"citations\": [\"129\"], \"quote\": \"balance at december 31 | $369 | $373 | $394 |\"}, {\"text\": \"Balance at December 31, 2015 was $373 million (unrecognized tax benefits).\", \"citations\": [\"129\"], \"quote\": \"balance at december 31 | $369 | $373 | $394 |\"}], \"calculations\": [{\"id\": \"c1\", \"label\": \"Percentage change in unrecognized tax benefits, 2015 to 2016\", \"expression\": \"(current - prior) / prior\", \"inputs\": [{\"name\": \"current\", \"value\": \"369\", \"unit\": \"USD millions\", \"chunk_id\": \"129\"}, {\"name\": \"prior\", \"value\": \"373\", \"unit\": \"USD millions\", \"chunk_id\": \"129\"}], \"unit\": \"percent\"}], \"abstain_reason\": null}",
+      "model_calls": 3,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": true,
+      "n_context_chunks": 4,
+      "retrieved": [
+        {
+          "chunk_id": 128,
+          "doc": "FINQA_AES_2016_P191",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.69697
+        },
+        {
+          "chunk_id": 129,
+          "doc": "FINQA_AES_2016_P191",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.65917
+        },
+        {
+          "chunk_id": 130,
+          "doc": "FINQA_AES_2016_P191",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.64219
+        },
+        {
+          "chunk_id": 131,
+          "doc": "FINQA_AES_2016_P191",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.58242
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [
+            2015,
+            2016
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "FINQA_AES_2016_P191"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "unrecognized tax benefits rollforward beginning balance additions for tax positions of prior years reductions settlements ending balance",
+          "income taxes note unrecognized tax benefits reconciliation gross unrecognized tax benefits 2016 2015 consolidated financial statements notes",
+          "The gross amount of unrecognized tax benefits increased from $X million at December 31, 2015 to $X million at December 31, 2016, an increase of X%"
+        ]
+      },
+      "tokens_in": 10107,
+      "tokens_out": 1212,
+      "cost_usd": 0.00101,
+      "cache_read_tokens": 7316,
+      "cache_write_tokens": 2066,
+      "latency_ms": {
+        "search": 1281,
+        "model": 4454,
+        "validate": 0,
+        "total": 5735
+      },
+      "answer_id": 14,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"Unrecognized tax benefits fell by about 1.07% from $373 million at December 31, 2015 to $369 million at December 31, 2016.\", \"claims\": [{\"text\": \"Unrecognized tax benefits were $369 million at December 31, 2016.\", \"citations\": [\"129\"], \"quote\": \"balance at december 31 | $369 | $373 | $394\"}, {\"text\": \"Unrecognized tax benefits were $373 million at December 31, 2015.\", \"citations\": [\"129\"], \"quote\": \"balance at december 31 | $369 | $373 | $394\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "fq-ALXN-2007-p104-2",
+      "type": "calculation",
+      "answerable": true,
+      "question": "what is the percent change in minimum annual rental payment between 2010 and 2011?",
+      "gold_answer": "1.3%",
+      "status": "abstained",
+      "raw_status": "answered",
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "no evidence retrieved for period(s): FY2010, FY2011",
+      "issues": [
+        {
+          "code": "MISSING_PERIOD",
+          "message": "no evidence for * FY2010",
+          "claim_index": null,
+          "calc_index": null
+        },
+        {
+          "code": "MISSING_PERIOD",
+          "message": "no evidence for * FY2011",
+          "claim_index": null,
+          "calc_index": null
+        }
+      ],
+      "auto_correct": false,
+      "calculations": [
+        {
+          "id": "c1",
+          "label": "Percent change in minimum annual rental payments, 2010 to 2011",
+          "expression": "(payment_2011 - payment_2010) / payment_2010",
+          "inputs": [
+            {
+              "name": "payment_2011",
+              "value": "3200",
+              "unit": "thousands",
+              "chunk_id": "137"
+            },
+            {
+              "name": "payment_2010",
+              "value": "3160",
+              "unit": "thousands",
+              "chunk_id": "137"
+            }
+          ],
+          "params": {},
+          "unit": "percent",
+          "value": "0.01265822784810126582278481013",
+          "display": "1.27%"
+        }
+      ],
+      "raw_calc_plan": "{\"status\": \"calculate\", \"answer\": \"\", \"claims\": [{\"text\": \"Aggregate future minimum annual rental payments for 2010 are 3160 (thousands).\", \"citations\": [\"137\"], \"quote\": \"| 2010 | 3160 |\"}, {\"text\": \"Aggregate future minimum annual rental payments for 2011 are 3200 (thousands).\", \"citations\": [\"137\"], \"quote\": \"| 2011 | 3200 |\"}], \"calculations\": [{\"id\": \"c1\", \"label\": \"Percent change in minimum annual rental payments, 2010 to 2011\", \"expression\": \"(payment_2011 - payment_2010) / payment_2010\", \"inputs\": [{\"name\": \"payment_2011\", \"value\": \"3200\", \"unit\": \"thousands\", \"chunk_id\": \"137\"}, {\"name\": \"payment_2010\", \"value\": \"3160\", \"unit\": \"thousands\", \"chunk_id\": \"137\"}], \"unit\": \"percent\"}], \"abstain_reason\": null}",
+      "model_calls": 3,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": null,
+      "n_context_chunks": 3,
+      "retrieved": [
+        {
+          "chunk_id": 136,
+          "doc": "FINQA_ALXN_2007_P104",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.7197
+        },
+        {
+          "chunk_id": 137,
+          "doc": "FINQA_ALXN_2007_P104",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.5845
+        },
+        {
+          "chunk_id": 138,
+          "doc": "FINQA_ALXN_2007_P104",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.47436
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [
+            2010,
+            2011
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "FINQA_ALXN_2007_P104"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "minimum annual rental payments operating leases future minimum lease payments table 2011 2010",
+          "commitments and contingencies note operating lease obligations future minimum rental payments schedule by year",
+          "Minimum annual rental payments for 2011 were $X compared to $X in 2010, an increase of X%"
+        ]
+      },
+      "tokens_in": 8306,
+      "tokens_out": 1663,
+      "cost_usd": 0.001114,
+      "cache_read_tokens": 6414,
+      "cache_write_tokens": 1164,
+      "latency_ms": {
+        "search": 994,
+        "model": 7281,
+        "validate": 0,
+        "total": 8276
+      },
+      "answer_id": 15,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"The minimum annual rental payment rose by about 1.27% from 2010 to 2011. The 2011 payment was 3200 and the 2010 payment was 3160, both in thousands.\", \"claims\": [{\"text\": \"The minimum annual rental payment for 2010 was 3160 (in thousands).\", \"citations\": [\"137\"], \"quote\": \"| 2010 | 3160 |\"}, {\"text\": \"The minimum annual rental payment for 2011 was 3200 (in thousands).\", \"citations\": [\"137\"], \"quote\": \"| 2011 | 3200 |\"}, {\"text\": \"The amounts are stated in thousands.\", \"citations\": [\"136\"], \"quote\": \"amounts in thousands, except share and per share amounts\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "fq-AMAT-2013-p18-1",
+      "type": "calculation",
+      "answerable": true,
+      "question": "what is percentage change in rd&e spendings from 2013 to 2014?",
+      "gold_answer": "8.3%",
+      "status": "abstained",
+      "raw_status": "abstained",
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "The excerpts give Applied's RD&E investment only for fiscal 2013, 2012 and 2011, so the fiscal 2014 figure needed for the 2013-to-2014 change is missing.",
+      "issues": [],
+      "auto_correct": false,
+      "calculations": [],
+      "raw_calc_plan": null,
+      "model_calls": 2,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": null,
+      "n_context_chunks": 4,
+      "retrieved": [
+        {
+          "chunk_id": 146,
+          "doc": "FINQA_AMAT_2013_P18",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.68298
+        },
+        {
+          "chunk_id": 145,
+          "doc": "FINQA_AMAT_2013_P18",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.64402
+        },
+        {
+          "chunk_id": 144,
+          "doc": "FINQA_AMAT_2013_P18",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.55844
+        },
+        {
+          "chunk_id": 143,
+          "doc": "FINQA_AMAT_2013_P18",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.54695
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [
+            2013,
+            2014
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "FINQA_AMAT_2013_P18"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "research, development and engineering expenses increased decreased percent 2014 compared to 2013",
+          "consolidated statements of income research and development expenses selling general administrative line items",
+          "Research, development and engineering expenses were $X million in 2014 compared to $X million in 2013, an increase of X%"
+        ]
+      },
+      "tokens_in": 4789,
+      "tokens_out": 259,
+      "cost_usd": 0.000417,
+      "cache_read_tokens": 2625,
+      "cache_write_tokens": 1788,
+      "latency_ms": {
+        "search": 1030,
+        "model": 1110,
+        "validate": 0,
+        "total": 2141
+      },
+      "answer_id": 16,
+      "raw_model_output": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [], \"calculations\": [], \"abstain_reason\": \"The excerpts give Applied's RD&E investment only for fiscal 2013, 2012 and 2011, so the fiscal 2014 figure needed for the 2013-to-2014 change is missing.\"}"
+    },
+    {
+      "question_id": "fq-AMT-2008-p32-1",
+      "type": "calculation",
+      "answerable": true,
+      "question": "what is the average number of common stock shares per register holder as of february 13 , 2009?",
+      "gold_answer": "795786.9",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "As of February 13, 2009, AMT had about 795,786.93 common shares outstanding per registered holder, calculated as 397,097,677 outstanding shares divided by 499 registered holders.",
+      "claims": [
+        {
+          "text": "As of February 13, 2009, AMT had 397,097,677 outstanding shares of common stock.",
+          "citations": [
+            "177"
+          ],
+          "quote": "we had 397097677 outstanding shares of common stock and 499 registered holders"
+        },
+        {
+          "text": "As of February 13, 2009, AMT had 499 registered holders of its common stock.",
+          "citations": [
+            "177"
+          ],
+          "quote": "we had 397097677 outstanding shares of common stock and 499 registered holders"
+        },
+        {
+          "text": "As of February 13, 2009, AMT had 397097677 outstanding shares of common stock.",
+          "citations": [
+            "177"
+          ],
+          "quote": "we had 397097677 outstanding shares of common stock"
+        },
+        {
+          "text": "As of February 13, 2009, there were 499 registered holders of common stock.",
+          "citations": [
+            "177"
+          ],
+          "quote": "and 499 registered holders"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": true,
+      "calculations": [
+        {
+          "id": "c1",
+          "label": "average common shares per registered holder as of February 13, 2009",
+          "expression": "outstanding_shares / registered_holders",
+          "inputs": [
+            {
+              "name": "outstanding_shares",
+              "value": "397097677",
+              "unit": "shares",
+              "chunk_id": "177"
+            },
+            {
+              "name": "registered_holders",
+              "value": "499",
+              "unit": "holders",
+              "chunk_id": "177"
+            }
+          ],
+          "params": {},
+          "unit": "shares",
+          "value": "795786.9278557114228456913828",
+          "display": "795,786.93 shares"
+        }
+      ],
+      "raw_calc_plan": "{\"status\": \"calculate\", \"answer\": \"\", \"claims\": [{\"text\": \"As of February 13, 2009, AMT had 397097677 outstanding shares of common stock.\", \"citations\": [\"177\"], \"quote\": \"we had 397097677 outstanding shares of common stock\"}, {\"text\": \"As of February 13, 2009, there were 499 registered holders of common stock.\", \"citations\": [\"177\"], \"quote\": \"and 499 registered holders\"}], \"calculations\": [{\"id\": \"c1\", \"label\": \"average common shares per registered holder as of February 13, 2009\", \"expression\": \"outstanding_shares / registered_holders\", \"inputs\": [{\"name\": \"outstanding_shares\", \"value\": \"397097677\", \"unit\": \"shares\", \"chunk_id\": \"177\"}, {\"name\": \"registered_holders\", \"value\": \"499\", \"unit\": \"holders\", \"chunk_id\": \"177\"}], \"unit\": \"shares\"}], \"abstain_reason\": null}",
+      "model_calls": 3,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": true,
+      "n_context_chunks": 3,
+      "retrieved": [
+        {
+          "chunk_id": 177,
+          "doc": "FINQA_AMT_2008_P32",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.71212
+        },
+        {
+          "chunk_id": 175,
+          "doc": "FINQA_AMT_2008_P32",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.68182
+        },
+        {
+          "chunk_id": 176,
+          "doc": "FINQA_AMT_2008_P32",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.30769
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [
+            2009
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "FINQA_AMT_2008_P32"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "holders of record common stock number of stockholders of record shares outstanding as of February 13, 2009",
+          "market for registrant's common equity related stockholder matters holders of record shares of common stock outstanding dividends",
+          "As of February 13, 2009, there were X holders of record of the Company's common stock and X shares of common stock outstanding"
+        ]
+      },
+      "tokens_in": 8394,
+      "tokens_out": 899,
+      "cost_usd": 0.000738,
+      "cache_read_tokens": 6463,
+      "cache_write_tokens": 1213,
+      "latency_ms": {
+        "search": 1068,
+        "model": 3509,
+        "validate": 0,
+        "total": 4577
+      },
+      "answer_id": 17,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"As of February 13, 2009, AMT had about 795,786.93 common shares outstanding per registered holder, calculated as 397,097,677 outstanding shares divided by 499 registered holders.\", \"claims\": [{\"text\": \"As of February 13, 2009, AMT had 397,097,677 outstanding shares of common stock.\", \"citations\": [\"177\"], \"quote\": \"we had 397097677 outstanding shares of common stock and 499 registered holders\"}, {\"text\": \"As of February 13, 2009, AMT had 499 registered holders of its common stock.\", \"citations\": [\"177\"], \"quote\": \"we had 397097677 outstanding shares of common stock and 499 registered holders\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "fq-AMT-2008-p32-4",
+      "type": "calculation",
+      "answerable": true,
+      "question": "what is the growth rate in the price of shares from the highest value during the quarter ended december 31 , 2008 and the closing price on february 13 , 2009?",
+      "gold_answer": "29.2%",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "The share price fell about 22.61% from the Q4 2008 high of $37.28 to the $28.85 closing price on February 13, 2009. The growth rate is therefore -22.61%.",
+      "claims": [
+        {
+          "text": "The high sale price for the quarter ended December 31, 2008 was $37.28 per share.",
+          "citations": [
+            "176"
+          ],
+          "quote": "quarter ended december 31 | 37.28 | 19.35"
+        },
+        {
+          "text": "The closing price of AMT common stock on February 13, 2009 was $28.85 per share.",
+          "citations": [
+            "177"
+          ],
+          "quote": "the closing price of our common stock was $28.85 per share"
+        },
+        {
+          "text": "The highest price in the quarter ended December 31, 2008 was $37.28.",
+          "citations": [
+            "176"
+          ],
+          "quote": "| quarter ended december 31 | 37.28 | 19.35 |"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": false,
+      "calculations": [
+        {
+          "id": "c1",
+          "label": "Growth in share price from the Q4 2008 high to the February 13, 2009 closing price",
+          "expression": "(closing_price - high_price) / high_price",
+          "inputs": [
+            {
+              "name": "closing_price",
+              "value": "28.85",
+              "unit": "USD per share",
+              "chunk_id": "177"
+            },
+            {
+              "name": "high_price",
+              "value": "37.28",
+              "unit": "USD per share",
+              "chunk_id": "176"
+            }
+          ],
+          "params": {},
+          "unit": "percent",
+          "value": "-0.2261266094420600858369098712",
+          "display": "-22.61%"
+        }
+      ],
+      "raw_calc_plan": "{\"status\": \"calculate\", \"answer\": \"\", \"claims\": [{\"text\": \"The highest price in the quarter ended December 31, 2008 was $37.28.\", \"citations\": [\"176\"], \"quote\": \"| quarter ended december 31 | 37.28 | 19.35 |\"}, {\"text\": \"The closing price of AMT common stock on February 13, 2009 was $28.85 per share.\", \"citations\": [\"177\"], \"quote\": \"the closing price of our common stock was $28.85 per share\"}], \"calculations\": [{\"id\": \"c1\", \"label\": \"Growth in share price from the Q4 2008 high to the February 13, 2009 closing price\", \"expression\": \"(closing_price - high_price) / high_price\", \"inputs\": [{\"name\": \"closing_price\", \"value\": \"28.85\", \"unit\": \"USD per share\", \"chunk_id\": \"177\"}, {\"name\": \"high_price\", \"value\": \"37.28\", \"unit\": \"USD per share\", \"chunk_id\": \"176\"}], \"unit\": \"percent\"}], \"abstain_reason\": null}",
+      "model_calls": 3,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": true,
+      "n_context_chunks": 3,
+      "retrieved": [
+        {
+          "chunk_id": 176,
+          "doc": "FINQA_AMT_2008_P32",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.71212
+        },
+        {
+          "chunk_id": 175,
+          "doc": "FINQA_AMT_2008_P32",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.669
+        },
+        {
+          "chunk_id": 177,
+          "doc": "FINQA_AMT_2008_P32",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.62821
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [
+            2008,
+            2009
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "FINQA_AMT_2008_P32"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "market price of common stock high low sales prices quarter ended December 31 2008 closing price",
+          "Item 5 market for registrant's common equity high low sales prices fourth quarter 2008 stock price performance",
+          "The high sales price of our common stock during the quarter ended December 31, 2008 was $X, and the closing price on February 13, 2009 was $X."
+        ]
+      },
+      "tokens_in": 8471,
+      "tokens_out": 1655,
+      "cost_usd": 0.001123,
+      "cache_read_tokens": 6463,
+      "cache_write_tokens": 1213,
+      "latency_ms": {
+        "search": 1684,
+        "model": 5771,
+        "validate": 0,
+        "total": 7455
+      },
+      "answer_id": 18,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"The share price fell about 22.61% from the Q4 2008 high of $37.28 to the $28.85 closing price on February 13, 2009. The growth rate is therefore -22.61%.\", \"claims\": [{\"text\": \"The high sale price for the quarter ended December 31, 2008 was $37.28 per share.\", \"citations\": [\"176\"], \"quote\": \"quarter ended december 31 | 37.28 | 19.35\"}, {\"text\": \"The closing price of AMT common stock on February 13, 2009 was $28.85 per share.\", \"citations\": [\"177\"], \"quote\": \"the closing price of our common stock was $28.85 per share\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "fq-AMT-2010-p34-4",
+      "type": "calculation",
+      "answerable": true,
+      "question": "for the quarter ended september 302010 what was the percentage change in the share price from the highest to the lowest",
+      "gold_answer": "19.3%",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "In the third quarter of 2010 (quarter ended September 30), the share price fell by 16.14% from the high of $52.11 to the low of $43.70.",
+      "claims": [
+        {
+          "text": "The Q3 2010 high was $52.11 and the low was $43.70 per share.",
+          "citations": [
+            "182"
+          ],
+          "quote": "quarter ended september 30 | 52.11 | 43.70"
+        },
+        {
+          "text": "The Q3 2010 quarterly high share price was $52.11.",
+          "citations": [
+            "182"
+          ],
+          "quote": "quarter ended september 30 | 52.11 | 43.70"
+        },
+        {
+          "text": "The Q3 2010 quarterly low share price was $43.70.",
+          "citations": [
+            "182"
+          ],
+          "quote": "quarter ended september 30 | 52.11 | 43.70"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": false,
+      "calculations": [
+        {
+          "id": "c1",
+          "label": "Percentage change in share price from Q3 2010 high to low",
+          "expression": "(low - high) / high",
+          "inputs": [
+            {
+              "name": "high",
+              "value": "52.11",
+              "unit": "USD",
+              "chunk_id": "182"
+            },
+            {
+              "name": "low",
+              "value": "43.70",
+              "unit": "USD",
+              "chunk_id": "182"
+            }
+          ],
+          "params": {},
+          "unit": "percent",
+          "value": "-0.1613893686432546536173479179",
+          "display": "-16.14%"
+        }
+      ],
+      "raw_calc_plan": "{\"status\": \"calculate\", \"answer\": \"\", \"claims\": [{\"text\": \"The Q3 2010 quarterly high share price was $52.11.\", \"citations\": [\"182\"], \"quote\": \"quarter ended september 30 | 52.11 | 43.70\"}, {\"text\": \"The Q3 2010 quarterly low share price was $43.70.\", \"citations\": [\"182\"], \"quote\": \"quarter ended september 30 | 52.11 | 43.70\"}], \"calculations\": [{\"id\": \"c1\", \"label\": \"Percentage change in share price from Q3 2010 high to low\", \"expression\": \"(low - high) / high\", \"inputs\": [{\"name\": \"high\", \"value\": \"52.11\", \"unit\": \"USD\", \"chunk_id\": \"182\"}, {\"name\": \"low\", \"value\": \"43.70\", \"unit\": \"USD\", \"chunk_id\": \"182\"}], \"unit\": \"percent\"}], \"abstain_reason\": null}",
+      "model_calls": 3,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": true,
+      "n_context_chunks": 3,
+      "retrieved": [
+        {
+          "chunk_id": 181,
+          "doc": "FINQA_AMT_2010_P34",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.69697
+        },
+        {
+          "chunk_id": 182,
+          "doc": "FINQA_AMT_2010_P34",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.69056
+        },
+        {
+          "chunk_id": 183,
+          "doc": "FINQA_AMT_2010_P34",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.62179
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "FINQA_AMT_2010_P34"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "stock price range high low sales prices common stock quarterly market information third quarter 2010",
+          "market for registrant's common equity quarterly high and low sales prices fiscal 2010 third quarter dividends declared",
+          "For the quarter ended September 30, 2010, the common stock traded at a high of $X and a low of $X per share."
+        ]
+      },
+      "tokens_in": 8008,
+      "tokens_out": 1378,
+      "cost_usd": 0.000951,
+      "cache_read_tokens": 6270,
+      "cache_write_tokens": 1020,
+      "latency_ms": {
+        "search": 978,
+        "model": 5761,
+        "validate": 0,
+        "total": 6740
+      },
+      "answer_id": 19,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"In the third quarter of 2010 (quarter ended September 30), the share price fell by 16.14% from the high of $52.11 to the low of $43.70.\", \"claims\": [{\"text\": \"The Q3 2010 high was $52.11 and the low was $43.70 per share.\", \"citations\": [\"182\"], \"quote\": \"quarter ended september 30 | 52.11 | 43.70\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "fq-ANSS-2013-p55-3",
+      "type": "calculation",
+      "answerable": true,
+      "question": "what percentage of total contractual obligations comes from global headquarters operating leases?",
+      "gold_answer": "47.32%",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "Global headquarters operating leases make up 47.32% of total contractual obligations, based on $68,389 thousand out of $144,535 thousand.",
+      "claims": [
+        {
+          "text": "Global headquarters operating leases total $68,389 thousand of contractual obligations.",
+          "citations": [
+            "221"
+          ],
+          "quote": "global headquarters operating leases (1) | $68389"
+        },
+        {
+          "text": "Total contractual obligations are $144,535 thousand.",
+          "citations": [
+            "221"
+          ],
+          "quote": "total contractual obligations | $144535 | $27775"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": true,
+      "calculations": [
+        {
+          "id": "c1",
+          "label": "Global headquarters operating leases as a share of total contractual obligations",
+          "expression": "operating_leases / total_obligations",
+          "inputs": [
+            {
+              "name": "operating_leases",
+              "value": "68389",
+              "unit": "USD thousands",
+              "chunk_id": "221"
+            },
+            {
+              "name": "total_obligations",
+              "value": "144535",
+              "unit": "USD thousands",
+              "chunk_id": "221"
+            }
+          ],
+          "params": {},
+          "unit": "percent",
+          "value": "0.4731656692150690144255716608",
+          "display": "47.32%"
+        }
+      ],
+      "raw_calc_plan": "{\"status\": \"calculate\", \"answer\": \"\", \"claims\": [{\"text\": \"Global headquarters operating leases total $68,389 thousand of contractual obligations.\", \"citations\": [\"221\"], \"quote\": \"global headquarters operating leases (1) | $68389\"}, {\"text\": \"Total contractual obligations are $144,535 thousand.\", \"citations\": [\"221\"], \"quote\": \"total contractual obligations | $144535\"}], \"calculations\": [{\"id\": \"c1\", \"label\": \"Global headquarters operating leases as a share of total contractual obligations\", \"expression\": \"operating_leases / total_obligations\", \"inputs\": [{\"name\": \"operating_leases\", \"value\": \"68389\", \"unit\": \"USD thousands\", \"chunk_id\": \"221\"}, {\"name\": \"total_obligations\", \"value\": \"144535\", \"unit\": \"USD thousands\", \"chunk_id\": \"221\"}], \"unit\": \"percent\"}], \"abstain_reason\": null}",
+      "model_calls": 3,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": true,
+      "n_context_chunks": 3,
+      "retrieved": [
+        {
+          "chunk_id": 221,
+          "doc": "FINQA_ANSS_2013_P55",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.72727
+        },
+        {
+          "chunk_id": 222,
+          "doc": "FINQA_ANSS_2013_P55",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.66026
+        },
+        {
+          "chunk_id": 220,
+          "doc": "FINQA_ANSS_2013_P55",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.62179
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "FINQA_ANSS_2013_P55"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "contractual obligations table operating lease obligations headquarters total payments by period less than 1 year 1-3 years",
+          "commitments and contingencies note future minimum lease payments operating leases total contractual obligations schedule",
+          "Operating lease obligations for our global headquarters represent X% of total contractual obligations"
+        ]
+      },
+      "tokens_in": 8501,
+      "tokens_out": 1175,
+      "cost_usd": 0.000883,
+      "cache_read_tokens": 6518,
+      "cache_write_tokens": 1268,
+      "latency_ms": {
+        "search": 1051,
+        "model": 4852,
+        "validate": 0,
+        "total": 5904
+      },
+      "answer_id": 20,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"Global headquarters operating leases make up 47.32% of total contractual obligations, based on $68,389 thousand out of $144,535 thousand.\", \"claims\": [{\"text\": \"Global headquarters operating leases total $68,389 thousand of contractual obligations.\", \"citations\": [\"221\"], \"quote\": \"global headquarters operating leases (1) | $68389\"}, {\"text\": \"Total contractual obligations are $144,535 thousand.\", \"citations\": [\"221\"], \"quote\": \"total contractual obligations | $144535 | $27775\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "fq-AON-2009-p46-2",
+      "type": "calculation",
+      "answerable": true,
+      "question": "what is the lowest segment operating income?",
+      "gold_answer": "846",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "The lowest segment operating income is 846, in the 2008 column. It is below the 900 for 2009 and the 954 for 2007.",
+      "claims": [
+        {
+          "text": "Segment operating income was 846 for 2008, 900 for 2009 and 954 for 2007.",
+          "citations": [
+            "235"
+          ],
+          "quote": "segment operating income | 900 | 846 | 954"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": true,
+      "calculations": [],
+      "raw_calc_plan": null,
+      "model_calls": 2,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": true,
+      "n_context_chunks": 3,
+      "retrieved": [
+        {
+          "chunk_id": 235,
+          "doc": "FINQA_AON_2009_P46",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.72727
+        },
+        {
+          "chunk_id": 236,
+          "doc": "FINQA_AON_2009_P46",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.64744
+        },
+        {
+          "chunk_id": 237,
+          "doc": "FINQA_AON_2009_P46",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.63462
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "FINQA_AON_2009_P46"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "segment operating income reportable segments lowest operating income by segment",
+          "segment information note reconciliation of segment operating income to consolidated income before income taxes",
+          "Operating income by segment was $X million, the lowest of the Company's reportable segments."
+        ]
+      },
+      "tokens_in": 4569,
+      "tokens_out": 524,
+      "cost_usd": 0.000523,
+      "cache_read_tokens": 2625,
+      "cache_write_tokens": 1595,
+      "latency_ms": {
+        "search": 931,
+        "model": 2418,
+        "validate": 0,
+        "total": 3349
+      },
+      "answer_id": 21,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"The lowest segment operating income is 846, in the 2008 column. It is below the 900 for 2009 and the 954 for 2007.\", \"claims\": [{\"text\": \"Segment operating income was 846 for 2008, 900 for 2009 and 954 for 2007.\", \"citations\": [\"235\"], \"quote\": \"segment operating income | 900 | 846 | 954\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "fq-AON-2009-p48-1",
+      "type": "calculation",
+      "answerable": true,
+      "question": "what was the percent of the change in the consulting segment revenue from 2008 2009\\\\n",
+      "gold_answer": "-6.6%",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "The consulting segment's revenue fell by about 6.56% from 2008 to 2009, going from $1356 million to $1267 million. The decline is a computed result from the segment revenue row, so the percentage is the program's figure.",
+      "claims": [
+        {
+          "text": "Consulting segment revenue was $1267 million in 2009.",
+          "citations": [
+            "239"
+          ],
+          "quote": "segment revenue | $1267 | $1356 | $1345"
+        },
+        {
+          "text": "Consulting segment revenue was $1356 million in 2008.",
+          "citations": [
+            "239"
+          ],
+          "quote": "segment revenue | $1267 | $1356 | $1345"
+        },
+        {
+          "text": "Consulting segment revenue was 1267 in 2009.",
+          "citations": [
+            "239"
+          ],
+          "quote": "| segment revenue | $1267 | $1356 | $1345 |"
+        },
+        {
+          "text": "Consulting segment revenue was 1356 in 2008.",
+          "citations": [
+            "239"
+          ],
+          "quote": "| segment revenue | $1267 | $1356 | $1345 |"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": true,
+      "calculations": [
+        {
+          "id": "c1",
+          "label": "Percent change in consulting segment revenue, 2008 to 2009",
+          "expression": "(current - prior) / prior",
+          "inputs": [
+            {
+              "name": "current",
+              "value": "1267",
+              "unit": "not stated in excerpt",
+              "chunk_id": "239"
+            },
+            {
+              "name": "prior",
+              "value": "1356",
+              "unit": "not stated in excerpt",
+              "chunk_id": "239"
+            }
+          ],
+          "params": {},
+          "unit": "percent",
+          "value": "-0.06563421828908554572271386431",
+          "display": "-6.56%"
+        }
+      ],
+      "raw_calc_plan": "{\"status\": \"calculate\", \"answer\": \"\", \"claims\": [{\"text\": \"Consulting segment revenue was 1267 in 2009.\", \"citations\": [\"239\"], \"quote\": \"| segment revenue | $1267 | $1356 | $1345 |\"}, {\"text\": \"Consulting segment revenue was 1356 in 2008.\", \"citations\": [\"239\"], \"quote\": \"| segment revenue | $1267 | $1356 | $1345 |\"}], \"calculations\": [{\"id\": \"c1\", \"label\": \"Percent change in consulting segment revenue, 2008 to 2009\", \"expression\": \"(current - prior) / prior\", \"inputs\": [{\"name\": \"current\", \"value\": \"1267\", \"unit\": \"not stated in excerpt\", \"chunk_id\": \"239\"}, {\"name\": \"prior\", \"value\": \"1356\", \"unit\": \"not stated in excerpt\", \"chunk_id\": \"239\"}], \"unit\": \"percent\"}], \"abstain_reason\": null}",
+      "model_calls": 3,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": true,
+      "n_context_chunks": 3,
+      "retrieved": [
+        {
+          "chunk_id": 239,
+          "doc": "FINQA_AON_2009_P48",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.69056
+        },
+        {
+          "chunk_id": 238,
+          "doc": "FINQA_AON_2009_P48",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.66142
+        },
+        {
+          "chunk_id": 240,
+          "doc": "FINQA_AON_2009_P48",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.65734
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [
+            2008,
+            2009
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "FINQA_AON_2009_P48"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "consulting segment revenue percentage change 2009 compared to 2008 increase decrease",
+          "segment results consulting segment revenues operating income statements of operations by segment comparison",
+          "Consulting segment revenues increased X% to $X million in 2009 from $X million in 2008"
+        ]
+      },
+      "tokens_in": 8911,
+      "tokens_out": 1437,
+      "cost_usd": 0.001042,
+      "cache_read_tokens": 6719,
+      "cache_write_tokens": 1469,
+      "latency_ms": {
+        "search": 963,
+        "model": 6235,
+        "validate": 0,
+        "total": 7198
+      },
+      "answer_id": 22,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"The consulting segment's revenue fell by about 6.56% from 2008 to 2009, going from $1356 million to $1267 million. The decline is a computed result from the segment revenue row, so the percentage is the program's figure.\", \"claims\": [{\"text\": \"Consulting segment revenue was $1267 million in 2009.\", \"citations\": [\"239\"], \"quote\": \"segment revenue | $1267 | $1356 | $1345\"}, {\"text\": \"Consulting segment revenue was $1356 million in 2008.\", \"citations\": [\"239\"], \"quote\": \"segment revenue | $1267 | $1356 | $1345\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "fq-AON-2009-p48-4",
+      "type": "calculation",
+      "answerable": true,
+      "question": "considering the year 2009 , what is the percentage of the segment's operating income among the total operating income?",
+      "gold_answer": "22.55%",
+      "status": "abstained",
+      "raw_status": "abstained",
+      "answer": "",
+      "claims": [],
+      "abstain_reason": "The excerpts give the consulting segment's 2009 operating income ($203 million, chunk 239) but do not give Aon's total consolidated operating income for 2009, which is needed as the denominator. The $900 million figure in chunk 238 relates to a different segment, not the company total, so the share cannot be formed from these excerpts.",
+      "issues": [],
+      "auto_correct": false,
+      "calculations": [],
+      "raw_calc_plan": null,
+      "model_calls": 2,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": null,
+      "n_context_chunks": 3,
+      "retrieved": [
+        {
+          "chunk_id": 239,
+          "doc": "FINQA_AON_2009_P48",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.70571
+        },
+        {
+          "chunk_id": 238,
+          "doc": "FINQA_AON_2009_P48",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.66783
+        },
+        {
+          "chunk_id": 240,
+          "doc": "FINQA_AON_2009_P48",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.63578
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [
+            2009
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "FINQA_AON_2009_P48"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "segment operating income percentage of total operating income segment information",
+          "segment reporting operating income by segment reconciliation to consolidated operating income total",
+          "Operating income for the segment represented X% of total consolidated operating income for 2009"
+        ]
+      },
+      "tokens_in": 4479,
+      "tokens_out": 456,
+      "cost_usd": 0.000307,
+      "cache_read_tokens": 4094,
+      "cache_write_tokens": 0,
+      "latency_ms": {
+        "search": 962,
+        "model": 2048,
+        "validate": 0,
+        "total": 3011
+      },
+      "answer_id": 23,
+      "raw_model_output": "{\"status\": \"abstained\", \"answer\": \"\", \"claims\": [], \"calculations\": [], \"abstain_reason\": \"The excerpts give the consulting segment's 2009 operating income ($203 million, chunk 239) but do not give Aon's total consolidated operating income for 2009, which is needed as the denominator. The $900 million figure in chunk 238 relates to a different segment, not the company total, so the share cannot be formed from these excerpts.\"}"
+    },
+    {
+      "question_id": "fq-APD-2013-p36-2",
+      "type": "calculation",
+      "answerable": true,
+      "question": "considering the year 2012 , what is the sales to operating income ratio?",
+      "gold_answer": "9.41",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "For 2012, the sales to operating income ratio is 9.42, based on sales of 420.1 and operating income of 44.6.",
+      "claims": [
+        {
+          "text": "Sales for 2012 were 420.1.",
+          "citations": [
+            "248"
+          ],
+          "quote": "| sales | $451.1 | $420.1 | $400.6 |"
+        },
+        {
+          "text": "Operating income for 2012 was 44.6.",
+          "citations": [
+            "248"
+          ],
+          "quote": "| operating income | 65.5 | 44.6 | 62.8 |"
+        },
+        {
+          "text": "2012 sales were 420.1.",
+          "citations": [
+            "248"
+          ],
+          "quote": "| sales | $451.1 | $420.1 | $400.6 |"
+        },
+        {
+          "text": "2012 operating income was 44.6.",
+          "citations": [
+            "248"
+          ],
+          "quote": "| operating income | 65.5 | 44.6 | 62.8 |"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": true,
+      "calculations": [
+        {
+          "id": "c1",
+          "label": "2012 sales to operating income ratio",
+          "expression": "sales / operating_income",
+          "inputs": [
+            {
+              "name": "sales",
+              "value": "420.1",
+              "unit": "as printed",
+              "chunk_id": "248"
+            },
+            {
+              "name": "operating_income",
+              "value": "44.6",
+              "unit": "as printed",
+              "chunk_id": "248"
+            }
+          ],
+          "params": {},
+          "unit": "ratio",
+          "value": "9.419282511210762331838565022",
+          "display": "9.42"
+        }
+      ],
+      "raw_calc_plan": "{\"status\": \"calculate\", \"answer\": \"\", \"claims\": [{\"text\": \"2012 sales were 420.1.\", \"citations\": [\"248\"], \"quote\": \"| sales | $451.1 | $420.1 | $400.6 |\"}, {\"text\": \"2012 operating income was 44.6.\", \"citations\": [\"248\"], \"quote\": \"| operating income | 65.5 | 44.6 | 62.8 |\"}], \"calculations\": [{\"id\": \"c1\", \"label\": \"2012 sales to operating income ratio\", \"expression\": \"sales / operating_income\", \"inputs\": [{\"name\": \"sales\", \"value\": \"420.1\", \"unit\": \"as printed\", \"chunk_id\": \"248\"}, {\"name\": \"operating_income\", \"value\": \"44.6\", \"unit\": \"as printed\", \"chunk_id\": \"248\"}], \"unit\": \"ratio\"}], \"abstain_reason\": null}",
+      "model_calls": 3,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": true,
+      "n_context_chunks": 2,
+      "retrieved": [
+        {
+          "chunk_id": 249,
+          "doc": "FINQA_APD_2013_P36",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.72727
+        },
+        {
+          "chunk_id": 248,
+          "doc": "FINQA_APD_2013_P36",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.66667
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [
+            2012
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "FINQA_APD_2013_P36"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "net sales operating income segment results operating margin percentage",
+          "consolidated statements of operations net sales cost of sales operating income income from operations 2012",
+          "Net sales for 2012 were $X million and operating income was $X million, resulting in an operating margin of X%"
+        ]
+      },
+      "tokens_in": 7693,
+      "tokens_out": 1190,
+      "cost_usd": 0.000835,
+      "cache_read_tokens": 6131,
+      "cache_write_tokens": 881,
+      "latency_ms": {
+        "search": 917,
+        "model": 5133,
+        "validate": 0,
+        "total": 6050
+      },
+      "answer_id": 24,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"For 2012, the sales to operating income ratio is 9.42, based on sales of 420.1 and operating income of 44.6.\", \"claims\": [{\"text\": \"Sales for 2012 were 420.1.\", \"citations\": [\"248\"], \"quote\": \"| sales | $451.1 | $420.1 | $400.6 |\"}, {\"text\": \"Operating income for 2012 was 44.6.\", \"citations\": [\"248\"], \"quote\": \"| operating income | 65.5 | 44.6 | 62.8 |\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "fq-APD-2016-p96-2",
+      "type": "calculation",
+      "answerable": true,
+      "question": "considering the year 2016 , what is the short-term debt as a percent of total debt?",
+      "gold_answer": "21%",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "Short-term debt was about 21% of total debt at 30 September 2016, counting short-term borrowings plus the current portion of long-term debt against total debt. Short-term borrowings alone were about 15% of total debt.",
+      "claims": [
+        {
+          "text": "At 30 September 2016, short-term borrowings were $935.8 and the current portion of long-term debt was 371.3.",
+          "citations": [
+            "254"
+          ],
+          "quote": "current portion of long-term debt | 371.3 | 435.6"
+        },
+        {
+          "text": "At 30 September 2016, total debt was $6225.2.",
+          "citations": [
+            "254"
+          ],
+          "quote": "total debt | $6225.2 | $5879.0"
+        },
+        {
+          "text": "Short-term debt (short-term borrowings plus current portion of long-term debt) is about 21% of total debt for 2016.",
+          "citations": [
+            "254"
+          ],
+          "quote": "total debt | $6225.2 | $5879.0"
+        },
+        {
+          "text": "Short-term borrowings at 30 September 2016 were $935.8.",
+          "citations": [
+            "254"
+          ],
+          "quote": "short-term borrowings | $935.8 | $1494.3"
+        },
+        {
+          "text": "The current portion of long-term debt at 30 September 2016 was 371.3.",
+          "citations": [
+            "254"
+          ],
+          "quote": "current portion of long-term debt | 371.3 | 435.6"
+        },
+        {
+          "text": "Total debt at 30 September 2016 was $6225.2.",
+          "citations": [
+            "254"
+          ],
+          "quote": "total debt | $6225.2 | $5879.0"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": true,
+      "calculations": [
+        {
+          "id": "c1",
+          "label": "2016 short-term debt (short-term borrowings plus current portion of long-term debt) as a percent of total debt",
+          "expression": "(short_term_borrowings + current_portion_ltd) / total_debt",
+          "inputs": [
+            {
+              "name": "short_term_borrowings",
+              "value": "935.8",
+              "unit": "not stated",
+              "chunk_id": "254"
+            },
+            {
+              "name": "current_portion_ltd",
+              "value": "371.3",
+              "unit": "not stated",
+              "chunk_id": "254"
+            },
+            {
+              "name": "total_debt",
+              "value": "6225.2",
+              "unit": "not stated",
+              "chunk_id": "254"
+            }
+          ],
+          "params": {},
+          "unit": "percent",
+          "value": "0.2099691576174259461543404228",
+          "display": "21%"
+        },
+        {
+          "id": "c2",
+          "label": "2016 short-term borrowings line alone as a percent of total debt",
+          "expression": "short_term_borrowings / total_debt",
+          "inputs": [
+            {
+              "name": "short_term_borrowings",
+              "value": "935.8",
+              "unit": "not stated",
+              "chunk_id": "254"
+            },
+            {
+              "name": "total_debt",
+              "value": "6225.2",
+              "unit": "not stated",
+              "chunk_id": "254"
+            }
+          ],
+          "params": {},
+          "unit": "percent",
+          "value": "0.1503244875666645248345434685",
+          "display": "15.03%"
+        }
+      ],
+      "raw_calc_plan": "{\"status\": \"calculate\", \"answer\": \"\", \"claims\": [{\"text\": \"Short-term borrowings at 30 September 2016 were $935.8.\", \"citations\": [\"254\"], \"quote\": \"short-term borrowings | $935.8 | $1494.3\"}, {\"text\": \"The current portion of long-term debt at 30 September 2016 was 371.3.\", \"citations\": [\"254\"], \"quote\": \"current portion of long-term debt | 371.3 | 435.6\"}, {\"text\": \"Total debt at 30 September 2016 was $6225.2.\", \"citations\": [\"254\"], \"quote\": \"total debt | $6225.2 | $5879.0\"}], \"calculations\": [{\"id\": \"c1\", \"label\": \"2016 short-term debt (short-term borrowings plus current portion of long-term debt) as a percent of total debt\", \"expression\": \"(short_term_borrowings + current_portion_ltd) / total_debt\", \"inputs\": [{\"name\": \"short_term_borrowings\", \"value\": \"935.8\", \"unit\": \"not stated\", \"chunk_id\": \"254\"}, {\"name\": \"current_portion_ltd\", \"value\": \"371.3\", \"unit\": \"not stated\", \"chunk_id\": \"254\"}, {\"name\": \"total_debt\", \"value\": \"6225.2\", \"unit\": \"not stated\", \"chunk_id\": \"254\"}], \"unit\": \"percent\"}, {\"id\": \"c2\", \"label\": \"2016 short-term borrowings line alone as a percent of total debt\", \"expression\": \"short_term_borrowings / total_debt\", \"inputs\": [{\"name\": \"short_term_borrowings\", \"value\": \"935.8\", \"unit\": \"not stated\", \"chunk_id\": \"254\"}, {\"name\": \"total_debt\", \"value\": \"6225.2\", \"unit\": \"not stated\", \"chunk_id\": \"254\"}], \"unit\": \"percent\"}], \"abstain_reason\": null}",
+      "model_calls": 3,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": true,
+      "n_context_chunks": 3,
+      "retrieved": [
+        {
+          "chunk_id": 254,
+          "doc": "FINQA_APD_2016_P96",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.72727
+        },
+        {
+          "chunk_id": 255,
+          "doc": "FINQA_APD_2016_P96",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.64744
+        },
+        {
+          "chunk_id": 253,
+          "doc": "FINQA_APD_2016_P96",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.63462
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [
+            2016
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "FINQA_APD_2016_P96"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "short-term debt current portion of long-term debt notes payable total debt percentage",
+          "consolidated balance sheets short-term debt current portion of long-term debt long-term debt less current maturities total debt",
+          "Short-term debt was $X million, representing X% of total debt at December 31, 2016"
+        ]
+      },
+      "tokens_in": 7411,
+      "tokens_out": 2230,
+      "cost_usd": 0.001341,
+      "cache_read_tokens": 5898,
+      "cache_write_tokens": 648,
+      "latency_ms": {
+        "search": 957,
+        "model": 9152,
+        "validate": 0,
+        "total": 10110
+      },
+      "answer_id": 25,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"Short-term debt was about 21% of total debt at 30 September 2016, counting short-term borrowings plus the current portion of long-term debt against total debt. Short-term borrowings alone were about 15% of total debt.\", \"claims\": [{\"text\": \"At 30 September 2016, short-term borrowings were $935.8 and the current portion of long-term debt was 371.3.\", \"citations\": [\"254\"], \"quote\": \"current portion of long-term debt | 371.3 | 435.6\"}, {\"text\": \"At 30 September 2016, total debt was $6225.2.\", \"citations\": [\"254\"], \"quote\": \"total debt | $6225.2 | $5879.0\"}, {\"text\": \"Short-term debt (short-term borrowings plus current portion of long-term debt) is about 21% of total debt for 2016.\", \"citations\": [\"254\"], \"quote\": \"total debt | $6225.2 | $5879.0\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "fq-APD-2019-p48-2",
+      "type": "calculation",
+      "answerable": true,
+      "question": "considering the year 2018 , what is the cash flow result?",
+      "gold_answer": "-454.2",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "The 2018 net cash flow across operating, investing and financing activities is -454.2 (as printed, no unit stated). This is operating cash flow of 2547.2 plus investing of -1641.6 plus financing of -1359.8.",
+      "claims": [
+        {
+          "text": "Net cash provided by operating activities in 2018 was 2547.2.",
+          "citations": [
+            "257"
+          ],
+          "quote": "operating activities | $2969.9 | $2547.2"
+        },
+        {
+          "text": "Cash used for investing activities in 2018 was -1641.6.",
+          "citations": [
+            "257"
+          ],
+          "quote": "investing activities | -2113.4 (2113.4) | -1641.6 (1641.6)"
+        },
+        {
+          "text": "Cash used for financing activities in 2018 was -1359.8.",
+          "citations": [
+            "257"
+          ],
+          "quote": "financing activities | -1370.5 (1370.5) | -1359.8 (1359.8)"
+        },
+        {
+          "text": "Summing the three 2018 activity figures gives a net cash flow of -454.2.",
+          "citations": [
+            "257"
+          ],
+          "quote": "operating activities | $2969.9 | $2547.2"
+        },
+        {
+          "text": "Cash provided by operating activities for 2018 was $2547.2.",
+          "citations": [
+            "257"
+          ],
+          "quote": "operating activities | $2969.9 | $2547.2"
+        },
+        {
+          "text": "Cash used for investing activities for 2018 was -1641.6.",
+          "citations": [
+            "257"
+          ],
+          "quote": "investing activities | -2113.4 (2113.4) | -1641.6 (1641.6)"
+        },
+        {
+          "text": "Cash used for financing activities for 2018 was -1359.8.",
+          "citations": [
+            "257"
+          ],
+          "quote": "financing activities | -1370.5 (1370.5) | -1359.8 (1359.8)"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": true,
+      "calculations": [
+        {
+          "id": "c1",
+          "label": "2018 net cash flow across operating, investing and financing activities",
+          "expression": "operating + investing + financing",
+          "inputs": [
+            {
+              "name": "operating",
+              "value": "2547.2",
+              "unit": "as printed (no unit stated)",
+              "chunk_id": "257"
+            },
+            {
+              "name": "investing",
+              "value": "-1641.6",
+              "unit": "as printed (no unit stated)",
+              "chunk_id": "257"
+            },
+            {
+              "name": "financing",
+              "value": "-1359.8",
+              "unit": "as printed (no unit stated)",
+              "chunk_id": "257"
+            }
+          ],
+          "params": {},
+          "unit": "as printed no unit stated",
+          "value": "-454.2",
+          "display": "-454.2 as printed no unit stated"
+        }
+      ],
+      "raw_calc_plan": "{\"status\": \"calculate\", \"answer\": \"\", \"claims\": [{\"text\": \"Cash provided by operating activities for 2018 was $2547.2.\", \"citations\": [\"257\"], \"quote\": \"operating activities | $2969.9 | $2547.2\"}, {\"text\": \"Cash used for investing activities for 2018 was -1641.6.\", \"citations\": [\"257\"], \"quote\": \"investing activities | -2113.4 (2113.4) | -1641.6 (1641.6)\"}, {\"text\": \"Cash used for financing activities for 2018 was -1359.8.\", \"citations\": [\"257\"], \"quote\": \"financing activities | -1370.5 (1370.5) | -1359.8 (1359.8)\"}], \"calculations\": [{\"id\": \"c1\", \"label\": \"2018 net cash flow across operating, investing and financing activities\", \"expression\": \"operating + investing + financing\", \"inputs\": [{\"name\": \"operating\", \"value\": \"2547.2\", \"unit\": \"as printed (no unit stated)\", \"chunk_id\": \"257\"}, {\"name\": \"investing\", \"value\": \"-1641.6\", \"unit\": \"as printed (no unit stated)\", \"chunk_id\": \"257\"}, {\"name\": \"financing\", \"value\": \"-1359.8\", \"unit\": \"as printed (no unit stated)\", \"chunk_id\": \"257\"}], \"unit\": \"as printed (no unit stated)\"}], \"abstain_reason\": null}",
+      "model_calls": 3,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": true,
+      "n_context_chunks": 4,
+      "retrieved": [
+        {
+          "chunk_id": 257,
+          "doc": "FINQA_APD_2019_P48",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.67016
+        },
+        {
+          "chunk_id": 258,
+          "doc": "FINQA_APD_2019_P48",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.669
+        },
+        {
+          "chunk_id": 256,
+          "doc": "FINQA_APD_2019_P48",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.64727
+        },
+        {
+          "chunk_id": 259,
+          "doc": "FINQA_APD_2019_P48",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.59432
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [
+            2018
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "FINQA_APD_2019_P48"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "net cash provided by operating activities investing financing cash flow total net change in cash",
+          "consolidated statements of cash flows net increase decrease in cash and cash equivalents operating investing financing activities",
+          "Net cash provided by operating activities was $X million in 2018, net cash used in investing activities was $X million and net cash used in financing activities was $X million, resulting in a net increase in cash of $X million"
+        ]
+      },
+      "tokens_in": 9832,
+      "tokens_out": 2155,
+      "cost_usd": 0.001463,
+      "cache_read_tokens": 7172,
+      "cache_write_tokens": 1922,
+      "latency_ms": {
+        "search": 1060,
+        "model": 9183,
+        "validate": 0,
+        "total": 10244
+      },
+      "answer_id": 26,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"The 2018 net cash flow across operating, investing and financing activities is -454.2 (as printed, no unit stated). This is operating cash flow of 2547.2 plus investing of -1641.6 plus financing of -1359.8.\", \"claims\": [{\"text\": \"Net cash provided by operating activities in 2018 was 2547.2.\", \"citations\": [\"257\"], \"quote\": \"operating activities | $2969.9 | $2547.2\"}, {\"text\": \"Cash used for investing activities in 2018 was -1641.6.\", \"citations\": [\"257\"], \"quote\": \"investing activities | -2113.4 (2113.4) | -1641.6 (1641.6)\"}, {\"text\": \"Cash used for financing activities in 2018 was -1359.8.\", \"citations\": [\"257\"], \"quote\": \"financing activities | -1370.5 (1370.5) | -1359.8 (1359.8)\"}, {\"text\": \"Summing the three 2018 activity figures gives a net cash flow of -454.2.\", \"citations\": [\"257\"], \"quote\": \"operating activities | $2969.9 | $2547.2\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "fq-APTV-2014-p49-1",
+      "type": "calculation",
+      "answerable": true,
+      "question": "what is the lowest return for the first month of the investment?",
+      "gold_answer": "-10.73%",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "At December 31, 2011 the automotive supplier peer group value was 89.27, the lowest of the three indices at that date.",
+      "claims": [
+        {
+          "text": "At December 31, 2011 the automotive supplier peer group value was 89.27, the lowest of the three indices at that date.",
+          "citations": [
+            "261"
+          ],
+          "quote": "automotive supplier peer group (3) | 100.00 | 89.27 | 110.41 | 166.46 | 178.05 |"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [
+        {
+          "code": "YEAR_UNSUPPORTED",
+          "message": "'2011' is not in the cited chunk(s) and is not a verified calculation",
+          "claim_index": 0,
+          "calc_index": null
+        }
+      ],
+      "auto_correct": false,
+      "calculations": [],
+      "raw_calc_plan": null,
+      "model_calls": 2,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": true,
+      "n_context_chunks": 3,
+      "retrieved": [
+        {
+          "chunk_id": 260,
+          "doc": "FINQA_APTV_2014_P49",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.71212
+        },
+        {
+          "chunk_id": 262,
+          "doc": "FINQA_APTV_2014_P49",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.39103
+        },
+        {
+          "chunk_id": 261,
+          "doc": "FINQA_APTV_2014_P49",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.34848
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "FINQA_APTV_2014_P49"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "lowest monthly return first month since inception worst month performance",
+          "performance table monthly returns since inception best and worst month total return financial highlights",
+          "The lowest monthly return during the period was X% in the first month following the initial investment."
+        ]
+      },
+      "tokens_in": 4058,
+      "tokens_out": 1155,
+      "cost_usd": 0.000774,
+      "cache_read_tokens": 2625,
+      "cache_write_tokens": 1076,
+      "latency_ms": {
+        "search": 1828,
+        "model": 4044,
+        "validate": 0,
+        "total": 5873
+      },
+      "answer_id": 27,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"The lowest value for the first month was the automotive supplier peer group's $89.27 at December 31, 2011, against a $100 base on November 17, 2011. The other two indices were above $100 at that date: Delphi at $100.98 and the S&P 500 at $100.80.\", \"claims\": [{\"text\": \"The investment base was $100 invested on November 17, 2011 (the first month of the performance graph).\", \"citations\": [\"260\"], \"quote\": \"$100 invested on 11/17/11 in our stock\"}, {\"text\": \"At December 31, 2011 the automotive supplier peer group value was 89.27, the lowest of the three indices at that date.\", \"citations\": [\"261\"], \"quote\": \"automotive supplier peer group (3) | 100.00 | 89.27 | 110.41 | 166.46 | 178.05 |\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "fq-AWK-2013-p132-1",
+      "type": "calculation",
+      "answerable": true,
+      "question": "based on the information provided what is the ratio of the post retirement benefit obligation to the service and interest one-point percentage increase",
+      "gold_answer": "9.81",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "The ratio of the other postretirement benefit obligation effect to the service and interest cost effect for a one-percentage-point increase is 9.81. The obligation effect is 72238 and the service and interest effect is 7367, as shown in the table.",
+      "claims": [
+        {
+          "text": "The effect of a one-percentage-point increase on the other postretirement benefit obligation is 72238.",
+          "citations": [
+            "270"
+          ],
+          "quote": "effect on other postretirement benefit obligation"
+        },
+        {
+          "text": "The effect of a one-percentage-point increase on the total of service and interest cost components is 7367.",
+          "citations": [
+            "270"
+          ],
+          "quote": "effect on total of service and interest cost components"
+        },
+        {
+          "text": "The effect on the other postretirement benefit obligation for a one-percentage-point increase is $72238.",
+          "citations": [
+            "270"
+          ],
+          "quote": "effect on other postretirement benefit obligation"
+        },
+        {
+          "text": "The effect on total of service and interest cost components for a one-percentage-point increase is $7367.",
+          "citations": [
+            "270"
+          ],
+          "quote": "effect on total of service and interest cost components"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": true,
+      "calculations": [
+        {
+          "id": "c1",
+          "label": "Ratio of postretirement benefit obligation effect to service and interest cost effect (one-point increase)",
+          "expression": "obligation_increase / service_interest_increase",
+          "inputs": [
+            {
+              "name": "obligation_increase",
+              "value": "72238",
+              "unit": "not stated",
+              "chunk_id": "270"
+            },
+            {
+              "name": "service_interest_increase",
+              "value": "7367",
+              "unit": "not stated",
+              "chunk_id": "270"
+            }
+          ],
+          "params": {},
+          "unit": "ratio",
+          "value": "9.805619655219220849735306095",
+          "display": "9.81"
+        }
+      ],
+      "raw_calc_plan": "{\"status\": \"calculate\", \"answer\": \"\", \"claims\": [{\"text\": \"The effect on the other postretirement benefit obligation for a one-percentage-point increase is $72238.\", \"citations\": [\"270\"], \"quote\": \"effect on other postretirement benefit obligation\"}, {\"text\": \"The effect on total of service and interest cost components for a one-percentage-point increase is $7367.\", \"citations\": [\"270\"], \"quote\": \"effect on total of service and interest cost components\"}], \"calculations\": [{\"id\": \"c1\", \"label\": \"Ratio of postretirement benefit obligation effect to service and interest cost effect (one-point increase)\", \"expression\": \"obligation_increase / service_interest_increase\", \"inputs\": [{\"name\": \"obligation_increase\", \"value\": \"72238\", \"unit\": \"not stated\", \"chunk_id\": \"270\"}, {\"name\": \"service_interest_increase\", \"value\": \"7367\", \"unit\": \"not stated\", \"chunk_id\": \"270\"}], \"unit\": \"ratio\"}], \"abstain_reason\": null}",
+      "model_calls": 3,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": true,
+      "n_context_chunks": 2,
+      "retrieved": [
+        {
+          "chunk_id": 270,
+          "doc": "FINQA_AWK_2013_P132",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.71212
+        },
+        {
+          "chunk_id": 269,
+          "doc": "FINQA_AWK_2013_P132",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.68182
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "FINQA_AWK_2013_P132"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "postretirement benefit obligation one percentage point increase health care cost trend rate service cost interest cost sensitivity",
+          "consolidated statements of operations postretirement benefit plans net periodic benefit cost service cost interest cost accumulated postretirement benefit obligation sensitivity table",
+          "a one percentage point increase in the assumed health care cost trend rate would increase the accumulated postretirement benefit obligation by $X and the service and interest cost components by $X"
+        ]
+      },
+      "tokens_in": 7565,
+      "tokens_out": 1573,
+      "cost_usd": 0.00102,
+      "cache_read_tokens": 6027,
+      "cache_write_tokens": 777,
+      "latency_ms": {
+        "search": 1883,
+        "model": 5549,
+        "validate": 0,
+        "total": 7433
+      },
+      "answer_id": 28,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"The ratio of the other postretirement benefit obligation effect to the service and interest cost effect for a one-percentage-point increase is 9.81. The obligation effect is 72238 and the service and interest effect is 7367, as shown in the table.\", \"claims\": [{\"text\": \"The effect of a one-percentage-point increase on the other postretirement benefit obligation is 72238.\", \"citations\": [\"270\"], \"quote\": \"effect on other postretirement benefit obligation\"}, {\"text\": \"The effect of a one-percentage-point increase on the total of service and interest cost components is 7367.\", \"citations\": [\"270\"], \"quote\": \"effect on total of service and interest cost components\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "fq-BDX-2018-p82-1",
+      "type": "calculation",
+      "answerable": true,
+      "question": "what was the average pension service cost from 2016 to 2018 in millions",
+      "gold_answer": "109",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "The average pension service cost over 2016 to 2018 was $109 million, based on service costs of $81 million (2016), $110 million (2017) and $136 million (2018).",
+      "claims": [
+        {
+          "text": "Pension service cost was $136 million in 2018, $110 million in 2017 and $81 million in 2016.",
+          "citations": [
+            "286"
+          ],
+          "quote": "service cost | $136 | $110 | $81"
+        },
+        {
+          "text": "BDX pension service cost was $136 million in 2018.",
+          "citations": [
+            "286"
+          ],
+          "quote": "service cost | $136 | $110 | $81"
+        },
+        {
+          "text": "BDX pension service cost was $110 million in 2017.",
+          "citations": [
+            "286"
+          ],
+          "quote": "service cost | $136 | $110 | $81"
+        },
+        {
+          "text": "BDX pension service cost was $81 million in 2016.",
+          "citations": [
+            "286"
+          ],
+          "quote": "service cost | $136 | $110 | $81"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": true,
+      "calculations": [
+        {
+          "id": "c1",
+          "label": "Average pension service cost, 2016 to 2018",
+          "expression": "avg(service_cost_2018, service_cost_2017, service_cost_2016)",
+          "inputs": [
+            {
+              "name": "service_cost_2018",
+              "value": "$136",
+              "unit": "USD millions",
+              "chunk_id": "286"
+            },
+            {
+              "name": "service_cost_2017",
+              "value": "$110",
+              "unit": "USD millions",
+              "chunk_id": "286"
+            },
+            {
+              "name": "service_cost_2016",
+              "value": "$81",
+              "unit": "USD millions",
+              "chunk_id": "286"
+            }
+          ],
+          "params": {},
+          "unit": "USD",
+          "value": "109000000",
+          "display": "$109 million"
+        }
+      ],
+      "raw_calc_plan": "{\"status\": \"calculate\", \"answer\": \"\", \"claims\": [{\"text\": \"BDX pension service cost was $136 million in 2018.\", \"citations\": [\"286\"], \"quote\": \"service cost | $136 | $110 | $81\"}, {\"text\": \"BDX pension service cost was $110 million in 2017.\", \"citations\": [\"286\"], \"quote\": \"service cost | $136 | $110 | $81\"}, {\"text\": \"BDX pension service cost was $81 million in 2016.\", \"citations\": [\"286\"], \"quote\": \"service cost | $136 | $110 | $81\"}], \"calculations\": [{\"id\": \"c1\", \"label\": \"Average pension service cost, 2016 to 2018\", \"expression\": \"avg(service_cost_2018, service_cost_2017, service_cost_2016)\", \"inputs\": [{\"name\": \"service_cost_2018\", \"value\": \"$136\", \"unit\": \"USD millions\", \"chunk_id\": \"286\"}, {\"name\": \"service_cost_2017\", \"value\": \"$110\", \"unit\": \"USD millions\", \"chunk_id\": \"286\"}, {\"name\": \"service_cost_2016\", \"value\": \"$81\", \"unit\": \"USD millions\", \"chunk_id\": \"286\"}], \"unit\": \"USD millions\"}], \"abstain_reason\": null}",
+      "model_calls": 3,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": true,
+      "n_context_chunks": 3,
+      "retrieved": [
+        {
+          "chunk_id": 286,
+          "doc": "FINQA_BDX_2018_P82",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.71212
+        },
+        {
+          "chunk_id": 287,
+          "doc": "FINQA_BDX_2018_P82",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.669
+        },
+        {
+          "chunk_id": 285,
+          "doc": "FINQA_BDX_2018_P82",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.62821
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [
+            2016,
+            2018
+          ],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "FINQA_BDX_2018_P82"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "pension service cost net periodic benefit cost defined benefit plans average 2016 2017 2018",
+          "consolidated statements of operations net periodic benefit cost service cost interest cost expected return on plan assets amortization",
+          "Service cost for defined benefit pension plans was $X million, $X million and $X million in 2018, 2017 and 2016, respectively."
+        ]
+      },
+      "tokens_in": 7931,
+      "tokens_out": 1140,
+      "cost_usd": 0.000828,
+      "cache_read_tokens": 6220,
+      "cache_write_tokens": 970,
+      "latency_ms": {
+        "search": 1026,
+        "model": 4813,
+        "validate": 0,
+        "total": 5839
+      },
+      "answer_id": 29,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"The average pension service cost over 2016 to 2018 was $109 million, based on service costs of $81 million (2016), $110 million (2017) and $136 million (2018).\", \"claims\": [{\"text\": \"Pension service cost was $136 million in 2018, $110 million in 2017 and $81 million in 2016.\", \"citations\": [\"286\"], \"quote\": \"service cost | $136 | $110 | $81\"}], \"calculations\": [], \"abstain_reason\": null}"
+    },
+    {
+      "question_id": "fq-BKR-2017-p103-1",
+      "type": "calculation",
+      "answerable": true,
+      "question": "what is the expense which relates to the acceleration of equity awards upon termination of employment of baker hughes employees as a percentage of stock based compensation expense?",
+      "gold_answer": "40.5%",
+      "status": "answered",
+      "raw_status": "answered",
+      "answer": "The expense relating to the acceleration of equity awards was 40.54% of 2017 stock-based compensation expense ($15 million of $37 million).",
+      "claims": [
+        {
+          "text": "Stock-based compensation expense was $37 million in 2017.",
+          "citations": [
+            "291"
+          ],
+          "quote": "stock based compensation expense was $37 million in 2017"
+        },
+        {
+          "text": "Of that amount, $15 million of expense relates to the acceleration of equity awards upon termination of employment of Baker Hughes employees with change in control agreements.",
+          "citations": [
+            "291"
+          ],
+          "quote": "$15 million of expense which relates to the acceleration of equity awards"
+        }
+      ],
+      "abstain_reason": null,
+      "issues": [],
+      "auto_correct": true,
+      "calculations": [
+        {
+          "id": "c1",
+          "label": "Acceleration expense as a percentage of stock-based compensation expense, 2017",
+          "expression": "acceleration / total_sbc",
+          "inputs": [
+            {
+              "name": "acceleration",
+              "value": "15",
+              "unit": "USD millions",
+              "chunk_id": "291"
+            },
+            {
+              "name": "total_sbc",
+              "value": "37",
+              "unit": "USD millions",
+              "chunk_id": "291"
+            }
+          ],
+          "params": {},
+          "unit": "percent",
+          "value": "0.4054054054054054054054054054",
+          "display": "40.54%"
+        }
+      ],
+      "raw_calc_plan": "{\"status\": \"calculate\", \"answer\": \"\", \"claims\": [{\"text\": \"Stock-based compensation expense was $37 million in 2017.\", \"citations\": [\"291\"], \"quote\": \"stock based compensation expense was $37 million in 2017\"}, {\"text\": \"Of that amount, $15 million of expense relates to the acceleration of equity awards upon termination of employment of Baker Hughes employees with change in control agreements.\", \"citations\": [\"291\"], \"quote\": \"included in this amount is $15 million of expense which relates to the acceleration\"}], \"calculations\": [{\"id\": \"c1\", \"label\": \"Acceleration expense as a percentage of stock-based compensation expense, 2017\", \"expression\": \"acceleration / total_sbc\", \"inputs\": [{\"name\": \"acceleration\", \"value\": \"15\", \"unit\": \"USD millions\", \"chunk_id\": \"291\"}, {\"name\": \"total_sbc\", \"value\": \"37\", \"unit\": \"USD millions\", \"chunk_id\": \"291\"}], \"unit\": \"percent\"}], \"abstain_reason\": null}",
+      "model_calls": 3,
+      "evidence_ranks_in_context": [
+        1
+      ],
+      "passage_ranks_in_context": [
+        1
+      ],
+      "answer_key_rank_in_context": null,
+      "cites_gold_page": true,
+      "n_context_chunks": 3,
+      "retrieved": [
+        {
+          "chunk_id": 291,
+          "doc": "FINQA_BKR_2017_P103",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.70455
+        },
+        {
+          "chunk_id": 290,
+          "doc": "FINQA_BKR_2017_P103",
+          "page_start": null,
+          "page_end": null,
+          "type": "text",
+          "score": 0.68939
+        },
+        {
+          "chunk_id": 292,
+          "doc": "FINQA_BKR_2017_P103",
+          "page_start": null,
+          "page_end": null,
+          "type": "table",
+          "score": 0.30769
+        }
+      ],
+      "filters": {
+        "parsed": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": []
+        },
+        "applied": {
+          "tickers": [],
+          "fiscal_years": [],
+          "form_types": [],
+          "doc_keys": [
+            "FINQA_BKR_2017_P103"
+          ]
+        },
+        "year_relaxed": false,
+        "extra_queries": [
+          "accelerated vesting equity awards termination of employment restructuring charge stock-based compensation expense percentage",
+          "consolidated statements of income stock-based compensation expense restructuring and separation costs accelerated vesting of equity awards notes to consolidated financial statements",
+          "Expense related to accelerated vesting of equity awards upon termination of employment was $X million, representing X% of total stock-based compensation expense"
+        ]
+      },
+      "tokens_in": 8881,
+      "tokens_out": 1174,
+      "cost_usd": 0.00091,
+      "cache_read_tokens": 6672,
+      "cache_write_tokens": 1422,
+      "latency_ms": {
+        "search": 1467,
+        "model": 4601,
+        "validate": 0,
+        "total": 6069
+      },
+      "answer_id": 30,
+      "raw_model_output": "{\"status\": \"answered\", \"answer\": \"The expense relating to the acceleration of equity awards was 40.54% of 2017 stock-based compensation expense ($15 million of $37 million).\", \"claims\": [{\"text\": \"Stock-based compensation expense was $37 million in 2017.\", \"citations\": [\"291\"], \"quote\": \"stock based compensation expense was $37 million in 2017\"}, {\"text\": \"Of that amount, $15 million of expense relates to the acceleration of equity awards upon termination of employment of Baker Hughes employees with change in control agreements.\", \"citations\": [\"291\"], \"quote\": \"$15 million of expense which relates to the acceleration of equity awards\"}], \"calculations\": [], \"abstain_reason\": null}"
+    }
+  ],
+  "split": "dev",
+  "tag": ""
+}
