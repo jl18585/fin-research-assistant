@@ -1,15 +1,14 @@
 {
-  "note": "Pilot to measure the cost per question before asking for a budget: the default fixed pipeline on the first 30 of the 150 FinQA development questions (eval/testset/ext_finqa.jsonl, split dev), each with its page named. One round. Spend cap 0.10 USD; inside the project's overall estimate (about 5.28 of 6 USD spent). The holdout split is not touched.",
-  "label": "ext-finqa-pilot",
+  "note": "Plan A (approved 2026-11-25, project cap 8.2 USD), step 1: the default fixed pipeline on the 150 FinQA development questions (eval/testset/ext_finqa.jsonl, split dev), each with its page named. One round. Spend cap 0.25 USD. The holdout split is not touched.",
+  "label": "ext-finqa-dev",
   "corpus": "corpus/ext_finqa.json",
   "testset": "eval/testset/ext_finqa.jsonl",
   "split": "dev",
-  "limit": 30,
   "pipelines": [
     "v3-fixed-k20-haiku55"
   ],
   "embedder": "fastembed",
-  "budget_usd": 0.1,
+  "budget_usd": 0.25,
   "repeats": 1,
   "retrieval_configs": [
     "hybrid-bm25-rrf10-report-x-st-multi"
