@@ -1,0 +1,9 @@
+code=cd54c2a838aa8ef55fec5bbbb7050d7a676fd596 dirty_files=0 out=/home/runner/work/_temp/data/results/20261125T182651Z_cd54c2a corpus=ext_financebench.json testset=ext_financebench.jsonl split=exposed embedder=fastembed pipelines=[]
+Traceback (most recent call last):
+  File "/home/runner/work/fin-research-assistant/fin-research-assistant/scripts/fetch_corpus.py", line 165, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/runner/work/fin-research-assistant/fin-research-assistant/scripts/fetch_corpus.py", line 151, in main
+    else _from_github(src["repo"], src["commit"], doc["source_path"]))
+                      ~~~^^^^^^^^
+KeyError: 'repo'
