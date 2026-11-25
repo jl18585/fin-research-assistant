@@ -1,0 +1,203 @@
+{"documents": 2, "succeeded": 2, "failed": 0, "not_finished": 0, "megabytes": 9.8, "seconds": 7.3}
+{"model_timeout": true, "database_down": true, "database_down_during_ingest": true, "unacceptable_files": true, "worker_killed": true}
+{
+ "env": {
+  "FRA_DATABASE_URL": "postgresql://fra:fra@toxiproxy:5433/fra",
+  "FRA_LLM": "anthropic",
+  "FRA_ANTHROPIC_URL": "http://fakemodel:9000/v1/messages",
+  "FRA_LLM_TIMEOUT_SECONDS": "3",
+  "FRA_LLM_MAX_ATTEMPTS": "2",
+  "FRA_JOB_TIMEOUT_SECONDS": "20",
+  "FRA_MAX_UPLOAD_MB": "8",
+  "FRA_CACHE": "0"
+ },
+ "faults": {
+  "model_timeout": {
+   "injected": "the model endpoint accepts requests and never answers (client timeout 3 s, 2 attempts)",
+   "expected": "after the retries an explicit error (504 model_timeout), no connection left hanging, no partial answer; answers again once the endpoint does",
+   "during": {
+    "requests": 8,
+    "by_outcome": {
+     "504 model_timeout": 8
+    },
+    "error_rate": 1.0,
+    "latency_s": {
+     "median": 8.07,
+     "max": 8.07
+    }
+   },
+   "seconds_until_answering_again": 0.05,
+   "after": {
+    "requests": 323,
+    "by_outcome": {
+     "200": 323
+    },
+    "error_rate": 0.0,
+    "latency_s": {
+     "median": 0.07,
+     "max": 0.15
+    }
+   },
+   "rate_limited_and_server_error": {
+    "429": [
+     503,
+     "model_rate_limited",
+     false
+    ],
+    "500": [
+     502,
+     "model_unavailable",
+     false
+    ]
+   },
+   "ok": true,
+   "answered_rows_without_validation": 0,
+   "failed_rows_with_answer_text": 0
+  },
+  "database_down": {
+   "injected": "Toxiproxy stops forwarding to PostgreSQL for about 15 s (existing connections are closed, new ones refused)",
+   "expected": "requests fail fast with 503 database_unavailable, /healthz reports it; after the connection is back, requests succeed without a restart",
+   "healthz_during": 503,
+   "during": {
+    "requests": 3865,
+    "by_outcome": {
+     "503 database_unavailable": 3865
+    },
+    "error_rate": 1.0,
+    "latency_s": {
+     "median": 0.01,
+     "max": 0.02
+    }
+   },
+   "seconds_cut": 24.1,
+   "seconds_until_answering_again": 0.04,
+   "after": {
+    "requests": 320,
+    "by_outcome": {
+     "200": 320
+    },
+    "error_rate": 0.0,
+    "latency_s": {
+     "median": 0.07,
+     "max": 0.13
+    }
+   },
+   "ok": true
+  },
+  "database_down_during_ingest": {
+   "injected": "the same cut for 6 s while the worker is ingesting PEPSICO_2020_10K (4828 KB)",
+   "expected": "the job is retried after the connection is back and succeeds; the document and its chunks exist once",
+   "job_state_when_cut": "running",
+   "job": {
+    "id": 3,
+    "kind": "parse",
+    "status": "succeeded",
+    "attempts": 2,
+    "max_attempts": 3,
+    "error": null,
+    "document_id": 3,
+    "created_at": "2026-11-25T00:22:32.111984+00:00",
+    "started_at": "2026-11-25T00:22:41.100339+00:00",
+    "finished_at": "2026-11-25T00:22:43.432120+00:00"
+   },
+   "rows": {
+    "documents": 1,
+    "chunks": 298,
+    "distinct_chunk_seq": 298,
+    "parse_jobs": 1,
+    "status": "ready"
+   },
+   "ok": true
+  },
+  "unacceptable_files": {
+   "injected": "an empty file, a file over the size limit, HTML named .pdf, a password-protected PDF",
+   "expected": "plan: job failed with a readable reason, other jobs unaffected.  Here the first three are refused at upload (4xx with a reason, no job); the encrypted PDF is accepted and its job fails with the reason",
+   "observed": {
+    "empty_file": [
+     422,
+     "empty_file"
+    ],
+    "over_the_size_limit_8MB": [
+     413,
+     "file_too_large"
+    ],
+    "html_named_pdf": [
+     415,
+     "content_does_not_match_extension"
+    ],
+    "encrypted_pdf": {
+     "upload": 202,
+     "job_status": "failed",
+     "attempts": 1,
+     "error": "PdfminerException: PDFPasswordIncorrect",
+     "valid_file_sent_alongside": "succeeded"
+    }
+   },
+   "ok": true
+  },
+  "worker_killed": {
+   "injected": "SIGKILL to the worker container while it is ingesting a filing (job time limit 20 s)",
+   "expected": "the job is taken up again and the filing is ingested exactly once",
+   "attempts_to_catch_a_running_job": 1,
+   "doc_key": "VERIZON_2022_10K",
+   "kilobytes": 4915,
+   "job_after_kill": "running",
+   "rows_right_after_kill": {
+    "documents": 1,
+    "chunks": 0,
+    "distinct_chunk_seq": 0,
+    "parse_jobs": 1,
+    "status": "processing"
+   },
+   "job": {
+    "id": 6,
+    "kind": "parse",
+    "status": "succeeded",
+    "attempts": 2,
+    "max_attempts": 3,
+    "error": null,
+    "document_id": 6,
+    "created_at": "2026-11-25T00:22:45.746433+00:00",
+    "started_at": "2026-11-25T00:23:08.923703+00:00",
+    "finished_at": "2026-11-25T00:23:11.630798+00:00"
+   },
+   "seconds_from_kill_to_succeeded": 25.2,
+   "rows": {
+    "documents": 1,
+    "chunks": 344,
+    "distinct_chunk_seq": 344,
+    "parse_jobs": 1,
+    "status": "ready"
+   },
+   "ok": true
+  }
+ },
+ "compose_up_seconds": 56.1,
+ "baseline": {
+  "requests": 334,
+  "by_outcome": {
+   "200": 334
+  },
+  "error_rate": 0.0,
+  "latency_s": {
+   "median": 0.07,
+   "max": 0.17
+  }
+ },
+ "final_probe": {
+  "requests": 317,
+  "by_outcome": {
+   "200": 317
+  },
+  "error_rate": 0.0,
+  "latency_s": {
+   "median": 0.06,
+   "max": 0.12
+  }
+ },
+ "job_counts": [
+  "failed=1",
+  "succeeded=5"
+ ],
+ "ok": true
+}

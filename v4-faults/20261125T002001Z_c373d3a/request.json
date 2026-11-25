@@ -1,0 +1,5 @@
+{
+  "note": "V4a fault injection (plan A7): model endpoint hanging (and 429 / 500), database cut off (idle and during an ingest), unacceptable files, worker killed mid-ingest. PostgreSQL behind Toxiproxy; a stand-in model endpoint behind the service's real HTTP client. No model spend. The load-test request that ran before this one is kept as runs/service/load-request-5c98b79.json.",
+  "kind": "faults",
+  "label": "v4-faults"
+}

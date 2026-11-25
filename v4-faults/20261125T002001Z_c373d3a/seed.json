@@ -1,0 +1,32 @@
+{
+ "documents": 2,
+ "succeeded": 2,
+ "failed": 0,
+ "not_finished": 0,
+ "megabytes": 9.8,
+ "seconds": 7.3,
+ "jobs": [
+  {
+   "doc_key": "PEPSICO_2022_10K",
+   "bytes": 4988212,
+   "created": true,
+   "uploaded_at": 0.1,
+   "job_id": 1,
+   "status": "succeeded",
+   "attempts": 1,
+   "error": null,
+   "done_at": 3.3
+  },
+  {
+   "doc_key": "PEPSICO_2021_10K",
+   "bytes": 4833146,
+   "created": true,
+   "uploaded_at": 0.1,
+   "job_id": 2,
+   "status": "succeeded",
+   "attempts": 1,
+   "error": null,
+   "done_at": 6.3
+  }
+ ]
+}
