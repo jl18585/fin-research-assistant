@@ -1,0 +1,14 @@
+{
+  "note": "No model, no cost: FinanceBench filings fetched, parsed, ingested and embedded in CI; retrieval evaluated only on the one question marked 'exposed'. Fourth attempt. The third ingested 69 of 69 filings (21,622 chunks, repeat ingest added nothing) and then stopped at the page-alignment check, which demanded that page + 1 be the best match for every evidence item; one item of an earnings release matches page + 2 slightly better while page + 1 still holds 0.755 of its text. The check now tests the score at + 1. Embedding 21,622 chunks is expected to take about an hour.",
+  "label": "ext-financebench-check",
+  "corpus": "corpus/ext_financebench.json",
+  "testset": "eval/testset/ext_financebench.jsonl",
+  "split": "exposed",
+  "pipelines": [],
+  "embedder": "fastembed",
+  "budget_usd": 0.0,
+  "repeats": 1,
+  "retrieval_configs": [
+    "hybrid-bm25-rrf10-report-x-st-multi"
+  ]
+}

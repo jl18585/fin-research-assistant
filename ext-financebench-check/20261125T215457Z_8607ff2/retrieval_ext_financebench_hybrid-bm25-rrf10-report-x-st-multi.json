@@ -1,0 +1,222 @@
+{
+  "run_id": 1,
+  "config": "hybrid-bm25-rrf10-report-x-st-multi",
+  "settings": {
+    "mode": "hybrid",
+    "use_filters": true,
+    "k": 50,
+    "candidates": 50,
+    "rrf_k": 10,
+    "normalization": 0,
+    "relax_year": true,
+    "ranker": "bm25",
+    "scope": "report",
+    "dense": "chunk",
+    "expand": true,
+    "rerank": null,
+    "rerank_candidates": 50,
+    "statements": true,
+    "statement_docs": 6,
+    "across_filings": true,
+    "docs": [],
+    "per_doc": true
+  },
+  "embedding_model": "BAAI/bge-small-en-v1.5 (fastembed 0.9.1)",
+  "git_sha": "8607ff22cf107b161ad64145248d7676cd2c341a",
+  "git_dirty": false,
+  "testset": "ext_financebench.jsonl",
+  "testset_sha256": "f2f140af2758f52486a57c8b46a24a2c595c79e2148681f017f310a70efe8558",
+  "corpus_version": "ext-financebench-1.0",
+  "db_backend": "psycopg",
+  "summary": {
+    "n_questions": 1,
+    "n_answerable": 1,
+    "passage": {
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "recall@50": 1.0
+    },
+    "any": {
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "recall@50": 1.0
+    },
+    "all": {
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "recall@50": 1.0
+    },
+    "by_type_passage": {
+      "calculation": {
+        "n": 1,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "recall@20": 1.0,
+        "recall@50": 1.0
+      }
+    },
+    "by_type_any": {
+      "calculation": {
+        "n": 1,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "recall@20": 1.0,
+        "recall@50": 1.0
+      }
+    },
+    "answer_keys": {
+      "n": 0,
+      "recall@5": null,
+      "recall@10": null,
+      "recall@20": null,
+      "recall@50": null
+    },
+    "by_type_answer_keys": {},
+    "answer_keys_without_screened": {
+      "n": 0,
+      "recall@5": null,
+      "recall@10": null,
+      "recall@20": null,
+      "recall@50": null
+    },
+    "passage_without_screened": {
+      "n": 1,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "recall@20": 1.0,
+      "recall@50": 1.0
+    },
+    "unanswerable_with_zero_hits": 0,
+    "n_unanswerable": 0,
+    "median_latency_ms": 1238.3
+  },
+  "per_question": [
+    {
+      "question_id": "fbx-00005",
+      "type": "calculation",
+      "answerable": true,
+      "n_hits": 51,
+      "evidence_ranks": [
+        4
+      ],
+      "passage_ranks": [
+        4
+      ],
+      "best_rank": 4,
+      "worst_rank": 4,
+      "best_passage_rank": 4,
+      "has_answer_keys": false,
+      "screened": false,
+      "answer_key_rank": null,
+      "filters": {
+        "tickers": [],
+        "fiscal_years": [],
+        "form_types": [],
+        "doc_keys": [
+          "CORNING_2022_10K"
+        ],
+        "year_relaxed": false
+      },
+      "latency_ms": 1238.3,
+      "top": [
+        {
+          "chunk_id": 9289,
+          "doc": "CORNING_2022_10K",
+          "page": 58,
+          "type": "table",
+          "score": 0.0
+        },
+        {
+          "chunk_id": 9294,
+          "doc": "CORNING_2022_10K",
+          "page": 61,
+          "type": "table",
+          "score": 0.0
+        },
+        {
+          "chunk_id": 9229,
+          "doc": "CORNING_2022_10K",
+          "page": 34,
+          "type": "table",
+          "score": 0.54132
+        },
+        {
+          "chunk_id": 9293,
+          "doc": "CORNING_2022_10K",
+          "page": 60,
+          "type": "table",
+          "score": 0.46373
+        },
+        {
+          "chunk_id": 9380,
+          "doc": "CORNING_2022_10K",
+          "page": 92,
+          "type": "table",
+          "score": 0.35174
+        }
+      ],
+      "top_ids": [
+        9289,
+        9294,
+        9229,
+        9293,
+        9380,
+        9336,
+        9306,
+        9413,
+        9303,
+        9352,
+        9228,
+        9237,
+        9350,
+        9232,
+        9337,
+        9299,
+        9349,
+        9385,
+        9239,
+        9244,
+        9298,
+        9230,
+        9327,
+        9408,
+        9234,
+        9241,
+        9376,
+        9309,
+        9386,
+        9315,
+        9231,
+        9297,
+        9195,
+        9304,
+        9204,
+        9235,
+        9184,
+        9152,
+        9165,
+        9470,
+        9210,
+        9302,
+        9344,
+        9375,
+        9310,
+        9209,
+        9296,
+        9329,
+        9374,
+        9406,
+        9379
+      ],
+      "extra_queries": [
+        "working capital total current assets less total current liabilities liquidity capital resources",
+        "consolidated balance sheets total current assets total current liabilities accounts receivable inventories accounts payable",
+        "Working capital was $X billion at December 31, 2022 compared with $X billion at December 31, 2021, with total current assets of $X billion and total current liabilities of $X billion"
+      ]
+    }
+  ],
+  "split": "exposed"
+}

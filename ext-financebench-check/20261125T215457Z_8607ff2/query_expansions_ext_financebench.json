@@ -1,0 +1,18 @@
+{
+  "usage": {
+    "model": "claude-haiku-5-5",
+    "prompt_version": "x1",
+    "calls": 1,
+    "unusable_replies": 0,
+    "tokens_in": 347,
+    "tokens_out": 127,
+    "cost_usd": 9.8e-05
+  },
+  "queries": {
+    "Does Corning have positive working capital based on FY2022 data? If working capital is not a useful or relevant metric for this company, then please state that and explain why.": [
+      "working capital total current assets less total current liabilities liquidity capital resources",
+      "consolidated balance sheets total current assets total current liabilities accounts receivable inventories accounts payable",
+      "Working capital was $X billion at December 31, 2022 compared with $X billion at December 31, 2021, with total current assets of $X billion and total current liabilities of $X billion"
+    ]
+  }
+}
