@@ -1,211 +1,211 @@
-# V0a 交付报告：真实财报的解析、入库与关键词检索
+# V0a delivery report: parsing, ingest and keyword retrieval on real filings
 
-日期：2026-11-23（美东）。代码：`dev` 分支 `4870c5b`。运行记录：`20261124T010502Z_4870c5b`。
+Date: 2026-11-23 (US Eastern). Code: branch `dev`, `4870c5b`. Run record: `20261124T010502Z_4870c5b`.
 
-V0 的验收条件见 `docs/version-plan.md`。本报告覆盖 V0 中不需要模型的部分；V0 整体**尚未验收**，
-原因见第 2 节和第 7 节。
+V0's acceptance conditions are in `docs/version-plan.md`. This report covers the part of V0 that needs no model; V0 as a whole is **not yet accepted**,
+for the reasons in sections 2 and 7.
 
-## 1. 目标与范围
+## 1. Goal and scope
 
-第一次在真实财报上运行。要回答的问题：表格、单位说明、页码、期间这四个高风险环节，在真实 10-K 上到底会出什么问题。
+The first run on real filings. The question to answer: for the four high-risk parts — tables, unit captions, page numbers and periods — what actually goes wrong on real 10-Ks.
 
-本次承诺：3 份 FinanceBench 10-K PDF 的解析 → 切分 → PostgreSQL 入库 → 全文检索 → Recall 评估，一条命令从空库跑完，结果可追溯到 commit。
+Promised this time: for 3 FinanceBench 10-K PDFs, parsing → chunking → PostgreSQL ingest → full-text search → Recall evaluation, run with one command from an empty database, with results traceable to a commit.
 
-本次不含：向量检索与混合检索、模型生成、答案评估、10-Q HTML 路径。
+Not included this time: vector and hybrid retrieval, model generation, answer evaluation, the 10-Q HTML path.
 
-## 2. 完成状态与交付物
+## 2. Completion status and deliverables
 
-| V0 验收项 | 状态 | 说明 |
+| V0 acceptance item | Status | Notes |
 |---|---|---|
-| V0-1 一条命令跑完全流程 | 部分 | `scripts/run_v0_offline.sh` 从空库跑到检索评估；生成与验证环节未接入；只在开发机上跑过，没有在另一台全新机器上验证 |
-| V0-2 4 份文件全部解析入库 | 部分 | 3 / 3 份 PDF 入库，解析失败 0；第 4 份（10-Q HTML）没有取到，EDGAR 在开发机上不可达 |
-| V0-3 抽 10 张表：无切断，≥ 9 张带单位 | **未通过** | 10 张里 1 张被切断；单位 9 / 9（第 10 张是百分比表，原文无单位） |
-| V0-4 页码与 FinanceBench 证据页一致 | 通过 | 23 / 23 条证据对齐；FinanceBench 从 0 计，本库从 1 计 |
-| V0-5 重复入库不新增行 | 通过 | 第二遍 3 份全部跳过，文档 3 行、块 1162 行不变 |
-| V0-6 结果可追溯 | 部分 | commit、测试集 sha256、语料版本、检索配置写入 `eval_runs`；模型版本与向量模型版本尚无 |
-| V0-7 所有答案经过验证器 | 未开始 | 没有生成环节 |
-| V0-8 Recall@10、正确率、拒答率、延迟、token | 部分 | 只有关键词检索的 Recall 与检索延迟 |
-| V0-9 20 题逐题核对、失败归因 | 部分 | 只对检索未命中的题做了归因 |
+| V0-1 the whole pipeline in one command | partial | `scripts/run_v0_offline.sh` runs from an empty database to retrieval evaluation; the generation and validation steps are not connected; run on the development machine only, not verified on another fresh machine |
+| V0-2 all 4 filings parsed and ingested | partial | 3 / 3 PDFs ingested, 0 parse failures; the 4th (the 10-Q HTML) could not be fetched, EDGAR being unreachable from the development machine |
+| V0-3 a sample of 10 tables: none cut apart, ≥ 9 with a unit | **fail** | 1 of the 10 is cut apart; units 9 / 9 (the 10th is a percentage table with no unit in the source) |
+| V0-4 page numbers match FinanceBench evidence pages | pass | 23 / 23 evidence items align; FinanceBench counts from 0, this database from 1 |
+| V0-5 repeat ingest adds no rows | pass | on the second pass all 3 are skipped; 3 document rows and 1162 chunk rows unchanged |
+| V0-6 results traceable | partial | commit, test-set sha256, corpus version and retrieval configuration are written to `eval_runs`; model version and embedding-model version not yet there |
+| V0-7 every answer passes the validator | not started | there is no generation step |
+| V0-8 Recall@10, accuracy, abstention rate, latency, tokens | partial | only the Recall and retrieval latency of keyword retrieval |
+| V0-9 20 questions checked one by one, failures attributed | partial | attribution done only for the questions retrieval missed |
 
-交付物：
+Deliverables:
 
-- 代码：`app/ingest/pdf_parser.py`、`tables.py`、`pipeline.py`；`app/db/`（迁移、客户端）；`app/retrieval/keyword.py`；`eval/run_retrieval_eval.py`；`scripts/` 下 5 个脚本。
-- 数据：`corpus/v0.json`（3 份文件的来源、固定 commit、sha256）；`eval/testset/v0.jsonl`（20 题）。
-- 结果文件（Drive `fin-research-assistant/results/`）：`v0_offline_20261124T010502Z_4870c5b.tar.gz`，sha256 `d1133d62…754c81`，内含入库统计、页码对齐、三组检索结果、10 张表的抽样原文。
-- 测试：195 个（上一版 163 个）。本机 195 通过（含 6 个数据库集成测试，psql 后端）；CI 在 Python 3.11 / 3.13 上通过，集成测试在 psycopg 与 psql 两种后端各跑一遍，pgvector 0.8.7 的迁移实际执行成功。
+- Code: `app/ingest/pdf_parser.py`, `tables.py`, `pipeline.py`; `app/db/` (migrations, client); `app/retrieval/keyword.py`; `eval/run_retrieval_eval.py`; 5 scripts under `scripts/`.
+- Data: `corpus/v0.json` (the source, pinned commit and sha256 of the 3 filings); `eval/testset/v0.jsonl` (20 questions).
+- Result file (Drive `fin-research-assistant/results/`): `v0_offline_20261124T010502Z_4870c5b.tar.gz`, sha256 `d1133d62…754c81`, containing the ingest statistics, the page alignment, three sets of retrieval results and the sampled text of 10 tables.
+- Tests: 195 (163 in the previous version). On this machine 195 pass (including 6 database integration tests, psql backend); CI passes on Python 3.11 / 3.13, the integration tests run once on each of the psycopg and psql backends, and the pgvector 0.8.7 migration actually executes successfully.
 
-## 3. 实现与关键选择
+## 3. Implementation and key choices
 
-**PDF 解析用 pdfplumber，不是方案写的 PyMuPDF / Docling。** 开发机装不了新包，pdfplumber 是已有的。这三份 PDF 的表格都画了底色矩形，按矩形找表是可行的。PyMuPDF 与 Docling 的对比（R1.2）没有做，留到有外网的环境。
+**PDF parsing uses pdfplumber, not the PyMuPDF / Docling the plan names.** New packages cannot be installed on the development machine, and pdfplumber was already there. The tables in these three PDFs all have shaded rectangles drawn behind them, so finding tables by rectangles is workable. The comparison with PyMuPDF and Docling (R1.2) was not done and is left for an environment with outbound network.
 
-**表格的列头和单位大多在表格框线之外**，所以每张表额外做三件事：
+**A table's column headers and unit mostly lie outside the table's ruled frame**, so three extra things are done for each table:
 
-1. 取表格正上方的短段落作为标题。
-2. 按横坐标把上方的文字放到各列上，重建列头（"December 31, 2022 | December 25, 2021"）。
-3. 找单位说明，依次在：标题与列头 → 表内前几行 → 本页表格上方 → 本页表格下方 → 本章节此前声明的单位。来源记在 `meta.unit_source`；后三种情况会在块里加一行方括号说明，标明这是从别处继承的。
+1. The short paragraph directly above the table is taken as its title.
+2. The text above is placed onto the columns by horizontal coordinate, reconstructing the column headers ("December 31, 2022 | December 25, 2021").
+3. The unit caption is looked for, in order, in: the title and column headers → the first rows inside the table → above the table on this page → below the table on this page → a unit declared earlier in this section. The source is recorded in `meta.unit_source`; in the last three cases a bracketed line is added to the chunk stating that the unit is inherited from elsewhere.
 
-**单元格合并规则**：`$`、`)`、`%` 各占一格是常态。合并时，同一行里两个带数字的单元格永远不并到一列，避免两个期间的数被拼在一起。
+**Cell-merging rule**: `$`, `)` and `%` each occupying a cell of their own is the norm. When merging, two cells in the same row that both hold numbers are never merged into one column, so that the figures of two periods are not joined together.
 
-**数据库**：表结构按方案第 4 节一次建全（8 张表 + `companies`），用带版本记录的 SQL 迁移文件，没有用 Alembic（未安装）。迁移是普通 SQL，之后可由 Alembic 直接执行。pgvector 放在单独的迁移里，服务器没有该扩展时跳过并报告。
+**Database**: the schema is built complete in one go following section 4 of the plan (8 tables + `companies`), with versioned SQL migration files, without Alembic (not installed). The migrations are plain SQL and can later be executed by Alembic directly. pgvector is in a separate migration, which is skipped and reported when the server lacks the extension.
 
-**数据库客户端有两个后端**：psycopg（服务与 CI 用）和 psql 命令行（开发机没有任何 Python 驱动）。SQL 只写一份。psql 后端不拼接 SQL 字符串，参数通过 psql 变量传入，由 psql 自己做转义。
+**The database client has two backends**: psycopg (for the service and CI) and the psql command line (the development machine has no Python driver at all). The SQL is written once. The psql backend does not concatenate SQL strings; parameters are passed through psql variables and psql does the escaping itself.
 
-**入库幂等**：先按 sha256 查；文档行先写成 `processing`，块写完才改 `ready`。中途失败留下的行在下次运行时清理重做。同一报告换了内容则 `version + 1`。
+**Idempotent ingest**: look up by sha256 first; the document row is first written as `processing` and changed to `ready` only when the chunks are written. Rows left by a failure midway are cleaned up and redone on the next run. If the same report comes with different content, `version + 1`.
 
-**关键词检索**：问题的词干用 OR 连接，`ts_rank` 排序。它没有逆文档频率，不是 BM25。
+**Keyword retrieval**: the stems of the question's words are joined with OR and ranked by `ts_rank`. It has no inverse document frequency and is not BM25.
 
-## 4. 问题与解决过程
+## 4. Problems and how they were solved
 
-### 4.1 American Express 整份文件入库失败
+### 4.1 Ingest of the whole American Express filing failed
 
-- 现象：第一次运行，AmEx 的 500 个块全部写入失败，`COPY` 报错。
-- 根因：第 176–183、248–251 页（附件部分）的字体里，"ti" 等连字没有 Unicode 映射，抽出来是 `\x00`。PostgreSQL 的 text 类型不能存 NUL。证据：`'Sec\x00on 4. Deferral Elec\x00ons'`。
-- 解决：解析时把无映射字符替换为 U+FFFD，并在 `parse_stats.pages_with_unmapped_glyphs` 记录页码。
-- 验证：AmEx 507 块入库；12 页被标记。
-- 遗留：这 12 页上的词是残缺的（"Sec�on"），关键词检索搜不到。都在附件里，暂不处理。
+- Symptom: on the first run all 500 chunks of AmEx failed to write, with an error from `COPY`.
+- Root cause: in the fonts of pages 176–183 and 248–251 (the exhibits), ligatures such as "ti" have no Unicode mapping and are extracted as `\x00`. PostgreSQL's text type cannot store NUL. Evidence: `'Sec\x00on 4. Deferral Elec\x00ons'`.
+- Solution: unmapped characters are replaced with U+FFFD during parsing, and the page numbers are recorded in `parse_stats.pages_with_unmapped_glyphs`.
+- Verification: 507 AmEx chunks ingested; 12 pages flagged.
+- Remaining: the words on these 12 pages are mutilated ("Sec�on") and keyword search cannot find them. They are all in the exhibits; not dealt with for now.
 
-### 4.2 隔行底色的表被拆成单行，整表落进正文
+### 4.2 Tables with alternate-row shading were split into single rows and the whole table fell into body text
 
-- 现象：AMD 第 75、78 页等处的表没有被识别，数字以流水文字的形式进了正文块。三份文件共 67 个候选表被丢弃。
-- 根因：这类表只给奇数行画底色。按矩形找表时，每个有底色的行被当成一张单行表，中间的行没有矩形。
-- 解决：横向范围相同、纵向相邻的单行候选合并成一个区域，向上下扩展到相邻的数字行，再用有底色行的列边界把所有行重新分列。
-- 验证：被丢弃的候选从 67 降到 3；AMD 第 78 页第二张表恢复为 7 行 5 列。
-- 遗留：合并出的表有两类瑕疵，见 4.5 的第 8、10 号样本。
+- Symptom: tables on AMD's pages 75 and 78 and elsewhere were not recognised, and their numbers went into body chunks as running text. 67 candidate tables in the three filings were discarded.
+- Root cause: tables of this kind shade only the odd rows. When finding tables by rectangles, each shaded row was taken as a single-row table, and the rows in between have no rectangle.
+- Solution: single-row candidates with the same horizontal extent that are vertically adjacent are merged into one region, extended up and down to adjacent rows of numbers, and all rows are then re-split into columns using the column boundaries of the shaded rows.
+- Verification: discarded candidates fell from 67 to 3; the second table on AMD's page 78 is restored as 7 rows by 5 columns.
+- Remaining: the merged tables have two kinds of flaw, see samples 8 and 10 in 4.5.
 
-### 4.3 Boeing 的 105 张数值表里只有 29 张带单位
+### 4.3 Only 29 of Boeing's 105 numeric tables had a unit
 
-- 现象：Boeing 财务报表附注里的表几乎都没有单位说明。
-- 根因：Boeing 只在附注开头声明一次："(Dollars in millions, except otherwise stated)"（第 63 页），各表不再重复。
-- 解决：正文里出现的单位声明作为本章节的默认单位，后面没有自带单位的表继承它，`unit_source = section_default`。两种表不继承：全是百分比的表；表内出现一千万以上数值的表（例如股数表里的 1,012,261,159）。
-- 验证：Boeing 带单位的数值表 29 → 99 / 108，其中 69 张来自章节默认。
-- 遗留：继承是推断。"except otherwise stated" 的例外只挡住了上面两种。下游使用 `section_default` 的单位时应当降低信任度，V2 做数值计算前要用 XBRL 核对。
+- Symptom: almost none of the tables in the notes to Boeing's financial statements had a unit caption.
+- Root cause: Boeing declares it once only, at the start of the notes: "(Dollars in millions, except otherwise stated)" (page 63), and the tables do not repeat it.
+- Solution: a unit declaration appearing in body text becomes the default unit of the section, and later tables without a unit of their own inherit it, with `unit_source = section_default`. Two kinds of table do not inherit: tables that are all percentages; tables containing a value of ten million or more (for example 1,012,261,159 in a table of share counts).
+- Verification: Boeing's numeric tables with a unit 29 → 99 / 108, 69 of them from the section default.
+- Remaining: inheritance is an inference. The exceptions of "except otherwise stated" are caught only by the two kinds above. Downstream use of a `section_default` unit should carry lower trust, and it must be checked against XBRL before V2 does numeric calculation.
 
-### 4.4 章节识别的三个错误
+### 4.4 Three errors in section recognition
 
-- "ITEM 1A. RISK FACTORS" 与下一段行距很小，被并成一段，标题没识别出来 → Item 标题强制单独成段。
-- Boeing 目录页里折行的条目被当成正文标题，全文第一个章节成了 Item 5 → 一页上有 3 行以上"Item … 页码"时判为目录页，不识别标题。
-- "ITEM 6. [RESERVED]"、"ITEMS 10, 11, 12 and 13." 两种写法没有覆盖 → 补上。
+- "ITEM 1A. RISK FACTORS" has very small line spacing to the next paragraph and was merged into it, so the heading was not recognised → Item headings are forced into a paragraph of their own.
+- Wrapped entries on Boeing's table-of-contents page were taken as body headings, making Item 5 the first section of the document → a page with 3 or more lines of "Item … page number" is judged a contents page and headings on it are not recognised.
+- Two forms, "ITEM 6. [RESERVED]" and "ITEMS 10, 11, 12 and 13.", were not covered → added.
 
-验证：三份文件的章节序列都从 Item 1 开始、顺序正确（AMD 22 个，AmEx 19 个，Boeing 22 个）。没有章节的块共 10 个，都在封面和目录页（第 1–3 页）。
+Verification: the section sequences of all three filings start at Item 1 and are in the right order (AMD 22, AmEx 19, Boeing 22). 10 chunks in all have no section, all on the cover and contents pages (pages 1–3).
 
-### 4.5 表格抽检（V0-3）
+### 4.5 Table spot check (V0-3)
 
-先用种子 20261123 抽 10 张找问题并修复，再换种子 7 抽 10 张作为验收样本，抽完没有再改代码。下面是验收样本，逐张对照了该页的原始文字。
+10 tables were first drawn with seed 20261123 to find and fix problems, then 10 were drawn with seed 7 as the acceptance sample, and the code was not changed again after that draw. Below is the acceptance sample, each table compared with the original text of its page.
 
-| # | 文件 / 页 | 行是否完整 | 列头 | 单位 | 备注 |
+| # | Filing / page | Rows complete | Column headers | Unit | Remarks |
 |---|---|---|---|---|---|
-| 1 | Boeing p27 | 是 | 有 | millions，来自标题，正确 | |
-| 2 | AmEx p72 | 是 | 有 | billions，来自标题，正确 | |
-| 3 | Boeing p80 | 是 | 有 | millions，章节默认，正确 | |
-| 4 | AMD p72 | 是 | 部分 | millions，表内，正确 | 两列单位不同（百万美元、年），都保留在表内 |
-| 5 | AMD p81 | 是 | 有 | millions（股数），正确 | |
-| 6 | AMD p86 | 是 | 有 | millions，正确 | |
-| 7 | Boeing p62 | 是 | 有 | millions，正确 | |
-| 8 | AMD p75 | 是 | 在表内首行 | millions，表内，正确 | 隔行底色表；多出一个空列，列头被拆在标题和首行里 |
-| 9 | Boeing p116 | **否** | 无 | 不适用（百分比） | 这 3 行是上一张分部收入表的下半部分，被切成独立的表，没有年份列头 |
-| 10 | AmEx p123 | 是 | 在表内 | millions，表内，正确 | 隔行底色表；表上方的一句正文被吸进表里成了第一行 |
+| 1 | Boeing p27 | yes | present | millions, from the title, correct | |
+| 2 | AmEx p72 | yes | present | billions, from the title, correct | |
+| 3 | Boeing p80 | yes | present | millions, section default, correct | |
+| 4 | AMD p72 | yes | partial | millions, inside the table, correct | two columns with different units (millions of dollars, years), both kept inside the table |
+| 5 | AMD p81 | yes | present | millions (share counts), correct | |
+| 6 | AMD p86 | yes | present | millions, correct | |
+| 7 | Boeing p62 | yes | present | millions, correct | |
+| 8 | AMD p75 | yes | in the first row of the table | millions, inside the table, correct | alternate-row shading; one extra empty column, and the headers are split between the title and the first row |
+| 9 | Boeing p116 | **no** | none | not applicable (percentages) | these 3 rows are the lower half of the preceding segment-revenue table, cut off as a table of their own with no year headers |
+| 10 | AmEx p123 | yes | inside the table | millions, inside the table, correct | alternate-row shading; a sentence of body text above the table was drawn in and became its first row |
 
-结果：未切断 9 / 10，条件是 10 / 10，**未通过**。单位 9 / 9。
+Result: not cut apart 9 / 10 where the condition is 10 / 10, **fail**. Units 9 / 9.
 
-第 9 号的根因：同一张表的两段之间有一条空隙，找表时成了两张。修法是把横向范围相同、中间没有文字、下半部分没有列头的相邻表合并。这次没有做。
+Root cause of sample 9: there is a gap between the two parts of one table, and they became two tables when tables were found. The repair is to merge adjacent tables that have the same horizontal extent, no text between them and no column headers on the lower part. It was not done this time.
 
-### 4.6 检索未命中的归因
+### 4.6 Attribution of retrieval misses
 
-见第 5 节的表后说明。
+See the notes after the table in section 5.
 
-## 5. 实际指标
+## 5. Actual metrics
 
-运行条件：开发机（2 核，7 GB），PostgreSQL 16.15，Python 3.13.18，pdfplumber 0.11.10，代码 `4870c5b`，工作区无未提交修改。
+Run conditions: development machine (2 cores, 7 GB), PostgreSQL 16.15, Python 3.13.18, pdfplumber 0.11.10, code `4870c5b`, no uncommitted changes in the working tree.
 
-**入库**
+**Ingest**
 
-| 指标 | AMD | AmEx | Boeing | 合计 |
+| Metric | AMD | AmEx | Boeing | Total |
 |---|---|---|---|---|
-| 页数 | 121 | 260 | 190 | 571 |
-| 块数 | 281 | 507 | 374 | 1162 |
-| 其中表格块 | 61 | 109 | 108 | 278 |
-| 数值表带单位 / 数值表 | 53 / 56 | 92 / 101 | 99 / 108 | 244 / 265 |
-| 重建出列头的表 / 表 | 55 / 61 | 78 / 109 | 94 / 108 | 227 / 278 |
-| 解析失败 | 0 | 0 | 0 | 0 |
-| 解析入库耗时（秒） | 20.9 | 39.5 | 26.5 | 86.9 |
+| Pages | 121 | 260 | 190 | 571 |
+| Chunks | 281 | 507 | 374 | 1162 |
+| Of which table chunks | 61 | 109 | 108 | 278 |
+| Numeric tables with a unit / numeric tables | 53 / 56 | 92 / 101 | 99 / 108 | 244 / 265 |
+| Tables with reconstructed column headers / tables | 55 / 61 | 78 / 109 | 94 / 108 | 227 / 278 |
+| Parse failures | 0 | 0 | 0 | 0 |
+| Time to parse and ingest (s) | 20.9 | 39.5 | 26.5 | 86.9 |
 
-"带单位""有列头"是程序自己的计数，不等于正确。正确性只有 4.5 那 10 张的人工核对。
+"With a unit" and "with column headers" are the program's own counts and do not mean correct. Correctness rests only on the hand check of the 10 tables in 4.5.
 
-**页码对齐（V0-4）**：FinanceBench 在这三份文件上的 23 条证据，全部在"证据页号 + 1"处匹配最好；该页上证据全文的词被本库覆盖的比例最低 0.962。
+**Page alignment (V0-4)**: all 23 FinanceBench evidence items on these three filings match best at "evidence page number + 1"; the lowest share of the words of the full evidence text covered by this database on that page is 0.962.
 
-**关键词检索**，`eval/testset/v0.jsonl`，可回答题 15 道（事实 8，表格取数 7）。Recall@k = 前 k 个块里至少有一个落在标准证据页上的题目比例。
+**Keyword retrieval**, `eval/testset/v0.jsonl`, 15 answerable questions (8 fact, 7 reading a figure from a table). Recall@k = the share of questions for which at least one of the top k chunks falls on a reference evidence page.
 
-| 配置 | Recall@5 | Recall@10 | Recall@20 | 事实题 @10 | 表格题 @10 | 证据位置 |
+| Configuration | Recall@5 | Recall@10 | Recall@20 | Fact questions @10 | Table questions @10 | Where the evidence is |
 |---|---|---|---|---|---|---|
-| 无筛选 | 8 / 15 = 0.533 | 9 / 15 = 0.600 | 10 / 15 = 0.667 | 4 / 8 | 5 / 7 | `retrieval_v0_keyword-nofilter.json` |
-| 公司 + 财年筛选 | 8 / 15 = 0.533 | 9 / 15 = 0.600 | 12 / 15 = 0.800 | 3 / 8 | 6 / 7 | `…keyword-filtered.json` |
-| 筛选，不做长度归一 | 9 / 15 = 0.600 | 10 / 15 = 0.667 | 12 / 15 = 0.800 | 3 / 8 | 7 / 7 | `…keyword-filtered-norm0.json` |
+| No filter | 8 / 15 = 0.533 | 9 / 15 = 0.600 | 10 / 15 = 0.667 | 4 / 8 | 5 / 7 | `retrieval_v0_keyword-nofilter.json` |
+| Company + fiscal-year filter | 8 / 15 = 0.533 | 9 / 15 = 0.600 | 12 / 15 = 0.800 | 3 / 8 | 6 / 7 | `…keyword-filtered.json` |
+| Filtered, no length normalisation | 9 / 15 = 0.600 | 10 / 15 = 0.667 | 12 / 15 = 0.800 | 3 / 8 | 7 / 7 | `…keyword-filtered-norm0.json` |
 
-单题检索延迟中位数 46–48 ms（经 psql 子进程，含进程启动）。没有目标值：V0-8 只测量。
+Median retrieval latency per question 46–48 ms (through a psql subprocess, including process start-up). There is no target: V0-8 is measurement only.
 
-这些数的含义：
+What these figures mean:
 
-- 15 道题，一道题就是 6.7 个百分点。三行之间的差别是 1 道题，不能说哪种配置更好。
-- 能确定的是量级：关键词检索单独使用，前 10 个结果里有三到四成的题找不到证据，事实题尤其差。这是基线，也是需要向量检索的依据。
-- 筛选让 Recall@20 从 10 题升到 12 题，但同时让一道题彻底检索不到（见下）。
+- With 15 questions, one question is 6.7 percentage points. The rows differ by 1 question, and it cannot be said which configuration is better.
+- What can be established is the order of magnitude: with keyword retrieval used alone, thirty to forty percent of the questions have no evidence in the top 10 results, and fact questions do especially badly. This is the baseline, and also the case for needing vector retrieval.
+- Filtering raises Recall@20 from 10 to 12 questions, but at the same time makes one question impossible to retrieve at all (see below).
 
-筛选配置下未进前 10 的 6 道题：
+The 6 questions that do not make the top 10 under the filtered configuration:
 
-| 题 | 证据最好排名 | 归因 |
+| Question | Best rank of the evidence | Attribution |
 |---|---|---|
-| v0-f08 Boeing 对 FY2023 的产量预测 | 无，0 个结果 | **期间错配**：问题里的年份是 2023，筛选条件要求文件财年为 2023，而答案在 FY2022 的 10-K 里。筛选把唯一相关的文件排除了 |
-| v0-f03 AMD 客户集中度 | 前 20 无 | 检索未命中：问题用 "customer concentration"，原文写 "one customer accounted for 16%"，用词不重合 |
-| v0-f06 Boeing 重大诉讼 | 前 20 无 | 检索未命中：同上，原文是具体的事故名称 |
-| v0-f02 AMD 收入变化原因 | 18 | 排序：`ts_rank` 没有逆文档频率，"AMD""revenue" 这类到处都有的词和少见词权重相同 |
-| v0-f05 AmEx 经营地区 | 15 | 排序，同上 |
-| v0-t01 AMD 总资产 | 20 | 排序：资产负债表块很长，被长度归一压低；不做归一时排进前 10 |
+| v0-f08 Boeing's production forecast for FY2023 | none, 0 results | **period mismatch**: the year in the question is 2023 and the filter requires the filing's fiscal year to be 2023, while the answer is in the FY2022 10-K. The filter excluded the only relevant filing |
+| v0-f03 AMD's customer concentration | not in the top 20 | retrieval miss: the question says "customer concentration", the source says "one customer accounted for 16%", and the words do not overlap |
+| v0-f06 Boeing's major litigation | not in the top 20 | retrieval miss: as above, the source gives the specific names of the accidents |
+| v0-f02 reasons for AMD's revenue change | 18 | ranking: `ts_rank` has no inverse document frequency, so words found everywhere such as "AMD" and "revenue" weigh the same as rare words |
+| v0-f05 AmEx's operating regions | 15 | ranking, as above |
+| v0-t01 AMD's total assets | 20 | ranking: the balance-sheet chunk is long and is pushed down by length normalisation; without normalisation it ranks in the top 10 |
 
-v0-f08 暴露的是设计问题，不只是检索问题：问题里的年份可能指"哪一年的事"，也可能指"哪一份报告"。现在的筛选和验证器的拒答检查都按后者处理。V1 语料里每家公司有多个年度时，这个问题会更常见。
+What v0-f08 exposes is a design problem, not only a retrieval problem: the year in a question may mean "the year things happened" or "which report". The filter and the validator's abstention check currently both take it as the latter. In the V1 corpus, where each company has several years, this problem will be more common.
 
-5 道不可回答题：筛选配置下 2 道返回 0 个结果（期间或报告类型不在库里），另外 3 道照常返回了 20 个不相关的块。这 3 道能否拒答取决于生成和验证环节，目前无法测量。
+The 5 unanswerable questions: under the filtered configuration 2 return 0 results (the period or form type is not in the database), and the other 3 return 20 irrelevant chunks as usual. Whether these 3 are abstained on depends on the generation and validation steps and cannot be measured at present.
 
-## 6. 验证与复现
+## 6. Verification and reproduction
 
 ```bash
-bash scripts/dev_db.sh reset                      # 本地 PostgreSQL，空库
+bash scripts/dev_db.sh reset                      # local PostgreSQL, empty database
 git clone --filter=blob:none --no-checkout https://github.com/patronus-ai/financebench /path/to/financebench
 bash scripts/run_v0_offline.sh /path/to/data --financebench /path/to/financebench
 python scripts/sample_tables.py --raw /path/to/data/raw --n 10 --seed 7 > tables_sample_seed7.md
 FRA_TEST_DATABASE_URL=postgresql://fra:fra@127.0.0.1:5432/fra python -m pytest -q
 ```
 
-没有本地克隆时，`fetch_corpus.py` 会从 raw.githubusercontent.com 按固定 commit 下载。这条路径没有运行过。
+Without a local clone, `fetch_corpus.py` downloads from raw.githubusercontent.com at the pinned commit. This path has not been run.
 
-依赖：`pdfplumber`；`psycopg`（可选，没有则用 psql 命令行）。
+Dependencies: `pdfplumber`; `psycopg` (optional; without it the psql command line is used).
 
-## 7. 限制与下一步
+## 7. Limits and next steps
 
-**没有验证或没有做的**
+**Not verified or not done**
 
-- 向量检索、混合检索、生成、答案验证在真实数据上都没有运行过。
-- 10-Q HTML 路径没有代码。`fetch_corpus.py` 的联网下载分支没有运行过。
-- PyMuPDF / Docling 没有对比。
-- "带单位""有列头"的统计只核对了 10 张表。
-- 跨页的表按页拆开，后面几页没有列头。没有统计数量。
-- 块的 token 数仍是正则近似。
-- 测试集 20 题全部是开发集，表格题和不可回答题是我自己写的，标准答案我自己对照原文核对过，没有第二个人复核。
+- Vector retrieval, hybrid retrieval, generation and answer validation have none of them been run on real data.
+- There is no code for the 10-Q HTML path. The online-download branch of `fetch_corpus.py` has not been run.
+- No comparison with PyMuPDF / Docling.
+- The "with a unit" and "with column headers" counts have been checked on 10 tables only.
+- A table that spans pages is split by page, and the later pages have no column headers. Their number was not counted.
+- A chunk's token count is still a regex approximation.
+- All 20 questions of the test set are a development set; I wrote the table questions and the unanswerable questions myself and checked the reference answers against the source myself, with no second person's re-check.
 
-**已知缺陷**
+**Known defects**
 
-1. 同一张表被空隙分成两张（4.5 第 9 号）。
-2. 隔行底色表合并后可能吸入上方正文或多出空列（4.5 第 8、10 号）。
-   （更正，2026-11-23：原文这里还写了"AMD 第 78 页一张表里有一个'—'丢失"。复查发现 PDF 文字层在那个位置没有字符，不是解析造成的。）
-3. 复杂的多层列头只重建出一部分（AmEx 78 / 109）。
-4. 财年筛选会排除掉答案所在的文件（v0-f08）。
+1. One table split in two by a gap (4.5, sample 9).
+2. After merging, an alternate-row-shaded table may draw in the body text above it or gain an empty column (4.5, samples 8 and 10).
+   (Correction, 2026-11-23: the original text here also said "a '—' is lost in one table on AMD's page 78". On re-checking, the PDF's text layer has no character at that position; it was not caused by parsing.)
+3. Complex multi-level column headers are only partly reconstructed (AmEx 78 / 109).
+4. The fiscal-year filter can exclude the filing that holds the answer (v0-f08).
 
-**下一步（V0 剩余部分）**
+**Next (the rest of V0)**
 
-1. 修第 1、2 项，重新抽样验收 V0-3。
-2. 在 GitHub Actions 里运行完整流程：那里有外网，可以装 PyMuPDF、向量模型和 pgvector，也能访问 EDGAR。这样不依赖开发机的网络设置，也不依赖 Colab 的浏览器登录。
-3. 向量检索（bge-small-en-v1.5，384 维，迁移已就绪）与 RRF 混合检索，同一测试集上与本报告的基线对比。
-4. 固定流程编排接入验证器；模型确定后跑 20 题。
+1. Fix items 1 and 2 and draw a new sample to accept V0-3.
+2. Run the full pipeline in GitHub Actions: it has outbound network, can install PyMuPDF, the embedding model and pgvector, and can reach EDGAR. That removes the dependence on the development machine's network settings and on Colab's browser login.
+3. Vector retrieval (bge-small-en-v1.5, 384 dimensions, migration ready) and RRF hybrid retrieval, compared with this report's baseline on the same test set.
+4. The fixed-pipeline orchestration connected to the validator; run the 20 questions once the model is settled.
 
-**需要负责人决定**
+**For the project lead to decide**
 
-- 生成用的模型与费用上限。选项与估算见对话。
-- 仓库需要两个 Actions secrets 才能在 CI 里取 EDGAR 数据和调用模型：`SEC_USER_AGENT`、模型的 API key。需要负责人自己添加。
+- The model for generation and the cost cap. Options and estimates are in the conversation.
+- The repository needs two Actions secrets before CI can fetch EDGAR data and call the model: `SEC_USER_AGENT` and the model's API key. The project lead needs to add them personally.
