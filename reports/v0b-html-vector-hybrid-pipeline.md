@@ -1,247 +1,247 @@
-# V0b 交付报告：HTML 路径、向量与混合检索、固定流程；生成环节受阻
+# V0b delivery report: the HTML path, vector and hybrid retrieval, the fixed pipeline; generation blocked
 
-日期：2026-11-23（美东）。实测运行的代码：`dev` 分支 `6117b43`（GitHub Actions 第 3 次完整运行）。
-本报告接 `v0a-offline-ingest-and-keyword-retrieval.md`，只写变化。
+Date: 2026-11-23 (US Eastern). Code of the measured run: branch `dev`, `6117b43` (complete run 3 on GitHub Actions).
+This report follows `v0a-offline-ingest-and-keyword-retrieval.md` and covers only what changed.
 
-**V0 仍未验收。** 检索以前的部分现在都在干净环境里一条命令跑通；生成、验证、答案评估没有产生任何结果，
-因为仓库里的 `ANTHROPIC_API_KEY` 不是有效的密钥（接口返回 401）。
+**V0 is still not accepted.** Everything up to retrieval now runs with one command in a clean environment; generation, validation and answer evaluation produced no results at all,
+because the `ANTHROPIC_API_KEY` in the repository is not a valid key (the API returns 401).
 
-## 1. 目标与范围
+## 1. Goal and scope
 
-把 V0 剩下的部分做完：第 4 份文件（EDGAR 的 10-Q HTML）、向量检索与 RRF 混合检索、固定流程接验证器、
-用 Claude Haiku 5.5 跑 20 题。前三项完成并实测，第四项代码完成、测试通过、真实运行失败。
+Finish what was left of V0: the 4th filing (a 10-Q HTML from EDGAR), vector retrieval and RRF hybrid retrieval, the fixed pipeline connected to the validator,
+and 20 questions run with Claude Haiku 5.5. The first three are done and measured; for the fourth the code is done, the tests pass and the real run failed.
 
-## 2. 完成状态与交付物
+## 2. Completion status and deliverables
 
-| V0 验收项 | 上一版 | 现在 | 说明 |
+| V0 acceptance item | Previous version | Now | Notes |
 |---|---|---|---|
-| V0-1 全新环境一条命令 | 部分 | 部分 | `scripts/run_v0.sh` 在全新的 Actions 运行器上从空库跑完下载、解析、入库、向量化、检索评估。生成环节会被调用，但调用被拒 |
-| V0-2 4 份文件入库 | 3 / 4 | **通过** | 4 / 4，解析失败 0。第 4 份是 AMD 2023 年第一季度 10-Q，从 EDGAR 下载 |
-| V0-3 表格抽检 | 未通过 | **通过（第三次抽样）** | 三次抽样的经过见 4.1，不能只看最后一次 |
-| V0-4 页码对齐 | 通过 | 通过 | 23 / 23，在 Actions 环境复现 |
-| V0-5 重复入库 | 通过 | 通过 | 4 份文件、1294 块，第二遍不新增 |
-| V0-6 结果可追溯 | 部分 | 部分 | 新增：向量模型及版本、各依赖包版本写入 `run.json`。模型版本一栏仍然是空的 |
-| V0-7 所有答案经过验证器 | 未开始 | 已实现未验证 | 流程里没有绕过验证器的返回路径，有测试；没有真实模型输出经过它 |
-| V0-8 指标 | 部分 | 部分 | 三种检索 × 有无筛选的 Recall 已测。正确率、拒答率、token：未测量 |
-| V0-9 20 题逐题核对 | 部分 | 部分 | 检索未命中的题已归因。答案：没有可核对的 |
+| V0-1 one command in a fresh environment | partial | partial | `scripts/run_v0.sh` runs download, parsing, ingest, embedding and retrieval evaluation from an empty database on a fresh Actions runner. The generation step is invoked, but the calls are refused |
+| V0-2 4 filings ingested | 3 / 4 | **pass** | 4 / 4, 0 parse failures. The 4th is AMD's 10-Q for the first quarter of 2023, downloaded from EDGAR |
+| V0-3 table spot check | fail | **pass (third sample)** | the course of the three samples is in 4.1; the last one must not be read alone |
+| V0-4 page alignment | pass | pass | 23 / 23, reproduced in the Actions environment |
+| V0-5 repeat ingest | pass | pass | 4 filings, 1294 chunks, nothing added on the second pass |
+| V0-6 results traceable | partial | partial | new: the embedding model and its version, and the versions of the dependency packages, are written to `run.json`. The model-version field is still empty |
+| V0-7 every answer passes the validator | not started | implemented, not verified | the pipeline has no return path that bypasses the validator, and there are tests; no real model output has gone through it |
+| V0-8 metrics | partial | partial | Recall for three retrieval methods × with and without filters is measured. Accuracy, abstention rate, tokens: not measured |
+| V0-9 20 questions checked one by one | partial | partial | the questions retrieval missed have been attributed. Answers: nothing to check |
 
-交付物：
+Deliverables:
 
-- 代码：`app/ingest/html_parser.py`、`edgar.py`；`app/retrieval/embedder.py`、`vector.py`、`search.py`；
-  `app/llm/client.py`；`app/orchestration/fixed_pipeline.py`；`eval/run_eval.py`、`configs.py`、`common.py`；
-  `scripts/run_v0.sh`（取代 `run_v0_offline.sh`）；`.github/workflows/v0.yml`。
-- 语料 `corpus/v0.json` 升到 v0.2：4 份文件，10-Q 的来源地址和 sha256 已固定。
-- 运行结果：仓库 `ci-results` 分支 `v0/20261124T020937Z_6117b43/`；Drive `results/v0_ci_runs_20261124.tar.gz`
-  （sha256 `8acb3a26…f5e7fa`，含第 1、3 次运行）。
-- 模型选型记录：`docs/model-choice.md`。
-- 测试 230 个（上一版 195）。本机 229 通过、1 个跳过（向量检索测试，本机没有 pgvector）；CI 里该测试在 pgvector 上运行。
+- Code: `app/ingest/html_parser.py`, `edgar.py`; `app/retrieval/embedder.py`, `vector.py`, `search.py`;
+  `app/llm/client.py`; `app/orchestration/fixed_pipeline.py`; `eval/run_eval.py`, `configs.py`, `common.py`;
+  `scripts/run_v0.sh` (replaces `run_v0_offline.sh`); `.github/workflows/v0.yml`.
+- Corpus `corpus/v0.json` raised to v0.2: 4 filings, the 10-Q's source address and sha256 pinned.
+- Run results: the repository's `ci-results` branch, `v0/20261124T020937Z_6117b43/`; Drive `results/v0_ci_runs_20261124.tar.gz`
+  (sha256 `8acb3a26…f5e7fa`, containing runs 1 and 3).
+- Model-choice record: `docs/model-choice.md`.
+- 230 tests (195 in the previous version). On this machine 229 pass and 1 is skipped (the vector-retrieval test; this machine has no pgvector); in CI that test runs on pgvector.
 
-## 3. 实现与关键选择
+## 3. Implementation and key choices
 
-**运行环境改为 GitHub Actions。** 开发机的外网仍然只通 GitHub。Actions 有外网，能装 pgvector、向量模型，
-能访问 EDGAR 和模型接口。往 `dev` 推送 `runs/v0/request.json` 的改动就触发一次完整运行，也可以在 Actions 页面手动运行。
-结果提交到 `ci-results` 分支，因为从开发机下载不了 Actions 的 artifact。
+**The run environment moves to GitHub Actions.** The development machine's outbound network still reaches GitHub only. Actions has outbound network, can install pgvector and the embedding model,
+and can reach EDGAR and the model API. Pushing a change to `runs/v0/request.json` on `dev` triggers one complete run, and it can also be run by hand on the Actions page.
+Results are committed to the `ci-results` branch, because Actions artifacts cannot be downloaded from the development machine.
 
-**HTML 解析。** 没有页码，块用"章节 + 块序号"定位。10-Q 的 Part I 和 Part II 里 Item 编号重复，所以章节写成
-"Part II, Item 1A. RISK FACTORS"。表格走和 PDF 相同的单元格合并逻辑。EDGAR 用 `<table>` 做版式（项目符号、封面勾选框），
-没有数字且不超过两列的表按正文处理。
+**HTML parsing.** There are no page numbers; a chunk is located by "section + chunk number". Item numbers repeat between Part I and Part II of a 10-Q, so the section is written as
+"Part II, Item 1A. RISK FACTORS". Tables go through the same cell-merging logic as PDFs. EDGAR uses `<table>` for layout (bullets, cover-page checkboxes),
+and a table with no numbers and no more than two columns is treated as body text.
 
-**向量检索。** bge-small-en-v1.5，384 维，CPU 上经 fastembed 运行；pgvector 的 HNSW 索引，余弦距离。
-查询加 BGE 规定的检索前缀。超过 512 token 的输入被模型截断，长表格只有开头参与向量化。
+**Vector retrieval.** bge-small-en-v1.5, 384 dimensions, run on CPU through fastembed; pgvector's HNSW index, cosine distance.
+Queries get the retrieval prefix BGE prescribes. Input beyond 512 tokens is truncated by the model, so only the start of a long table is embedded.
 
-**混合检索。** 关键词和向量各取前 50，RRF（常数 60）合并取前 10。
+**Hybrid retrieval.** The top 50 from keyword and from vector, merged by RRF (constant 60), top 10 taken.
 
-**财年筛选的回退。** 公司 + 财年筛选没有结果时，去掉财年重查一次，公司和报告类型保留。
-"期间是否真的被证据覆盖"交给验证器判断。验证器的期间检查相应放宽了一条：报告可以覆盖下一个财年，
-前提是块里写到了那个年份（FY2022 的 10-K 谈 2023 年的产量计划）。再往后的年份仍判为缺证据。
+**Fallback for the fiscal-year filter.** When the company + fiscal-year filter returns nothing, the fiscal year is dropped and the search repeated once, keeping company and form type.
+"Whether the period is really covered by the evidence" is left to the validator. The validator's period check was relaxed by one rule accordingly: a report may cover the next fiscal year,
+provided the chunk mentions that year (the FY2022 10-K discussing production plans for 2023). Years further out are still judged as lacking evidence.
 
-**固定流程。** 解析问题 → 检索 → 一次模型调用 → 验证 → 返回。要点：
+**Fixed pipeline.** Parse the question → retrieve → one model call → validate → return. Main points:
 
-- 验证器只认这一次调用里给模型看过的块。模型引用别的块号，按"块不存在"处理。
-- 模型回复不是 JSON 时重试一次，仍不是则返回 `failed`，不返回半成品。
-- 检索为空时直接拒答，不调用模型。
-- V0 不做计算：提示词要求数字照抄原文，需要算术才能回答的问题拒答。
+- The validator recognises only the chunks shown to the model in this one call. If the model cites any other chunk number, it is treated as "chunk does not exist".
+- When the model's reply is not JSON it is retried once; if it still is not, `failed` is returned and no half-finished output.
+- When retrieval is empty the pipeline abstains directly, without calling the model.
+- V0 does no calculation: the prompt requires numbers to be copied from the source text, and questions that need arithmetic to answer are abstained on.
 
-**模型客户端。** 用标准库直接调 Messages 接口，没有引入 SDK。Haiku 5.5 不接受非默认的采样参数，所以不发送 temperature；
-答案从 `type == "text"` 的内容块读取，因为第一个块可能是 thinking。429、529、5xx 和超时按退避重试，
-其他 4xx 不重试。评估脚本遇到"请求被拒"类错误立即中止整轮运行。
+**Model client.** It calls the Messages API directly with the standard library; no SDK was brought in. Haiku 5.5 does not accept non-default sampling parameters, so temperature is not sent;
+the answer is read from the content block with `type == "text"`, because the first block may be thinking. 429, 529, 5xx and timeouts are retried with backoff,
+other 4xx are not retried. The evaluation script aborts the whole round at once on a "request refused" kind of error.
 
-## 4. 问题与解决过程
+## 4. Problems and how they were solved
 
-### 4.1 表格抽检：三次抽样
+### 4.1 Table spot check: three samples
 
-每次都是先定种子再看结果；发现的缺陷修掉以后，换一个新种子重新抽，不复用旧样本。
+Each time the seed was fixed before looking at the result; after the defects found were fixed, a new seed was drawn afresh and the old sample was not reused.
 
-| 抽样 | 解析器版本 | 未切断 | 单位状态正确 | 发现的问题 |
+| Sample | Parser version | Not cut apart | Unit status correct | Problems found |
 |---|---|---|---|---|
-| 种子 7（上一份报告） | 3 | 9 / 10 | 10 / 10 | 一张表被空隙分成两张 |
-| 种子 11 | 4 | 10 / 10 | 8 / 10 | 见下 |
-| 种子 23 | 5 | 10 / 10 | 9 / 10 | 见下 |
+| Seed 7 (previous report) | 3 | 9 / 10 | 10 / 10 | one table split in two by a gap |
+| Seed 11 | 4 | 10 / 10 | 8 / 10 | see below |
+| Seed 23 | 5 | 10 / 10 | 9 / 10 | see below |
 
-"单位状态正确"的口径：需要单位的表带上了正确的单位，不需要单位的表（百分比表等）没有被加上单位。
+Definition of "unit status correct": a table that needs a unit carries the correct one, and a table that needs no unit (percentage tables and the like) has not been given one.
 
-种子 11 的两个错误：
+The two errors of seed 11:
 
-- Boeing 第 106 页的限制性股票单位数量表（数值两百万到四百万）继承了章节默认单位"millions"。
-  根因：阻止继承的门槛定在一千万，太高。改为一百万：以百万美元计的话那是一万亿美元，不会是金额。
-- AmEx 第 114 页的表，两列单位不同（"千"和"百万"），写在列头里。列头没有重建出来，整张表被标成"millions"。
-  根因：列头紧跟在一句正文下面，行距很小，被并进了那一段。改为：上一行以句号或冒号结束、下一行起点右移 60pt 以上时另起一段。
+- Boeing's table of restricted stock unit counts on page 106 (values of two to four million) inherited the section's default unit "millions".
+  Root cause: the threshold that prevents inheritance was set at ten million, too high. Changed to one million: in millions of dollars that would be a trillion dollars, which cannot be an amount.
+- AmEx's table on page 114, whose two columns have different units ("thousands" and "millions"), written in the column headers. The headers were not reconstructed and the whole table was labelled "millions".
+  Root cause: the headers sit right under a sentence of body text with very small line spacing and were merged into that paragraph. Changed: a new paragraph starts when the previous line ends with a full stop or colon and the next line starts 60pt or more further right.
 
-种子 23 的一个错误：AMD 第 83 页的估值假设表（波动率、利率、预期年限）不需要单位，却从页面上方取到了
-"(In millions except share price)"。根因：表里有"3.00"这样的非百分比数字，程序认为它需要单位。没有修。
+The one error of seed 23: AMD's table of valuation assumptions on page 83 (volatility, interest rate, expected term) needs no unit, yet picked up
+"(In millions except share price)" from the top of the page. Root cause: the table contains non-percentage numbers such as "3.00", and the program decided it needs a unit. Not fixed.
 
-所以结论是：V0-3 的条件在第三次抽样上满足了，但三次里每次都抽出了新的错误类型，30 张里共 4 张有问题。
-按验收口径，表格解析的错误率不是零，也没有收敛的证据。
+So the conclusion is: the condition of V0-3 is satisfied on the third sample, but each of the three samples drew a new kind of error, and 4 of the 30 tables in all had a problem.
+By the acceptance definition the error rate of table parsing is not zero, and there is no evidence of convergence.
 
-### 4.2 上一份报告的一处更正
+### 4.2 A correction to the previous report
 
-V0a 报告第 7 节写"AMD 第 78 页一张表里有一个'—'丢失"。复查后发现 PDF 的文字层里那个位置本来就没有字符，
-不是解析丢的。已在那份报告里标注。
+Section 7 of the V0a report says "a '—' is lost in one table on AMD's page 78". On re-checking, the PDF's text layer has no character at that position in the first place;
+the parser did not lose it. Marked in that report.
 
-### 4.3 混合检索把向量检索排第一的证据挤出了前 10
+### 4.3 Hybrid retrieval pushed evidence that vector retrieval ranked first out of the top 10
 
-- 现象：v0-f06（Boeing 的重大诉讼）在向量检索里证据排第 1，混合检索的前 20 里没有它。
-- 根因：关键词检索用 OR 连接，筛到一家公司以后几乎每个块都能匹配，所以向量检索的前 50 大多也出现在关键词的前 50 里。
-  RRF 下，两路都排在 50 名左右的块得分是 2/110 ≈ 0.018，高于只在一路排第 1 的块（1/61 ≈ 0.016）。
-  这道题的证据在关键词一路没有进前 50。
-- 尝试：加了两个配置（`hybrid-rrf10`：常数改为 10；`hybrid-c20`：每路只取前 20），**还没有运行**。
-- 状态：未解决。
+- Symptom: for v0-f06 (Boeing's major litigation) the evidence ranks 1st in vector retrieval and is not in the top 20 of hybrid retrieval.
+- Root cause: keyword retrieval joins terms with OR, and once filtered to one company almost every chunk matches, so most of the vector top 50 also appear in the keyword top 50.
+  Under RRF, a chunk ranked around 50th in both lists scores 2/110 ≈ 0.018, higher than a chunk ranked 1st in only one list (1/61 ≈ 0.016).
+  The evidence for this question did not make the top 50 of the keyword list.
+- Tried: two configurations were added (`hybrid-rrf10`: constant changed to 10; `hybrid-c20`: only the top 20 from each list), **not run yet**.
+- Status: not solved.
 
-### 4.4 模型调用全部被拒
+### 4.4 All model calls refused
 
-- 现象：第 1 次运行 19 次调用全部返回 HTTP 401 `invalid x-api-key`（第 20 题检索为空，没有调用）。第 2 次运行在第 1 次调用后中止。
-- 排查：工作流里只打印密钥的形状，不打印内容。结果：长度 31，不以 `sk-ant-` 开头，前后没有空白或引号，中间没有空白。
-  Anthropic 的 API 密钥以 `sk-ant-` 开头，长度远大于 31。
-- 结论：secret 里存的不是 Anthropic API 密钥。这不是代码能修的。
-- 费用：0。被拒的请求不计费。
-- 顺带改的：客户端会去掉密钥首尾的空白和引号；评估脚本遇到这类错误立即停。
+- Symptom: in run 1 all 19 calls returned HTTP 401 `invalid x-api-key` (question 20 had empty retrieval and made no call). Run 2 aborted after call 1.
+- Investigation: the workflow prints only the shape of the key, not its content. Result: length 31, does not start with `sk-ant-`, no whitespace or quotes at either end, no whitespace inside.
+  Anthropic API keys start with `sk-ant-` and are far longer than 31.
+- Conclusion: what is stored in the secret is not an Anthropic API key. This is not something code can fix.
+- Cost: 0. Refused requests are not billed.
+- Changed along the way: the client strips whitespace and quotes from both ends of the key; the evaluation script stops at once on this kind of error.
 
-### 4.5 工作流自身的两个问题
+### 4.5 Two problems of the workflow itself
 
-- 第 2 次运行的结果没有发布：脚本提前退出时，工作流把日志最后一行（一个 `}`）当成了结果目录。已改为只认 `done:` 开头的行，并在失败时照常发布。那次运行的结果文件没有保留，日志在 Actions 里。
-- 向量化 1294 块用了 483 秒，占一次运行的大半。没有处理。
-- 常规 CI 从 `b152b5b` 到 `c6f9dfc` 连续 4 个提交是红的：HTML 解析器的测试需要 `beautifulsoup4`，而 CI 没有安装。
-  这期间我只盯着 `v0-run`，没有看 CI，写完报告才发现。`9f05d2e` 补上依赖后通过。实测运行用的 `6117b43` 就在这 4 个提交里：
-  它的 `v0-run` 是成功的，失败的只是那几个需要 bs4 的单元测试。
+- The results of run 2 were not published: when the script exited early, the workflow took the last line of the log (a `}`) for the results directory. Changed to recognise only a line starting with `done:`, and to publish as usual on failure. That run's result files were not kept; the log is in Actions.
+- Embedding 1294 chunks took 483 seconds, most of a run. Not dealt with.
+- The regular CI was red for 4 consecutive commits from `b152b5b` to `c6f9dfc`: the HTML parser's tests need `beautifulsoup4`, which CI did not install.
+  During this time I was watching only `v0-run` and not CI, and found out only after writing the report. It passes after `9f05d2e` added the dependency. The `6117b43` used for the measured run is among these 4 commits:
+  its `v0-run` succeeded, and what failed was only the few unit tests that need bs4.
 
-## 5. 实际指标
+## 5. Actual metrics
 
-运行条件：GitHub Actions `ubuntu-latest`，Python 3.11.18，pdfplumber 0.11.11，psycopg 3.3.9，fastembed 0.9.1，
-onnxruntime 1.32.0，数据库镜像 `pgvector/pgvector:pg16`。代码 `6117b43`，无未提交修改。语料 v0.2。
+Run conditions: GitHub Actions `ubuntu-latest`, Python 3.11.18, pdfplumber 0.11.11, psycopg 3.3.9, fastembed 0.9.1,
+onnxruntime 1.32.0, database image `pgvector/pgvector:pg16`. Code `6117b43`, no uncommitted changes. Corpus v0.2.
 
-**入库**
+**Ingest**
 
-| 文件 | 页 | 块 | 表格块 | 数值表带单位 / 数值表 | 耗时（秒） |
+| Filing | Pages | Chunks | Table chunks | Numeric tables with a unit / numeric tables | Time (s) |
 |---|---|---|---|---|---|
-| AMD 10-K FY2022（PDF） | 121 | 281 | 61 | 53 / 56 | 33.9 |
-| American Express 10-K FY2022（PDF） | 260 | 506 | 108 | 91 / 100 | 64.7 |
-| Boeing 10-K FY2022（PDF） | 190 | 371 | 103 | 95 / 103 | 40.8 |
-| AMD 10-Q 2023Q1（HTML） | 无 | 136 | 32 | 27 / 29 | 0.5 |
-| 合计 | | 1294 | 304 | 266 / 288 | |
+| AMD 10-K FY2022 (PDF) | 121 | 281 | 61 | 53 / 56 | 33.9 |
+| American Express 10-K FY2022 (PDF) | 260 | 506 | 108 | 91 / 100 | 64.7 |
+| Boeing 10-K FY2022 (PDF) | 190 | 371 | 103 | 95 / 103 | 40.8 |
+| AMD 10-Q 2023Q1 (HTML) | none | 136 | 32 | 27 / 29 | 0.5 |
+| Total | | 1294 | 304 | 266 / 288 | |
 
-10-Q 的核对：章节序列为 Part I 的 Item 1–4 和 Part II 的 Item 1、1A、2、6。资产负债表里 2022-12-31 那一列，
-我对了 8 个数（现金 4,835、短期投资 1,020、应收 4,126、存货 3,771、流动资产合计 15,019、固定资产 1,513、
-租赁使用权资产 460、商誉 24,177），与同一家公司 10-K PDF 里解析出的数全部一致。除此之外没有逐表核对。
+Check of the 10-Q: the section sequence is Items 1–4 of Part I and Items 1, 1A, 2 and 6 of Part II. In the 2022-12-31 column of the balance sheet
+I checked 8 numbers (cash 4,835, short-term investments 1,020, receivables 4,126, inventories 3,771, total current assets 15,019, property and equipment 1,513,
+lease right-of-use assets 460, goodwill 24,177), and all agree with the numbers parsed from the same company's 10-K PDF. Beyond that, tables were not checked one by one.
 
-**检索**，`eval/testset/v0.jsonl`，可回答题 15 道（事实 8，表格取数 7）。数字是命中的题数。
+**Retrieval**, `eval/testset/v0.jsonl`, 15 answerable questions (8 fact, 7 reading a figure from a table). The numbers are questions hit.
 
-| 配置 | Recall@5 | Recall@10 | Recall@20 | 事实题 @10 | 表格题 @10 | 延迟中位数 |
+| Configuration | Recall@5 | Recall@10 | Recall@20 | Fact questions @10 | Table questions @10 | Median latency |
 |---|---|---|---|---|---|---|
-| 关键词，无筛选 | 7 | 10 | 10 | 4 / 8 | 6 / 7 | 7 ms |
-| 关键词，筛选 | 10 | 11 | 13 | 4 / 8 | 7 / 7 | 5 ms |
-| 向量，无筛选 | 8 | 11 | 13 | 4 / 8 | 7 / 7 | 60 ms |
-| 向量，筛选 | 10 | **12** | 13 | 5 / 8 | 7 / 7 | 23 ms |
-| 混合，无筛选 | 11 | 11 | 12 | 4 / 8 | 7 / 7 | 48 ms |
-| 混合，筛选 | 10 | **12** | 12 | 5 / 8 | 7 / 7 | 60 ms |
+| Keyword, no filter | 7 | 10 | 10 | 4 / 8 | 6 / 7 | 7 ms |
+| Keyword, filtered | 10 | 11 | 13 | 4 / 8 | 7 / 7 | 5 ms |
+| Vector, no filter | 8 | 11 | 13 | 4 / 8 | 7 / 7 | 60 ms |
+| Vector, filtered | 10 | **12** | 13 | 5 / 8 | 7 / 7 | 23 ms |
+| Hybrid, no filter | 11 | 11 | 12 | 4 / 8 | 7 / 7 | 48 ms |
+| Hybrid, filtered | 10 | **12** | 12 | 5 / 8 | 7 / 7 | 60 ms |
 
-"关键词，筛选"这一行是当前配置（不做长度归一，带财年回退），不是 V0a 报告里的那一行。
-V0a 的两个基线配置在本次运行里也跑了，结果是 10 / 15 和 9 / 15，后者与 V0a 报告一致。
+The row "Keyword, filtered" is the current configuration (no length normalisation, with the fiscal-year fallback), not the row in the V0a report.
+V0a's two baseline configurations were also run in this run, giving 10 / 15 and 9 / 15, the latter agreeing with the V0a report.
 
-怎么读这张表：
+How to read this table:
 
-- 目标值：无，V0-8 只测量。
-- 表格取数题已经不是问题：除了无筛选的关键词检索，各配置都是 7 / 7。
-- 事实题是短板：最好也只有 5 / 8。三道题在混合检索下进不了前 10：
-  v0-f03（客户集中度，向量排 14，关键词无）、v0-f05（AmEx 经营地区，向量无，关键词排 13）、v0-f06（见 4.3）。
-- 向量和混合都是 12 / 15，关键词 11 / 15。差 1 道题，不构成"向量更好"的证据。15 道题分不出这三种方法。
-- 筛选对关键词检索帮助最大（@5 从 7 到 10，@20 从 10 到 13），对向量检索次之（@5 从 8 到 10），对混合检索基本没有影响。
-- V0a 里筛选导致 v0-f08 零结果的问题，在回退机制下消失了（三种方法都排第 1 或第 2）。
+- Target: none; V0-8 is measurement only.
+- Reading figures from tables is no longer a problem: every configuration except unfiltered keyword retrieval scores 7 / 7.
+- Fact questions are the weak spot: 5 / 8 at best. Three questions do not make the top 10 under hybrid retrieval:
+  v0-f03 (customer concentration, vector rank 14, keyword none), v0-f05 (AmEx's operating regions, vector none, keyword rank 13), v0-f06 (see 4.3).
+- Vector and hybrid are both 12 / 15, keyword 11 / 15. A difference of 1 question is not evidence that "vector is better". 15 questions cannot separate these three methods.
+- Filtering helps keyword retrieval most (@5 from 7 to 10, @20 from 10 to 13), vector retrieval next (@5 from 8 to 10), and has essentially no effect on hybrid retrieval.
+- The problem in V0a of filtering giving zero results for v0-f08 disappears with the fallback (all three methods rank it 1st or 2nd).
 
-延迟是单题检索耗时。向量和混合包含在 CPU 上给问题算向量的时间。
+Latency is the retrieval time for a single question. For vector and hybrid it includes computing the question's vector on CPU.
 
-**生成与答案**：未测量。答案正确率、拒答率、引用支持率、每题 token 和成本都没有数据。模型花费 $0。
+**Generation and answers**: not measured. There are no data for answer accuracy, abstention rate, citation support rate, or tokens and cost per question. Model spend $0.
 
-## 6. 验证与复现
+## 6. Verification and reproduction
 
-在 Actions 页面运行 `v0-run`，或者：
+Run `v0-run` on the Actions page, or:
 
 ```bash
-# 需要：PostgreSQL 16 + pgvector 的空库，外网，SEC_USER_AGENT，可选 ANTHROPIC_API_KEY
+# Needs: an empty PostgreSQL 16 + pgvector database, outbound network, SEC_USER_AGENT, optionally ANTHROPIC_API_KEY
 pip install pydantic numpy "psycopg[binary]" pdfplumber fastembed beautifulsoup4 lxml
-FRA_DATABASE_URL=postgresql://... SEC_USER_AGENT="姓名 邮箱" bash scripts/run_v0.sh /path/to/data
+FRA_DATABASE_URL=postgresql://... SEC_USER_AGENT="name email" bash scripts/run_v0.sh /path/to/data
 ```
 
-没有 pgvector 或外网时：`EMBEDDER=none PIPELINES="" FB_CLONE=<FinanceBench 克隆> bash scripts/run_v0.sh <目录>`，
-只跑关键词检索，10-Q 记为 `missing`。
+Without pgvector or outbound network: `EMBEDDER=none PIPELINES="" FB_CLONE=<FinanceBench clone> bash scripts/run_v0.sh <directory>`,
+which runs keyword retrieval only and records the 10-Q as `missing`.
 
-测试：`FRA_TEST_DATABASE_URL=... python -m pytest -q`。
+Tests: `FRA_TEST_DATABASE_URL=... python -m pytest -q`.
 
-## 7. 限制与下一步
+## 7. Limits and next steps
 
-**报告之后改了但没有在真实数据上重跑的代码**
+**Code changed after the report and not rerun on real data**
 
-- HTML 解析器第 2 版：去掉"(1,593 )""15 %"这类由相邻 `<span>` 造成的空格。只有合成样例上的测试。
-- `hybrid-rrf10`、`hybrid-c20` 两个配置。
+- HTML parser version 2: removes the spaces caused by adjacent `<span>` elements, as in "(1,593 )" and "15 %". Tested on synthetic samples only.
+- The two configurations `hybrid-rrf10` and `hybrid-c20`.
 
-**没有验证的**
+**Not verified**
 
-- 固定流程、验证器、答案评估脚本：只用脚本化的假模型测过。验证器对真实模型输出的误拦率仍然未知。
-- HTML 解析只跑过一份 10-Q。表头在表内，没有提升为 Markdown 表头。
-- `eval/run_eval.py` 的自动判分（表格题、不可回答题）没有在真实答案上用过。
+- The fixed pipeline, the validator and the answer-evaluation script: tested only with a scripted fake model. The validator's false-block rate on real model output is still unknown.
+- HTML parsing has been run on one 10-Q only. Header rows stay inside the table and are not promoted to Markdown headers.
+- The automatic grading in `eval/run_eval.py` (table questions, unanswerable questions) has not been used on real answers.
 
-**已知缺陷**
+**Known defects**
 
-1. 混合检索的 RRF 退化（4.3）。
-2. 不需要单位的数值表会从页面文字取到单位（4.1，种子 23）。
-3. 向量化慢，且每次运行都重算。
-4. 模型接口不能设温度，单次运行的答案结果不可完全复现。
+1. The RRF degradation in hybrid retrieval (4.3).
+2. A numeric table that needs no unit picks one up from the page text (4.1, seed 23).
+3. Embedding is slow and recomputed on every run.
+4. The model API cannot set the temperature, so the answers of a single run are not fully reproducible.
 
-**下一步**
+**Next**
 
-1. 密钥修好后跑 20 题，逐题人工核对，完成 V0-7、V0-8、V0-9，出 V0 的验收结论。
-2. 同一次运行里测两个 RRF 变体。
-3. V0 验收后进入 V1：语料扩到 8–10 家公司，建保留测试集。15 道题已经分不出检索方法，这是扩大测试集的直接理由。
+1. Once the key is fixed, run the 20 questions, check them by hand one by one, complete V0-7, V0-8 and V0-9, and give V0's acceptance conclusion.
+2. Measure the two RRF variants in the same run.
+3. After V0 acceptance move on to V1: expand the corpus to 8–10 companies and build a holdout test set. 15 questions can no longer separate retrieval methods, which is the direct reason to enlarge the test set.
 
-**需要负责人处理**
+**For the project lead to handle**
 
-- 仓库 Settings → Secrets and variables → Actions 里的 `ANTHROPIC_API_KEY` 需要换成有效的 Anthropic API 密钥
-  （在 Anthropic Console 里创建，以 `sk-ant-` 开头）。换好后告诉我，或者在 Actions 页面手动运行 `v0-run`。
+- `ANTHROPIC_API_KEY` under the repository's Settings → Secrets and variables → Actions needs to be replaced with a valid Anthropic API key
+  (created in the Anthropic Console, starting with `sk-ant-`). Tell me once it is replaced, or run `v0-run` by hand on the Actions page.
 
-## 8. 补充：第 5 次运行（2026-11-23 深夜，代码 `e302a2d`）
+## 8. Addition: run 5 (late on 2026-11-23, code `e302a2d`)
 
-结果在 `ci-results` 分支 `v0/20261124T024444Z_e302a2d/`。
+Results on the `ci-results` branch, `v0/20261124T024444Z_e302a2d/`.
 
-**密钥仍被拒。** 负责人更换密钥后重新运行，接口还是返回 401。工作流读到的 `ANTHROPIC_API_KEY` 形状和之前完全一样：
-长度 31，不以 `sk-ant-` 开头。也就是说工作流读到的这个 secret 的值不是一个 Anthropic API 密钥。生成环节依然没有结果，花费 $0。
-工作流现在先用一次极小的调用检查密钥（约 10 秒出结果）；被拒时照常跑完并发布不需要模型的部分，最后把任务标红。
+**The key is still refused.** After the project lead replaced the key and ran again, the API still returns 401. The shape of the `ANTHROPIC_API_KEY` the workflow reads is exactly as before:
+length 31, not starting with `sk-ant-`. That is, the value of the secret the workflow reads is not an Anthropic API key. The generation step still has no results; spend $0.
+The workflow now checks the key first with one tiny call (a result in about 10 seconds); when it is refused, it still runs and publishes the parts that need no model, and marks the job red at the end.
 
-**第 7 节里"改了但没重跑"的两项，现在都在真实数据上跑过了。**
+**The two items in section 7 that were "changed but not rerun" have now both been run on real data.**
 
-混合检索的两个变体（同一测试集，15 道可回答题，命中题数）：
+The two hybrid-retrieval variants (the same test set, 15 answerable questions, questions hit):
 
-| 配置 | Recall@5 | Recall@10 | Recall@20 | 事实题 @10 | v0-f06 的证据排名 |
+| Configuration | Recall@5 | Recall@10 | Recall@20 | Fact questions @10 | Rank of v0-f06's evidence |
 |---|---|---|---|---|---|
-| 向量，筛选 | 10 | 12 | 13 | 5 / 8 | 1 |
-| 混合，RRF 常数 60，每路 50（原配置） | 10 | 12 | 12 | 5 / 8 | 前 20 之外 |
-| 混合，RRF 常数 10（`hybrid-rrf10`） | 11 | 13 | 13 | 6 / 8 | 9 |
-| 混合，每路只取 20（`hybrid-c20`） | 9 | 13 | 13 | 6 / 8 | 7 |
+| Vector, filtered | 10 | 12 | 13 | 5 / 8 | 1 |
+| Hybrid, RRF constant 60, 50 per list (original configuration) | 10 | 12 | 12 | 5 / 8 | outside the top 20 |
+| Hybrid, RRF constant 10 (`hybrid-rrf10`) | 11 | 13 | 13 | 6 / 8 | 9 |
+| Hybrid, only 20 per list (`hybrid-c20`) | 9 | 13 | 13 | 6 / 8 | 7 |
 
-两个变体都把 v0-f06 找了回来，这和 4.3 的根因分析一致。其余 14 道题在三种混合配置下进不进前 10 没有变化。
-所以这是"一个已知机制造成的一道题"的修复，不是 13 比 12 的统计结论。生成运行改用 `hybrid-rrf10`
-（配置名 `fixed-hybridrrf10-haiku55`）；这个选择是在开发集上做的，V1 的保留测试集上要重新确认。
-仍然进不了前 10 的两道事实题：v0-f03（客户集中度）、v0-f05（AmEx 经营地区）。
+Both variants bring v0-f06 back, which agrees with the root-cause analysis in 4.3. For the other 14 questions, whether they make the top 10 does not change across the three hybrid configurations.
+So this is the repair of "one question caused by one known mechanism", not a statistical conclusion of 13 against 12. The generation run switches to `hybrid-rrf10`
+(configuration name `fixed-hybridrrf10-haiku55`); this choice was made on the development set and has to be confirmed again on V1's holdout test set.
+The two fact questions that still do not make the top 10: v0-f03 (customer concentration), v0-f05 (AmEx's operating regions).
 
-HTML 解析器第 2 版在真实的 10-Q 上运行：136 块，数值表带单位 27 / 29，与第 1 版相同；
-导出的样本里不再有"(1,593 )"这种括号前的空格，"15% equity interest"写法正常。
+HTML parser version 2 run on the real 10-Q: 136 chunks, numeric tables with a unit 27 / 29, the same as version 1;
+the exported sample no longer has the space before the parenthesis as in "(1,593 )", and "15% equity interest" is written normally.
 
-向量化这次用了 231 秒（上次 483 秒），同样的代码和数据。差别来自运行器，不是改动。
+Embedding took 231 seconds this time (483 seconds last time), with the same code and data. The difference comes from the runner, not from a change.
