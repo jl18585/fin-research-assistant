@@ -1,123 +1,123 @@
-# V1 验收报告：事实问答（70 份 EDGAR 文件）
+# V1 acceptance report: factual question answering (70 EDGAR filings)
 
-日期：2026-11-24（UTC）。验收运行所用代码 `fbb31b3`，结果在 `ci-results` 分支 `v1-holdout/20261124T154717Z_fbb31b3/`。
+Date: 2026-11-24 (UTC). Code used for the acceptance run `fbb31b3`; results on the `ci-results` branch, `v1-holdout/20261124T154717Z_fbb31b3/`.
 
-**结论：8 项门槛达到 7 项，V1-3（错误回答率）没有达到：3 轮是 4 / 36、4 / 36、3 / 36，中位数 0.111，门槛是 ≤ 0.10，多出 1 道题。**
-按规则门槛不下调，V1 是否带着这一项差距收尾由负责人决定（第 7 节）。
+**Conclusion: 7 of 8 thresholds are met; V1-3 (wrong-answer rate) is not: the 3 rounds are 4 / 36, 4 / 36 and 3 / 36, median 0.111, against a threshold of ≤ 0.10 — 1 question too many.**
+Under the rules the threshold is not lowered, and whether V1 is closed with this gap is for the project lead to decide (section 7).
 
-开发过程（检索攻关、各种方案的取舍）见 `reports/v1b-retrieval-and-first-generation.md`，这里只写验收。
+The development process (the work on retrieval, the choices among the approaches) is in `reports/v1b-retrieval-and-first-generation.md`; only acceptance is covered here.
 
-## 1. 目标与范围
+## 1. Goal and scope
 
-V1 承诺：在约定语料和题型范围内，可重复评估的事实问答，带引用验证，证据不足时拒答。
+V1 promised: within the agreed corpus and question types, factual question answering that can be evaluated repeatably, with citation validation and abstention when evidence is insufficient.
 
-- 语料：10 家公司各 3 份 10-K、4 份 10-Q，共 70 份 EDGAR HTML 原件（`corpus/v1.json`）。
-- 题型：事实题（FinanceBench 里落在语料内、不需要计算的题）和不可回答题（自写）。需要计算的 17 道题留给 V2。
-- 验收集：保留集 36 题（事实 21，不可回答 15），在此之前没有在上面运行过任何东西。
+- Corpus: 3 10-Ks and 4 10-Qs for each of 10 companies, 70 original EDGAR HTML filings in all (`corpus/v1.json`).
+- Question types: fact questions (the FinanceBench questions that fall inside the corpus and need no calculation) and unanswerable questions (self-written). The 17 questions that need calculation are left to V2.
+- Acceptance set: the holdout set of 36 questions (21 fact, 15 unanswerable), on which nothing had been run before this.
 
-## 2. 完成状态与交付物
+## 2. Completion status and deliverables
 
-| 项目 | 状态 |
+| Item | Status |
 |---|---|
-| 70 份文件解析入库，表格带标题和单位，XBRL 数值入库 | 已验证 |
-| 检索：BM25 + 向量混合，按报告定范围，模型改写查询 | 已验证（保留集） |
-| 固定流程生成 + 输出验证（引用存在、数字可追溯、期间覆盖） | 已验证（保留集） |
-| 测试集 68 题，开发 / 保留各半，筛题规则，答案要点 | 已完成 |
-| 一条请求从空库到结果，结果带提交号、配置、数据与模型版本 | 已验证 |
-| V1-3 错误回答率 | **未达到** |
-| 引用编号结构化输出、验证开关对比（R5.5）、`docker compose up` 可行性 | 未做 |
+| 70 filings parsed and ingested, tables with titles and units, XBRL values ingested | Verified |
+| Retrieval: BM25 + vector hybrid, scoping by report, query rewriting by the model | Verified (holdout set) |
+| Fixed-pipeline generation + output validation (citations exist, numbers traceable, period coverage) | Verified (holdout set) |
+| Test set of 68 questions, half development and half holdout, screening rules, answer keys | Done |
+| One request from an empty database to results, results carry commit id, configuration, data and model versions | Verified |
+| V1-3 wrong-answer rate | **Not met** |
+| Structured output for citation numbers, validation on/off comparison (R5.5), `docker compose up` feasibility | Not done |
 
-负责人在保留集运行前的两项决定（2026-11-24）：V1-1 门槛不变，按"答案要点"口径判定，"证据原文"并列报告；
-有争议或缺条件的题按写明的规则筛出、单独报告。筛选结果：开发集 3 题，保留集 0 题。
+The project lead's two decisions before the holdout run (2026-11-24): the V1-1 threshold stays and is judged by the "answer-key" definition, with "evidence text" reported alongside;
+disputed questions and questions lacking a condition are screened out under written rules and reported separately. Screening result: 3 development questions, 0 holdout questions.
 
-## 3. 实现与关键选择
+## 3. Implementation and key choices
 
-采用配置（保留集运行前定下，运行后未改）：
+The configuration adopted (fixed before the holdout run, not changed after it):
 
-- 检索 `hybrid-bm25-rrf10-report-x`：BM25 + bge-small-en-v1.5 向量，RRF 常数 10；先确定题目问的是哪几份文件再检索；
-  检索前由 Haiku 5.5 为题目另写 3 条查询，全部排名一起融合。
-- 生成 `v1-hybridreportx-k30-haiku55`：Claude Haiku 5.5，提示词 v0.2，30 块上下文，输出验证开启。
-- 每题两次模型调用，端到端耗时中位数约 5.2 秒，每题费用约 $0.0027。
+- Retrieval `hybrid-bm25-rrf10-report-x`: BM25 + bge-small-en-v1.5 vectors, RRF constant 10; first determine which filings the question is about, then search;
+  before retrieval Haiku 5.5 writes 3 more queries for the question, and all the rankings are fused together.
+- Generation `v1-hybridreportx-k30-haiku55`: Claude Haiku 5.5, prompt v0.2, 30-chunk context, output validation on.
+- Two model calls per question, median end-to-end time about 5.2 seconds, cost about $0.0027 per question.
 
-## 4. 问题与解决过程
+## 4. Problems and how they were solved
 
-**验收中暴露的问题（都没有修，保留集不能用来调）**
+**Problems exposed at acceptance (none fixed; the holdout set cannot be used for tuning)**
 
-1. **对题目的理解与标准答案不同**（每轮判错的主体）。
-   - v1-fb-01009、v1-fb-01028："主要在哪些地区经营"。系统引用文件原话回答了国家（"our largest operations in the United States, Mexico, Russia…"），
-     标准答案是按分部列的大区。3 轮都判错。
-   - v1-fb-01902："按营收表现最好的品类"。系统答营收最大的品类，标准答案指增长最快的品类。3 轮都判错（这题的评分口径运行前已写明）。
-   - 这三题的答案都有原文引用支持，不是编造；但按标准答案原样判是错的。
-2. **回答不完整**：v1-fb-01226（3M 营业利润率变化的原因）3 轮里 2 轮没有提到标准答案点名的特殊项目（诉讼、退出 PFAS、退出俄罗斯），相关段落在上下文里。
-3. **该答没答**：
-   - v1-fb-01351（美国运通有效税率变了多少）3 轮里 2 轮拒答，理由是"需要做减法，而我不被允许计算"，其实两个税率它都引出来了。
-     根因是提示词里"不得自行计算"的规则；V2 接入计算工具时一并处理。
-   - v1-fb-00720、v1-fb-00723（"毛利率 / 营业利润率对这类公司是否适用"）3 轮都拒答。标准答案是一个文件里没有明说的判断，系统只肯说有出处的话。
-4. **检索**：按"证据原文"口径 Recall@10 是 15、15、16 / 21，低于 0.80；按负责人确定的"答案要点"口径是 16、17、17 / 21，刚过门槛。
-   每次都没进前 10 的是 v1-fb-00702、v1-fb-01028、v1-fb-01290。
+1. **Reading the question differently from the reference answer** (the bulk of what was graded wrong in each round).
+   - v1-fb-01009, v1-fb-01028: "in which regions does it mainly operate". The system answered with countries, quoting the filing's own words ("our largest operations in the United States, Mexico, Russia…"),
+     while the reference answer lists the large regions by segment. Graded wrong in all 3 rounds.
+   - v1-fb-01902: "the best-performing category by revenue". The system answered with the category with the largest revenue, while the reference answer means the fastest-growing category. Graded wrong in all 3 rounds (the grading definition for this question was written before the run).
+   - The answers to these three questions are all supported by quoted source text and are not fabrications; but graded strictly against the reference answer they are wrong.
+2. **Incomplete answers**: v1-fb-01226 (the reasons for the change in 3M's operating margin) in 2 of 3 rounds did not mention the special items the reference answer names (litigation, the exit from PFAS, the exit from Russia), although the relevant paragraphs were in the context.
+3. **Did not answer when it should have**:
+   - v1-fb-01351 (by how much did American Express's effective tax rate change) was abstained on in 2 of 3 rounds, with the reason "this needs a subtraction and I am not allowed to calculate", although it had cited both tax rates.
+     The root cause is the prompt's rule "do not calculate yourself"; it is handled together with wiring in the compute tool in V2.
+   - v1-fb-00720, v1-fb-00723 ("is gross margin / operating margin applicable to this kind of company") were abstained on in all 3 rounds. The reference answer is a judgement not stated in the filing, and the system will only say what has a source.
+4. **Retrieval**: by the "evidence-text" definition Recall@10 is 15, 15, 16 / 21, below 0.80; by the "answer-key" definition set by the project lead it is 16, 17, 17 / 21, just over the threshold.
+   Those that never made the top 10 are v1-fb-00702, v1-fb-01028 and v1-fb-01290.
 
-**验收前最后修掉的问题**：验证器把"787"这样的机型编号当成数字（开发集上两次误删属实的结论）。保留集 3 轮里验证器没有产生任何告警。
+**The last problem fixed before acceptance**: the validator took an aircraft model number such as "787" for a number (it twice wrongly deleted a true conclusion on the development set). In the 3 holdout rounds the validator raised no issue at all.
 
-## 5. 实际指标
+## 5. Actual metrics
 
-保留集，36 题（事实 21，不可回答 15）；3 轮生成，3 次检索评估；评分一人（Claude），按标准答案原样判，要点齐全才算对。
+Holdout set, 36 questions (21 fact, 15 unanswerable); 3 generation rounds, 3 retrieval evaluations; one grader (Claude), grading strictly against the reference answer, right only when all the key points are there.
 
-| # | 指标 | 门槛 | 各轮 | 中位数 | 结论 |
+| # | Metric | Threshold | Each round | Median | Result |
 |---|---|---|---|---|---|
-| V1-1 | 检索 Recall@10，答案要点口径 | ≥ 0.80 | 16 / 21、17 / 21、17 / 21 | 0.810 | 达到 |
-| | 同上，证据原文口径（并列报告） | — | 15 / 21、15 / 21、16 / 21 | 0.714 | — |
-| V1-2 | 事实题正确率 | ≥ 0.65 | 14 / 21、15 / 21、15 / 21 | 0.714 | 达到 |
-| V1-3 | 错误回答率 | ≤ 0.10 | 4 / 36、4 / 36、3 / 36 | 0.111 | **未达到** |
-| V1-4 | 拒答召回率 / 精确率 | ≥ 0.90 / ≥ 0.70 | 15 / 15 三轮；15 / 18、15 / 17、15 / 18 | 1.00 / 0.833 | 达到 |
-| V1-5 | 验证器误拦 | ≤ 0.03 | 0 / 55 个模型给出的答案；没有被删的结论 | 0 | 达到 |
-| V1-6 | 引用支持率 | ≥ 0.95 | 第 1 轮 55 / 55 条结论 | 1.00 | 达到 |
-| V1-7 | 入库质量 | 元数据 ≥ 95%，表格不切断 | 抽检 30 块（种子 0.77）：30 / 30；10 张表完整 | — | 达到 |
-| V1-8 | 可复现 | 通过 | 一条请求从空库跑到结果 | — | 达到 |
+| V1-1 | Retrieval Recall@10, answer-key definition | ≥ 0.80 | 16 / 21, 17 / 21, 17 / 21 | 0.810 | met |
+| | Same, evidence-text definition (reported alongside) | — | 15 / 21, 15 / 21, 16 / 21 | 0.714 | — |
+| V1-2 | Fact-question accuracy | ≥ 0.65 | 14 / 21, 15 / 21, 15 / 21 | 0.714 | met |
+| V1-3 | Wrong-answer rate | ≤ 0.10 | 4 / 36, 4 / 36, 3 / 36 | 0.111 | **not met** |
+| V1-4 | Abstention recall / precision | ≥ 0.90 / ≥ 0.70 | 15 / 15 in all three rounds; 15 / 18, 15 / 17, 15 / 18 | 1.00 / 0.833 | met |
+| V1-5 | Validator false blocks | ≤ 0.03 | 0 / 55 answers given by the model; no conclusion deleted | 0 | met |
+| V1-6 | Citation support rate | ≥ 0.95 | round 1: 55 / 55 conclusions | 1.00 | met |
+| V1-7 | Ingest quality | metadata ≥ 95%, tables not cut apart | 30-chunk spot check (seed 0.77): 30 / 30; 10 tables complete | — | met |
+| V1-8 | Reproducible | pass | one request runs from an empty database to results | — | met |
 
-事实题逐轮明细：
+Fact questions round by round:
 
-| 轮 | 正确 | 判错 | 拒答 |
+| Round | Right | Graded wrong | Abstained |
 |---|---|---|---|
-| 1 | 14 | 4（01009、01028、01226、01902） | 3（00720、00723、01351） |
-| 2 | 15 | 4（01009、01028、01226、01902） | 2（00720、00723） |
-| 3 | 15 | 3（01009、01028、01902） | 3（00720、00723、01351） |
+| 1 | 14 | 4 (01009, 01028, 01226, 01902) | 3 (00720, 00723, 01351) |
+| 2 | 15 | 4 (01009, 01028, 01226, 01902) | 2 (00720, 00723) |
+| 3 | 15 | 3 (01009, 01028, 01902) | 3 (00720, 00723, 01351) |
 
-怎么读：
+How to read this:
 
-- 与 V0 基线比（事实题 3–4 / 8），正确率从四到五成升到 0.71；与开发集比（13–14 / 17，约 0.76–0.82）略低，属于正常回落。
-- V1-1 和 V1-3 都贴着门槛：V1-1 多 1 题就过、少 1 题就不过；V1-3 差 1 题。分母只有 21 和 36，结论的把握有限。
-- 判错的答案没有一条是编造数字或引文：第 1 轮 55 条结论的引文都支持结论。错在"答的不是标准答案问的那个意思"或"答得不全"。
-- 不可回答题 15 道 3 轮全部拒答。这些题是我自己写的，可能偏容易。
-- V1-6 只核了第 1 轮；我读的是结论和引文是否对得上，引文是否在所引的块里由验证器机械检查。
-- V1-7 的章节标签按"文件里的位置"判：PepsiCo 把财务报表印在 Item 7 里，所以它的附注标为 Item 7。
+- Against the V0 baseline (fact questions 3–4 / 8), accuracy rose from forty to fifty percent to 0.71; against the development set (13–14 / 17, about 0.76–0.82) it is slightly lower, a normal fall-back.
+- V1-1 and V1-3 both sit right at the threshold: V1-1 passes with 1 more question and fails with 1 fewer; V1-3 is 1 question short. The denominators are only 21 and 36, so confidence in the conclusion is limited.
+- Not one of the answers graded wrong fabricates a number or a quote: the quotes of all 55 conclusions in round 1 support the conclusions. The errors are "answering something other than what the reference answer means" or "answering incompletely".
+- All 15 unanswerable questions were abstained on in all 3 rounds. I wrote these questions myself, and they may be on the easy side.
+- V1-6 was checked for round 1 only; what I read is whether conclusion and quote match, and whether the quote is in the cited chunk is checked mechanically by the validator.
+- The section labels of V1-7 are judged by "position in the file": PepsiCo prints its financial statements in Item 7, so its notes are labelled Item 7.
 
-费用：验收运行 $0.31（生成 $0.293，检索评估里的改写查询 $0.012）；项目累计约 $1.35（预算约 $6）。
+Cost: the acceptance run $0.31 (generation $0.293, query rewriting in the retrieval evaluation $0.012); about $1.35 for the project so far (budget about $6).
 
-## 6. 验证与复现
+## 6. Verification and reproduction
 
-- 请求文件（`runs/full/request.json`，提交 `fbb31b3`）：
+- Request file (`runs/full/request.json`, commit `fbb31b3`):
   `{"label": "v1-holdout", "corpus": "corpus/v1.json", "testset": "eval/testset/v1.jsonl", "split": "holdout", "pipelines": ["v1-hybridreportx-k30-haiku55"], "retrieval_configs": ["hybrid-bm25-rrf10-report-x"], "embedder": "fastembed", "budget_usd": 0.20, "repeats": 3, "retrieval_repeats": 3}`
-- 评分文件：`eval/grades/v1-holdout_20261124T154717Z_v1-hybridreportx-k30-haiku55_r{1,2,3}.json`；
-  `python eval/apply_grades.py --answers <answers_*.json> --grades <对应文件>` 重算上表。
-- 每项门槛的算法在运行前写进了 `docs/version-plan.md`（"保留集运行的做法"），运行后没有改。
-- 测试：286 个（284 个在开发机通过，2 个需要 pgvector 的在 CI 上跑），CI 在 `fbb31b3` 通过。
-- 模型不能固定采样，重跑不会逐字相同；3 轮之间的出入见上表。
+- Grade files: `eval/grades/v1-holdout_20261124T154717Z_v1-hybridreportx-k30-haiku55_r{1,2,3}.json`;
+  `python eval/apply_grades.py --answers <answers_*.json> --grades <corresponding file>` recomputes the table above.
+- The method for each threshold was written into `docs/version-plan.md` before the run ("How the holdout run is made") and was not changed after it.
+- Tests: 286 (284 pass on the development machine; the 2 that need pgvector run in CI); CI passes on `fbb31b3`.
+- The model's sampling cannot be fixed, so a rerun will not be word for word the same; the differences between the 3 rounds are in the table above.
 
-## 7. 限制与下一步
+## 7. Limits and next steps
 
-**限制**
+**Limits**
 
-- 样本小（21 道事实题），评分一人，没有第二人复核。
-- 保留集已经用过。之后任何针对 V1 的修改，都不能再拿这 36 题当验收集。
-- 系统只回答有出处的内容：需要判断或常识的问题（"这个指标对这类公司是否适用"）会拒答。
-- 模型改写查询时用到它对这些公司的既有了解，对它不熟悉的公司或更新的期间，效果可能差一些，未测量。
-- 遗留：引用编号仍是自由文本加容错解析；计数表会误继承单位说明；验证开关对比（R5.5）未做；`docker compose up` 可行性未验证。
+- A small sample (21 fact questions), one grader, no second person's re-check.
+- The holdout set has been used. After any later change aimed at V1, these 36 questions can no longer serve as the acceptance set.
+- The system answers only what has a source: questions that need judgement or common knowledge ("is this metric applicable to this kind of company") are abstained on.
+- When rewriting queries the model draws on what it already knows about these companies; for companies it is unfamiliar with, or more recent periods, the effect may be weaker; not measured.
+- Remaining: citation numbers are still free text with tolerant parsing; count tables wrongly inherit unit captions; the validation on/off comparison (R5.5) is not done; `docker compose up` feasibility is not verified.
 
-**需要负责人决定：V1 怎么收尾**
+**For the project lead to decide: how to close V1**
 
-- A.（建议）记录"V1-3 未达到"，V1 就此收尾，进入 V2。理由：只差 1 道题；判错的答案都有原文支持，错在理解角度和完整性；
-  暴露的两类问题（不肯做减法、判断类问题拒答）正好在 V2 的范围里；V2 会有自己的全新保留集，届时错误回答率按同样的门槛再验一次。
-- B. 先修（提示词：问法有两种理解时两种都答；允许直接比较两个已引出的数），再写一套新的保留题（约 20 道事实题）重新验收 V1，然后才进 V2。
-  代价是大约一天的工作和 $0.5 左右的模型费用。
+- A. (recommended) Record "V1-3 not met", close V1 here and move on to V2. Reasons: it is short by only 1 question; the answers graded wrong are all supported by source text and err in angle of reading and completeness;
+  the two kinds of problem exposed (unwilling to subtract, abstaining on judgement questions) are exactly within V2's scope; V2 will have a brand-new holdout set of its own, on which the wrong-answer rate is checked again against the same threshold.
+- B. Fix first (prompt: when a question can be read two ways, answer both; allow two figures already cited to be compared directly), then write a new set of holdout questions (about 20 fact questions) and accept V1 again, and only then move on to V2.
+  The price is about a day's work and about $0.5 of model cost.
 
-**下一步（两种选择都要做）**：验证开关对比；引用编号结构化输出；`docker compose up` 可行性；V2 的范围、测试集和门槛草案。
+**Next (needed under either choice)**: validation on/off comparison; structured output for citation numbers; `docker compose up` feasibility; the draft of V2's scope, test set and thresholds.
