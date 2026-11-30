@@ -1,6 +1,6 @@
 # Stage 0 report: environment verification and the core modules that need no external data
 
-Date: 2026-11-23　Code version: `d76f808` (committed locally only, not pushed yet, for the reason in 3.1)
+Date: 2026-11-23. Code version: `d76f808` (committed locally only, not pushed yet, for the reason in 3.1)
 
 ## 1. Stage goals and completion status
 
