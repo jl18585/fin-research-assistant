@@ -1,182 +1,182 @@
-# V0 验收报告：20 题端到端运行与逐题核对
+# V0 acceptance report: the 20-question end-to-end run and the question-by-question check
 
-日期：2026-11-23（美东）。生成运行的代码：`e302a2d`（第一次）、`29db334`（第二次，两种配置）。
-前两份报告：`v0a-offline-ingest-and-keyword-retrieval.md`、`v0b-html-vector-hybrid-pipeline.md`。本报告只写生成环节和验收结论。
+Date: 2026-11-23 (US Eastern). Code of the generation runs: `e302a2d` (the first), `29db334` (the second, two configurations).
+The two earlier reports: `v0a-offline-ingest-and-keyword-retrieval.md`, `v0b-html-vector-hybrid-pipeline.md`. This report covers only the generation step and the acceptance conclusion.
 
-## 1. 目标与范围
+## 1. Goal and scope
 
-V0 的用户任务：对少量真实财报提一个事实性问题，得到带引用的答案，或一个说明原因的拒答。
-本次完成最后一段：Claude Haiku 5.5 生成 → 验证 → 结果入库，并对 20 题逐题人工核对。
+V0's user task: ask one factual question about a small number of real filings and get an answer with citations, or an abstention that gives its reason.
+This time the last stretch is completed: generation by Claude Haiku 5.5 → validation → results stored in the database, and a hand check of the 20 questions one by one.
 
-## 2. 验收结论
+## 2. Acceptance conclusion
 
-| # | 条件 | 结论 | 证据 |
+| # | Condition | Conclusion | Evidence |
 |---|---|---|---|
-| V0-1 | 全新环境一条命令跑完全流程 | 通过，有一处与原定不同 | `scripts/run_v0.sh` 在全新的 Actions 运行器上从空库跑到答案入库。**不同之处**：结果由工作流提交到仓库的 `ci-results` 分支，不是 Drive；Drive 上的副本是我事后传的 |
-| V0-2 | 4 份文件解析入库 | 通过 | 4 / 4，失败 0（V0b） |
-| V0-3 | 抽 10 张表 | 通过（第三次抽样） | 三次抽样切断 1 / 0 / 0，单位错误 0 / 2 / 1（V0b 4.1） |
-| V0-4 | 页码对齐 | 通过 | 23 / 23 |
-| V0-5 | 重复入库不新增 | 通过 | 每次运行自动检查 |
-| V0-6 | 结果可追溯 | 通过 | 每个结果文件带 commit、配置名与参数、语料版本、测试集 sha256、模型名、向量模型及版本、提示词版本 |
-| V0-7 | 所有答案经过验证器 | 通过 | 3 轮 × 20 题，60 个结果里 57 个经过验证器，3 个是检索为空的直接拒答 |
-| V0-8 | 指标（只测量） | 已测量 | 第 5 节 |
-| V0-9 | 20 题逐题人工核对、失败归因 | 完成 | `eval/grades/` 下 3 个评分文件；评分人只有我，没有第二人复核 |
+| V0-1 | The whole pipeline in one command in a fresh environment | pass, with one difference from what was set | `scripts/run_v0.sh` runs from an empty database to answers stored in the database on a fresh Actions runner. **The difference**: the results are committed by the workflow to the repository's `ci-results` branch, not to Drive; the copy on Drive was uploaded by me afterwards |
+| V0-2 | 4 filings parsed and ingested | pass | 4 / 4, 0 failures (V0b) |
+| V0-3 | A sample of 10 tables | pass (third sample) | over three samples, cut apart 1 / 0 / 0, unit errors 0 / 2 / 1 (V0b 4.1) |
+| V0-4 | Page alignment | pass | 23 / 23 |
+| V0-5 | Repeat ingest adds nothing | pass | checked automatically on every run |
+| V0-6 | Results traceable | pass | every result file carries the commit, configuration name and parameters, corpus version, test-set sha256, model name, embedding model and version, and prompt version |
+| V0-7 | Every answer passes the validator | pass | 3 rounds × 20 questions; of the 60 results 57 went through the validator and 3 are direct abstentions on empty retrieval |
+| V0-8 | Metrics (measurement only) | measured | section 5 |
+| V0-9 | 20 questions checked by hand one by one, failures attributed | done | 3 grade files under `eval/grades/`; I am the only grader, with no second person's re-check |
 
-**结论：V0 的条件满足，其中 V0-1 的"结果保存到 Drive"是以另一种方式满足的，需要负责人认可（第 8 节）。**
+**Conclusion: V0's conditions are satisfied, with the "results saved to Drive" of V0-1 satisfied in a different way that needs the project lead's approval (section 8).**
 
-这个结论的含义有限：V0 证明的是流程端到端可运行、可追溯、能发现问题。它不说明系统准确。
-20 题里事实题只对了 3–4 道。
+This conclusion means only so much: what V0 proves is that the pipeline runs end to end, is traceable and can surface problems. It does not show that the system is accurate.
+Of the 20 questions, only 3–4 fact questions were answered correctly.
 
-## 3. 完成状态与交付物
+## 3. Completion status and deliverables
 
-- 已验证：固定流程在真实模型上运行；答案与引用写入 `answers`、`citations`；`eval/run_eval.py` 一条命令出结果并写入 `eval_runs`。
-- 新增代码：`eval/apply_grades.py`（合并人工评分并算指标）、`eval/replay_validation.py`（不调用模型，对已保存的模型回复重跑解析与验证）、
-  `scripts/check_model_access.py`（运行开头用一次极小调用检查密钥）。
-- 评分文件：`eval/grades/v0_20261124T030141Z_fixed-hybrid-haiku55.json`、`…T031419Z_fixed-hybrid-haiku55.json`、`…T031419Z_fixed-hybridrrf10-haiku55.json`。
-- 运行结果：`ci-results` 分支 `v0/20261124T030141Z_e302a2d/`、`v0/20261124T031419Z_29db334/`；Drive `results/` 有副本。
-- 测试：248 个；本机 247 通过、1 个跳过（需要 pgvector），CI 全部运行。
+- Verified: the fixed pipeline runs on the real model; answers and citations are written to `answers` and `citations`; `eval/run_eval.py` produces results in one command and writes them to `eval_runs`.
+- New code: `eval/apply_grades.py` (merges hand grades and computes the metrics), `eval/replay_validation.py` (reruns parsing and validation on saved model replies without calling the model),
+  `scripts/check_model_access.py` (checks the key with one tiny call at the start of a run).
+- Grade files: `eval/grades/v0_20261124T030141Z_fixed-hybrid-haiku55.json`, `…T031419Z_fixed-hybrid-haiku55.json`, `…T031419Z_fixed-hybridrrf10-haiku55.json`.
+- Run results: `ci-results` branch, `v0/20261124T030141Z_e302a2d/` and `v0/20261124T031419Z_29db334/`; copies in Drive `results/`.
+- Tests: 248; on this machine 247 pass and 1 is skipped (it needs pgvector); all run in CI.
 
-## 4. 问题与解决过程
+## 4. Problems and how they were solved
 
-### 4.1 密钥
+### 4.1 The key
 
-此前四次带生成的运行都返回 401。负责人更换密钥后，生成运行成功。详见 V0b 4.4 和它的第 8 节补充。
+The four earlier runs with generation all returned 401. After the project lead replaced the key, the generation run succeeded. Details in V0b 4.4 and its section 8 addition.
 
-### 4.2 验证器误拦：模型写引用编号的方式不固定
+### 4.2 Validator false blocks: the model does not write citation numbers in a fixed way
 
-- 现象：第一次运行里，模型给出的 14 个答案有 2 个被验证器拦下（v0-f02、v0-f07），理由是"引用的块不存在"。
-- 根因：提示词要求引用块的 id，模型有时写成 `"chunk 35"`、`"chunk-800"`，而验证器按原样去查 `35`。
-  这两个块存在，引文也确实在块里（我在本地库里核对过）。
-- 第一次修复：接受 `chunk 35`、`chunk-35`、`[35]` 这类写法。
-- 第二次运行：`fixed-hybrid-haiku55` 0 次误拦；但 `fixed-hybridrrf10-haiku55` 又有 2 次（v0-f04、v0-t05），
-  这回模型写的是 `<chunk id="282"`，以及把整个开头标签抄了过来。
-- 第二次修复：再接受"`<chunk` 开头并带 `id=` 的标签"。没有 id 的字符串原样保留，查不到就拦，不去猜。
-- 验证：没有为此再调用模型。用 `eval/replay_validation.py` 对三轮保存下来的模型回复重跑验证，4 个被误拦的答案全部通过，其余 56 个结果的状态不变。这是重放，不是新的运行。
-- 没有解决的：这是在追模型的写法。同一道题在不同运行里出现了四种写法，下一种随时可能出现。
-  V1 应改用结构化输出（让接口保证引用是给定编号之一），而不是继续加规则。
+- Symptom: in the first run, 2 of the 14 answers the model gave were blocked by the validator (v0-f02, v0-f07), with the reason "the cited chunk does not exist".
+- Root cause: the prompt asks for the id of the cited chunk, and the model sometimes writes `"chunk 35"` or `"chunk-800"`, while the validator looked up the string as written instead of `35`.
+  These two chunks exist, and the quotes really are in the chunks (I checked in the local database).
+- First fix: accept forms such as `chunk 35`, `chunk-35` and `[35]`.
+- Second run: 0 false blocks for `fixed-hybrid-haiku55`; but `fixed-hybridrrf10-haiku55` had 2 more (v0-f04, v0-t05),
+  where this time the model wrote `<chunk id="282"`, or copied over the whole opening tag.
+- Second fix: also accept "a tag that starts with `<chunk` and has `id=`". A string with no id is kept as written, and is blocked if it cannot be found; no guessing.
+- Verification: the model was not called again for this. `eval/replay_validation.py` reran validation on the model replies saved from the three rounds: all 4 wrongly blocked answers pass, and the status of the other 56 results is unchanged. This is a replay, not a new run.
+- Not solved: this is chasing the way the model writes. The same question showed four forms across runs, and the next one may appear at any time.
+  V1 should switch to structured output (letting the API guarantee that a citation is one of the given numbers) rather than keep adding rules.
 
-三轮合计：模型给出 42 个答案，验证器拦下 4 个，全部是上述格式问题造成的误拦。**没有一次拦截是因为编造的引文或数字。**
-这 42 个答案里我没有发现编造的引文或数字，所以这次运行没有检验到验证器"拦住坏答案"的能力，只检验到了它的误拦。
+Over the three rounds: the model gave 42 answers and the validator blocked 4, all of them false blocks caused by the format problem above. **Not one block was for a fabricated quote or number.**
+I found no fabricated quote or number in these 42 answers, so this run did not test the validator's ability to "stop bad answers", only its false blocks.
 
-### 4.3 检索命中了页，没有命中段落
+### 4.3 Retrieval hit the page but not the passage
 
-- 现象：v0-f02（AMD 收入变化的原因）在检索评估里算命中（证据页排第 6），但模型说"摘录里没有 MD&A 的收入比较"。
-- 根因：标准证据在第 43 页。这一页被切成 3 个块，进入上下文的是只含 Item 7 标题和开场白的那一块（94 号），
-  讲收入驱动因素的两块（95、96 号）没有进来。
-- 影响：前两份报告里的 Recall 是按页算的，会高估。至少这道题是虚的命中。
-- 状态：未解决。V1 的检索评估改为按证据原文是否出现在块里来判。
+- Symptom: v0-f02 (the reasons for AMD's revenue change) counts as a hit in the retrieval evaluation (evidence page ranked 6th), but the model said "the excerpts do not contain the MD&A revenue comparison".
+- Root cause: the reference evidence is on page 43. That page is cut into 3 chunks, and the one that entered the context holds only the Item 7 heading and the opening remarks (number 94);
+  the two chunks about the revenue drivers (numbers 95 and 96) did not come in.
+- Effect: the Recall in the two earlier reports is computed by page and overstates. This question at least is an empty hit.
+- Status: not solved. V1's retrieval evaluation switches to judging by whether the evidence text appears in the chunk.
 
-### 4.4 检索不到证据时，模型不拒答而是"如实汇报摘录里有什么"
+### 4.4 When the evidence is not retrieved, the model does not abstain but "faithfully reports what the excerpts contain"
 
-- 现象：v0-f03（AMD 是否披露客户集中度，标准答案：是，一家客户占 16%）。三轮里模型都返回状态"已回答"，
-  内容是"摘录里只有一句前瞻性表述，没有具体比例"。v0-f05、v0-f02 类似。
-- 根因：两层。证据没检索到；提示词第 5 条要求这种情况拒答，模型没有照做，而是答了一个引用完全属实、但没有回答问题的答案。
-- 影响：这类答案能通过验证器（引文和数字都对得上），计入"错误回答"。三轮里的错误回答全部是这一类或 4.5 那一类，没有一个是编造。
-- 状态：未解决。属于"该拒答未拒答"，V1 处理。
+- Symptom: v0-f03 (does AMD disclose customer concentration; reference answer: yes, one customer accounts for 16%). In all three rounds the model returned the status "answered",
+  with the content "the excerpts contain only a forward-looking statement and no specific percentage". v0-f05 and v0-f02 are similar.
+- Root cause: two layers. The evidence was not retrieved; rule 5 of the prompt requires an abstention in this case, and the model did not comply, instead giving an answer whose citations are entirely true but which does not answer the question.
+- Effect: answers of this kind pass the validator (quotes and numbers all check out) and count as "wrong answers". All the wrong answers in the three rounds are of this kind or of the kind in 4.5; none is a fabrication.
+- Status: not solved. It belongs under "should have abstained and did not", to be handled in V1.
 
-### 4.5 同一配置两次运行，结果不同
+### 4.5 Two runs of the same configuration give different results
 
-`fixed-hybrid-haiku55` 跑了两次，检索结果和提示词完全相同（输入 token 数都是 174,087）。
-v0-f07（Boeing 的业务是否有周期性）第一次答"摘录没有直接说 Boeing 整体业务有周期性"，第二次答"是，部分如此"。
-按我的评分，前者不算对，后者算对。接口不允许把温度设为 0（见 `docs/model-choice.md`）。
+`fixed-hybrid-haiku55` was run twice, with identical retrieval results and prompt (174,087 input tokens both times).
+On v0-f07 (is Boeing's business cyclical) the first run answered "the excerpts do not directly say Boeing's business as a whole is cyclical" and the second answered "yes, in part".
+By my grading the former is not right and the latter is. The API does not allow the temperature to be set to 0 (see `docs/model-choice.md`).
 
-所以：**两种配置之间差 1–2 道题，在这个测试集上不能归因于配置。**
+So: **a difference of 1–2 questions between two configurations cannot be attributed to the configuration on this test set.**
 
-### 4.6 核对时发现的另一个解析缺陷
+### 4.6 Another parsing defect found during the check
 
-AMD 10-K 第 44 页的项目符号列表被识别成了两列的"表格"（符号一列，文字一列），产生了 4 个本应是正文的表格块。
-HTML 解析器对这种版式表有处理，PDF 解析器没有。未修，原因是不想在两次生成运行之间改动解析器。
+The bulleted list on page 44 of AMD's 10-K was recognised as a two-column "table" (bullets in one column, text in the other), producing 4 table chunks that should have been body text.
+The HTML parser handles this kind of layout table and the PDF parser does not. Not fixed, because I did not want to change the parser between two generation runs.
 
-## 5. 实际指标
+## 5. Actual metrics
 
-运行条件：GitHub Actions `ubuntu-latest`；语料 v0.2（4 份文件，1294 块）；测试集 `eval/testset/v0.jsonl`（20 题，开发集）；
-模型 `claude-haiku-5-5`，提示词 v0.1，每题一次调用（不含重试），上下文为检索前 10 块；向量模型 bge-small-en-v1.5。
-人工评分：我对照标准答案和被引用的块逐题判定。
+Run conditions: GitHub Actions `ubuntu-latest`; corpus v0.2 (4 filings, 1294 chunks); test set `eval/testset/v0.jsonl` (20 questions, development set);
+model `claude-haiku-5-5`, prompt v0.1, one call per question (not counting retries), context of the top 10 retrieved chunks; embedding model bge-small-en-v1.5.
+Hand grading: I judged each question against the reference answer and the cited chunks.
 
-| 指标 | 口径 | 运行 1：混合检索 | 运行 2：混合检索 | 运行 2：混合检索，RRF 常数 10 |
+| Metric | Definition | Run 1: hybrid retrieval | Run 2: hybrid retrieval | Run 2: hybrid retrieval, RRF constant 10 |
 |---|---|---|---|---|
-| 代码 | | `e302a2d` | `29db334` | `29db334` |
-| 答案正确率 | 判对 ÷ 15 道可回答题 | 10 / 15 | 11 / 15 | 9 / 15 |
-| 其中事实题 | ÷ 8 | 3 | 4 | 3 |
-| 其中表格取数题 | ÷ 7 | 7 | 7 | 6 |
-| 不可回答题拒答（拒答召回率） | ÷ 5 | 5 | 5 | 5 |
-| 拒答精确率 | 拒答中确属不可回答的 | 5 / 8 | 5 / 6 | 5 / 8 |
-| 错误回答率 | 作答且判错 ÷ 20 | 2 / 20 | 3 / 20 | 3 / 20 |
-| 验证器拦截 | 模型已作答、被验证器改为拒答 | 2（均为误拦） | 0 | 2（均为误拦） |
-| 引用支持 | 已作答的题中，引用支持其结论的题数 | 12 / 12 | 14 / 14 | 12 / 12 |
-| 自动判分与人工一致 | 表格题 | 7 / 7 | 7 / 7 | 6 / 6 |
-| 调用失败 / JSON 修复重试 | | 0 / 0 | 0 / 0 | 0 / 0 |
-| 输入 / 输出 token 合计 | 19 次调用 | 174,087 / 9,911 | 174,087 / 9,826 | 172,764 / 10,629 |
-| 每题输入 token 中位数 | | 9,047 | 9,047 | 9,096 |
-| 成本 | 按接口返回的 token 数和 `PRICES` 计算 | $0.0224 | $0.0223 | $0.0226 |
-| 每次成功回答的成本 | 成本 ÷ 通过验证的已作答题数 | $0.0019 | $0.0016 | $0.0019 |
-| 每题总延迟中位数 / 最大 | 检索 + 模型 + 验证 | 1.9 s / 5.5 s | 1.8 s / 5.3 s | 2.4 s / 5.6 s |
+| Code | | `e302a2d` | `29db334` | `29db334` |
+| Answer accuracy | graded right ÷ 15 answerable questions | 10 / 15 | 11 / 15 | 9 / 15 |
+| Of which fact questions | ÷ 8 | 3 | 4 | 3 |
+| Of which reading a figure from a table | ÷ 7 | 7 | 7 | 6 |
+| Unanswerable questions abstained (abstention recall) | ÷ 5 | 5 | 5 | 5 |
+| Abstention precision | abstentions that really are unanswerable | 5 / 8 | 5 / 6 | 5 / 8 |
+| Wrong-answer rate | answered and graded wrong ÷ 20 | 2 / 20 | 3 / 20 | 3 / 20 |
+| Validator blocks | the model answered and the validator turned it into an abstention | 2 (both false blocks) | 0 | 2 (both false blocks) |
+| Citation support | of the answered questions, those whose citations support the conclusion | 12 / 12 | 14 / 14 | 12 / 12 |
+| Automatic grading agrees with hand grading | table questions | 7 / 7 | 7 / 7 | 6 / 6 |
+| Failed calls / JSON-repair retries | | 0 / 0 | 0 / 0 | 0 / 0 |
+| Input / output tokens in total | 19 calls | 174,087 / 9,911 | 174,087 / 9,826 | 172,764 / 10,629 |
+| Median input tokens per question | | 9,047 | 9,047 | 9,096 |
+| Cost | computed from the token counts the API returns and `PRICES` | $0.0224 | $0.0223 | $0.0226 |
+| Cost per successful answer | cost ÷ answered questions that passed validation | $0.0019 | $0.0016 | $0.0019 |
+| Total latency per question, median / max | retrieval + model + validation | 1.9 s / 5.5 s | 1.8 s / 5.3 s | 2.4 s / 5.6 s |
 
-目标值：无，V0-8 只测量。V1 的门槛要在跑保留测试集之前依据这些基线写进 `docs/version-plan.md`。
+Target: none; V0-8 is measurement only. V1's thresholds are to be written into `docs/version-plan.md` from these baselines before the holdout test set is run.
 
-按最终的引用编号处理方式**重放**（不是新运行）：运行 1 为 10 / 15、错误回答 4 / 20；运行 2 的 RRF 常数 10 配置为 11 / 15、错误回答 3 / 20。
-运行 1 重放后正确数不变、错误回答增加，是因为被误拦的两个答案本身就不对或不完整：误拦在那一次碰巧挡住了它们。
+**Replayed** with the final handling of citation numbers (not a new run): run 1 gives 10 / 15 and wrong answers 4 / 20; the RRF-constant-10 configuration of run 2 gives 11 / 15 and wrong answers 3 / 20.
+After the replay run 1's number correct is unchanged and its wrong answers go up, because the two wrongly blocked answers were themselves wrong or incomplete: the false block happened to stop them that time.
 
-怎么读：
+How to read this:
 
-- **表格取数题和不可回答题是稳的**：三轮 21 次表格取数里 20 次对，唯一一次失败是引用编号格式造成的误拦；15 次不可回答全部拒答。
-  不过这 7 道表格题是我自己写的，问的都是主要报表上的显眼科目，不代表难的表格题。
-- **事实题只有 3–4 / 8**，原因几乎全在检索：8 道里有 3–4 道的证据段落没有进入上下文。证据进了上下文的题，除了被误拦的和 4.5 的措辞问题，都答对了。
-- **三列之间的差别不能解读为配置优劣**（4.5）。RRF 常数 10 确实让 v0-f06 从拒答变成答对，这一点有机制解释；它那一列总数更低是两次误拦和一次措辞造成的。
-- 延迟主要是模型调用；检索 17–33 ms，验证约 1 ms。
-- 生成环节累计花费 $0.067，占已确认预算（约 $6）的 1%。另有几次检查密钥的调用，费用可以忽略。
+- **Reading figures from tables and unanswerable questions are steady**: 20 of the 21 table readings over three rounds are right, and the single failure is a false block caused by the citation-number format; all 15 unanswerable runs were abstained on.
+  But I wrote these 7 table questions myself, and they all ask about conspicuous items on the main statements; they do not represent hard table questions.
+- **Fact questions score only 3–4 / 8**, and the reason is almost entirely retrieval: for 3–4 of the 8 the evidence passage did not enter the context. The questions whose evidence did enter the context were all answered correctly, except those wrongly blocked and the wording issue of 4.5.
+- **The differences between the three columns cannot be read as one configuration being better** (4.5). RRF constant 10 did turn v0-f06 from an abstention into a correct answer, which has a mechanism to explain it; that column's lower total is due to two false blocks and one matter of wording.
+- Latency is mainly the model call; retrieval 17–33 ms, validation about 1 ms.
+- The generation step has cost $0.067 so far, 1% of the confirmed budget (about $6). A few calls to check the key cost a negligible amount.
 
-**失败归因**（按评分文件，三轮合计 15 个未判对的可回答题次）
+**Failure attribution** (from the grade files; 15 answerable question runs not graded right over the three rounds)
 
-| 根因 | 次数 | 题目 |
+| Root cause | Count | Questions |
 |---|---|---|
-| 检索未命中（含命中页未命中段落） | 10 | v0-f02 两次（运行 2 的两种配置）、v0-f03 三次、v0-f05 三次、v0-f06 两次（两次原配置运行） |
-| 验证器误拦（引用编号格式） | 4 | v0-f02、v0-f07（运行 1）；v0-f04、v0-t05（运行 2，RRF 常数 10） |
-| 模型措辞（有证据但不下结论） | 1 | v0-f07（运行 2，RRF 常数 10） |
+| Retrieval miss (including page hit but passage missed) | 10 | v0-f02 twice (the two configurations of run 2), v0-f03 three times, v0-f05 three times, v0-f06 twice (the two runs of the original configuration) |
+| Validator false block (citation-number format) | 4 | v0-f02, v0-f07 (run 1); v0-f04, v0-t05 (run 2, RRF constant 10) |
+| Model wording (evidence present but no conclusion drawn) | 1 | v0-f07 (run 2, RRF constant 10) |
 
-运行 1 的 v0-f02 有两个原因：被误拦，而且证据段落本来就没检索到。评分文件里记的是误拦。
+v0-f02 in run 1 has two causes: it was wrongly blocked, and the evidence passage had not been retrieved in the first place. The grade file records the false block.
 
-## 6. 验证与复现
+## 6. Verification and reproduction
 
 ```bash
-# 完整运行：Actions 页面手动运行 v0-run，或改 runs/v0/request.json 推到 dev
-# 评分与指标
-python eval/apply_grades.py --answers <结果目录>/answers_v0_<配置>.json --grades eval/grades/<评分文件>.json
-# 对保存的模型回复重放验证（需要本地库里有同样的块）
-python eval/replay_validation.py --answers <结果目录>/answers_v0_<配置>.json
+# Full run: run v0-run by hand on the Actions page, or change runs/v0/request.json and push to dev
+# Grading and metrics
+python eval/apply_grades.py --answers <results directory>/answers_v0_<configuration>.json --grades eval/grades/<grade file>.json
+# Replay validation on the saved model replies (needs the same chunks in the local database)
+python eval/replay_validation.py --answers <results directory>/answers_v0_<configuration>.json
 ```
 
-模型不能设温度，重新运行得到的答案不会和这里逐字相同（4.5）。保存下来的模型原始回复在结果文件的 `raw_model_output` 字段里。
+The model's temperature cannot be set, so answers from a rerun will not be word for word the same as here (4.5). The saved raw model replies are in the `raw_model_output` field of the result files.
 
-## 7. 限制与下一步
+## 7. Limits and next steps
 
-**限制**
+**Limits**
 
-- 20 题、全部是开发集、评分人只有我。v0-f07 这类措辞题换一个评分人可能给出不同结果。
-- 检索 Recall 按页计算，高估（4.3）。
-- 验证器拦截编造内容的能力在真实输出上还没有被触发过（4.2）。
-- 第一次生成运行的结果文件里没有记录每题给模型看了哪些块；从第二次运行起有。
+- 20 questions, all a development set, and I am the only grader. On wording questions like v0-f07 another grader might give a different result.
+- Retrieval Recall is computed by page and overstates (4.3).
+- The validator's ability to stop fabricated content has not yet been triggered on real output (4.2).
+- The result file of the first generation run does not record which chunks the model was shown for each question; it does from the second run on.
 
-**带入 V1 的缺陷清单**
+**List of defects carried into V1**
 
-1. 检索是事实题的瓶颈；评估改为段落级。
-2. 引用编号改用结构化输出。
-3. 证据不足时"作答"而不是拒答（4.4）。
-4. PDF 里的项目符号列表被当成表格（4.6）；不需要单位的数值表被加上单位（V0b 4.1）。
-5. 单次运行有随机性：比较配置需要重复运行或更大的测试集。
+1. Retrieval is the bottleneck for fact questions; evaluation switches to passage level.
+2. Citation numbers switch to structured output.
+3. "Answering" instead of abstaining when evidence is insufficient (4.4).
+4. Bulleted lists in PDFs taken for tables (4.6); numeric tables that need no unit given one (V0b 4.1).
+5. A single run is random: comparing configurations needs repeated runs or a larger test set.
 
-**下一步：V1 事实问答**
+**Next: V1 factual question answering**
 
-按 `docs/version-plan.md`：语料扩到 8–10 家公司；建测试集并划出保留集；检索对比和验证开关对比。
-先做两件事，因为它们决定后面所有数字的可信度：把检索评估改成段落级；把 V1 的数值门槛依据本报告的基线写进版本计划。
+Following `docs/version-plan.md`: expand the corpus to 8–10 companies; build the test set and set aside a holdout set; retrieval comparison and validation on/off comparison.
+Two things come first, because they decide how far every later figure can be trusted: change the retrieval evaluation to passage level; write V1's numeric thresholds into the version plan from this report's baselines.
 
-## 8. 需要负责人决定
+## 8. For the project lead to decide
 
-**V0-1 的结果保存位置。** 版本计划写的是"结果保存到 Drive"。实际是工作流把结果提交到仓库的 `ci-results` 分支，我再手动传一份到 Drive。
+**Where V0-1's results are saved.** The version plan says "results saved to Drive". In practice the workflow commits the results to the repository's `ci-results` branch and I then upload a copy to Drive by hand.
 
-- 选项 A（建议）：认可现在的做法，把版本计划改成"结果自动保存到 `ci-results` 分支，阶段性结果在 Drive 留副本"。无额外成本；结果和代码在同一个仓库里，按 commit 可查。
-- 选项 B：让工作流直接写 Drive。需要你创建一个 Google 服务账号并把凭据加到仓库 secrets，我来接。多一套凭据要维护。
+- Option A (recommended): approve the current practice and change the version plan to "results are saved automatically to the `ci-results` branch, and milestone results get a copy on Drive". No extra cost; results and code are in the same repository and can be looked up by commit.
+- Option B: have the workflow write to Drive directly. You would need to create a Google service account and add its credentials to the repository secrets, and I would wire it up. One more set of credentials to maintain.
 
-在你回复之前我按选项 A 继续，不影响 V1 的工作。
+Until you reply I continue under option A, which does not affect the work on V1.
 
-**决定（2026-11-23）**：负责人选择选项 A。`docs/version-plan.md` 已按此修改。
+**Decision (2026-11-23)**: the project lead chose option A. `docs/version-plan.md` has been changed accordingly.
