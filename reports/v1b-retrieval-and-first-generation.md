@@ -1,186 +1,186 @@
-# V1b 进展记录：EDGAR 语料、检索攻关、开发集上的第一次端到端结果
+# V1b progress record: the EDGAR corpus, the work on retrieval, and the first end-to-end results on the development set
 
-日期：2026-11-24（UTC）。运行所用代码到 `d050d4a` 为止；机型编号的修复在其后一个提交。这是 V1 进行中的记录，不是验收报告：**保留集没有运行过**，下面所有数字都来自开发集。
-V1 的范围和门槛在 `docs/version-plan.md`，本轮没有改动。
+Date: 2026-11-24 (UTC). The runs used code up to `d050d4a`; the fix for aircraft model numbers is in the commit after it. This is a record of V1 in progress, not an acceptance report: **the holdout set has not been run**, and every figure below comes from the development set.
+V1's scope and thresholds are in `docs/version-plan.md` and were not changed in this round.
 
-## 1. 目标与范围
+## 1. Goal and scope
 
-负责人 2026-11-23 决定 V1 语料改用 EDGAR 的 HTML 原件。本轮要回答三个问题：
+On 2026-11-23 the project lead decided that the V1 corpus switches to the original EDGAR HTML filings. This round has three questions to answer:
 
-1. 70 份 HTML 文件能不能干净地入库；
-2. 在 70 份文件上，检索能不能把证据送进上下文（V1-1 的门槛是保留集 Recall@10 ≥ 0.80）；
-3. 端到端在开发集上是什么水平。
+1. can the 70 HTML filings be ingested cleanly;
+2. on 70 filings, can retrieval get the evidence into the context (the threshold of V1-1 is holdout Recall@10 ≥ 0.80);
+3. what is the end-to-end level on the development set.
 
-不在本轮范围：保留集运行、需要计算的题（留给 V2）、服务层。
+Not in this round's scope: the holdout run, questions that need calculation (left to V2), the service layer.
 
-## 2. 完成状态与交付物
+## 2. Completion status and deliverables
 
-| 项目 | 状态 |
+| Item | Status |
 |---|---|
-| V1 语料：10 家公司 × （3 份 10-K + 4 份 10-Q）= 70 份 EDGAR HTML（`corpus/v1.json`，原件在 `corpus-raw` 分支） | 已验证：全部入库，16,006 块，失败 0 |
-| HTML 解析器 v4 → v6：表格带标题、页眉页脚清理、零宽字符、行内标签不拆词、股价表现表不继承单位 | 已实现，有测试；30 块开发期抽检一次 |
-| XBRL 数值入库（R1.8）与"数值能否在解析出的表格里找到"的检查 | 已验证：1,542 条，1,535 条找到 |
-| V1 测试集：事实题 38 + 不可回答题 30，开发集 32 / 保留集 36；计算题 17 道另存 | 已完成；保留集未运行 |
-| 检索：BM25、按报告定范围、交叉编码器重排、句子窗口向量、模型改写查询 | 全部实现并在开发集上测量；采用其中两项（见第 3 节） |
-| 开发集端到端：5 种配置，共 11 轮，逐题人工评分 | 已完成（评分人只有 Claude） |
-| 验证器：期间覆盖规则的一处误拦 | 已修，修后 0 误拦 |
-| 完整流程脚本与工作流不再绑定 V0（语料、测试集、划分、配置都来自请求文件） | 已验证（7 次运行） |
+| V1 corpus: 10 companies × (3 10-Ks + 4 10-Qs) = 70 EDGAR HTML filings (`corpus/v1.json`, originals on the `corpus-raw` branch) | Verified: all ingested, 16,006 chunks, 0 failures |
+| HTML parser v4 → v6: tables with titles, header and footer clean-up, zero-width characters, inline tags no longer split words, the stock-performance table does not inherit a unit | Implemented, with tests; one 30-chunk spot check during development |
+| XBRL values ingested (R1.8) and the check "can the value be found in the parsed tables" | Verified: 1,542 facts, 1,535 found |
+| V1 test set: 38 fact + 30 unanswerable questions, development set 32 / holdout set 36; 17 calculation questions stored separately | Done; holdout set not run |
+| Retrieval: BM25, scoping by report, cross-encoder reranking, sentence-window vectors, query rewriting by the model | All implemented and measured on the development set; two of them adopted (see section 3) |
+| Development set end to end: 5 configurations, 11 rounds in all, graded by hand question by question | Done (the only grader is Claude) |
+| Validator: one false block by the period-coverage rule | Fixed, 0 false blocks afterwards |
+| The full-pipeline script and workflow are no longer tied to V0 (corpus, test set, split and configuration all come from the request file) | Verified (7 runs) |
 
-结果文件：`ci-results` 分支 `v1/` 下 7 个目录（`…_ed0f41b` 到 `…_d050d4a`）；评分在 `eval/grades/v1_*.json`。
+Result files: 7 directories under `v1/` on the `ci-results` branch (`…_ed0f41b` to `…_d050d4a`); grades in `eval/grades/v1_*.json`.
 
-## 3. 实现与关键选择
+## 3. Implementation and key choices
 
-**采用的检索配置**：`hybrid-bm25-rrf10-report-x`
+**The retrieval configuration adopted**: `hybrid-bm25-rrf10-report-x`
 
-- BM25（在 SQL 里按筛选后的块计算词频和逆文档频率）+ 向量（bge-small-en-v1.5），RRF 融合，常数 10。
-- **按报告定范围**：先确定题目问的是哪几份文件，再在其中检索。问某个财年 → 那一年的年报；问到季度 → 那一季的季报；
-  年报还没出的年份 → 当年季报加上一年年报；没写年份 → 该公司全部文件。
-- **模型改写查询**：检索前让 Haiku 5.5 为题目另写 3 条查询（财报里的说法、答案所在的报表或附注名、一句"长得像答案"的话），
-  每条查询各检索一遍，全部排名一起融合。模型只看题目，不看语料；公司和期间的筛选仍只来自题目本身。
-- 生成用 30 块上下文。
+- BM25 (term frequency and inverse document frequency computed in SQL over the filtered chunks) + vectors (bge-small-en-v1.5), fused by RRF with constant 10.
+- **Scoping by report**: first determine which filings the question is about, then search within them. A question about a fiscal year → that year's annual report; a question about a quarter → that quarter's quarterly report;
+  a year whose annual report is not out yet → that year's quarterly reports plus the previous year's annual report; no year given → all of the company's filings.
+- **Query rewriting by the model**: before retrieval Haiku 5.5 writes 3 more queries for the question (the wording a filing would use, the name of the statement or note where the answer is, a sentence that "looks like the answer"),
+  each query is searched once, and all the rankings are fused together. The model sees only the question, not the corpus; the company and period filters still come from the question itself only.
+- Generation uses a 30-chunk context.
 
-**没有采用的**
+**Not adopted**
 
-- 交叉编码器重排（4 个模型）：都没有超过第一阶段，在两核机器上每题 8–47 秒。
-- 句子窗口向量（5.6 万个窗口）：前 10 位没有变化，向量化要 46 分钟；代码和迁移保留，默认不用。
-- 10 块上下文：比 30 块少对 1–2 题，费用是 30 块的 45%。
+- Cross-encoder reranking (4 models): none beat the first stage, at 8–47 s per question on a two-core machine.
+- Sentence-window vectors (56,000 windows): no change in the top 10, and embedding takes 46 minutes; the code and migration are kept, off by default.
+- A 10-chunk context: 1–2 fewer questions right than with 30 chunks, at 45% of the cost of 30 chunks.
 
-**测试集的两处处理**
+**Two decisions about the test set**
 
-- 落在语料内的 FinanceBench 题共 55 道，其中 17 道需要计算，按原计划不进 V1。判定规则写在 `eval/testset/v1_calc_labels.json`，
-  判定在保留集任何运行之前完成。
-- 检索命中多了一种口径"答案要点"（块里含答案的关键字串），只在开发集上写了，与原口径"证据原文"并列报告。原因见第 4 节问题 3。
+- 55 FinanceBench questions fall inside the corpus; 17 of them need calculation and, as originally planned, do not go into V1. The rules are written in `eval/testset/v1_calc_labels.json`,
+  and the decisions were made before any run on the holdout set.
+- A retrieval hit has a second definition, "answer key" (the chunk contains the key strings of the answer), written for the development set only and reported alongside the original definition, "evidence text". The reason is in section 4, problem 3.
 
-## 4. 问题与解决过程
+## 4. Problems and how they were solved
 
-**问题 1：70 份文件上检索几乎失效。** 第一次测量，开发集 17 道事实题，证据排进前 10 的：`ts_rank` 5 题，向量 4 题，混合 6 题。
+**Problem 1: retrieval almost stopped working on 70 filings.** In the first measurement, on the 17 fact questions of the development set, the evidence ranked in the top 10 for: `ts_rank` 5 questions, vector 4, hybrid 6.
 
-- 我最初的判断是"`ts_rank` 没有逆文档频率"，加了 BM25，只多 1 题。**这个判断是错的**，不是主因。
-- 逐题看排名后找到的原因和各自的效果（"证据原文"口径 Recall@10，分母 17）：
+- My first judgement was "`ts_rank` has no inverse document frequency"; I added BM25 and gained only 1 question. **That judgement was wrong**; it was not the main cause.
+- The causes found by looking at the rankings question by question, and the effect of each (Recall@10 by the "evidence text" definition, denominator 17):
 
-| 原因 | 做法 | 效果 |
+| Cause | What was done | Effect |
 |---|---|---|
-| 一个财年同时命中年报和三季报，每张报表都有近似副本 | 按报告定范围 | BM25：6 → 9；混合：6 → 8 |
-| HTML 表格没有标题，"合并资产负债表"落在两张表之间的碎块里 | 解析器把表格上方的标题行并入表格块 | 与上一项一起测的，未单独测量 |
-| 题目和原文措辞对不上（retain / retention；"最大的负债" / 资产负债表） | 模型改写查询 | 混合：8 → 12（另一次运行 14） |
-| 答案是一句话，埋在 400 词的块里 | 句子窗口向量 | 前 10 位无变化（8 → 8），前 50 位 13 → 14 |
-| 同上 | 交叉编码器重排 | 无提升 |
+| One fiscal year hits the annual report and three quarterly reports at once, and every statement has near copies | scoping by report | BM25: 6 → 9; hybrid: 6 → 8 |
+| HTML tables have no title, and "consolidated balance sheets" lands in a scrap chunk between two tables | the parser merges the title line above a table into the table chunk | measured together with the previous item, not measured separately |
+| The wording of the question and of the source do not match (retain / retention; "largest liability" / balance sheet) | query rewriting by the model | hybrid: 8 → 12 (14 in another run) |
+| The answer is one sentence buried in a 400-word chunk | sentence-window vectors | no change in the top 10 (8 → 8), top 50 13 → 14 |
+| As above | cross-encoder reranking | no gain |
 
-**问题 2：一个正确答案被验证器拦下。** "As of FY 2021, how much did Verizon expect to pay for its retirees in 2024?"
-模型答对了（$1,097 million 和 $862 million，引用了表格），期间覆盖检查因为"没有检索到 FY2024 的报告"判为证据不足。
-根因：规则只允许报告谈论下一年。改为：题目同时点名了报告所在年份时，该报告里写到的更晚年份算有证据。
-修复后 8 轮、模型给出的 122 个答案里没有再出现整条答案被误拦；"只问 2024 年"的不可回答题仍然拒答（有单元测试）。
+**Problem 2: a correct answer was blocked by the validator.** "As of FY 2021, how much did Verizon expect to pay for its retirees in 2024?"
+The model answered correctly ($1,097 million and $862 million, citing the table), and the period-coverage check judged the evidence insufficient because "no FY2024 report was retrieved".
+Root cause: the rule allowed a report to speak of the next year only. Changed: when the question also names the report's own year, later years mentioned in that report count as evidenced.
+After the fix, in 8 rounds and 122 answers given by the model no whole answer was wrongly blocked again; an unanswerable question that "asks about 2024 only" is still abstained on (there is a unit test).
 
-**问题 2b：验证器把机型编号当成数字，删掉了一条属实的结论。** v1-fb-00494（波音的产量计划）在采用配置的 4 轮里有 2 轮：
-结论"787 的月产量从 4 架升到 5 架"的引文在所引的块里，但"787"这个数不在（块里写的是"the production rate"，机型名在上一段标题里），
-数字检查判为无法追溯并删掉这条结论，剩下的答案缺了 787，被我判为部分正确（算错）。
-修复：数字后面紧跟 program、family、series、production rate、MAX 等词时按名称处理（"480 aircraft"仍按数量处理），有测试，
-验证器的变异测试（740 处篡改）仍全部被拦下。**修复后没有重新跑生成**，效果未测量。
+**Problem 2b: the validator took an aircraft model number for a number and deleted a true conclusion.** v1-fb-00494 (Boeing's production plans), in 2 of the 4 rounds of the adopted configuration:
+the quote for the conclusion "the monthly production rate of the 787 rises from 4 to 5 aircraft" is in the cited chunk, but the number "787" is not (the chunk says "the production rate", and the model name is in the heading of the previous paragraph),
+so the number check judged it untraceable and deleted the conclusion; the remaining answer lacked the 787 and I graded it partly correct (counted as wrong).
+Fix: a number directly followed by words such as program, family, series, production rate or MAX is treated as a name ("480 aircraft" is still treated as a quantity), with tests,
+and the validator's mutation tests (740 tamperings) are still all blocked. **Generation was not rerun after the fix**, so the effect is not measured.
 
-**问题 3：两种检索口径不一致。** "证据原文"要求块里含 FinanceBench 标注的那段文字。开发集上有两题（v1-fb-01328、v1-fb-01077）
-答案所在的块排在第 1 位，但标注的证据是相邻的另一段，被记为未命中。**未解决**：用哪种口径验收需要负责人决定（第 7 节）。
+**Problem 3: the two retrieval definitions disagree.** "Evidence text" requires the chunk to contain the passage FinanceBench annotated. On the development set there are two questions (v1-fb-01328, v1-fb-01077)
+where the chunk holding the answer ranks 1st but the annotated evidence is another, adjacent passage, so they are recorded as misses. **Not solved**: which definition to accept on needs the project lead's decision (section 7).
 
-**问题 4：三道题的标准答案有争议。** 采用配置的 4 轮里，判错的答案几乎都出在这三题上：
+**Problem 4: the reference answers of three questions are disputed.** In the 4 rounds of the adopted configuration almost all the answers graded wrong are on these three questions:
 
-- v1-fb-01328：题目写明"损益表里没有明列就答 0"，损益表确实没有重组费用这一行，模型答 0 并给出附表里的 $411 million；标准答案是 $411 million。
-- v1-fb-02419：标准答案说辉瑞"正在剥离 Upjohn"；文件写的是该剥离已于 2020 年 11 月完成，模型按文件回答"没有"。
-- v1-fb-02416：题目问"this 10K report"里的三家收购，没有说是哪一年的年报，系统无从知道。
+- v1-fb-01328: the question says "answer 0 if it is not shown explicitly in the income statement", the income statement indeed has no restructuring line, and the model answers 0 and gives the $411 million from a supplementary table; the reference answer is $411 million.
+- v1-fb-02419: the reference answer says Pfizer "is spinning off Upjohn"; the filing says that spin-off was completed in November 2020, and the model answers "no" according to the filing.
+- v1-fb-02416: the question asks about three acquisitions in "this 10K report" without saying which year's annual report, and the system has no way of knowing.
 
-目前一律按标准答案判错。**未解决**：保留集里很可能有同类题，处理办法需要负责人决定（第 7 节）。
+For now all are graded wrong against the reference answer. **Not solved**: the holdout set very likely has questions of the same kind, and how to handle them needs the project lead's decision (section 7).
 
-**问题 5：五个重排配置让一次运行多花了约 50 分钟运行器时间。** 是我对两核机器上交叉编码器的速度估计不足。之后的运行请求里不再放重排配置。
+**Problem 5: five reranking configurations added about 50 minutes of runner time to one run.** I underestimated how slow cross-encoders are on a two-core machine. Later run requests no longer contain reranking configurations.
 
-## 5. 实际指标
+## 5. Actual metrics
 
-全部是开发集；事实题 17 道，不可回答题 15 道。评分人一人，按标准答案原样判，"部分正确"算错。
+Everything is on the development set; 17 fact questions, 15 unanswerable questions. One grader, grading strictly against the reference answer, "partly correct" counts as wrong.
 
-**检索**（事实题 17 道，命中题数；Actions 运行见括号）
+**Retrieval** (17 fact questions, questions hit; Actions run in parentheses)
 
-| 配置 | 证据原文 @5 / @10 / @20 / @50 | 答案要点 @5 / @10 / @20 / @50 | 每题耗时中位数 |
+| Configuration | Evidence text @5 / @10 / @20 / @50 | Answer key @5 / @10 / @20 / @50 | Median time per question |
 |---|---|---|---|
-| BM25，旧筛选（`8de1a11`） | 4 / 6 / 10 / 11 | 6 / 8 / 10 / 11 | 0.12 秒 |
-| BM25，按报告定范围 | 6 / 9 / 11 / 12 | 8 / 11 / 11 / 12 | 0.09 秒 |
-| 向量，按报告定范围 | 3 / 6 / 7 / 10 | 5 / 8 / 9 / 12 | 0.02 秒 |
-| 混合，按报告定范围 | 6 / 8 / 9 / 13 | 8 / 10 / 11 / 13 | 0.12 秒 |
-| 同上 + bge-reranker-base 重排 | 5 / 9 / 11 / 13 | 6 / 9 / 11 / 13 | 47 秒 |
-| 同上 + 句子窗口（`30149e5`） | 7 / 8 / 10 / 14 | 10 / 10 / 12 / 14 | 0.07 秒 |
-| **混合 + 按报告定范围 + 模型改写查询**（`f7bddac`） | 10 / 12 / 16 / 16 | 12 / 15 / 16 / 17 | 0.34 秒（查询已缓存） |
-| 同上，另一次运行（`d050d4a`） | 9 / 14 / 16 / 16 | 10 / 14 / 17 / 17 | 1.8 秒（含模型调用） |
+| BM25, old filters (`8de1a11`) | 4 / 6 / 10 / 11 | 6 / 8 / 10 / 11 | 0.12 s |
+| BM25, scoped by report | 6 / 9 / 11 / 12 | 8 / 11 / 11 / 12 | 0.09 s |
+| Vector, scoped by report | 3 / 6 / 7 / 10 | 5 / 8 / 9 / 12 | 0.02 s |
+| Hybrid, scoped by report | 6 / 8 / 9 / 13 | 8 / 10 / 11 / 13 | 0.12 s |
+| Same + bge-reranker-base reranking | 5 / 9 / 11 / 13 | 6 / 9 / 11 / 13 | 47 s |
+| Same + sentence windows (`30149e5`) | 7 / 8 / 10 / 14 | 10 / 10 / 12 / 14 | 0.07 s |
+| **Hybrid + scoped by report + query rewriting by the model** (`f7bddac`) | 10 / 12 / 16 / 16 | 12 / 15 / 16 / 17 | 0.34 s (queries cached) |
+| Same, another run (`d050d4a`) | 9 / 14 / 16 / 16 | 10 / 14 / 17 / 17 | 1.8 s (including the model call) |
 
-模型每次写的查询不同，所以同一配置两次运行的 Recall@10 是 12 和 14（0.71 和 0.82）。
+The model writes different queries each time, so the Recall@10 of two runs of the same configuration is 12 and 14 (0.71 and 0.82).
 
-**端到端**（32 题；Haiku 5.5，提示词 v0.2）
+**End to end** (32 questions; Haiku 5.5, prompt v0.2)
 
-| 配置 | 轮数 | 事实题正确 / 17 | 判错 / 32 | 事实题拒答 | 不可回答题拒答 / 15 | 验证器误拦 | 每轮费用 |
+| Configuration | Rounds | Fact questions correct / 17 | Graded wrong / 32 | Fact questions abstained | Unanswerable questions abstained / 15 | Validator false blocks | Cost per round |
 |---|---|---|---|---|---|---|---|
-| 混合 + 按报告，10 块（`af6aa4b`） | 1 | 6 | 3 | 8 | 15 | 1 | $0.037 |
-| 混合 + 按报告，30 块 | 1 | 9 | 4 | 4 | 15 | 1 | $0.089 |
-| **+ 模型改写查询，30 块**（`f7bddac`、`d050d4a`） | 4 | 13、13、13、13 | 2、3、3、4 | 2、1、1、0 | 15、15、15、15 | 0 | $0.089 |
-| + 模型改写查询 + 句子窗口，30 块 | 1 | 12 | 4 | 1 | 15 | 0 | $0.091 |
-| + 模型改写查询，10 块（`d050d4a`） | 3 | 11、11、12 | 3、3、2 | 3、3、3 | 15、15、15 | 0 | $0.040 |
+| Hybrid + by report, 10 chunks (`af6aa4b`) | 1 | 6 | 3 | 8 | 15 | 1 | $0.037 |
+| Hybrid + by report, 30 chunks | 1 | 9 | 4 | 4 | 15 | 1 | $0.089 |
+| **+ query rewriting by the model, 30 chunks** (`f7bddac`, `d050d4a`) | 4 | 13, 13, 13, 13 | 2, 3, 3, 4 | 2, 1, 1, 0 | 15, 15, 15, 15 | 0 | $0.089 |
+| + query rewriting by the model + sentence windows, 30 chunks | 1 | 12 | 4 | 1 | 15 | 0 | $0.091 |
+| + query rewriting by the model, 10 chunks (`d050d4a`) | 3 | 11, 11, 12 | 3, 3, 2 | 3, 3, 3 | 15, 15, 15 | 0 | $0.040 |
 
-**对照 V1 门槛**（开发集，采用配置；仅供判断方向，验收看保留集）
+**Against the V1 thresholds** (development set, adopted configuration; for direction only, acceptance is judged on the holdout set)
 
-| # | 指标 | 门槛 | 开发集实际 | 样本量与条件 |
+| # | Metric | Threshold | Actual on the development set | Sample size and conditions |
 |---|---|---|---|---|
-| V1-1 | 检索 Recall@10，证据原文 | ≥ 0.80 | 0.71 和 0.82（12 / 17、14 / 17） | 两次运行 |
-| | 同上，答案要点口径 | 未设 | 0.88 和 0.82（15 / 17、14 / 17） | 两次运行 |
-| V1-2 | 事实题正确率 | ≥ 0.65 | 0.76（13 / 17） | 4 轮，每轮都是 13 |
-| V1-3 | 错误回答率 | ≤ 0.10 | 0.06–0.125，中位数 0.094（3 / 32） | 4 轮；判错的集中在第 4 节问题 4 的三题 |
-| V1-4 | 拒答召回率 / 精确率 | ≥ 0.90 / ≥ 0.70 | 1.00 / 0.88–1.00 | 4 轮 |
-| V1-5 | 验证器误拦 | ≤ 0.03 | 整条答案被误拦：0 / 122；另有 2 轮各误删 1 条结论（问题 2b，已修未复测） | 修复期间覆盖规则后的 8 轮 |
-| V1-6 | 引用支持率 | ≥ 0.95 | 38 / 38 条结论 | 1 轮（`f7bddac`），逐条读引文，抽 5 块核对表名 |
-| V1-7 | 入库质量 | 元数据 ≥ 95%，表格未切断 | 开发期抽检 30 / 30，13 张表未切断 | 一次，验收时换种子重抽 |
-| V1-8 | 可复现 | 通过 | 一条请求从空库到结果，已跑 7 次 | 保留集那一次未跑 |
+| V1-1 | Retrieval Recall@10, evidence text | ≥ 0.80 | 0.71 and 0.82 (12 / 17, 14 / 17) | two runs |
+| | Same, answer-key definition | not set | 0.88 and 0.82 (15 / 17, 14 / 17) | two runs |
+| V1-2 | Fact-question accuracy | ≥ 0.65 | 0.76 (13 / 17) | 4 rounds, 13 in every round |
+| V1-3 | Wrong-answer rate | ≤ 0.10 | 0.06–0.125, median 0.094 (3 / 32) | 4 rounds; the wrong answers are concentrated on the three questions of section 4, problem 4 |
+| V1-4 | Abstention recall / precision | ≥ 0.90 / ≥ 0.70 | 1.00 / 0.88–1.00 | 4 rounds |
+| V1-5 | Validator false blocks | ≤ 0.03 | whole answers wrongly blocked: 0 / 122; in addition 1 conclusion wrongly deleted in each of 2 rounds (problem 2b, fixed, not re-measured) | the 8 rounds after the period-coverage rule was fixed |
+| V1-6 | Citation support rate | ≥ 0.95 | 38 / 38 conclusions | 1 round (`f7bddac`), every quote read, table names checked for a sample of 5 chunks |
+| V1-7 | Ingest quality | metadata ≥ 95%, tables not cut apart | development spot check 30 / 30, 13 tables not cut apart | once; a new seed is drawn at acceptance |
+| V1-8 | Reproducible | pass | one request from an empty database to results, run 7 times | the one on the holdout set not run |
 
-怎么读这些数：
+How to read these figures:
 
-- 模型改写查询是本轮唯一带来大幅提升的改动：事实题正确数从 9 升到 13，4 轮都是 13。分母只有 17，一题就是 6 个百分点。
-- V1-3 在门槛边上。4 轮里判错的 12 个答案，10 个出在标准答案有争议的三道题上，另 2 个是问题 2b 的误删。
-- 不可回答题 15 道在全部 11 轮里都拒答了。这 15 题是我自己写的，偏容易的可能性存在。
-- 模型写查询时会用到它自己对这些公司的了解（例如直接写出"customer deposits"）。对模型不了解的公司或更新的期间，提升可能小一些；这一点没有测量。
+- Query rewriting by the model is the only change in this round that brought a large gain: fact questions correct rose from 9 to 13, and it was 13 in all 4 rounds. The denominator is only 17, so one question is 6 percentage points.
+- V1-3 is on the edge of the threshold. Of the 12 answers graded wrong in the 4 rounds, 10 are on the three questions with disputed reference answers and the other 2 are the wrong deletions of problem 2b.
+- The 15 unanswerable questions were abstained on in all 11 rounds. I wrote these 15 questions myself, and they may well be on the easy side.
+- When writing queries the model draws on what it knows about these companies (for example writing "customer deposits" outright). For companies the model does not know, or for more recent periods, the gain may be smaller; this was not measured.
 
-**入库**（开发机，解析器 v6）：70 / 70 入库；5,146 张表中 3,869 张带标题，数值表 4,858 张中 4,064 张带单位；
-XBRL 1,542 条数值中 1,535 条能在所属文件解析出的表格里找到，另 7 条是美国运通以"十亿"为单位印出的总资产（检查脚本没有生成这种写法）。
-这个检查只说明数字在表里，不说明行标签对得上。
+**Ingest** (development machine, parser v6): 70 / 70 ingested; 3,869 of 5,146 tables have a title, and 4,064 of 4,858 numeric tables have a unit;
+1,535 of the 1,542 XBRL values are found in the tables parsed from their filing, and the other 7 are American Express's total assets printed in "billions" (a form the check script does not generate).
+This check only shows that the number is in a table, not that the row label matches.
 
-**费用**：模型累计 $0.86（本轮 $0.70，全项目预算约 $6）。Actions 运行器时间本轮 7 次运行约 5 小时，其中向量化约 2 小时 20 分（已缓存）。
+**Cost**: model spend so far $0.86 ($0.70 in this round; whole-project budget about $6). Actions runner time in this round: about 5 hours for 7 runs, of which embedding about 2 hours 20 minutes (now cached).
 
-## 6. 验证与复现
+## 6. Verification and reproduction
 
-- 测试：284 个（开发机上 282 个通过，2 个需要 pgvector 的只在 CI 上跑），CI（Python 3.11 / 3.13，psycopg 与 psql 两种后端，带 pgvector）通过。
-- 重跑采用配置：把 `runs/full/request.json` 写成
+- Tests: 284 (282 pass on the development machine; the 2 that need pgvector run only in CI); CI (Python 3.11 / 3.13, the psycopg and psql backends, with pgvector) passes.
+- To rerun the adopted configuration: write `runs/full/request.json` as
   `{"label": "v1", "corpus": "corpus/v1.json", "testset": "eval/testset/v1.jsonl", "split": "dev", "pipelines": ["v1-hybridreportx-k30-haiku55"], "retrieval_configs": ["hybrid-bm25-rrf10-report-x"], "embedder": "fastembed", "budget_usd": 0.15, "repeats": 3}`
-  推到 `dev`；结果出现在 `ci-results` 分支 `v1/<时间>_<提交>/`。
-- 评分：`python eval/apply_grades.py --answers <answers_*.json> --grades eval/grades/<对应文件>.json`。
-- 代表性失败（采用配置）：v1-fb-00956"强生是高增长公司吗"，1.3% 的销售增长在上下文里，模型 4 轮里有 2 轮以"材料没有定义高增长"为由拒答；
-  v1-fb-00494 有 2 轮验证器误删了关于 787 的结论（问题 2b）。
+  and push to `dev`; the results appear on the `ci-results` branch under `v1/<time>_<commit>/`.
+- Grading: `python eval/apply_grades.py --answers <answers_*.json> --grades eval/grades/<corresponding file>.json`.
+- Representative failures (adopted configuration): v1-fb-00956 "is Johnson & Johnson a high-growth company", where the 1.3% sales growth is in the context and the model abstained in 2 of 4 rounds on the grounds that "the material does not define high growth";
+  v1-fb-00494, where in 2 rounds the validator wrongly deleted the conclusion about the 787 (problem 2b).
 
-## 7. 限制与下一步
+## 7. Limits and next steps
 
-**限制**
+**Limits**
 
-- 开发集只有 17 道事实题；评分只有一人；模型不能固定采样，同一配置各轮有出入。
-- 保留集的"答案要点"没有写；保留集题目我只在标注"是否需要计算"时读过题面和标准答案，没有在上面运行过任何东西。
-- 遗留缺陷：门店数量这类计数表会误继承"百万美元"的单位说明（Best Buy 一例，模型没有被带偏）；
-  引用编号仍是自由文本加容错解析，未改结构化输出；验证开关对比（R5.5）未做。
-- 每题两次模型调用，端到端耗时中位数约 5 秒。
+- The development set has only 17 fact questions; there is only one grader; the model's sampling cannot be fixed, so rounds of the same configuration differ.
+- The "answer keys" for the holdout set have not been written; I have read the wording and reference answers of the holdout questions only when labelling "needs calculation", and have run nothing on them.
+- Remaining defects: count tables such as store counts wrongly inherit the unit caption "millions of dollars" (one Best Buy case; the model was not misled);
+  citation numbers are still free text with tolerant parsing, not changed to structured output; the validation on/off comparison (R5.5) is not done.
+- Two model calls per question; median end-to-end time about 5 seconds.
 
-**需要负责人决定**（都要在保留集运行之前定；定了之后我不再改）
+**For the project lead to decide** (all to be settled before the holdout run; I will not change them once settled)
 
-1. **V1-1 用哪种口径验收。**
-   - A. 维持"证据原文"Recall@10 ≥ 0.80。开发集上两次是 0.71 和 0.82，保留集过不过各半。
-   - B.（建议）改用"答案要点"口径，门槛仍是 0.80，"证据原文"并列报告。我在运行前只根据标准答案和标注证据为保留集 21 道事实题写要点，写完提交后再运行。
-   - C. V1-1 不作为门槛，只作诊断，验收看端到端的 V1-2 到 V1-6。
-2. **标准答案有争议或题目本身缺条件的题怎么算。**
-   - A. 一律按标准答案判（现在的做法）。V1-3 很可能因此不过。
-   - B.（建议）运行前我按两条写明的规则筛一遍保留集的 21 道事实题（题目没有指明文件或期间；标准答案与文件原文相反），
-     把筛出的题列给你确认，这些题单独报告、不计入 V1-2 和 V1-3 的分母。
-   - C. 按标准答案判，同时并列报告"剔除争议题"的数字，验收仍看前者。
+1. **Which definition V1-1 is accepted on.**
+   - A. Keep "evidence text" Recall@10 ≥ 0.80. The two runs on the development set gave 0.71 and 0.82, so passing on the holdout set is an even chance.
+   - B. (recommended) Switch to the "answer-key" definition, threshold still 0.80, with "evidence text" reported alongside. Before the run I write the keys for the 21 holdout fact questions from the reference answers and annotated evidence only, commit them, and then run.
+   - C. V1-1 is not a threshold, only a diagnostic, and acceptance looks at the end-to-end V1-2 to V1-6.
+2. **How to count questions whose reference answer is disputed or which lack a condition.**
+   - A. Grade everything against the reference answer (the current practice). V1-3 will very likely fail as a result.
+   - B. (recommended) Before the run I screen the 21 holdout fact questions under two written rules (the question does not specify the filing or period; the reference answer contradicts the text of the filing),
+     list the screened questions for you to confirm, and these questions are reported separately and left out of the denominators of V1-2 and V1-3.
+   - C. Grade against the reference answer and also report the figures "without the disputed questions" alongside, with acceptance still judged on the former.
 
-**下一步（不依赖上面的决定）**
+**Next (does not depend on the decisions above)**
 
-1. 引用编号改结构化输出；计数表的单位误继承。
-2. 验证开关对比（R5.5）；"判断类"问题的拒答倾向（v1-fb-00956）。
-3. 计算题题库（V2）在采用配置下的检索情况，供 V2 规划。
-4. `docker compose up` 可行性验证（版本计划里要求 V1 结束前做）。
+1. Citation numbers as structured output; the wrong unit inheritance of count tables.
+2. Validation on/off comparison (R5.5); the tendency to abstain on "judgement" questions (v1-fb-00956).
+3. How the calculation question pool (V2) fares in retrieval under the adopted configuration, as input to V2 planning.
+4. `docker compose up` feasibility check (the version plan requires it before the end of V1).
