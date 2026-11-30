@@ -1,118 +1,118 @@
-# 需求清单与状态
+# Requirement list and status
 
-来源：`project-a-financial-research-assistant.md`。更新：2026-11-24，V3 验收之后（代码 `2d8ed1e`）。各版验收见 `reports/v0-acceptance.md` … `reports/v3-acceptance.md`。
+Source: `project-a-financial-research-assistant.md`. Updated: 2026-11-24, after V3 acceptance (code `2d8ed1e`). Acceptance of each version: `reports/v0-acceptance.md` … `reports/v3-acceptance.md`.
 
-状态定义：
+Status definitions:
 
-- **未开始**
-- **开发中**
-- **已实现未验证**：代码存在并有单元测试，但没有在真实财报或约定验收条件上验证过
-- **已验证**：按原方案写明的验收条件，或在真实数据上，实际运行并通过
-- **受阻**：缺少外部条件，无法推进
+- **Not started**
+- **In development**
+- **Implemented, not verified**: the code exists and has unit tests, but has not been verified on real filings or against the agreed acceptance conditions
+- **Verified**: actually run and passed, either against the acceptance conditions written in the original plan or on real data
+- **Blocked**: an external condition is missing and work cannot proceed
 
-真实财报上的运行见 `reports/v0a-offline-ingest-and-keyword-retrieval.md` 与 `reports/v0b-html-vector-hybrid-pipeline.md`（3 份 10-K PDF + 1 份 10-Q HTML）。
-"已验证"只指在说明栏写明的范围内验证过。
+Runs on real filings are in `reports/v0a-offline-ingest-and-keyword-retrieval.md` and `reports/v0b-html-vector-hybrid-pipeline.md` (3 10-K PDFs + 1 10-Q HTML).
+"Verified" means verified only within the scope stated in the notes column.
 
-## 数据接入（A1）
+## Data ingestion (A1)
 
-| # | 需求 | 状态 | 说明 |
+| # | Requirement | Status | Notes |
 |---|---|---|---|
-| R1.1 | 下载 10-K / 10-Q，保存原始文件与来源地址，请求带身份标识 | 已验证（4 份文件） | FinanceBench PDF 按固定 commit 取回；EDGAR 按 CIK、报告类型、报告期解析地址并下载，请求带 `SEC_USER_AGENT`，间隔 0.25 秒；sha256 固定在 `corpus/v0.json` |
-| R1.2 | PDF 逐页解析并保留页码 | 已验证（3 份 PDF） | pdfplumber；页码与 FinanceBench 23 条证据全部对齐。PyMuPDF 与 Docling 的对比未做 |
-| R1.3 | HTML 按 Item 分节 | 已实现，1 份真实 10-Q 上运行 | `app/ingest/html_parser.py`；章节带 Part；人工看过章节序列并对了 8 个表内数值；没有系统抽检 |
-| R1.4 | 表格单独成块、转 Markdown、不被切断 | 开发中 | 三次各 10 张的抽检：切断 1 / 0 / 0，单位状态错误 0 / 2 / 1。第三次满足 V0-3，但每次都有新的错误类型 |
-| R1.5 | 文件 sha256 去重 | 已验证 | `documents.sha256` 唯一约束；真实文件重复入库不新增行 |
-| R1.6 | 块级近重复检查 | 已实现未验证 | 合成文本上测试 |
-| R1.7 | 按章节再按 300–500 token 切分，带重叠与元数据 | 已实现未验证 | 已在 3 份文件上运行（1162 块），Item 章节序列正确；块级元数据未做 30 块抽检；token 计数是正则近似 |
-| R1.8 | 另存 XBRL 财务数据作为数值核对来源 | 已实现未验证 | `financial_facts` 表与加载脚本；开发机上 1,542 条入库，1,535 条能在解析出的表格里找到；Actions 上的结果待第 4 次运行 |
-| R1.9 | 验收：30 块抽检元数据正确率 ≥ 95%，表格未被切断 | 未开始 | |
-| R1.10 | 验收：同一文件重复入库不新增行 | 已验证 | 3 份文件；集成测试覆盖两种数据库后端 |
-| R1.11 | 验收：记录文件数、块数、解析失败数及原因 | 已验证（4 份文件） | `documents.parse_stats`、`documents.error`、入库报告 JSON |
+| R1.1 | Download 10-K / 10-Q, keep the raw file and its source address, identify ourselves in requests | Verified (4 filings) | FinanceBench PDFs are fetched at a pinned commit; for EDGAR the address is resolved from CIK, form type and period and then downloaded, requests carry `SEC_USER_AGENT` at 0.25 s intervals; sha256 pinned in `corpus/v0.json` |
+| R1.2 | Parse PDFs page by page and keep page numbers | Verified (3 PDFs) | pdfplumber; page numbers align with all 23 FinanceBench evidence items. The comparison with PyMuPDF and Docling was not done |
+| R1.3 | Split HTML into sections by Item | Implemented, run on 1 real 10-Q | `app/ingest/html_parser.py`; sections carry the Part; the section sequence was read by a person and 8 in-table values were checked; no systematic sampling |
+| R1.4 | Tables as their own chunks, converted to Markdown, not cut apart | In development | Three spot checks of 10 tables each: cut apart 1 / 0 / 0, wrong unit status 0 / 2 / 1. The third meets V0-3, but each check turned up a new kind of error |
+| R1.5 | File deduplication by sha256 | Verified | unique constraint on `documents.sha256`; ingesting real files again adds no rows |
+| R1.6 | Chunk-level near-duplicate check | Implemented, not verified | tested on synthetic text |
+| R1.7 | Split by section and then into 300–500 tokens, with overlap and metadata | Implemented, not verified | run on 3 filings (1162 chunks), Item section sequence correct; chunk-level metadata has not had its 30-chunk spot check; token counting is a regex approximation |
+| R1.8 | Store XBRL financial data separately as a source for checking numbers | Implemented, not verified | `financial_facts` table and load script; on the development machine 1,542 facts ingested, 1,535 found in the parsed tables; the result on Actions awaits run 4 |
+| R1.9 | Acceptance: metadata correct for ≥ 95% of a 30-chunk sample, tables not cut apart | Not started | |
+| R1.10 | Acceptance: ingesting the same file again adds no rows | Verified | 3 filings; integration tests cover both database backends |
+| R1.11 | Acceptance: record the number of files, chunks, parse failures and their causes | Verified (4 filings) | `documents.parse_stats`, `documents.error`, ingest report JSON |
 
-## 检索（A2）
+## Retrieval (A2)
 
-| # | 需求 | 状态 | 说明 |
+| # | Requirement | Status | Notes |
 |---|---|---|---|
-| R2.1 | PostgreSQL 全文检索（tsvector + GIN） | 已验证 | `app/retrieval/keyword.py`；带筛选 15 题 Recall@10 = 11/15；排序是 `ts_rank`，不是 BM25 |
-| R2.2 | pgvector 向量检索（HNSW，余弦），固定并记录向量模型版本 | 已验证 | pgvector HNSW，余弦；bge-small-en-v1.5（fastembed 0.9.1），版本写入 `model_configs` 和 `run.json`；15 题 Recall@10 = 12/15 |
-| R2.3 | RRF 混合检索 | 已验证（有缺陷） | `app/retrieval/search.py`；15 题 Recall@10 = 12/15。RRF 会把只在一路排第一的证据挤出前 10，见 V0b 报告 4.3 |
-| R2.4 | 从问题解析公司 / 财年 / 报告类型作为筛选条件 | 已验证（V0 范围） | 筛选无结果时去掉财年重查；验证器允许报告覆盖下一财年的展望 |
-| R2.5 | 可选：交叉编码器重排 | 已验证 | 四个交叉编码器在开发集上都没有超过第一阶段，每题 8–47 秒；不采用（2026-11-24，第 3 次运行） |
-| R2.6 | 验收：三种检索 × 有无筛选的 Recall@5/10/20，按题型分列，并写出结论 | 开发中 | 三种检索 × 有无筛选已在 15 题上测量；Recall 按页计算会高估（V0 验收报告 4.3），V1 改为段落级 |
+| R2.1 | PostgreSQL full-text search (tsvector + GIN) | Verified | `app/retrieval/keyword.py`; with filters, Recall@10 = 11/15 on 15 questions; ranking is `ts_rank`, not BM25 |
+| R2.2 | pgvector vector search (HNSW, cosine), embedding model version pinned and recorded | Verified | pgvector HNSW, cosine; bge-small-en-v1.5 (fastembed 0.9.1), version written to `model_configs` and `run.json`; Recall@10 = 12/15 on 15 questions |
+| R2.3 | RRF hybrid retrieval | Verified (with a defect) | `app/retrieval/search.py`; Recall@10 = 12/15 on 15 questions. RRF can push evidence ranked first in only one list out of the top 10, see the V0b report 4.3 |
+| R2.4 | Parse company / fiscal year / form type from the question as filters | Verified (V0 scope) | when the filters return nothing the fiscal year is dropped and the search repeated; the validator allows a report to cover the outlook for the next fiscal year |
+| R2.5 | Optional: cross-encoder reranking | Verified | none of four cross-encoders beat the first stage on the development set, at 8–47 s per question; not adopted (2026-11-24, run 3) |
+| R2.6 | Acceptance: Recall@5/10/20 for three retrieval methods × with and without filters, by question type, with a written conclusion | In development | three retrieval methods × with and without filters measured on 15 questions; recall computed by page overstates (V0 acceptance report 4.3), V1 switches to passage level |
 
-## 工具与编排（A3）
+## Tools and orchestration (A3)
 
-| # | 需求 | 状态 | 说明 |
+| # | Requirement | Status | Notes |
 |---|---|---|---|
-| R3.1 | `search_reports` 工具 | 已验证（V3 验收） | 固定流程里是 `search()`；Agent 里是模型可调用的检索动作（公司、财年、报告类型、检索词），每次最多 8 块新内容加该文件主表（`app/orchestration/agent.py`） |
-| R3.2 | `compute` 工具：白名单公式 + 受限表达式、输入绑定 chunk_id、单位处理 | 已验证（V2 验收） | 接入固定流程（`app/orchestration/calc_stage.py`）。保留集 3 轮：计算题 21、23、22 / 25 正确，输入与 XBRL 参考输入一致 22 / 22，人工抽 20 个计算全部正确。缺陷：常数被当作带出处的输入时计算被作废（2 次） |
-| R3.3 | 固定流程编排 | 已验证（V2 范围） | 检索 → 计划 → 程序计算 → 作答 → 验证；保留集 168 道题次里每题 2–4 次模型调用，失败 1 次（回复多带一个字段） |
-| R3.4 | LangGraph Agent 编排（≤ 6 步） | 已验证（V3 验收） | `app/orchestration/agent.py`，LangGraph `StateGraph`，最多 6 步，工具为检索和计算，与固定流程同一个验证器。保留集 3 轮 17/18；验收运行 63 题次全部由 LangGraph 驱动。在 V2 的事实题上比固定流程少对 2 道（13/15），V3-4 对 Agent 未达到 |
-| R3.5 | 验收：两种编排在测试集上跑完，记录工具调用序列、耗时、token | 已验证 | 两种编排在 V3 保留集（3 轮）和 V2 的 88 题（1 轮）上跑完；答案文件逐题记录 Agent 每一步的动作、检索的文件和块、计算、调用次数、耗时、token（`raw_calc_plan`、`filters.searches`） |
+| R3.1 | `search_reports` tool | Verified (V3 acceptance) | in the fixed pipeline it is `search()`; in the Agent it is a search action the model can call (company, fiscal year, form type, search terms), at most 8 chunks of new content per call plus that filing's primary statements (`app/orchestration/agent.py`) |
+| R3.2 | `compute` tool: whitelisted formulas + restricted expressions, inputs bound to chunk_id, unit handling | Verified (V2 acceptance) | wired into the fixed pipeline (`app/orchestration/calc_stage.py`). Holdout set, 3 rounds: calculation questions 21, 23, 22 / 25 correct, inputs agree with the XBRL reference inputs 22 / 22, 20 calculations sampled by hand all correct. Defect: when a constant is treated as an input that needs a source the calculation is voided (2 times) |
+| R3.3 | Fixed-pipeline orchestration | Verified (V2 scope) | retrieve → plan → compute in code → answer → validate; over 168 question runs on the holdout set, 2–4 model calls per question, 1 failure (an extra field in the reply) |
+| R3.4 | LangGraph Agent orchestration (≤ 6 steps) | Verified (V3 acceptance) | `app/orchestration/agent.py`, LangGraph `StateGraph`, at most 6 steps, tools are search and compute, the same validator as the fixed pipeline. Holdout set, 3 rounds, 17/18; all 63 question runs of the acceptance run were driven by LangGraph. On V2's fact questions it got 2 fewer right than the fixed pipeline (13/15), so V3-4 is not met for the Agent |
+| R3.5 | Acceptance: both orchestrations run over the test set, recording tool-call sequence, latency and tokens | Verified | both orchestrations ran over the V3 holdout set (3 rounds) and V2's 88 questions (1 round); the answer file records, per question, each Agent step's action, the filings and chunks searched, calculations, number of calls, latency and tokens (`raw_calc_plan`, `filters.searches`) |
 
-## 输出验证（A4）
+## Output validation (A4)
 
-| # | 需求 | 状态 | 说明 |
+| # | Requirement | Status | Notes |
 |---|---|---|---|
-| R4.1 | 结构化答案 JSON | 已验证 | 42 个真实模型答案全部通过结构校验 |
-| R4.2 | 引用存在、引文是块文本子串 | 已验证（有缺陷已修） | 真实输出上：引文全部核对通过；引用编号写法不固定造成 4 / 42 误拦，已放宽解析并用重放确认。应改用结构化输出 |
-| R4.3 | 数字出现在被引用块中，或是可追溯的 compute 输出 | 已验证，有一处漏洞 | V2 保留集：被接受的计算全部可追溯；但正文里一个模型自己估的金额（取整到两位）靠容差通过了检查，1 / 168。未修 |
-| R4.4 | 证据不足时拒答并说明缺什么 | 已验证（V0 范围） | 15 / 15 次不可回答题拒答；但证据不足的可回答题上，模型有时作答而不拒答（V0 验收报告 4.4） |
-| R4.5 | 验收：20 个坏答案全部拦截 | 已验证 | 22 / 22，合成块；真实模型输出上的误拦率未测 |
+| R4.1 | Structured answer JSON | Verified | all 42 real model answers pass schema validation |
+| R4.2 | Citations exist and the quote is a substring of the chunk text | Verified (a defect, since fixed) | on real output: every quote checked out; inconsistent ways of writing citation numbers caused 4 / 42 false blocks, parsing was relaxed and confirmed by replay. Structured output should be used instead |
+| R4.3 | Numbers appear in a cited chunk or are traceable compute output | Verified, with one hole | V2 holdout set: every accepted calculation is traceable; but in the answer text one amount the model estimated itself (rounded to two digits) passed the check through the tolerance, 1 / 168. Not fixed |
+| R4.4 | Abstain when evidence is insufficient and say what is missing | Verified (V0 scope) | abstained on 15 / 15 runs of unanswerable questions; but on answerable questions with insufficient evidence the model sometimes answers instead of abstaining (V0 acceptance report 4.4) |
+| R4.5 | Acceptance: all 20 bad answers blocked | Verified | 22 / 22, synthetic chunks; the false-block rate on real model output was not measured |
 
-## 测试集与评估（A5）
+## Test set and evaluation (A5)
 
-| # | 需求 | 状态 | 说明 |
+| # | Requirement | Status | Notes |
 |---|---|---|---|
-| R5.1 | 约 120 题测试集（事实 35 / 数值 30 / 多文档 30 / 不可回答 25），含标准证据 | 开发中 | V1：68 题（事实 38，不可回答 30）。V2：88 题（计算 58，事实 15，不可回答 15）。两套的保留集都已用过。多文档题留给 V3 V3：42 题（多文档 36，不可回答 6）。三套合计 198 题次，其中自写题占多数；多文档题 36 道达到了方案里"约 30 道"的数量，但偏容易。2026-11-25 补充（说明见 `eval/testset/README.md`）：外部题 FinQA 1,824 道（保留 500、开发 150、备用 1,174）和 FinanceBench 余下的 95 道（范围内 72）已转换，FinQA 已不用模型核对过，都还没有用模型跑；自有 198 题扩增出 1,123 行（改写 960、同题型新题 137、不可回答 26）。 |
-| R5.2 | 评分：数值 ≤ 1% 误差；文字题人工或模型判分并复核 30 题；不可回答题按拒答判 | 开发中 | 数值题自动判分（1% 或四舍五入后相等，`eval.run_eval.numeric_answer_correct`），方向由人看；事实题和 FinanceBench 计算题人工判，单人，无复核 |
-| R5.3 | 检索对比实验 | 已验证 | 7 种检索配置在 V3 的 36 道多文档题上对比（所有输入段落进前 30 块的题数：7、9、6、10、21、22、33）；表在 README 和 `reports/v3-acceptance.md` 第 5 节。口径偏严（只认参考答案指定的块） |
-| R5.4 | 编排对比：固定流程 vs Agent | 已验证 | 保留集 21 题 × 3 轮：固定流程 16/18，Agent 17/18，错误回答都是 0；每题 $0.0036 对 $0.0049。结论：固定流程作默认，Agent 可选。题目偏容易，两者差 1 题，不足以分高下 |
-| R5.5 | 验证开关对比 | 已验证 | 用已保存的 15 轮真实答案对比（验证关 = 直接采用模型原始输出）：234 个模型答案里验证器改动了 11 个（9 个是误拦误删，已修；2 个是引文非逐字，拦得对），没有一个是拦下编造；错误回答率不因验证而下降。见 `reports/v1c-after-acceptance.md` |
-| R5.6 | ≥ 15 个失败案例分析，根因按固定分类统计 | 已验证 | `eval/failure_summary.py`：43 份评分文件里 59 例（134 题次），按 11 个固定根因统计；另有 5 道筛出的题不计入。`reports/v3-acceptance.md` 第 5 节 |
-| R5.7 | 验收：`python eval/run_eval.py --config <id>` 一条命令出结果并写入 `eval_runs` | 已验证 | `eval/run_eval.py --config <名称>` 在 Actions 上 3 次完整运行，写入 `eval_runs`、`answers`、`citations` |
-| R5.8 | 验收：README 三张表（检索、编排、失败根因） | 已验证 | README 的三张表：检索、编排、失败根因 |
+| R5.1 | A test set of about 120 questions (35 fact / 30 numeric / 30 multi-document / 25 unanswerable) with reference evidence | In development | V1: 68 questions (38 fact, 30 unanswerable). V2: 88 questions (58 calculation, 15 fact, 15 unanswerable). The holdout sets of both have been used. Multi-document questions were left to V3. V3: 42 questions (36 multi-document, 6 unanswerable). The three sets total 198 question entries, most of them self-written; the 36 multi-document questions reach the plan's "about 30" but are on the easy side. Added 2026-11-25 (notes in `eval/testset/README.md`): the external FinQA questions, 1,824 (holdout 500, development 150, reserve 1,174), and the remaining 95 FinanceBench questions (72 in scope) are converted; FinQA has been checked without the model, and none has been run with the model yet; the 198 own questions are augmented into 1,123 rows (960 rewordings, 137 new questions of the same forms, 26 unanswerable). |
+| R5.2 | Grading: numeric within 1% error; text questions graded by a person or a model with 30 questions re-checked; unanswerable questions graded on abstention | In development | numeric questions graded automatically (1% or equal after rounding, `eval.run_eval.numeric_answer_correct`), direction checked by a person; fact questions and FinanceBench calculation questions graded by hand, one person, no second check |
+| R5.3 | Retrieval comparison experiment | Verified | 7 retrieval configurations compared on V3's 36 multi-document questions (number of questions with every input passage in the top 30 chunks: 7, 9, 6, 10, 21, 22, 33); table in the README and `reports/v3-acceptance.md` section 5. The measure is on the strict side (only the chunks the reference names count) |
+| R5.4 | Orchestration comparison: fixed pipeline vs Agent | Verified | holdout set of 21 questions × 3 rounds: fixed pipeline 16/18, Agent 17/18, wrong answers 0 for both; $0.0036 versus $0.0049 per question. Conclusion: fixed pipeline as default, Agent optional. The questions are on the easy side and the two differ by 1 question, not enough to rank them |
+| R5.5 | Validation on/off comparison | Verified | compared on 15 saved rounds of real answers (validation off = take the model's raw output as is): of 234 model answers the validator changed 11 (9 were false blocks or false deletions, fixed; 2 were non-verbatim quotes, rightly blocked), none of them a fabrication stopped; the wrong-answer rate does not fall because of validation. See `reports/v1c-after-acceptance.md` |
+| R5.6 | Analysis of ≥ 15 failure cases, root causes counted in fixed categories | Verified | `eval/failure_summary.py`: 59 cases in 43 grade files (134 question runs), counted under 11 fixed root causes; 5 screened questions are left out. `reports/v3-acceptance.md` section 5 |
+| R5.7 | Acceptance: `python eval/run_eval.py --config <id>` produces results in one command and writes them to `eval_runs` | Verified | `eval/run_eval.py --config <name>` in 3 complete runs on Actions, writing to `eval_runs`, `answers`, `citations` |
+| R5.8 | Acceptance: three tables in the README (retrieval, orchestration, failure root causes) | Verified | the README's three tables: retrieval, orchestration, failure root causes |
 
-## 服务化（A6）
+## Service (A6)
 
-| # | 需求 | 状态 |
+| # | Requirement | Status |
 |---|---|---|
-| R6.1 | 六个接口（documents、jobs、questions、answers、eval-runs、healthz） | 已验证（V4a） | `app/api/main.py`，六个接口；API key；统一错误格式。CI 里用 FastAPI 测试客户端和整套容器各验一遍 |
-| R6.2 | 数据模型七张表与 Alembic 迁移 | 已验证，未接 Alembic | 八张表（多了 `uploads`、`chunk_terms`），6 个 SQL 迁移由 `app/db/migrate.py` 执行；没有改用 Alembic（V4a 报告第 3 节） |
-| R6.3 | Procrastinate 后台入库，重试、退避、超时 | 已验证，未用 Procrastinate | 队列在 `ingest_jobs` 表里自己实现（`app/service/jobs.py`）：重试、指数退避、单任务时限、回收；解析和向量化各一类任务。理由见 V4a 报告第 3 节 |
-| R6.4 | 三层去重（Idempotency-Key、sha256、排队锁） | 已验证 | `Idempotency-Key`、sha256 唯一、排队锁（部分唯一索引）；`app/service/uploads.py` |
-| R6.5 | 输入校验、结构化日志、request_id 贯穿 | 已验证 | 文件类型与大小、元数据枚举、问题长度；JSON 日志；`X-Request-ID` 写进日志、任务和答案（接口测试核对了库里的值） |
-| R6.6 | 模型调用失败处理（超时、限流、5xx），不返回半成品 | 已验证（V4a） | 超时 → 504，限流 → 503，5xx 和不可解析 → 502；响应和库里都没有答案文本；故障注入里替身接口不回时 8 / 8 个请求 8.07 秒后 504 |
-| R6.7 | 集成测试用 testcontainers 起真实 PostgreSQL | 已验证，未用 testcontainers | 集成测试用 CI 的 PostgreSQL 服务容器，每个测试模块一个独立 schema；开发机用本地 PostgreSQL 16 |
-| R6.8 | CI：lint → 单元 → 集成 → 20 题评估冒烟 | 已验证，冒烟用桩模型 | 类型检查 → 单元 → 集成 → 整套容器端到端 → 20 题冒烟（经接口与直接调用一致、全部过验证）。桩模型检查的是管道，不是答案质量；没有 lint（ruff）一步 |
-| R6.9 | 验收：`docker compose up` 起全套，新机器 15 分钟内跑通 | 已验证 | `docker compose up -d --build --wait` 起 db + api + worker，CI 里 47 秒；随后经 HTTP 上传、入库、提问，总共 51 秒；"新机器 15 分钟内"按 CI 运行器算 |
-| R6.10 | 验收：同一文件并发上传 10 次只产生一个文档和一个任务 | 已验证 | 并发 10 次（一半带同一个键）：`uploads=1 parse_jobs=1 documents=1`，每次 CI 都查 |
+| R6.1 | Six endpoints (documents, jobs, questions, answers, eval-runs, healthz) | Verified (V4a) | `app/api/main.py`, six endpoints; API key; uniform error format. Checked in CI once with the FastAPI test client and once with the full set of containers |
+| R6.2 | Data model of seven tables and Alembic migrations | Verified, Alembic not used | eight tables (`uploads` and `chunk_terms` added), 6 SQL migrations run by `app/db/migrate.py`; not switched to Alembic (V4a report section 3) |
+| R6.3 | Background ingest with Procrastinate: retry, backoff, timeout | Verified, Procrastinate not used | the queue is implemented in the `ingest_jobs` table (`app/service/jobs.py`): retry, exponential backoff, per-job time limit, reaping; parsing and embedding are separate job kinds. Reasons in the V4a report section 3 |
+| R6.4 | Three layers of deduplication (Idempotency-Key, sha256, queue lock) | Verified | `Idempotency-Key`, unique sha256, queue lock (partial unique index); `app/service/uploads.py` |
+| R6.5 | Input validation, structured logs, request_id carried throughout | Verified | file type and size, metadata enumerations, question length; JSON logs; `X-Request-ID` written to logs, jobs and answers (the API tests check the values in the database) |
+| R6.6 | Handling of model-call failures (timeout, rate limit, 5xx) without returning half-finished output | Verified (V4a) | timeout → 504, rate limit → 503, 5xx and unparseable → 502; no answer text in the response or in the database; in fault injection, with the stand-in API not replying, 8 / 8 requests got 504 after 8.07 s |
+| R6.7 | Integration tests start a real PostgreSQL with testcontainers | Verified, testcontainers not used | integration tests use CI's PostgreSQL service container, one separate schema per test module; the development machine uses a local PostgreSQL 16 |
+| R6.8 | CI: lint → unit → integration → 20-question evaluation smoke | Verified, smoke uses the stub model | type check → unit → integration → full-container end to end → 20-question smoke (through the API matches direct calls, all pass validation). The stub model checks the plumbing, not answer quality; there is no lint (ruff) step |
+| R6.9 | Acceptance: `docker compose up` starts everything, working within 15 minutes on a new machine | Verified | `docker compose up -d --build --wait` starts db + api + worker, 47 s in CI; then upload, ingest and a question over HTTP, 51 s in total; "within 15 minutes on a new machine" is measured on a CI runner |
+| R6.10 | Acceptance: uploading the same file 10 times concurrently produces one document and one job | Verified | 10 concurrent uploads (half with the same key): `uploads=1 parse_jobs=1 documents=1`, checked on every CI run |
 
-## 可靠性（A7）
+## Reliability (A7)
 
-| # | 需求 | 状态 |
+| # | Requirement | Status |
 |---|---|---|
-| R7.1 | 压测：并发 1/5/10/20/50，真实模型与模拟模型两组 | 已验证（两组；与原方案的差别见说明） | 桩模型：并发 1 / 5 / 10 / 20 / 50，各 120 秒，错误率 0。真实模型（V3 配置经服务）：并发 1 和 5，各 120 秒，17 和 106 个请求，错误率 0，p95 12.5 / 9.6 秒，每次成功回答 $0.0014（题目重复、缓存命中；不重复时约 $0.003–0.004）。每档 2 分钟而非 5 分钟；没有用 Locust |
-| R7.2 | 故障注入四项（模型超时、数据库断开、非法文件、工作进程被杀） | 已验证（各一次） | 模型不回、断库（空闲时和入库中途）、非法文件、工作进程被杀：4 / 4 符合预期，无重复入库。非法文件四种里三种在上传时拒绝 |
-| R7.3 | 缓存与过期测试进 CI | 已验证 | 缓存键含语料版本；"新版本入库后重问，引用指向新版本"的测试在 CI；命中时不调用模型。命中率没有在真实使用下统计 |
-| R7.4 | OpenTelemetry 分段追踪 | 部分 | 六段计时（解析、检索、重排、模型、工具、验证）互不重叠，随答案入库，响应头 `Server-Timing`；OpenTelemetry 只接了 API，没有配置 SDK 和导出器 |
-| R7.5 | 验收：并发曲线、故障注入表、瓶颈定位与一次优化前后对比 | 已验证（桩模型） | README 有并发—延迟、并发—吞吐曲线和故障注入表；瓶颈在 BM25 查询，优化后 50 个并发吞吐 8.98 → 35.24 题/秒，p95 9.19 → 1.74 秒 |
+| R7.1 | Load test: concurrency 1/5/10/20/50, two groups, real model and simulated model | Verified (both groups; differences from the original plan in the notes) | Stub model: concurrency 1 / 5 / 10 / 20 / 50, 120 s each, error rate 0. Real model (the V3 configuration through the service): concurrency 1 and 5, 120 s each, 17 and 106 requests, error rate 0, p95 12.5 / 9.6 s, $0.0014 per successful answer (questions repeat and hit the cache; about $0.003–0.004 without repeats). 2 minutes per level rather than 5; Locust was not used |
+| R7.2 | Four fault injections (model timeout, database disconnect, invalid file, worker killed) | Verified (once each) | model not replying, database cut (while idle and in the middle of ingest), invalid file, worker killed: 4 / 4 as expected, no duplicate ingest. Three of the four kinds of invalid file are rejected at upload |
+| R7.3 | Cache and expiry tests in CI | Verified | the cache key includes the corpus version; the test "ask again after a new version is ingested, citations point to the new version" is in CI; no model call on a hit. The hit rate has not been measured under real use |
+| R7.4 | OpenTelemetry segment tracing | Partial | six timed segments (parsing, retrieval, reranking, model, tools, validation) that do not overlap, stored with the answer, response header `Server-Timing`; OpenTelemetry is wired to the API only, with no SDK or exporter configured |
+| R7.5 | Acceptance: concurrency curves, fault-injection table, bottleneck located and one before/after optimisation | Verified (stub model) | the README has the concurrency–latency and concurrency–throughput curves and the fault-injection table; the bottleneck was the BM25 query, and after the optimisation throughput at 50 concurrent users went 8.98 → 35.24 questions/s, p95 9.19 → 1.74 s |
 
-## 部署与真实使用（A8）
+## Deployment and real use (A8)
 
-| # | 需求 | 状态 |
+| # | Requirement | Status |
 |---|---|---|
-| R8.1 | 云主机部署、HTTPS、API key、每日调用上限 | 未开始（需要费用决策） |
-| R8.2 | 最简前端 | 未开始 |
-| R8.3 | 5–10 人试用两周并记录 | 未开始 |
-| R8.4 | 真实问题补进测试集并单独报告 | 未开始 |
+| R8.1 | Deployment on a cloud host, HTTPS, API key, daily call cap | Not started (needs a cost decision) |
+| R8.2 | A minimal front end | Not started |
+| R8.3 | A two-week trial with 5–10 people, with records | Not started |
+| R8.4 | Real questions added to the test set and reported separately | Not started |
 
-## 最终交付物（第 8 节）
+## Final deliverables (section 8)
 
-| # | 需求 | 状态 |
+| # | Requirement | Status |
 |---|---|---|
-| R9.1 | GitHub 仓库、测试、CI 徽章、docker-compose | 开发中 |
-| R9.2 | README 的图表（架构、检索表、编排表、失败分布、压测曲线、故障注入表、耗时分解） | 未开始 |
-| R9.3 | `eval/testset/` 与标注说明 | 开发中 | `eval/testset/README.md` 逐套说明来源、筛选规则、划分、评分口径和限制；尚未按最终交付整理 |
-| R9.4 | `eval/failures/` ≥ 15 例 | 未开始 |
-| R9.5 | 线上演示地址与 2 分钟视频 | 未开始 |
+| R9.1 | GitHub repository, tests, CI badge, docker-compose | In development |
+| R9.2 | The README's figures and tables (architecture, retrieval table, orchestration table, failure distribution, load-test curves, fault-injection table, latency breakdown) | Not started |
+| R9.3 | `eval/testset/` and annotation notes | In development | `eval/testset/README.md` describes each set's source, screening rules, splits, grading definitions and limits; not yet arranged for final delivery |
+| R9.4 | `eval/failures/` ≥ 15 cases | Not started |
+| R9.5 | Online demo address and a 2-minute video | Not started |

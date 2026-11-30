@@ -1,21 +1,21 @@
-# 模型选型记录
+# Model choices
 
-## 生成模型：Claude Haiku 5.5（`claude-haiku-5-5`）
+## Generation model: Claude Haiku 5.5 (`claude-haiku-5-5`)
 
-- 决定人与日期：负责人，2026-11-23。
-- 价格（2026-11-23 查到的公开价目）：提示不超过 10 万 token 时，每百万 token 输入 $0.10、输出 $0.50。
-  代码里的价格表在 `app/llm/client.py` 的 `PRICES`，成本按接口返回的 token 数计算。
-- 预算：负责人确认的全项目估算约 $6。累计花费接近这个数之前先报告，不自行超出。
-  每次评估运行另有 `--budget-usd` 上限（默认 $1），超过即停。
-- 已花费（截至 2026-11-23）：$0.156，七轮 20 题评估，133 次调用。每轮约 $0.022。
-- 接口约束（来自 Haiku 5.5 迁移说明）：不接受非默认的 temperature / top_p / top_k；默认开启自适应思考，
-  回复的第一个内容块可能是 thinking，答案从 `type == "text"` 的块读取；思考 token 计入输出 token。
-- 对评估的影响：不能把温度设为 0，同一问题重复运行结果可能不同。V0 每题只跑一次；
-  需要比较两种配置时要重复运行并报告波动。
-  实测：同一配置、相同输入的两次运行，20 题里有 1 题的评分结果不同（`reports/v0-acceptance.md` 4.5）。
+- Decided by and on: the project lead, 2026-11-23.
+- Price (public price list as looked up on 2026-11-23): for prompts of up to 100,000 tokens, $0.10 per million input tokens and $0.50 per million output tokens.
+  The price table in the code is `PRICES` in `app/llm/client.py`; cost is computed from the token counts the API returns.
+- Budget: the whole-project estimate confirmed by the project lead is about $6. Report before cumulative spend gets close to that figure; do not exceed it on my own.
+  Each evaluation run also has a `--budget-usd` cap (default $1) and stops when it is passed.
+- Spent (as of 2026-11-23): $0.156, seven rounds of the 20-question evaluation, 133 calls. About $0.022 per round.
+- API constraints (from the Haiku 5.5 migration notes): non-default temperature / top_p / top_k are not accepted; adaptive thinking is on by default,
+  so the first content block of a reply may be thinking, and the answer is read from the block with `type == "text"`; thinking tokens count as output tokens.
+- Effect on evaluation: the temperature cannot be set to 0, so repeated runs of the same question may differ. V0 runs each question once;
+  comparing two configurations requires repeated runs and reporting the spread.
+  Measured: in two runs of the same configuration with identical input, 1 of 20 questions was graded differently (`reports/v0-acceptance.md` 4.5).
 
-## 向量模型：BAAI/bge-small-en-v1.5（384 维）
+## Embedding model: BAAI/bge-small-en-v1.5 (384 dimensions)
 
-- 通过 fastembed（ONNX，CPU）运行，版本记在每次运行的 `run.json` 和 `model_configs.embedding_model`。
-- 查询加 BGE 规定的检索前缀，段落不加。输入超过 512 token 的部分被模型截断，长表格只有开头参与向量化。
-- 选它的理由：CPU 上几分钟能处理完 V0 语料，不需要 GPU，也不产生接口费用。没有和其他向量模型比较过。
+- Run through fastembed (ONNX, CPU); the version is recorded in each run's `run.json` and in `model_configs.embedding_model`.
+- Queries get the retrieval prefix BGE prescribes, passages do not. Input beyond 512 tokens is truncated by the model, so only the start of a long table is embedded.
+- Why this one: it processes the V0 corpus in a few minutes on CPU, needs no GPU and incurs no API cost. It has not been compared with other embedding models.

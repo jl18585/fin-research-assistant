@@ -52,8 +52,8 @@ Corpus: `corpus/v1.json` (70 EDGAR HTML filings of 10 companies). Built by
 - Limits: one person wrote the unanswerable questions and the labels; the fact questions are
   FinanceBench's, including a few whose reference answer is debatable.
 
-- `v1_screening.json`：按两条规则筛出的题（标准答案有争议或题目缺条件），单独报告，不计入正确率和错误回答率的分母。开发集 3 题，保留集 0 题。
-- `v1_answer_keys.json`：每道事实题"答案要点"的关键字串，用于检索命中的判定（V1-1）。
+- `v1_screening.json`: the questions screened out by two rules (the reference answer is disputed, or the question lacks a condition it needs); reported separately and left out of the denominators of the accuracy and wrong-answer rates. 3 development questions, 0 holdout questions.
+- `v1_answer_keys.json`: for each fact question, the key strings of the points its answer must contain, used to decide whether retrieval hit (V1-1).
 
 ## v2_calculation_pool.jsonl - 17 questions (11 dev, 6 holdout)
 
