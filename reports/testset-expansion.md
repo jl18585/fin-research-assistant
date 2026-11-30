@@ -1,192 +1,192 @@
-# 题目扩充：外部题与扩增（2026-11-25）
+# Test-set expansion: external questions and augmentation (2026-11-25)
 
-代码版本 `dev`（本报告所在提交）；外部数据的版本固定在脚本里。逐套说明在 `eval/testset/README.md`。
+Code version `dev` (the commit this report is in); the versions of the external data are pinned in the scripts. Set-by-set notes are in `eval/testset/README.md`.
 
-## 1. 目标与范围
+## 1. Goal and scope
 
-负责人的要求：题目不足导致精度不够。(1) 从外部找足 500 道以上题目；(2) 对已有题目做扩增。
+The project lead's request: there are too few questions, so the figures are not precise enough. (1) Find 500+ questions from external sources; (2) augment the existing questions.
 
-背景数字：自有三套题共 198 道，保留集 99 道，分散在三个版本里（每版 21–56 道）。保留集 21 道时，一道题就是 4.8 个百分点；而且三套保留集都已经跑过一次，不能再用来验收。
+Background figures: the project's own three sets hold 198 questions, 99 of them held out, spread over three versions (21–56 per version). With a holdout set of 21, one question is 4.8 percentage points; and all three holdout sets have been run once and can no longer be used for acceptance.
 
-本次交付题目、文档、评分方法和不用模型的核对，外加一次 30 题的试跑用来测成本。**没有交付新的正确率结论**：用模型跑这些题需要的费用超出剩余额度，见第 7 节。
+This delivery consists of the questions, the documentation, the grading method and checks made without the model, plus one 30-question pilot to measure cost. **No new accuracy conclusion is delivered**: running these questions with the model costs more than the remaining allowance, see section 7.
 
-## 2. 完成状态与交付物
+## 2. Completion status and deliverables
 
-| 交付物 | 数量 | 状态 |
+| Deliverable | Quantity | Status |
 |---|---|---|
-| `eval/testset/ext_finqa.jsonl`（FinQA） | 1,824 道：保留 500、开发 150、备用 1,174 | 已转换；不用模型的核对已通过（本地和 CI）；开发题试跑 30 道；**保留集未跑** |
-| `eval/testset/ext_financebench.jsonl`（FinanceBench 余下部分） | 95 道，其中 72 道针对 10-K / 10-Q | 已转换；57 份 PDF **未入库、未验证** |
-| `eval/testset/aug_v1.jsonl`（扩增） | 1,123 行：改写 960、同题型新题 137、不可回答 26 | 已生成；不用模型的范围核对已做；评估脚本用桩模型在各类样本上跑通；**未用模型跑** |
-| 代码 | `scripts/build_external_finqa.py`、`scripts/build_external_financebench.py`、`scripts/augment_testset.py`；`SearchConfig.docs`；`scripts/fetch_corpus.py` 的 finqa 来源；FinQA 评分函数；`run_all.sh` 的 `LIMIT` | 测试 392 项通过、4 项跳过（本地），类型检查通过 |
+| `eval/testset/ext_finqa.jsonl` (FinQA) | 1,824 questions: holdout 500, development 150, reserve 1,174 | converted; the checks without the model pass (locally and in CI); pilot on 30 development questions; **holdout set not run** |
+| `eval/testset/ext_financebench.jsonl` (the rest of FinanceBench) | 95 questions, 72 of them about a 10-K / 10-Q | converted; the 57 PDFs are **not ingested, not verified** |
+| `eval/testset/aug_v1.jsonl` (augmentation) | 1,123 rows: 960 rewordings, 137 new questions of the same forms, 26 unanswerable | generated; the scope check without the model is done; the evaluation script runs through samples of every kind with the stub model; **not run with the model** |
+| Code | `scripts/build_external_finqa.py`, `scripts/build_external_financebench.py`, `scripts/augment_testset.py`; `SearchConfig.docs`; the finqa source in `scripts/fetch_corpus.py`; FinQA grading functions; `LIMIT` in `run_all.sh` | 392 tests passed, 4 skipped (locally), type check passes |
 
-外部题合计 1,919 道，其中可直接作保留集的 571 道（FinQA 500 + FinanceBench 范围内 71）。
+External questions total 1,919, of which 571 can serve directly as a holdout set (FinQA 500 + FinanceBench in scope 71).
 
-## 3. 实现与关键选择
+## 3. Implementation and key choices
 
-**选哪些外部题。** 看了 9 个公开数据集。采用两个：
+**Which external questions.** 9 public datasets were looked at. Two are used:
 
-- FinQA：专业人员针对标普 500 公司年报页面出的计算题，附计算过程和结果，MIT 许可，数量大。它测的是"读一页的表格和文字并计算"。
-- FinanceBench 公开样本余下的 95 道：针对整份报告、公司不在现有语料里，是最接近本系统用途的外部检查，但只有 71 道可用，且限非商业使用。
+- FinQA: calculation questions written by professionals about pages of the annual reports of S&P 500 companies, with the calculation steps and the result, MIT licence, large. It measures "reading the tables and text of one page and calculating".
+- The remaining 95 questions of the FinanceBench open sample: about whole filings, of companies not in the current corpus; the external check closest to what this system is for, but only 71 are usable, and use is limited to non-commercial purposes.
 
-没采用的和理由（TAT-QA 无法对应到文件；ConvFinQA 是多轮对话；Fin-RATE 由模型出题、需模型评分、未见许可；另外四个只在 Hugging Face 上，工作区访问不到）列在 `eval/testset/README.md`。
+Those not used and why (TAT-QA cannot be tied to a filing; ConvFinQA is multi-turn conversation; Fin-RATE has questions written by a model, needs a model as grader, and no licence was found; four others are on Hugging Face only, which the workspace cannot reach) are listed in `eval/testset/README.md`.
 
-**FinQA 的题目指定页面。** FinQA 的问法是"公司今年的…"，离开那一页无法回答。所以每题带 `scope_docs`，评估时只在该页检索（新增 `SearchConfig.docs`）。代价要说清楚：这套题**不测**"在 70 份报告里找对文件"，那部分仍然靠自有题和 FinanceBench。
+**FinQA questions name their page.** FinQA asks things like "the company's … this year", which cannot be answered away from that page. So each question carries `scope_docs`, and the evaluation searches only that page (new `SearchConfig.docs`). The cost must be stated clearly: this set does **not** measure "finding the right filing among 70 reports"; that still rests on the project's own questions and FinanceBench.
 
-**筛选规则先于运行写定。** FinQA 的标注有噪声：书面答案和计算过程的结果对不上的有 165 道（9%），按规则 S2 剔除，名单在 `ext_finqa_screening.json`。划分用固定种子、按计算步数分层。
+**Screening rules are written before any run.** FinQA's annotation is noisy: for 165 questions (9%) the written answer and the result of the calculation steps do not agree; they are removed under rule S2, and the list is in `ext_finqa_screening.json`. The split uses a fixed seed and is stratified by the number of calculation steps.
 
-**评分。** 百分比题沿用项目已有口径（1% 以内或四舍五入后相等）。FinQA 不标明数字是千还是百万，其他数值题用不带单位的比较（380 千和 0.38 百万都算对）；这条规则可能放过单位错的答案，验收时需人工抽查。
+**Grading.** Percentage questions keep the project's existing definition (within 1% or equal after rounding). FinQA does not say whether a figure is in thousands or millions, so other numeric questions are compared without units (380 thousand and 0.38 million both count as right); this rule may let through an answer with the wrong unit, and a sample needs checking by hand at acceptance.
 
-**扩增分三类，作用不同。**
+**The augmentation has three kinds, with different purposes.**
 
-- 改写 960 行（公司写成代码或注册全称、财年写法、套一句用户常用的话、小写去问号、相邻字母调换）：标准答案不变。它测的是对措辞的敏感度。**改写题不是独立样本**——同一道母题的各个改写大多同对同错，960 行不能让正确率的估计精确五倍，结果应按母题汇总报告。
-- 同题型新题 137 道：把自写计算题的七种题型套到语料允许的每家公司、每个年份，答案由 XBRL 数据重算，并沿用原出题脚本的两项核对（数字必须印在该报告的表格里；在别的报告里被重述过的数字不用；因此弃掉 28 个候选）。开发 80 行、保留 83 行（含下面的不可回答题），保留部分没有跑过。这些是独立的新题，但题型是系统开发时用过的，会偏容易。
-- 不可回答 26 道：语料外的公司、语料之前的年份。
+- 960 rewordings (the company written as its ticker or with its registered name, the fiscal-year form, wrapped in a sentence a user would commonly type, lower case without the question mark, adjacent letters transposed): the reference answer is unchanged. They measure sensitivity to wording. **Rewordings are not independent samples** — the rewordings of one parent question mostly succeed or fail together, 960 rows cannot make the accuracy estimate five times as precise, and results should be reported per parent question.
+- 137 new questions of the same forms: the seven forms of the self-written calculation questions applied to every company and every year the corpus allows, the answers recomputed from XBRL data, keeping the two checks of the original builder scripts (the figure must be printed in a table of that report; a figure restated in another report is not used; 28 candidates were dropped for these reasons). 80 development rows and 83 holdout rows (including the unanswerable questions below); the holdout part has not been run. These are independent new questions, but their forms were used while the system was developed, so they will be on the easy side.
+- 26 unanswerable questions: companies outside the corpus, years before the corpus.
 
-## 4. 问题与解决过程
+## 4. Problems and how they were solved
 
-**(a) 把公司写成股票代码，系统选不到文件。**
-现象：扩增后不用模型比较"改写前后系统选中的文件是否相同"，代码写法 161 行里 22 行不同。
-根因：22 行全部涉及波音。它的代码 BA 只有两个字母，建语料时关掉了代码匹配，只按公司名识别。
-解决：打开 BA 的匹配（`corpus/v1.json`）。
-验证：改写 161 / 161 选中文件相同；原 198 题选中的文件全部不变（重放）；FinQA 开发题里没有单独出现的 "BA"。
+**(a) With the company written as its stock ticker, the system could not select the filings.**
+Symptom: after the augmentation, comparing without the model "whether the system selects the same filings before and after rewording", 22 of the 161 ticker rows differ.
+Root cause: all 22 rows involve Boeing. Its ticker BA has only two letters, and when the corpus was built ticker matching was switched off for it, so it was recognised by company name only.
+Solution: matching for BA is switched on (`corpus/v1.json`).
+Verification: rewordings select the same filings 161 / 161; the filings selected for the original 198 questions are all unchanged (replayed); no FinQA development question contains "BA" standing alone.
 
-**(b) 指定页面时，期间覆盖检查误拦。**
-现象：试跑 30 题中 2 题被拦，理由是"没有检索到 FY2016 的证据"。
-根因：这项检查用文件自身的年份标签判断"问的年份有没有检索到"，是为全语料检索设计的；FinQA 的一页标的是报告年份，表格里却有多年数据。
-解决：调用方指定文件时不做这项检查（固定流程和 Agent 都改了）。
-验证：新增测试通过；**没有重跑这 2 题**（重跑要花钱，并入下一次开发集运行）。
+**(b) With the page named, the period coverage check blocked wrongly.**
+Symptom: 2 of the 30 pilot questions were blocked, with the reason "no evidence retrieved for FY2016".
+Root cause: this check uses the filing's own year label to decide "whether the year asked about was retrieved" and was designed for retrieval over the whole corpus; a FinQA page is labelled with the report year, while its tables hold several years of data.
+Solution: the check is skipped when the caller names the filings (changed in both the fixed pipeline and the Agent).
+Verification: the new test passes; **these 2 questions were not rerun** (a rerun costs money and is folded into the next development-set run).
 
-**(c) 评估脚本读不了 FinQA 的证据字段。**
-现象：付费运行之前先用桩模型空跑，脚本在第一题崩溃。
-根因：证据字段写成了 FinQA 原有的行号列表，评估代码要的是带文件名的结构。
-解决：证据改为"整份文件即证据"（一页一个文件），原行号另存。空跑 150 题通过。这一步避免了一次付费运行的浪费。
+**(c) The evaluation script could not read FinQA's evidence field.**
+Symptom: in a dry run with the stub model before the paid run, the script crashed on the first question.
+Root cause: the evidence field held FinQA's original list of row pointers, while the evaluation code wants a structure with the file name.
+Solution: the evidence becomes "the whole document is the evidence" (one page, one document), and the original pointers are stored separately. The dry run passes on 150 questions. This step avoided wasting a paid run.
 
-**(d) 准备过程中看到了本不该看的内容。**
-一次字段检查打印了 FinanceBench 一道保留题（`fbx-00005`）的参考依据；一次检索命令显示了 FinQA 33 道保留题的题面（没有答案）。
-处理：`fbx-00005` 标为 exposed，不计入保留集数字；FinQA 的情况记在说明里。两处都没有据此改过系统。
+**(d) Things were seen during preparation that should not have been.**
+A field check printed the reference justification of one FinanceBench holdout question (`fbx-00005`); a search command displayed the wording of 33 FinQA holdout questions (without answers).
+Handling: `fbx-00005` is marked exposed and left out of holdout figures; the FinQA case is recorded in the notes. In neither case was the system changed as a result.
 
-**(e) 未解决：拼写错误。** 相邻字母调换的改写 146 行里 11 行选不到原来的文件，都是 quarter 或月份拼错。期间词按原样匹配，这次没有改。
+**(e) Not solved: misspellings.** 11 of the 146 rewordings with transposed adjacent letters fail to select the original filings, all of them with quarter or a month name misspelled. Period words are matched as written; not changed this time.
 
-## 5. 实际指标
+## 5. Actual metrics
 
-| 指标 | 口径 | 结果 | 样本与条件 | 证据 |
+| Metric | Definition | Result | Sample and conditions | Evidence |
 |---|---|---|---|---|
-| FinQA 页面入库 | 入库成功的页数 | 428 / 428，1,593 块 | CI，重复入库无新增 | `ci-results: ext-finqa-check/20261125T032331Z_5484d26` |
-| 计算用数在页面上 | 参考计算过程里的数字能在解析后的页面找到的题数 | 648 / 650 | 开发 150 + 保留 500，本地 | `eval/testset/README.md` |
-| 证据页进入上下文 | 指定页面后，证据页在上下文里的题数 | 150 / 150 | 开发题，混合检索，CI | 同上一次 CI 运行 |
-| 改写后选中文件不变 | 改写与母题选中文件相同的行数 | 注册全称 172/172，财年写法 85/85，套话 198/198，小写 198/198，代码 161/161（修复前 139/161），错字 135/146 | 不用模型 | `eval/testset/aug_v1_report.json` |
-| 新题参考文件在选中范围内 | 同上 | 137 / 137 | 不用模型 | 同上 |
-| 试跑：自动判对 | 自动评分判对的题数 / 题数 | 17 / 30（答了判错 7，拒答 6） | FinQA 开发题按 id 排序的前 30 道，默认固定流程，Claude Haiku 5.5，一轮，修复 (b) 之前 | `ci-results: ext-finqa-pilot/20261125T033346Z_221bd51` |
-| 试跑：成本 | 总花费 / 题数 | $0.032 / 30 = 每题 $0.0011 | 同上 | 同上 |
-| 正确率（外部保留集、扩增题） | — | **未测量** | — | — |
+| FinQA pages ingested | pages ingested successfully | 428 / 428, 1,593 chunks | CI, repeat ingest added nothing | `ci-results: ext-finqa-check/20261125T032331Z_5484d26` |
+| Calculation figures on the page | questions for which the numbers in the reference calculation steps are found on the parsed page | 648 / 650 | development 150 + holdout 500, local | `eval/testset/README.md` |
+| Evidence page in the context | questions with the evidence page in the context once the page is named | 150 / 150 | development questions, hybrid retrieval, CI | the same CI run |
+| Same filings selected after rewording | rows where the rewording selects the same filings as its parent question | registered name 172/172, fiscal-year form 85/85, wrapper 198/198, lower case 198/198, ticker 161/161 (139/161 before the fix), typo 135/146 | without the model | `eval/testset/aug_v1_report.json` |
+| New questions' reference filings within the selected scope | as above | 137 / 137 | without the model | as above |
+| Pilot: graded right automatically | questions graded right by automatic grading / questions | 17 / 30 (7 answered and graded wrong, 6 abstained) | the first 30 FinQA development questions in id order, default fixed pipeline, Claude Haiku 5.5, one round, before fix (b) | `ci-results: ext-finqa-pilot/20261125T033346Z_221bd51` |
+| Pilot: cost | total spend / questions | $0.032 / 30 = $0.0011 per question | as above | as above |
+| Accuracy (external holdout sets, augmentation questions) | — | **not measured** | — | — |
 
-试跑的 17 / 30 不能当作正确率：30 道、按公司字母序取、只有自动评分。它说明的是方向——这套系统在自有题上数值题正确率 0.88，换成外部出题人的题目，第一眼看到的数字低得多。没判对的 13 道里，2 道是 (b)，3 道的参考答案算法可争议（例如"从高点到低点的变化率"用低点作分母），其余是读错题意，或表格没写单位时系统拒答而参考答案要求作答。
+The pilot's 17 / 30 cannot be taken as an accuracy: 30 questions, taken in alphabetical order of company, automatic grading only. What it shows is the direction — this system has a numeric-question accuracy of 0.88 on its own questions, and on questions from external authors the first figure seen is much lower. Of the 13 not graded right, 2 are (b), 3 have a reference whose method is arguable (for example a "rate of change from high to low" with the low as the denominator), and the rest misread the question, or the system abstained because the table states no unit while the reference expects an answer.
 
-## 6. 验证与复现
+## 6. Verification and reproduction
 
 ```
-# 外部题（需要对应仓库在固定提交上的克隆）
+# External questions (needs a clone of the corresponding repository at the pinned commit)
 python scripts/build_external_finqa.py --finqa <FinQA clone> --check
 python scripts/build_external_financebench.py --financebench <financebench clone> --check
-# 扩增（需要已入库 V1 语料的数据库）
+# Augmentation (needs a database with the V1 corpus ingested)
 FRA_DATABASE_URL=postgresql://.../fra_v1 python scripts/augment_testset.py --check
-# 测试
+# Tests
 python -m pytest tests/test_external_grading.py tests/test_augment.py tests/test_db_integration.py
 ```
 
-用模型运行：改 `runs/full/request.json`（`corpus`、`testset`、`split`、`limit`、`budget_usd`）推到 `dev`，结果发布到 `ci-results` 分支。
+Running with the model: change `runs/full/request.json` (`corpus`, `testset`, `split`, `limit`, `budget_usd`) and push to `dev`; results are published to the `ci-results` branch.
 
-## 7. 限制与下一步
+## 7. Limits and next steps
 
-限制：
+Limits:
 
-- 所有新题都还没有正确率数字。
-- FinQA 不测跨文件检索；评分对单位宽松；标注有噪声。
-- FinanceBench 的 57 份 PDF 入库没有验证过（PDF 解析上次使用是在 V0）。
-- 改写题相互不独立；新题偏容易。
-- 出题、筛选、评分仍是一个人（加外部数据集的出题人）。
+- None of the new questions has an accuracy figure yet.
+- FinQA does not measure cross-filing retrieval; grading is lenient on units; the annotation is noisy.
+- Ingest of FinanceBench's 57 PDFs has not been verified (PDF parsing was last used in V0).
+- Rewordings are not independent of each other; the new questions are on the easy side.
+- Writing, screening and grading are still done by one person (plus the authors of the external datasets).
 
-**（已决定：负责人 2026-11-25 选方案 A，全项目上限 $8.2；执行记录见第 8 节。）** 当时提交的选项：用模型跑这些题的预算。 全项目累计约 $5.31，原估算约 $6。按试跑实测（FinQA 每题 $0.0011）和此前实测（自有语料每题约 $0.0035）估算，均为一轮：
+**(Decided: on 2026-11-25 the project lead chose plan A, whole-project cap $8.2; the execution record is in section 8.)** The options submitted at the time: the budget for running these questions with the model. The whole project stood at about $5.31, against an original estimate of about $6. Estimated from the pilot's measurement (FinQA $0.0011 per question) and earlier measurements (own corpus about $0.0035 per question), one round each:
 
-| 项目 | 题数 | 估算 |
+| Item | Questions | Estimate |
 |---|---|---|
-| FinQA 开发集（改进用，可能跑两次） | 150 | $0.16 / 次 |
-| FinQA 保留集（只跑一次） | 500 | $0.55 |
-| FinanceBench 范围内题（只跑一次） | 71 | $0.25 |
-| 扩增新题和不可回答题 | 163 | $0.57 |
-| 改写题全部 | 960 | $3.3 |
-| 改写题抽样（每道母题 1–2 行） | 约 300 | $1.0 |
+| FinQA development set (for improvement, may be run twice) | 150 | $0.16 / run |
+| FinQA holdout set (run once only) | 500 | $0.55 |
+| FinanceBench questions in scope (run once only) | 71 | $0.25 |
+| Augmentation: new questions and unanswerable questions | 163 | $0.57 |
+| All rewordings | 960 | $3.3 |
+| A sample of the rewordings (1–2 rows per parent question) | about 300 | $1.0 |
 
-- 方案 A（建议）：FinQA 开发集两次 + FinQA 保留集 + FinanceBench + 扩增新题 + 改写抽样 300 行，约 $2.7，全项目上限调到 **$8.2**。
-- 方案 B（最小）：只跑外部题（FinQA 开发集一次 + 保留集 + FinanceBench），约 $1.0，上限 **$6.4**。得到外部保留集正确率，但没有措辞敏感度的数字。
-- 方案 C（全部）：方案 A 加上全部改写题，约 $5.0，上限 **$10.5**。
+- Plan A (recommended): FinQA development set twice + FinQA holdout set + FinanceBench + augmentation new questions + a sample of 300 rewordings, about $2.7, whole-project cap raised to **$8.2**.
+- Plan B (minimal): external questions only (FinQA development set once + holdout set + FinanceBench), about $1.0, cap **$6.4**. Gives accuracy on the external holdout sets but no figure for sensitivity to wording.
+- Plan C (everything): plan A plus all the rewordings, about $5.0, cap **$10.5**.
 
-保留集运行之前还要定门槛。建议：开发集 150 题跑完、改完之后，在保留集运行之前由负责人确定；我会给出草案。
+Thresholds must also be set before the holdout runs. Recommendation: after the 150 development questions have been run and the fixes made, and before the holdout runs, the project lead decides; I will provide a draft.
 
-不等决定可以做的：FinanceBench 57 份 PDF 的入库验证（不花钱）；读试跑里读错题意的几道，看是提示词问题还是题目本身含糊。
+Can be done without waiting for the decision: verifying the ingest of FinanceBench's 57 PDFs (costs nothing); reading the pilot questions that were misread, to see whether the prompt or the question itself is unclear.
 
-## 8. 方案 A 执行记录（2026-11-25，进行中）
+## 8. Plan A execution record (2026-11-25, in progress)
 
-**已完成的是开发部分；三套保留集都还没有跑**，等负责人确认门槛（草案在 `docs/version-plan.md`"题目扩充：三套保留集的运行"）。
+**What is done is the development part; none of the three holdout sets has been run yet**, pending the project lead's confirmation of the thresholds (draft in `docs/version-plan.md`, "Test-set expansion: running the three holdout sets").
 
-### 8.1 运行与花费
+### 8.1 Runs and spend
 
-| 运行 | 内容 | 结果 | 花费 |
+| Run | Content | Result | Spend |
 |---|---|---|---|
-| `ext-finqa-pilot/20261125T033346Z_221bd51` | FinQA 开发题前 30 道 | 判对 17，答错 7，拒答 6 | $0.032 |
-| `ext-finqa-dev/20261125T180443Z_ee1b5ae` | FinQA 开发集 150 题，第一轮 | 判对 105（0.70），答错 28，拒答 17 | $0.166 |
-| `ext-finqa-dev/20261125T183328Z_89b7092` | 同上，第一轮的修复之后 | 判对 117（0.78），答错 21（0.14），拒答 12 | $0.160 |
-| `aug-dev/20261125T191844Z_a2ebc76` | 扩增题开发部分 380 行 | 见 8.3 | $1.142 |
+| `ext-finqa-pilot/20261125T033346Z_221bd51` | first 30 FinQA development questions | 17 right, 7 wrong, 6 abstained | $0.032 |
+| `ext-finqa-dev/20261125T180443Z_ee1b5ae` | FinQA development set, 150 questions, round 1 | 105 right (0.70), 28 wrong, 17 abstained | $0.166 |
+| `ext-finqa-dev/20261125T183328Z_89b7092` | the same, after the fixes from round 1 | 117 right (0.78), 21 wrong (0.14), 12 abstained | $0.160 |
+| `aug-dev/20261125T191844Z_a2ebc76` | augmentation development part, 380 rows | see 8.3 | $1.142 |
 
-题目扩充累计 $1.50，全项目累计约 $6.78。尚未花的：三套保留集约 $1.02，24 题措辞复查约 $0.08，合计后约 $7.9，在上限 $8.2 之内。
+Test-set expansion so far $1.50, about $6.78 for the whole project. Not yet spent: the three holdout sets about $1.02 and the wording re-check of 24 questions about $0.08, making about $7.9 in all, within the cap of $8.2.
 
-### 8.2 FinQA 开发集暴露并修掉的问题（都不是 FinQA 特有的）
+### 8.2 Problems exposed by the FinQA development set and fixed (none specific to FinQA)
 
-| 现象 | 根因 | 修法 | 验证 |
+| Symptom | Root cause | Fix | Verification |
 |---|---|---|---|
-| 7 题的引用作废：4 题的答案只剩一句无关的话，3 题变成拒答 | 引文至少要 3 个词，"\| 2010 \| 3160 \|"这样只有一个标签一个数字的表格行不够长 | 整行照抄的表格行，2 个词也接受 | 第二轮这 7 题里 6 题判对 |
-| 模型把数字写成英文单词（"two hundred and forty-four million"） | 表格以百万计，算出的差额写成"244"时校验器不认，要求改写，模型就改成了文字 | 计算结果按输入的书写单位表示时视为可追溯；改写提示里禁止用文字代替数字 | 第二轮该题判对 |
-| 2 个结果差 1,000 倍 | 输入已带"千""百万"的单位，程序自动换算，模型又在算式里手工除以 1000 | 输入带量级单位时，算式里出现 1000 就退回重写 | 第二轮 2 题都判对 |
-| 计算全部被校验器否掉时，仍然输出"已回答" | 答案由剩下的次要结论重建 | 这种情况改为拒答 | 第一轮这类 7 个答案自动评分全判错（其中 2 个用文字写对了）；第二轮出现 1 次，为拒答 |
-| 答案里的年份无法追溯时，连同计算结果一起被删 | 删的是整句 | 最终答案不含任何已验证的计算结果时，把结果补回 | 只做了重放：用第二轮保存的模型原始回复重跑校验，判对 117 → 118，150 个答案里 147 个不变。**重放不是新的一轮运行** |
-| 量级既写在数值里又写在单位里（"$50 million" + "USD millions"）时计算被拒 | 两处一致也报错 | 一致时接受 | 单元测试 |
+| The citations of 7 questions were voided: for 4 the answer was left with one irrelevant sentence, 3 became abstentions | a quote needs at least 3 tokens, and a table row with only a label and one figure such as "\| 2010 \| 3160 \|" is too short | a table row copied whole is accepted with 2 tokens | 6 of these 7 questions graded right in round 2 |
+| The model wrote a number in English words ("two hundred and forty-four million") | the table is in millions, and when the computed difference was written "244" the validator did not accept it and asked for a rewrite, whereupon the model switched to words | a computed result expressed in the unit its inputs are written in counts as traceable; the rewrite prompt forbids replacing a number with words | that question graded right in round 2 |
+| 2 results off by a factor of 1,000 | the inputs already carry "thousands" or "millions" units and the program converts automatically, yet the model also divided by 1000 by hand in the expression | when inputs carry a scale unit, an expression containing 1000 is sent back for rewriting | both questions graded right in round 2 |
+| "Answered" was still output when every calculation had been rejected by the validator | the answer was rebuilt from the remaining minor conclusions | this case becomes an abstention | in round 1 all 7 answers of this kind were graded wrong automatically (2 of them had the right answer in words); it occurred once in round 2, as an abstention |
+| When a year in the answer could not be traced, the computed result was deleted with it | the whole sentence is deleted | when the final answer contains no verified computed result, the result is put back | replay only: validation rerun on the model's raw replies saved from round 2, right 117 → 118, 147 of 150 answers unchanged. **A replay is not a new round** |
+| A calculation was refused when the scale was written both in the value and in the unit ("$50 million" + "USD millions") | an error was raised even when the two agree | accepted when they agree | unit test |
 
-没有改的：模型在数字需要推算时有时拒答（13 例里的 4 例左右，如"数量 × 单价"）。这是提示词里"证据不足就拒答"的取向，改它会影响自有题上的拒答表现，没有预算做回归，所以保留，记为已知限制。
+Not changed: the model sometimes abstains when a figure has to be derived (about 4 of 13 cases, such as "quantity × unit price"). This is the prompt's stance of "abstain when evidence is insufficient"; changing it would affect abstention on the project's own questions, and there is no budget for a regression, so it stays and is recorded as a known limit.
 
-第二轮没判对的 33 题里，约 10 题是参考答案的算法可争议或题目与答案对不上（例如变化率用后一期作分母、问 2014 年而页面只有 2011–2013 年）。按写定的规则，这些仍计为错。
+Of the 33 questions not graded right in round 2, about 10 have a reference whose method is arguable or a question that does not match its answer (for example a rate of change with the later period as the denominator, or a question about 2014 when the page has only 2011–2013). Under the written rules these still count as wrong.
 
-### 8.3 扩增题开发部分（380 行）
+### 8.3 Augmentation development part (380 rows)
 
-| 题目 | 行数 | 对 | 错 | 拒答 |
+| Questions | Rows | Right | Wrong | Abstained |
 |---|---|---|---|---|
-| 改写题（抽样） | 300 | 283 | 12 | 5 |
-| 同题型新题，可回答 | 67 | 59 | 8 | 0 |
-| 不可回答 | 13 | 13（拒答） | 0 | — |
+| Rewordings (sample) | 300 | 283 | 12 | 5 |
+| New questions of the same forms, answerable | 67 | 59 | 8 | 0 |
+| Unanswerable | 13 | 13 (abstained) | 0 | — |
 
-- **措辞敏感度很小。** 母题原先答对的 280 行改写里，277 行仍然答对；1 行变成答错（给出了比率但不肯下结论），2 行变成拒答（其中 1 行是把 quarter 和 revenue 拼错）。另有 6 行是母题原先答错、改写后答对。母题的结果来自更早的代码版本，模型也不是确定性的，所以这些差异不全是措辞造成的。
-- 12 行答错里，7 行是 V1 就筛出的"参考答案有争议"母题的改写。
-- **新题的 8 个"错"全部是我出的参考答案的问题**，不是系统错：美国运通 3 题，参考答案取的"收入"只是收入的一部分；Verizon 和波音 5 题，参考答案用归属于公司的净利润，系统用了合并净利润，两者差 2% 以上，题面没说用哪个。处理：前者按规则剔除（共 13 行，开发 3、保留 10），后者在题面写明口径（41 行，参考答案不变）。保留部分因此从 83 题变为 73 题。这些处理没有看保留题的答案，划分没有变动。
-- 这一轮也是 8.2 那些校验器修改在自有语料上的回归检查：没有因校验器而由对变错或变成拒答的答案；3 个答案被补回了计算结果。
+- **Sensitivity to wording is small.** Of the 280 rewordings whose parent question had been answered right, 277 are still answered right; 1 turned wrong (it gave the ratio but would not draw the conclusion) and 2 became abstentions (1 of them with quarter and revenue misspelled). 6 further rows are right after rewording where the parent had been wrong. The parents' results come from earlier code versions and the model is not deterministic, so not all of these differences are caused by the wording.
+- Of the 12 wrong rows, 7 are rewordings of parents screened out back in V1 for a "disputed reference answer".
+- **All 8 "wrong" new questions are problems with the references I wrote**, not system errors: 3 American Express questions, where the "revenue" taken for the reference is only a part of revenue; 5 Verizon and Boeing questions, where the reference uses net income attributable to the company and the system used consolidated net income, the two differing by 2% or more, with the question not saying which to use. Handling: the former are removed by rule (13 rows in all, 3 development and 10 holdout), and for the latter the question text states the definition (41 rows, references unchanged). The holdout part therefore goes from 83 to 73 questions. None of this involved looking at the answers of holdout questions, and the split did not change.
+- This round is also the regression check, on the project's own corpus, of the validator changes in 8.2: no answer went from right to wrong or to an abstention because of the validator; 3 answers had their computed result put back.
 
-### 8.4 复查与 FinanceBench 入库验证（UTC 01:05 更新）
+### 8.4 Re-check and FinanceBench ingest verification (updated UTC 01:05)
 
-- **24 道改了措辞的净利率开发题复查**（`aug-recheck/20261125T203206Z_fbc6a87`，$0.083）：24 / 24 判对（单公司净利率 12、两公司比较 12）。写明"归属于公司的净利润"之后，原先因口径判错的 5 题全部答对。
-- **FinanceBench 入库：已验证**（第四次运行 `ext-financebench-check/20261125T215457Z_8607ff2`，成功）。
+- **Re-check of the 24 reworded net-margin development questions** (`aug-recheck/20261125T203206Z_fbc6a87`, $0.083): 24 / 24 graded right (12 single-company net margin, 12 two-company comparison). With "net income attributable to the company" written out, all 5 questions previously graded wrong on the definition are answered correctly.
+- **FinanceBench ingest: verified** (the fourth run, `ext-financebench-check/20261125T215457Z_8607ff2`, succeeded).
 
-  | 检查 | 结果 |
+  | Check | Result |
   |---|---|
-  | 取回并核对 sha256 | 69 / 69 份 PDF |
-  | 解析入库 | 69 / 69，21,622 块，约 25 分钟 |
-  | 重复入库 | 没有新增 |
-  | 页码对齐（原页码 + 1） | 123 条证据里 122 条在 +1 处得分最高；另一条在 +1 处仍含 75.5% 的证据文字，按改后的规则通过 |
-  | 向量化 | 21,622 / 21,622 块，8,177 秒（2 小时 16 分），向量已存入缓存，下次运行不用重算 |
-  | 检索 | 只在标为 exposed 的那一题上跑：证据段落进入前 5。**71 道保留题没有碰过** |
+  | Fetched and sha256 checked | 69 / 69 PDFs |
+  | Parsed and ingested | 69 / 69, 21,622 chunks, about 25 minutes |
+  | Repeat ingest | nothing added |
+  | Page alignment (original page number + 1) | 122 of 123 evidence items score highest at +1; the other still has 75.5% of its evidence text at +1 and passes under the changed rule |
+  | Embedding | 21,622 / 21,622 chunks, 8,177 seconds (2 hours 16 minutes); the vectors are in the cache and need not be recomputed next time |
+  | Retrieval | run only on the one question marked exposed: the evidence passage is in the top 5. **The 71 holdout questions were not touched** |
 
-  这次运行不是完全不花钱：混合检索配置里的"查询改写"调了一次模型，$0.0001。
-- 四次尝试的记录：字段名不对（取文件一步停下）→ 排在付费运行前太久被我取消 → 页码对齐规则过严（要求每条证据都在 +1 处得分最高）→ 通过。
+  This run was not entirely free: the "query rewriting" in the hybrid retrieval configuration called the model once, $0.0001.
+- Record of the four attempts: a wrong field name (stopped at the fetch step) → cancelled by me after queueing too long ahead of a paid run → page-alignment rule too strict (it required every evidence item to score highest at +1) → passed.
 
-### 8.5 等待的
+### 8.5 Waiting
 
-- 三套保留集：等门槛确认。三套的运行条件都已具备。
+- The three holdout sets: awaiting confirmation of the thresholds. Everything needed to run all three is in place.
 
-花费更新：题目扩充累计 $1.58，全项目累计约 $6.86。
+Spend update: test-set expansion so far $1.58, about $6.86 for the whole project.
