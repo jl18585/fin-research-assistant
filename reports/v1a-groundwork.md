@@ -1,98 +1,98 @@
-# V1a 进展记录：评估口径、提示词对比、31 份文件的入库试跑
+# V1a progress record: evaluation definitions, prompt comparison, a trial ingest of 31 filings
 
-日期：2026-11-23（美东）。代码 `7989194`。这是 V1 进行中的记录，不是验收报告。V1 的范围和门槛在 `docs/version-plan.md`。
+Date: 2026-11-23 (US Eastern). Code `7989194`. This is a record of V1 in progress, not an acceptance report. V1's scope and thresholds are in `docs/version-plan.md`.
 
-## 1. 目标与范围
+## 1. Goal and scope
 
-V0 验收后做三件为 V1 打底的事：把检索评估改成段落级；处理 V0 留下的几个问题并测量效果；
-把语料从 4 份扩到 31 份，看解析器在没见过的文件上表现如何。第三件事的结果改变了后面的路线，见第 4 节和第 7 节。
+After V0 acceptance, three things were done to lay the ground for V1: change the retrieval evaluation to passage level; handle several problems left by V0 and measure the effect;
+expand the corpus from 4 filings to 31 and see how the parser does on files it has not seen. The result of the third changed the route that followed, see sections 4 and 7.
 
-## 2. 完成状态
+## 2. Completion status
 
-| 项目 | 状态 |
+| Item | Status |
 |---|---|
-| 段落级检索评估（`eval.common.passage_covers`） | 已实现，已在 V0 测试集上运行 |
-| 解析器第 6 版：项目符号列表不再当表格；远处的单位说明不再套到利率、年限类的表上 | 已实现，已运行；新一轮表格抽样（种子 31）已生成，**我还没有核对** |
-| 提示词 v0.2 与 v0.1 的对比，各重复 2 次 | 已运行，已逐题评分 |
-| 向量缓存 | 已实现；第一次运行只写入了缓存，"下次运行直接复用"还没有被验证 |
-| V1 语料清单（`corpus/v1.json`，草稿） | 31 份 FinanceBench PDF 已列入并在本机入库；EDGAR 部分未做 |
-| V1 测试集、保留集 | 未开始 |
+| Passage-level retrieval evaluation (`eval.common.passage_covers`) | Implemented, run on the V0 test set |
+| Parser version 6: bulleted lists no longer treated as tables; a distant unit caption no longer applied to tables of rates and terms | Implemented, run; a new round of table sampling (seed 31) has been generated, and **I have not checked it yet** |
+| Comparison of prompt v0.2 with v0.1, 2 repeats each | Run, graded question by question |
+| Embedding cache | Implemented; the first run only wrote to the cache, and "reused directly on the next run" has not been verified yet |
+| V1 corpus manifest (`corpus/v1.json`, draft) | 31 FinanceBench PDFs listed and ingested on this machine; the EDGAR part not done |
+| V1 test set, holdout set | Not started |
 
-## 3. 实际指标
+## 3. Actual metrics
 
-**检索，段落级对页级**（V0 测试集 15 道可回答题，命中题数，Recall@10；Actions 运行 `v0/20261124T035224Z_7989194`）
+**Retrieval, passage level against page level** (15 answerable questions of the V0 test set, questions hit, Recall@10; Actions run `v0/20261124T035224Z_7989194`)
 
-| 配置 | 页级 | 段落级 | 段落级：事实题 / 8 |
+| Configuration | Page level | Passage level | Passage level: fact questions / 8 |
 |---|---|---|---|
-| 关键词，筛选 | 11 | 11 | 4 |
-| 向量，筛选 | 12 | 11 | 4 |
-| 混合（RRF 常数 60） | 12 | 11 | 4 |
-| 混合（RRF 常数 10） | 13 | 12 | 5 |
+| Keyword, filtered | 11 | 11 | 4 |
+| Vector, filtered | 12 | 11 | 4 |
+| Hybrid (RRF constant 60) | 12 | 11 | 4 |
+| Hybrid (RRF constant 10) | 13 | 12 | 5 |
 
-页级比段落级多算 0–1 道题。V1 的门槛 V1-1 是段落级 ≥ 0.80；最好的配置在这 15 道开发题上是 12 / 15 = 0.80，事实题只有 5 / 8。
+Page level counts 0–1 more questions than passage level. V1's threshold V1-1 is passage level ≥ 0.80; the best configuration scores 12 / 15 = 0.80 on these 15 development questions, and only 5 / 8 on fact questions.
 
-**提示词对比**（混合检索 RRF 常数 10，Haiku 5.5，各 2 次；人工评分，评分人只有我）
+**Prompt comparison** (hybrid retrieval with RRF constant 10, Haiku 5.5, 2 runs each; graded by hand, and I am the only grader)
 
-| 运行 | 可回答题正确 / 15 | 事实题 / 8 | 错误回答 / 20 | 拒答精确率 | 验证器拦截 |
+| Run | Answerable questions correct / 15 | Fact questions / 8 | Wrong answers / 20 | Abstention precision | Validator blocks |
 |---|---|---|---|---|---|
-| v0.1 第 1 次 | 12 | 5 | 2 | 5 / 6 | 0 |
-| v0.1 第 2 次 | 11 | 4 | 3 | 5 / 6 | 0 |
-| v0.2 第 1 次 | 12 | 5 | 2 | 5 / 6 | 0 |
-| v0.2 第 2 次 | 12 | 5 | 1 | 5 / 7 | 0 |
+| v0.1 run 1 | 12 | 5 | 2 | 5 / 6 | 0 |
+| v0.1 run 2 | 11 | 4 | 3 | 5 / 6 | 0 |
+| v0.2 run 1 | 12 | 5 | 2 | 5 / 6 | 0 |
+| v0.2 run 2 | 12 | 5 | 1 | 5 / 7 | 0 |
 
-- 表格取数 28 / 28，不可回答题拒答 20 / 20。
-- 验证器误拦 0 / 55。V0 那两轮是 4 / 42，引用编号的处理改对了。v0.2 还在提示词里列出了合法编号，但 v0.1 这两次同样是 0，所以起作用的是解析一侧的修复。
-- v0.2 想解决的两个问题：yes/no 题不下结论（v0-f07：v0.2 两次都答"是"，v0.1 一次是一次不是）；证据不足时仍作答（v0-f03：v0.2 一次拒答、一次答"部分是"，v0.1 两次都作答）。方向对，但每个现象只有 2 次观察，不能下结论。
-- 四次运行里不变的失败：v0-f02、v0-f03、v0-f05，都是证据没有检索到。
+- Reading figures from tables 28 / 28, unanswerable questions abstained 20 / 20.
+- Validator false blocks 0 / 55. In V0's two rounds it was 4 / 42, so the handling of citation numbers is now right. v0.2 also lists the valid numbers in the prompt, but v0.1 likewise scored 0 in these two runs, so what worked is the fix on the parsing side.
+- The two problems v0.2 set out to solve: not drawing a conclusion on yes/no questions (v0-f07: v0.2 answered "yes" both times, v0.1 yes once and no once); still answering when evidence is insufficient (v0-f03: v0.2 abstained once and answered "partly yes" once, v0.1 answered both times). The direction is right, but with only 2 observations per phenomenon no conclusion can be drawn.
+- The failures that did not change over the four runs: v0-f02, v0-f03 and v0-f05, in all of which the evidence was not retrieved.
 
-模型花费：本次 $0.089，累计 $0.156。
+Model spend: $0.089 this time, $0.156 in total so far.
 
-## 4. 问题：解析器在新文件上大面积失效
+## 4. Problem: the parser fails widely on new files
 
-把 FinanceBench 里 10 家公司的 31 份 PDF（5,545 页）在本机入库。没有一份解析失败，共 10,947 块，耗时 11 分钟。但表格识别的结果分成了两类：
+The 31 PDFs (5,545 pages) of 10 companies in FinanceBench were ingested on this machine. None failed to parse; 10,947 chunks in all, in 11 minutes. But the results of table recognition fall into two classes:
 
-| 情况 | 文件 | 每份识别出的表格数 | 被丢弃的候选 |
+| Case | Filings | Tables recognised per filing | Candidates discarded |
 |---|---|---|---|
-| 正常 | AMD、AmEx、Boeing、3M、J&J、PepsiCo、Best Buy、Verizon 2020（22 份） | 45–120 | 0–15 |
-| 基本没识别出来 | Pfizer 4 份、Verizon 2021 和 2022、Adobe 3 份（9 份） | 4–23 | 多数在 50–107 |
+| Normal | AMD, AmEx, Boeing, 3M, J&J, PepsiCo, Best Buy, Verizon 2020 (22 filings) | 45–120 | 0–15 |
+| Barely recognised at all | 4 Pfizer filings, Verizon 2021 and 2022, 3 Adobe filings (9 filings) | 4–23 | mostly 50–107 |
 
-一份 10-K 通常有七八十张到一百多张表。后一类文件里，表格内容没有丢，但是以流水文字的形式进了正文块，行列结构没了。
+A 10-K usually has from seventy or eighty to over a hundred tables. In the second class the table content is not lost, but it went into body chunks as running text, with the row and column structure gone.
 
-- 根因：这个解析器靠 PDF 里画的底色矩形找表，是对着 AMD、AmEx、Boeing 三份文件做出来的。PDF 的生成工具不同，画法就不同：
-  Verizon 2022 和 Adobe 是 Workiva 生成的，数字最密的一页上只有 37 和 109 个矩形（AMD 同类页面有 475 个）；Pfizer 虽然是同一种 EDGAR 转换工具，候选表也大量被判为无效，原因我还没有查。
-- 其他问题：Best Buy 4 份文件几乎没有重建出列头（每份 2–4 张）；PepsiCo 三份文件里带单位的数值表只占 36%–66%；
-  Best Buy 的 10-Q 有 47 / 100 个块没有章节（PDF 的 10-Q 没有处理 Part I / Part II）。
-- 这些数字全部是程序自己的计数，我没有逐份抽查。"正常"一类只表示数量合理，不表示内容正确。
+- Root cause: this parser finds tables by the shaded rectangles drawn in the PDF and was built against the three filings of AMD, AmEx and Boeing. Different PDF generating tools draw differently:
+  Verizon 2022 and Adobe are generated by Workiva and have only 37 and 109 rectangles on their most number-dense page (a comparable AMD page has 475); for Pfizer, although it is the same EDGAR conversion tool, many candidate tables are also judged invalid, for a reason I have not yet looked into.
+- Other problems: almost no column headers are reconstructed for Best Buy's 4 filings (2–4 tables per filing); in PepsiCo's three filings numeric tables with a unit are only 36%–66%;
+  in Best Buy's 10-Q 47 / 100 chunks have no section (Part I / Part II is not handled for a PDF 10-Q).
+- All these figures are the program's own counts, and I have not spot-checked each filing. "Normal" only means the quantity is reasonable, not that the content is correct.
 
-这不是一个能在现有方法里补几条规则解决的问题，需要选路线，见第 7 节。
+This is not a problem that a few more rules within the existing method can solve; a route has to be chosen, see section 7.
 
-## 5. 验证与复现
+## 5. Verification and reproduction
 
 ```bash
-# 本机 31 份 PDF 入库（约 11 分钟）
-python scripts/fetch_corpus.py --manifest corpus/v1.json --out <目录> --financebench <FinanceBench 克隆>
-FRA_DATABASE_URL=postgresql://fra:fra@127.0.0.1:5432/fra_v1 python scripts/ingest_corpus.py --manifest corpus/v1.json --raw <目录> --report ingest.json
-# 评分
-python eval/apply_grades.py --answers <answers_*.json> --grades eval/grades/v0_20261124T035224Z_<配置>_<r1|r2>.json
+# Ingest the 31 PDFs on this machine (about 11 minutes)
+python scripts/fetch_corpus.py --manifest corpus/v1.json --out <directory> --financebench <FinanceBench clone>
+FRA_DATABASE_URL=postgresql://fra:fra@127.0.0.1:5432/fra_v1 python scripts/ingest_corpus.py --manifest corpus/v1.json --raw <directory> --report ingest.json
+# Grading
+python eval/apply_grades.py --answers <answers_*.json> --grades eval/grades/v0_20261124T035224Z_<configuration>_<r1|r2>.json
 ```
 
-## 6. 限制
+## 6. Limits
 
-- 段落级匹配用的是"证据文字的三词片段有一半出现在块里"，阈值是我定的，没有人工核对过它的判定。
-- `corpus/v1.json` 里的 CIK 是我手填的，除 AMD 外没有和 EDGAR 核对；多数文件的报告期是空的。
-- 本机入库只有关键词检索，没有向量；31 份文件没有跑过任何问答。
+- Passage-level matching uses "half of the three-word fragments of the evidence text appear in the chunk"; I set the threshold, and its decisions have not been checked by hand.
+- The CIKs in `corpus/v1.json` were filled in by me by hand and, except for AMD, have not been checked against EDGAR; the period of most filings is empty.
+- Ingest on this machine has keyword retrieval only, no vectors; no question answering at all has been run on the 31 filings.
 
-## 7. 需要负责人决定：10-K / 10-Q 用 PDF 还是 EDGAR 的 HTML
+## 7. For the project lead to decide: PDF or EDGAR HTML for the 10-Ks / 10-Qs
 
-- **选项 A（建议）：语料改用 EDGAR 的 HTML 原件。** 表格直接来自 HTML 的表格标记，不靠猜；V0 里那份 HTML 10-Q 的解析结果是干净的。
-  代价：HTML 没有页码，引用写成"章节 + 段落序号 + 原文片段"（原方案风险表里已经这样约定）。
-  FinanceBench 的题目照用：证据按原文片段匹配，不再依赖页码。PDF 解析器保留，用于以后用户上传 PDF 的场景，但不再是语料的入口。无额外费用。
-- **选项 B：继续用 PDF，换表格识别方法。** 在 Actions 上试 PyMuPDF 或 Docling（原方案本来就要对比）。保住页码引用。
-  代价：工作量和结果都不确定；Docling 在 CPU 上慢，70 份文件的解析时间要另算。
-- **选项 C：混用。** 表格识别正常的 22 份用 PDF，其余用 HTML。两套引用格式并存，评估时多一个变量。
+- **Option A (recommended): the corpus switches to the original EDGAR HTML filings.** Tables come straight from the HTML table markup, with no guessing; the HTML 10-Q in V0 parsed cleanly.
+  Price: HTML has no page numbers, so citations are written as "section + paragraph number + quoted text" (the risk table of the original plan already agrees on this).
+  FinanceBench's questions are used as before: evidence is matched on quoted text and no longer depends on page numbers. The PDF parser is kept for the later case of users uploading PDFs, but is no longer the way into the corpus. No extra cost.
+- **Option B: stay with PDF and change the table-recognition method.** Try PyMuPDF or Docling on Actions (the original plan called for comparing them anyway). Keeps page-number citations.
+  Price: both the amount of work and the result are uncertain; Docling is slow on CPU, and the parsing time for 70 filings would have to be worked out separately.
+- **Option C: a mix.** PDF for the 22 filings whose table recognition is normal, HTML for the rest. Two citation formats side by side, and one more variable in evaluation.
 
-不依赖这个决定的工作我先做：EDGAR 元数据解析（CIK、财年、报告期）和 10-Q 下载两种选项都需要，XBRL 数据和 V1 测试集也是。
+Work that does not depend on this decision I do first: parsing EDGAR metadata (CIK, fiscal year, period) and downloading 10-Qs are needed under either option, as are the XBRL data and the V1 test set.
 
-**决定（2026-11-23）**：负责人选择选项 A。此后的进展：`scripts/build_corpus.py` 从 EDGAR 取回 70 份 HTML 原件（`corpus/v1.json`），
-在开发机上全部解析入库（17,034 块，失败 0）。之前识别不出表格的 Pfizer、Verizon、Adobe，每份 10-K 现在有 71–119 张表。
-FinanceBench 落在语料内的 55 道题里，53 道的证据原文能在 HTML 切出的块里找到。
+**Decision (2026-11-23)**: the project lead chose option A. Progress since: `scripts/build_corpus.py` fetched the 70 original HTML filings from EDGAR (`corpus/v1.json`),
+and all were parsed and ingested on the development machine (17,034 chunks, 0 failures). Pfizer, Verizon and Adobe, whose tables could not be recognised before, now have 71–119 tables per 10-K.
+Of the 55 FinanceBench questions that fall inside the corpus, the evidence text of 53 can be found in the chunks cut from the HTML.
