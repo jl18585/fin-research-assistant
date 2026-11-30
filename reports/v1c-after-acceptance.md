@@ -1,70 +1,70 @@
-# V1c：验收之后的三件事——验证开关对比、部署可行性、V2 基线
+# V1c: three things after acceptance — validation on/off comparison, deployment feasibility, the V2 baseline
 
-日期：2026-11-24（UTC）。代码 `bfc3d7a`。V1 的验收结论见 `reports/v1-acceptance.md`，本文不改变它。
+Date: 2026-11-24 (UTC). Code `bfc3d7a`. V1's acceptance conclusion is in `reports/v1-acceptance.md`, and this document does not change it.
 
-## 1. 目标与范围
+## 1. Goal and scope
 
-V1 版本计划里还剩三项与保留集无关的工作：验证开关对比（需求 R5.5）、`docker compose up` 可行性验证、为 V2 测一个基线。
+Three items of work unrelated to the holdout set remained in the V1 version plan: the validation on/off comparison (requirement R5.5), the `docker compose up` feasibility check, and measuring a baseline for V2.
 
-## 2. 完成状态
+## 2. Completion status
 
-| 项目 | 状态 |
+| Item | Status |
 |---|---|
-| 验证开关对比（R5.5） | 已完成，用已保存的真实答案离线对比，没有新增模型调用 |
-| `docker compose up` 可行性 | 已验证：CI 新增 compose 任务，42 秒起库、迁移、冒烟检查通过；第二次启动（同一数据卷）也通过 |
-| V2 基线（计算题开发集 11 题） | 已运行；作答的 4 题已对照标准答案看过，未写评分文件 |
-| 两处修复：日期里的"31"被当成数字；计数表误继承单位 | 已实现，有测试；未在真实模型输出上复测 |
-| 引用编号改结构化输出 | 未做，放进 V2（接入 `compute` 时一并改输出格式） |
+| Validation on/off comparison (R5.5) | Done, compared offline on saved real answers, with no new model calls |
+| `docker compose up` feasibility | Verified: a compose job added to CI brings up the database, runs migrations and passes the smoke check in 42 seconds; a second start (same data volume) also passes |
+| V2 baseline (calculation development set, 11 questions) | Run; the 4 answered questions were read against the reference answers, no grade file written |
+| Two fixes: the "31" in a date taken for a number; count tables wrongly inheriting a unit | Implemented, with tests; not re-measured on real model output |
+| Citation numbers as structured output | Not done, moved into V2 (the output format changes together with wiring in `compute`) |
 
-## 3. 实现与关键选择
+## 3. Implementation and key choices
 
-- **验证开关对比的做法**：每个保存下来的答案都带模型的原始输出。"验证关"就是直接采用原始输出，"验证开"是记录在案的最终结果。
-  这样比较的是同一批模型输出，没有两次运行之间的随机差异，也不花钱。
-- **compose**：`db`（pgvector/pgvector:pg16）+ `app`（python:3.11-slim，应用代码）。应用容器启动后跑 `scripts/smoke.py`：
-  迁移 → 入库一份小文件 → 向量和句子窗口 → 三种检索 → 一个正确答案通过验证、一个改了数字的答案被拦下。
-  冒烟检查用确定性的测试向量模型，不联网、不需要模型密钥。API 服务等 V4 再加进同一个文件。
+- **How the validation on/off comparison is done**: every saved answer carries the model's raw output. "Validation off" is taking the raw output as is, and "validation on" is the final result on record.
+  What is compared is thus the same batch of model outputs, with no random difference between two runs, and at no cost.
+- **compose**: `db` (pgvector/pgvector:pg16) + `app` (python:3.11-slim, the application code). Once started, the application container runs `scripts/smoke.py`:
+  migrations → ingest one small file → vectors and sentence windows → three kinds of retrieval → one correct answer passes validation and one answer with a changed number is blocked.
+  The smoke check uses a deterministic test embedding model, with no network and no model key needed. The API service will be added to the same file at V4.
 
-## 4. 问题与解决过程
+## 4. Problems and how they were solved
 
-**验证器在真实输出上做了什么**（V1 语料上全部 15 轮，模型给出 234 个答案）
+**What the validator did on real output** (all 15 rounds on the V1 corpus, 234 answers given by the model)
 
-| 验证器的动作 | 次数 | 判断 |
+| Validator action | Count | Judgement |
 |---|---|---|
-| 整条答案拦下 | 2 | 都是同一题的误拦（"as of FY 2021 … in 2024"），规则已修 |
-| 删掉一条结论：把机型编号"787"当成数字 | 5 | 误删，已修（两次修正） |
-| 删掉一条结论：引文与原文不是逐字一致 | 2 | 按规则拦得对（模型把引文里的"and"省了，或多写了"We"）；结论本身属实 |
-| 重写答案正文：把"December 31"里的 31 当成数字 | 2 | 误报，内容未丢，本次已修 |
-| 拦下编造的数字或引文 | 0 | 模型没有编造 |
+| Whole answer blocked | 2 | both false blocks on the same question ("as of FY 2021 … in 2024"); the rule has been fixed |
+| A conclusion deleted: the aircraft model number "787" taken for a number | 5 | wrong deletion, fixed (in two corrections) |
+| A conclusion deleted: the quote does not agree with the source word for word | 2 | rightly blocked under the rules (the model dropped an "and" from the quote, or added "We"); the conclusions themselves are true |
+| Answer text rewritten: the 31 in "December 31" taken for a number | 2 | false alarm, no content lost, fixed this time |
+| A fabricated number or quote blocked | 0 | the model did not fabricate |
 
-- 人工判错的答案（保留集 3 轮共 11 个）没有一个被验证器拦下：它们有原文支持，错在理解角度或不完整，这不是验证器检查的东西。
-- 所以在这批题上，**验证开着并没有降低错误回答率**；修复之前它还多拦了 2 个正确答案。
-  它的价值目前只在合成测试里得到证明：740 处人为篡改（改数字、编引文、换块号）全部被拦下。
-- 这个结论的边界：Haiku 5.5 在"只许引用原文"的提示词下几乎不编造。换模型、放宽提示词、或进入 V2 的计算题（模型自己写公式和输入）之后，情况可能不同，届时重测。
+- Not one of the answers graded wrong by hand (11 in the 3 holdout rounds) was blocked by the validator: they are supported by the source text and err in angle of reading or completeness, which is not what the validator checks.
+- So on this batch of questions **having validation on did not lower the wrong-answer rate**; before the fixes it also blocked 2 correct answers.
+  Its value has so far been shown only in synthetic tests: all 740 deliberate tamperings (changed numbers, made-up quotes, swapped chunk numbers) are blocked.
+- The bounds of this conclusion: under a prompt that "allows only citing the source", Haiku 5.5 hardly ever fabricates. With another model, a looser prompt, or V2's calculation questions (where the model writes formulas and inputs itself), things may differ, and it will be measured again then.
 
-## 5. 实际指标
+## 5. Actual metrics
 
-| 指标 | 口径 | 结果 | 条件 |
+| Metric | Definition | Result | Conditions |
 |---|---|---|---|
-| 验证器改动的答案 | 改动数 ÷ 模型给出的答案 | 11 / 234：误拦、误删、误报共 9 个，拦对的非逐字引文 2 个 | V1 语料 15 轮 |
-| 验证开 / 关的错误回答率差 | 同一批输出 | 0（验证没有拦下任何一个被判错的答案） | 保留集 3 轮 |
-| compose 启动到冒烟通过 | CI 计时 | 42 秒 | GitHub 托管运行器，含镜像构建 |
-| V2 基线：检索 Recall@10（证据原文） | 计算题开发集 11 题 | BM25 1，混合 3，混合 + 改写查询 6 | 1 次 |
-| V2 基线：30 块上下文里含证据 | 同上 | 9 / 11 | 1 轮 |
-| V2 基线：作答 / 拒答 | 同上 | 4 / 7；作答的 4 题里对 2、错 2 | 1 轮，$0.031 |
+| Answers changed by the validator | changes ÷ answers given by the model | 11 / 234: 9 false blocks, wrong deletions and false alarms in all, and 2 rightly blocked non-verbatim quotes | 15 rounds on the V1 corpus |
+| Difference in wrong-answer rate with validation on / off | the same batch of outputs | 0 (validation blocked none of the answers graded wrong) | 3 holdout rounds |
+| compose start to smoke passing | timed in CI | 42 seconds | GitHub-hosted runner, including the image build |
+| V2 baseline: retrieval Recall@10 (evidence text) | calculation development set, 11 questions | BM25 1, hybrid 3, hybrid + query rewriting 6 | 1 run |
+| V2 baseline: evidence within the 30-chunk context | as above | 9 / 11 | 1 round |
+| V2 baseline: answered / abstained | as above | 4 / 7; of the 4 answered, 2 right and 2 wrong | 1 round, $0.031 |
 
-上表第一行的拆分：整条误拦 2 + 误删 5 + 误报重写 2 = 9，加拦对的 2 个，共 11 个答案，逐个列在 `ci-results` 的答案文件里（`issues` 字段）。
+Breakdown of the first row of the table: 2 whole-answer false blocks + 5 wrong deletions + 2 false-alarm rewrites = 9, plus the 2 rightly blocked, 11 answers in all, each listed in the answer files on `ci-results` (the `issues` field).
 
-V2 基线怎么读：7 个拒答的理由都是"需要计算而不被允许"，其中多数把所需的输入逐个列了出来。瓶颈是"不许算"，其次才是检索。
+How to read the V2 baseline: all 7 abstentions give "calculation is needed and not allowed" as the reason, and most of them list the required inputs one by one. The bottleneck is "not allowed to calculate"; retrieval comes second.
 
-## 6. 验证与复现
+## 6. Verification and reproduction
 
-- 验证开关对比：`ci-results` 分支 `v1/`、`v1-holdout/` 下每个 `answers_*.json` 的 `raw_status`、`status`、`issues` 字段；
-  `eval/replay_validation.py` 可以用当前验证器重放任一文件。
-- compose：`docker compose up --build --abort-on-container-exit --exit-code-from app`；CI 任务 `compose`（运行 45434729583）。
-- V2 基线：`ci-results` 分支 `v2-baseline/20261124T161447Z_bfc3d7a/`。
+- Validation on/off comparison: the `raw_status`, `status` and `issues` fields of every `answers_*.json` under `v1/` and `v1-holdout/` on the `ci-results` branch;
+  `eval/replay_validation.py` can replay any file with the current validator.
+- compose: `docker compose up --build --abort-on-container-exit --exit-code-from app`; CI job `compose` (run 45434729583).
+- V2 baseline: `ci-results` branch, `v2-baseline/20261124T161447Z_bfc3d7a/`.
 
-## 7. 限制与下一步
+## 7. Limits and next steps
 
-- 两处新修复（日期、计数表单位）只有单元测试，没有在真实模型输出上复测。
-- compose 目前只证明"库 + 应用镜像 + 迁移 + 核心流程"能一条命令起来，不含 API、任务队列和真实向量模型。
-- V2 的范围、测试集和门槛草案写在 `docs/version-plan.md`，等负责人确认；V1 如何收尾也等负责人决定（`reports/v1-acceptance.md` 第 7 节）。
+- The two new fixes (dates, units of count tables) have unit tests only and were not re-measured on real model output.
+- compose so far proves only that "database + application image + migrations + core pipeline" come up with one command; it does not include the API, the job queue or the real embedding model.
+- The draft of V2's scope, test set and thresholds is written in `docs/version-plan.md`, awaiting the project lead's confirmation; how to close V1 also awaits the project lead's decision (`reports/v1-acceptance.md` section 7).
