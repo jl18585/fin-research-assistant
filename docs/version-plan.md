@@ -1,383 +1,383 @@
-# 版本计划
+# Version plan
 
-按业务能力逐版交付。每版先定范围和验收条件，再实现；验收条件写下后不事后降低。
-需求编号见 `requirements.md`。
+Delivery proceeds version by version, by business capability. Each version fixes its scope and acceptance conditions first and is implemented afterwards; once written down, acceptance conditions are not lowered after the fact.
+Requirement numbers are in `requirements.md`.
 
-## V0 技术验证
+## V0 Technical validation
 
-**用户任务**：对少量真实财报提一个事实性问题，得到带引用的答案，或一个说明原因的拒答。
+**User task**: ask one factual question about a small number of real filings and get an answer with citations, or an abstention that gives its reason.
 
-**范围**
+**Scope**
 
-- 语料：3 家公司，每家 1 份 10-K（FinanceBench 自带 PDF，可复用证据页），外加 1 份从 EDGAR 取的 10-Q HTML，用来走通 HTML 路径。共 4 份文件。
-- 问题：20 题（事实 8、从表格取数 7、不可回答 5）。可回答题尽量取自 FinanceBench，带证据页。
-- 流程：下载 → 解析 → 切分 → PostgreSQL（全文 + pgvector）→ 混合检索 → 一次模型生成 → 输出验证 → 结果保存到 Drive。
-- 不做：计算题、跨文档比较、Agent、API 服务、压测。
+- Corpus: 3 companies, 1 10-K each (the PDFs that ship with FinanceBench, whose evidence pages can be reused), plus 1 10-Q HTML fetched from EDGAR to exercise the HTML path. 4 filings in all.
+- Questions: 20 (8 fact, 7 reading a figure from a table, 5 unanswerable). Answerable questions are taken from FinanceBench where possible, with evidence pages.
+- Pipeline: download → parse → chunk → PostgreSQL (full text + pgvector) → hybrid retrieval → one model generation → output validation → results saved to Drive.
+- Not included: calculation questions, cross-document comparison, the Agent, the API service, load testing.
 
-**为什么先做这些**：表格解析、单位说明、页码对齐、期间识别是方案里风险最高的环节，只能对着真实文件发现问题。
+**Why these first**: table parsing, unit captions, page alignment and period recognition are the highest-risk parts of the plan, and their problems can only be found against real files.
 
-**验收条件**
+**Acceptance conditions**
 
-| # | 条件 | 类型 |
+| # | Condition | Type |
 |---|---|---|
-| V0-1 | 在全新环境上用一条脚本命令跑完全流程 | 通过 / 不通过 |
-| V0-2 | 4 份文件全部解析入库；解析失败数和原因有记录 | 通过 / 不通过 |
-| V0-3 | 抽 10 张表：没有被切断的，10 张里至少 9 张带上了单位说明 | 通过 / 不通过 |
-| V0-4 | 抽 5 个 FinanceBench 证据页，核对入库页码与证据页一致，并写明页码从 0 还是从 1 开始 | 通过 / 不通过 |
-| V0-5 | 同一文件重复入库，文档表不新增行 | 通过 / 不通过 |
-| V0-6 | 每条结果能追溯到 commit SHA、配置、数据版本、模型版本 | 通过 / 不通过 |
-| V0-7 | 所有返回给用户的答案都经过验证器 | 通过 / 不通过 |
-| V0-8 | Recall@10、答案正确率、不可回答题的拒答率、每题延迟和 token | 只测量并报告，不设门槛 |
-| V0-9 | 20 题逐题人工核对；失败案例按根因分类 | 通过 / 不通过 |
+| V0-1 | The whole pipeline runs with one script command in a fresh environment | pass / fail |
+| V0-2 | All 4 filings are parsed and ingested; the number of parse failures and their causes are recorded | pass / fail |
+| V0-3 | A sample of 10 tables: none cut apart, and at least 9 of the 10 carry their unit caption | pass / fail |
+| V0-4 | A sample of 5 FinanceBench evidence pages: the ingested page number matches the evidence page, and it is stated whether pages count from 0 or from 1 | pass / fail |
+| V0-5 | Ingesting the same file again adds no rows to the documents table | pass / fail |
+| V0-6 | Every result can be traced to a commit SHA, configuration, data version and model version | pass / fail |
+| V0-7 | Every answer returned to the user has passed the validator | pass / fail |
+| V0-8 | Recall@10, answer accuracy, abstention rate on unanswerable questions, latency and tokens per question | measured and reported only, no threshold |
+| V0-9 | All 20 questions checked by hand one by one; failure cases classified by root cause | pass / fail |
 
-V0-8 不设门槛，因为 20 题只够发现明显问题，不够支撑整体准确率的结论。
+V0-8 has no threshold because 20 questions are enough to find obvious problems and not enough to support a conclusion about overall accuracy.
 
-**预算**：模型费用上限待定（见模型选型决策）；Colab 不用 GPU 或用免费 T4。
+**Budget**: model-cost cap to be decided (see the model-choice decision); Colab without a GPU or with the free T4.
 
-**覆盖需求**：R1.1–R1.7、R1.10、R1.11、R2.1–R2.4、R3.1（简化）、R3.3（简化）、R4.x、R5.2（部分）。
+**Requirements covered**: R1.1–R1.7, R1.10, R1.11, R2.1–R2.4, R3.1 (simplified), R3.3 (simplified), R4.x, R5.2 (partly).
 
-## V1 事实问答
+## V1 Factual question answering
 
-V0 于 2026-11-23 验收（`reports/v0-acceptance.md`）。负责人同日决定：运行结果由工作流自动保存到仓库的 `ci-results` 分支，
-阶段性结果在 Drive 留副本；V0-1 里"结果保存到 Drive"按此理解。
+V0 was accepted on 2026-11-23 (`reports/v0-acceptance.md`). The project lead decided the same day: run results are saved automatically by the workflow to the repository's `ci-results` branch,
+and milestone results get a copy on Drive; "results saved to Drive" in V0-1 is to be read this way.
 
-**用户任务**：对 10 家公司近三年的年报和近期季报提事实性问题，得到带引用的答案或说明原因的拒答。不含计算题和跨文档比较。
+**User task**: ask factual questions about the annual reports of the last three years and the recent quarterly reports of 10 companies, and get an answer with citations or an abstention that gives its reason. Calculation questions and cross-document comparison are not included.
 
-**语料**（`corpus/v1.json`）
+**Corpus** (`corpus/v1.json`)
 
-负责人 2026-11-23 决定：语料改用 EDGAR 的 HTML 原件。原因是 PDF 的表格识别依赖生成工具的画法，
-31 份 FinanceBench PDF 里有 9 份基本识别不出表格（`reports/v1a-groundwork.md`）。
+The project lead decided on 2026-11-23 that the corpus switches to the original EDGAR HTML filings. The reason is that table recognition in PDFs depends on how the generating tool draws them:
+in 9 of the 31 FinanceBench PDFs tables are barely recognised at all (`reports/v1a-groundwork.md`).
 
-- 10 家公司：AMD、American Express、Boeing、PepsiCo、3M、Johnson & Johnson、Pfizer、Verizon、Best Buy、Adobe。
-- 每家 3 份 10-K（报告期在 2023-02-28 及以前的最近三份）和 4 份 10-Q（报告期在 2023-10-31 及以前的最近四份），共 70 份，
-  全部是 EDGAR 上的主 HTML 文档，由 `scripts/build_corpus.py` 解析地址并下载。
-- 财年和报告期用 EDGAR 的 XBRL 接口给每份文件打的标签。XBRL 财务数据（R1.8）取自同一接口。
-- HTML 没有页码：引用用"章节 + 块序号 + 原文片段"。FinanceBench 的题目按证据原文匹配，不依赖页码。
-- PDF 解析器保留，用于以后用户上传 PDF 的场景，不再是语料入口。V0 的 4 份文件语料（`corpus/v0.json`）保留作回归。
+- 10 companies: AMD, American Express, Boeing, PepsiCo, 3M, Johnson & Johnson, Pfizer, Verizon, Best Buy, Adobe.
+- For each, 3 10-Ks (the latest three with a period ending on or before 2023-02-28) and 4 10-Qs (the latest four with a period ending on or before 2023-10-31), 70 in all,
+  every one the primary HTML document on EDGAR, with addresses resolved and files downloaded by `scripts/build_corpus.py`.
+- Fiscal year and period are the labels EDGAR's XBRL interface gives each filing. The XBRL financial data (R1.8) comes from the same interface.
+- HTML has no page numbers: citations use "section + chunk number + quoted text". FinanceBench questions are matched on the evidence text and do not depend on page numbers.
+- The PDF parser is kept for the later case of users uploading PDFs and is no longer the way into the corpus. V0's 4-filing corpus (`corpus/v0.json`) is kept for regression.
 
-**测试集**
+**Test set**
 
-- 事实题不少于 35 道，不可回答题不少于 25 道。事实题优先取 FinanceBench 里落在语料内、不需要计算的题，不足的自写。
-  **实际构成（2026-11-23）**：事实题 38（全部来自 FinanceBench），不可回答题 30（自写），开发集 32 / 保留集 36。
-  落在语料内的 FinanceBench 题共 55 道，其中 17 道需要计算，按上一句的原定做法不进 V1，单独存放留给 V2。
-  "是否需要计算"按写下来的规则逐题人工判定（`eval/testset/v1_calc_labels.json`），判定在保留集上任何一次运行之前完成。
-  因此 V1-1 到 V1-4 里的"保留集"指这 36 题（事实 21，不可回答 15）。
-- 按公司和题型分层，固定随机种子，对半分成开发集和保留测试集。保留集只在 V1 验收时运行一次，不据其结果调参。
-- 检索命中按段落级判定（`eval.common.passage_covers`）。V0 按页判定会高估。
-- 文字题由人判分；评分人目前只有一个，报告里注明。
+- At least 35 fact questions and at least 25 unanswerable questions. Fact questions are taken first from the FinanceBench questions that fall inside the corpus and need no calculation; any shortfall is self-written.
+  **Actual composition (2026-11-23)**: 38 fact questions (all from FinanceBench), 30 unanswerable questions (self-written), development set 32 / holdout set 36.
+  55 FinanceBench questions fall inside the corpus; 17 of them need calculation and, following the rule in the previous sentence, do not go into V1 but are stored separately for V2.
+  "Needs calculation" is decided by hand, question by question, under written rules (`eval/testset/v1_calc_labels.json`), and the decisions were made before any run on the holdout set.
+  So "the holdout set" in V1-1 to V1-4 means these 36 questions (21 fact, 15 unanswerable).
+- Stratified by company and question type, with a fixed random seed, split in half into a development set and a holdout test set. The holdout set is run once only, at V1 acceptance, and its results are not used for tuning.
+- A retrieval hit is decided at passage level (`eval.common.passage_covers`). Deciding by page, as in V0, overstates.
+- Text questions are graded by a person; there is currently only one grader, and reports say so.
 
-**工作项**
+**Work items**
 
-1. 语料扩充与 EDGAR 元数据解析；原方案 A1 的验收（R1.9：抽 30 块，元数据正确率 ≥ 95%，表格未切断）。
-2. 检索对比（R2.6、R5.3）：三种检索 × 有无筛选，段落级 Recall@5/10/20，按题型分列。
-3. 验证开关对比（R5.5）。
-4. V0 留下的问题：引用编号改为结构化输出；证据不足时作答而不拒答；向量缓存。
-5. 比较配置时每种至少重复运行 3 次并报告波动（模型不能固定采样）。
+1. Corpus expansion and parsing of EDGAR metadata; acceptance of A1 in the original plan (R1.9: a 30-chunk sample, metadata correct ≥ 95%, tables not cut apart).
+2. Retrieval comparison (R2.6, R5.3): three retrieval methods × with and without filters, passage-level Recall@5/10/20, by question type.
+3. Validation on/off comparison (R5.5).
+4. Problems left by V0: citation numbers as structured output; answering instead of abstaining when evidence is insufficient; the embedding cache.
+5. When configurations are compared, each is run at least 3 times and the spread reported (the model's sampling cannot be fixed).
 
-**验收门槛**（2026-11-23 依据 V0 基线拟定，写在保留集运行之前；负责人可以在那之前修改，运行之后不再改）
+**Acceptance thresholds** (drafted on 2026-11-23 from the V0 baseline and written before the holdout run; the project lead may change them before then, and they do not change after the run)
 
-V0 基线（20 题开发集，3 轮）：事实题正确 3–4 / 8，不可回答题拒答 5 / 5，错误回答 2–3 / 20，验证器误拦 4 / 42。
+V0 baseline (20-question development set, 3 rounds): fact questions correct 3–4 / 8, unanswerable questions abstained 5 / 5, wrong answers 2–3 / 20, validator false blocks 4 / 42.
 
-| # | 指标 | 口径 | 门槛 |
+| # | Metric | Definition | Threshold |
 |---|---|---|---|
-| V1-1 | 检索 Recall@10 | 保留集可回答题，段落级，最佳配置 | ≥ 0.80 |
-| V1-2 | 事实题正确率 | 保留集事实题，人工判分，3 次运行的中位数 | ≥ 0.65 |
-| V1-3 | 错误回答率 | 作答且判错 ÷ 保留集全部题目 | ≤ 0.10 |
-| V1-4 | 拒答召回率 / 精确率 | 保留集 | ≥ 0.90 / ≥ 0.70 |
-| V1-5 | 验证器误拦 | 被拦下但引用和数字实际属实的答案 ÷ 模型给出的答案 | ≤ 0.03 |
-| V1-6 | 引用支持率 | 已作答的题中引用确实支持结论的比例，人工核对 | ≥ 0.95 |
-| V1-7 | 入库质量（R1.9–R1.11） | 抽 30 块；全部文件 | 元数据正确 ≥ 95%，表格未切断；解析失败有记录 |
-| V1-8 | 可复现 | 一条命令从空库到结果，结果带 commit、配置、数据与模型版本 | 通过 / 不通过 |
+| V1-1 | Retrieval Recall@10 | answerable holdout questions, passage level, best configuration | ≥ 0.80 |
+| V1-2 | Fact-question accuracy | holdout fact questions, graded by hand, median of 3 runs | ≥ 0.65 |
+| V1-3 | Wrong-answer rate | answered and graded wrong ÷ all holdout questions | ≤ 0.10 |
+| V1-4 | Abstention recall / precision | holdout set | ≥ 0.90 / ≥ 0.70 |
+| V1-5 | Validator false blocks | answers that were blocked although their citations and numbers were in fact true ÷ answers the model gave | ≤ 0.03 |
+| V1-6 | Citation support rate | share of answered questions whose citations really support the conclusion, checked by hand | ≥ 0.95 |
+| V1-7 | Ingest quality (R1.9–R1.11) | 30-chunk sample; all filings | metadata correct ≥ 95%, tables not cut apart; parse failures recorded |
+| V1-8 | Reproducible | one command from an empty database to results, results carry commit, configuration, data and model versions | pass / fail |
 
-**负责人 2026-11-24 的两项决定（在保留集运行之前）**
+**Two decisions of the project lead on 2026-11-24 (before the holdout run)**
 
-1. V1-1 的门槛不变（≥ 0.80），命中按"答案要点"口径判定：前 10 个结果里有一块来自标注文件（或 `answer_key_docs` 列出的、印有同一事实的文件）
-   并含答案的关键字串（`eval/testset/v1_answer_keys.json`，保留集的要点在运行前只根据标准答案、标注证据和语料原文写成）。
-   "证据原文"口径并列报告。
-2. 标准答案有争议或题目缺条件的题，运行前按写明的两条规则筛出（`eval/testset/v1_screening.json`），单独报告，不计入 V1-2 和 V1-3 的分母。
-   筛选结果：开发集 3 题（v1-fb-01328、v1-fb-02416、v1-fb-02419），**保留集 0 题**，所以保留集的分母仍是事实题 21、全部 36。
-   两道保留集题的评分口径预先写明（v1-fb-01858、v1-fb-01902），见同一文件。
+1. The V1-1 threshold stays (≥ 0.80), and a hit is decided by the "answer-key" definition: among the top 10 results there is a chunk that comes from the annotated filing (or from a filing listed in `answer_key_docs` that prints the same fact)
+   and contains the key strings of the answer (`eval/testset/v1_answer_keys.json`; the keys for the holdout set were written before the run from the reference answer, the annotated evidence and the corpus text only).
+   The "evidence-text" definition is reported alongside.
+2. Questions whose reference answer is disputed or which lack a condition are screened out before the run under two written rules (`eval/testset/v1_screening.json`), reported separately and left out of the denominators of V1-2 and V1-3.
+   Screening result: 3 development questions (v1-fb-01328, v1-fb-02416, v1-fb-02419), **0 holdout questions**, so the holdout denominators remain 21 fact questions and 36 in all.
+   The grading definitions for two holdout questions are written down in advance (v1-fb-01858, v1-fb-01902), in the same file.
 
-**保留集运行的做法（2026-11-24 运行前写定，运行后不改）**
+**How the holdout run is made (written on 2026-11-24 before the run, not changed after it)**
 
-- 配置：检索 `hybrid-bm25-rrf10-report-x`，生成 `v1-hybridreportx-k30-haiku55`；代码为提出运行请求的那个提交。
-- 生成跑 3 轮，检索评估跑 3 次（模型每次写的查询不同）。只跑这一次；只有在因基础设施故障没有产出答案时才允许重跑，并在报告里写明。
-- V1-1：3 次检索评估的 Recall@10（答案要点口径，事实题 21 道）取中位数。
-- V1-2、V1-3、V1-4：3 轮各自计算，取中位数；每轮的数都列出。
-- V1-5：3 轮合并，被拦下但实际属实的答案 ÷ 模型给出的答案；误删单条结论的情况另列。
-- V1-6：第 1 轮全部结论逐条对照引文。
-- V1-7：入库抽检（种子 0.77，30 块）已在运行前完成：文件级元数据 30 / 30 与文件名和封面一致；章节标签 30 / 30 与文件里的位置一致
-  （其中 2 块是 PepsiCo 的附注，标为 Item 7，因为 PepsiCo 的年报把财务报表印在 Item 7 里，Item 8 只有一行指引）；10 张表都完整，没有被切断。
-  另见 XBRL 对照：1,535 / 1,542。
-- 评分：一人（Claude）按标准答案原样判，"部分正确"算错；v1-fb-01858、v1-fb-01902 的评分口径已预先写在 `eval/testset/v1_screening.json`。
+- Configuration: retrieval `hybrid-bm25-rrf10-report-x`, generation `v1-hybridreportx-k30-haiku55`; the code is the commit that makes the run request.
+- Generation runs 3 rounds and the retrieval evaluation runs 3 times (the model writes a different query each time). It is run this once only; a re-run is allowed only if an infrastructure failure produced no answers, and the report says so.
+- V1-1: the median of the Recall@10 of the 3 retrieval evaluations (answer-key definition, 21 fact questions).
+- V1-2, V1-3, V1-4: computed for each of the 3 rounds, median taken; every round's figure is listed.
+- V1-5: the 3 rounds pooled, answers blocked although in fact true ÷ answers the model gave; cases where a single conclusion was wrongly deleted are listed separately.
+- V1-6: every conclusion of round 1 checked against its quote.
+- V1-7: the ingest spot check (seed 0.77, 30 chunks) was completed before the run: file-level metadata 30 / 30 agrees with the file name and cover page; section labels 30 / 30 agree with the position in the file
+  (2 of the chunks are PepsiCo notes labelled Item 7, because PepsiCo's annual report prints the financial statements in Item 7 and Item 8 holds only a one-line pointer); all 10 tables are complete and not cut apart.
+  See also the XBRL comparison: 1,535 / 1,542.
+- Grading: one person (Claude) grades strictly against the reference answer, "partly correct" counts as wrong; the grading definitions for v1-fb-01858 and v1-fb-01902 are written in advance in `eval/testset/v1_screening.json`.
 
-**验收结果（2026-11-24，`reports/v1-acceptance.md`）**：V1-1 0.810、V1-2 0.714、V1-4 1.00 / 0.833、V1-5 0、V1-6 55 / 55、V1-7、V1-8 达到；
-**V1-3 未达到**（4、4、3 / 36，中位数 0.111，门槛 ≤ 0.10）。门槛没有改动。
-**负责人 2026-11-24 决定：V1 以"V1-3 错误回答率未达到"记录在案，进入 V2**；这一项在 V2 的新题上重验（V2-2）。
+**Acceptance result (2026-11-24, `reports/v1-acceptance.md`)**: V1-1 0.810, V1-2 0.714, V1-4 1.00 / 0.833, V1-5 0, V1-6 55 / 55, V1-7 and V1-8 met;
+**V1-3 not met** (4, 4, 3 / 36, median 0.111, threshold ≤ 0.10). The thresholds were not changed.
+**The project lead decided on 2026-11-24: V1 is put on record as "V1-3 wrong-answer rate not met" and work moves on to V2**; this item is re-checked on V2's new questions (V2-2).
 
-门槛的依据：事实题目前只有四到五成，瓶颈在检索；V1-1 和 V1-2 是把检索修到"多数证据进得了上下文"之后应有的水平，不是已经达到的水平。
-达不到时按规则报告差距和根因，不下调门槛。
+Basis for the thresholds: fact questions are currently at only forty to fifty percent and the bottleneck is retrieval; V1-1 and V1-2 are the level to be expected once retrieval is fixed so that "most evidence gets into the context", not a level already reached.
+If they are not met, the gap and root causes are reported under the rules and the thresholds are not lowered.
 
-**预算**：模型费用在已确认的全项目约 $6 之内；V1 预计不超过 $2（约 60 题 × 每题 $0.0012 × 多种配置和重复）。Actions 用免费额度。
+**Budget**: model cost within the confirmed whole-project figure of about $6; V1 is expected to stay under $2 (about 60 questions × $0.0012 per question × several configurations and repeats). Actions uses the free allowance.
 
-## V2 财务计算（负责人 2026-11-24 确认：范围、测试集、门槛、预算如下，已生效）
+## V2 Financial calculation (confirmed by the project lead on 2026-11-24: scope, test set, thresholds and budget as below, in force)
 
-**用户任务**：单份或同一公司相邻年份文件上的数值题——比率、占比、增长率、差值、合计，以及"比较两个已引出的数""百万换算成十亿"这类一步运算。
-答案里的每个数要么是原文里的数，要么是 `compute` 算出来的、输入能追溯到引用块的数。
+**User task**: numeric questions on a single filing or on filings of adjacent years of the same company — ratios, shares, growth rates, differences, totals, and one-step operations such as "compare two figures already cited" or "convert millions to billions".
+Every number in an answer is either a number in the source text or a number computed by `compute` whose inputs can be traced to cited chunks.
 
-**不做**：跨公司比较和多步研究（V3）；Agent 编排（V3）；服务接口（V4）。
+**Not included**: cross-company comparison and multi-step research (V3); Agent orchestration (V3); the service API (V4).
 
-**基线（V1 的配置原样跑计算题，开发集 11 题，`ci-results` 分支 `v2-baseline/20261124T161447Z_bfc3d7a`）**
+**Baseline (V1's configuration run unchanged on calculation questions, development set of 11 questions, `ci-results` branch `v2-baseline/20261124T161447Z_bfc3d7a`)**
 
-- 检索：证据排进前 10 的 6 / 11（不改写查询时 3 / 11，纯 BM25 1 / 11）；30 块上下文里含证据的 9 / 11。
-- 生成：作答 4 题，其中对 2 题、错 2 题；拒答 7 题，理由都是"需要计算，而我不被允许计算"，并且多数把所需的输入逐个列了出来。
-- 也就是说，V2 的主要工作是让已经找到的数能被合法地算出来，其次才是检索。
+- Retrieval: evidence ranked in the top 10 for 6 / 11 (3 / 11 without query rewriting, 1 / 11 with pure BM25); evidence within the 30-chunk context for 9 / 11.
+- Generation: 4 questions answered, 2 of them right and 2 wrong; 7 abstained, all giving "this needs calculation and I am not allowed to calculate" as the reason, most of them listing the required inputs one by one.
+- In other words, V2's main work is to let figures that have already been found be computed legitimately; retrieval comes second.
 
-**工作项**
+**Work items**
 
-1. `compute` 工具接入固定流程（工具已有，48 个单元测试，还没接入）：模型给出公式和带来源的输入，程序计算，验证器重算并核对输入确实在引用块里。
-2. 输入的单位与期间：用表格块的单位信息和列头；括号负数；千 / 百万 / 十亿换算。
-3. "报表优先"的检索：按表格标题识别三张主表，数值题保证相应主表进入上下文。
-4. 用 `financial_facts`（XBRL）核对标准答案和抽取出的输入。
-5. 提示词：允许比较和换算；判断类问题（"这个指标对这类公司是否适用"）给出有依据的回答而不是拒答。
-6. V1 验收暴露的问题：问法有两种理解时的处理；回答完整性。
+1. Wire the `compute` tool into the fixed pipeline (the tool exists, with 48 unit tests, and is not wired in yet): the model gives the formula and inputs with sources, the program computes, and the validator recomputes and checks that the inputs really are in the cited chunks.
+2. Units and periods of inputs: use the table chunk's unit information and column headers; negatives in parentheses; conversion between thousands / millions / billions.
+3. "Statements first" retrieval: recognise the three primary statements by table title, and for numeric questions guarantee that the relevant statement is in the context.
+4. Use `financial_facts` (XBRL) to check reference answers and extracted inputs.
+5. Prompt: allow comparison and conversion; for judgement questions ("is this metric applicable to this kind of company") give a grounded answer rather than abstaining.
+6. Problems exposed by V1 acceptance: handling of questions that can be read two ways; completeness of answers.
 
-**测试集**
+**Test set**
 
-- 计算题不少于 30 道：FinanceBench 17 道（开发 11 / 保留 6，已分好）+ 自写不少于 13 道，标准答案用 XBRL 核对。
-- V1 的保留集已经用过。V2 的保留集全部用没跑过的题：计算题保留部分不少于 15 道（FinanceBench 6 + 自写），
-  另写事实题不少于 10 道、不可回答题不少于 10 道，用来重验错误回答率和拒答。
-- 数值题判分：与标准答案相对误差 ≤ 1%，或四舍五入后相等。
+- At least 30 calculation questions: 17 from FinanceBench (development 11 / holdout 6, already split) + at least 13 self-written, reference answers checked against XBRL.
+- V1's holdout set has been used. V2's holdout set consists entirely of questions never run: at least 15 holdout calculation questions (FinanceBench 6 + self-written),
+  plus at least 10 newly written fact questions and at least 10 unanswerable questions, to re-check the wrong-answer rate and abstention.
+- Numeric grading: relative error to the reference answer ≤ 1%, or equal after rounding.
 
-**测试集的实际构成（2026-11-24，`eval/testset/v2.jsonl`，88 题；说明见 `eval/testset/README.md`）**
+**Actual composition of the test set (2026-11-24, `eval/testset/v2.jsonl`, 88 questions; notes in `eval/testset/README.md`)**
 
-| 部分 | 开发 | 保留 |
+| Part | Development | Holdout |
 |---|---|---|
-| 计算题，FinanceBench | 12 | 5 |
-| 计算题，自写，输入是 XBRL 数值 | 13 | 13 |
-| 计算题，自写，输入是报表行（XBRL 库里没有的成本、现金流、税、流动资产负债、季度列） | 7 | 8 |
-| 事实题，自写 | 0 | 15 |
-| 不可回答题，自写 | 0 | 15 |
+| Calculation, FinanceBench | 12 | 5 |
+| Calculation, self-written, inputs are XBRL values | 13 | 13 |
+| Calculation, self-written, inputs are statement rows (costs, cash flows, tax, current assets and liabilities, quarterly columns not in the XBRL store) | 7 | 8 |
+| Fact, self-written | 0 | 15 |
+| Unanswerable, self-written | 0 | 15 |
 
-与确认时的写法有两处不同，都记在这里：
+Two things differ from what was confirmed; both are recorded here:
 
-1. FinanceBench 保留计算题是 5 道，不是 6 道。v1-fb-00215 的标准答案在开发中被一条查看文件开头的命令打印了出来（运行任何 V2 配置之前）。
-   看过答案的题不能再算保留题，已移到开发集（`eval/testset/v2_moved_to_dev.json`）。其余 5 道的标准答案到现在没有读过，
-   在代码冻结之后、验收运行之前按 `v2_screening.json` 的两条规则筛一次时才读。
-2. 自写计算题比计划多（41 道，计划不少于 13 道）。第一批 26 道全部来自 9 个 XBRL 概念，开发集的 13 道第一次运行就全部答对，
-   说明这批题偏容易；因此在验收前加了 15 道 XBRL 库覆盖不到的报表行题（毛利率、自由现金流、有效税率、流动比率、季度列）。
-   保留集的 26 道计算题都没有运行过。验收时 V2-1 按来源分列报告（FinanceBench / XBRL 输入 / 报表行），门槛按合计判定。
+1. There are 5 FinanceBench holdout calculation questions, not 6. The reference answer of v1-fb-00215 was printed during development by a command that showed the beginning of a file (before any V2 configuration was run).
+   A question whose answer has been seen can no longer count as a holdout question, so it was moved to the development set (`eval/testset/v2_moved_to_dev.json`). The reference answers of the other 5 have not been read to this day;
+   they are read only when the two rules of `v2_screening.json` are applied once, after the code freeze and before the acceptance run.
+2. There are more self-written calculation questions than planned (41, against a plan of at least 13). The first batch of 26 all come from 9 XBRL concepts, and the 13 in the development set were all answered correctly on the first run,
+   which shows this batch is on the easy side; so 15 statement-row questions the XBRL store does not cover were added before acceptance (gross margin, free cash flow, effective tax rate, current ratio, quarterly columns).
+   None of the 26 holdout calculation questions has been run. At acceptance V2-1 is reported by source (FinanceBench / XBRL inputs / statement rows), and the threshold is judged on the total.
 
-V1 的 68 题（两个半边）都已经运行过，在 V2 里只当开发材料用。
+V1's 68 questions (both halves) have all been run and serve only as development material in V2.
 
-**验收做法（运行前写定，2026-11-24）**
+**How acceptance is done (written before the run, 2026-11-24)**
 
-- 代码冻结在 `478757f`；配置 `v2-calc5st-k30-haiku55`；保留集 56 题跑 3 轮，各轮分别计算，取中位数，每轮的数都列出。
-- 筛选：保留集里的 5 道 FinanceBench 计算题在冻结之后、运行之前按两条规则筛过一次（`eval/testset/v2_screening.json`）。
-  v1-fb-00585 符合规则 2（参考答案的两个有效税率符号都与文件印出的相反），单独报告，不计入分母。分母：计算题 25，事实题 15，不可回答题 15，共 55。
-- 两道速动比率题（v1-fb-00216、v1-fb-00222）的参考答案各用了一种与提示词不同的定义。文件本身没有印速动比率，不符合筛选规则；
-  评分口径在运行前写定：数值与参考答案相差超过 1% 即判错，即使结论一致。
-- 评分：自写计算题按数值自动判（1% 或四舍五入后相等），逐题看方向和期间；FinanceBench 计算题、事实题由一人对照参考答案判，部分正确算错；
-  不可回答题按是否拒答判。
-- V2-3：从 3 轮被接受的答案里按固定种子抽 20 个计算，逐个对照所引表格的行、列和算式（`eval/trace_calculations.py`）。
-- V2-4：`eval/check_inputs.py`，只算参考输入是 XBRL 数值的题。V2-6：3 轮合并，被验证器拦下或清空但实际属实的答案 ÷ 模型给出的答案。
+- Code frozen at `478757f`; configuration `v2-calc5st-k30-haiku55`; the 56 holdout questions are run for 3 rounds, each round computed separately, median taken, every round's figure listed.
+- Screening: the 5 FinanceBench calculation questions in the holdout set were screened once under the two rules after the freeze and before the run (`eval/testset/v2_screening.json`).
+  v1-fb-00585 meets rule 2 (both effective tax rates in the reference answer have the opposite sign to what the filing prints); it is reported separately and left out of the denominator. Denominators: 25 calculation, 15 fact, 15 unanswerable, 55 in all.
+- The reference answers of the two quick-ratio questions (v1-fb-00216, v1-fb-00222) each use a definition different from the prompt's. The filings themselves do not print a quick ratio, so the screening rules do not apply;
+  the grading definition was written before the run: a value more than 1% away from the reference answer is graded wrong, even if the conclusion agrees.
+- Grading: self-written calculation questions are graded automatically on the value (1% or equal after rounding), with direction and period checked question by question; FinanceBench calculation questions and fact questions are graded by one person against the reference answer, partly correct counts as wrong;
+  unanswerable questions are graded on whether the system abstained.
+- V2-3: 20 calculations are sampled with a fixed seed from the accepted answers of the 3 rounds and checked one by one against the rows, columns and formula of the cited tables (`eval/trace_calculations.py`).
+- V2-4: `eval/check_inputs.py`, counting only questions whose reference inputs are XBRL values. V2-6: the 3 rounds pooled, answers blocked or emptied by the validator although in fact true ÷ answers the model gave.
 
-**验收门槛**（确认后不再下调；达不到时报告差距和根因）
+**Acceptance thresholds** (not lowered after confirmation; if not met, the gap and root causes are reported)
 
-| # | 指标 | 口径 | 门槛 |
+| # | Metric | Definition | Threshold |
 |---|---|---|---|
-| V2-1 | 数值题正确率 | 保留集计算题，3 轮中位数 | ≥ 0.60（基线：开发集 2 / 11） |
-| V2-2 | 错误回答率 | 作答且判错 ÷ V2 保留集全部题目，3 轮中位数 | ≤ 0.10（V1-3 没达到的那一项，在新题上重验） |
-| V2-3 | 计算可追溯 | 被接受的答案里，每个计算的输入都在引用块中且程序重算一致 | 100%（由验证器保证，人工抽 20 个计算核对） |
-| V2-4 | 输入抽取正确率 | 有 XBRL 对应值的输入，与 XBRL 一致的比例 | ≥ 0.95 |
-| V2-5 | V1 能力不退步 | 保留集里新写的事实题正确率；不可回答题拒答召回率 / 精确率 | ≥ 0.65；≥ 0.90 / ≥ 0.70 |
-| V2-6 | 验证器误拦 | 同 V1-5 | ≤ 0.03 |
+| V2-1 | Numeric-question accuracy | holdout calculation questions, median of 3 rounds | ≥ 0.60 (baseline: development set 2 / 11) |
+| V2-2 | Wrong-answer rate | answered and graded wrong ÷ all V2 holdout questions, median of 3 rounds | ≤ 0.10 (the item V1-3 did not meet, re-checked on new questions) |
+| V2-3 | Calculations traceable | in accepted answers, every calculation's inputs are in the cited chunks and the program's recomputation agrees | 100% (guaranteed by the validator, 20 calculations sampled and checked by hand) |
+| V2-4 | Input-extraction accuracy | share of inputs with an XBRL counterpart that agree with XBRL | ≥ 0.95 |
+| V2-5 | No regression in V1 capability | accuracy on the newly written fact questions of the holdout set; abstention recall / precision on unanswerable questions | ≥ 0.65; ≥ 0.90 / ≥ 0.70 |
+| V2-6 | Validator false blocks | as V1-5 | ≤ 0.03 |
 
-**验收结果（2026-11-24，`reports/v2-acceptance.md`）**：六项全部达到。V2-1 0.88（21、23、22 / 25；其中 FinanceBench 2 / 4，自写 19、21、20 / 21）；
-V2-2 0.055（3、2、3 / 55）；V2-3 抽 20 个计算全部正确；V2-4 22 / 22；V2-5 事实题 15 / 15，拒答 15 / 15；V2-6 3 / 120 = 0.025。门槛没有改动。
-读这个结果要注意：自写题偏容易；V1 那类题上的错误回答率没有重新验收；保留集已经用过。V2 模型费用合计 $1.47。
+**Acceptance result (2026-11-24, `reports/v2-acceptance.md`)**: all six met. V2-1 0.88 (21, 23, 22 / 25; of which FinanceBench 2 / 4, self-written 19, 21, 20 / 21);
+V2-2 0.055 (3, 2, 3 / 55); V2-3 all 20 sampled calculations correct; V2-4 22 / 22; V2-5 fact questions 15 / 15, abstention 15 / 15; V2-6 3 / 120 = 0.025. The thresholds were not changed.
+Read this result with care: the self-written questions are on the easy side; the wrong-answer rate on V1-type questions was not accepted again; the holdout set has been used. V2 model cost in total $1.47.
 
-**预算**：V2 的模型费用不超过 $1.5（负责人确认；每题约 $0.003–0.005，含一次计算往返）；Actions 每次运行约 10–20 分钟。
-**2026-11-24 负责人把上限提到 $1.9**：作答步骤改成给完整上下文后每道计算题约 $0.007，验收 3 轮预计 $0.80–1.00，开发已花 $0.77。
-验收运行每轮设 $0.37 的硬上限，三轮最多 $1.11，V2 合计不超过 $1.88。
+**Budget**: V2 model cost not above $1.5 (confirmed by the project lead; about $0.003–0.005 per question, including one calculation round trip); each Actions run takes about 10–20 minutes.
+**On 2026-11-24 the project lead raised the cap to $1.9**: with the answering step changed to pass the full context, each calculation question costs about $0.007; the 3 acceptance rounds are expected to cost $0.80–1.00, and development has spent $0.77.
+Each round of the acceptance run has a hard cap of $0.37, so three rounds cost at most $1.11 and V2 in total not more than $1.88.
 
-## V3 复杂研究与方案比较（负责人 2026-11-24 确认：范围、门槛、预算如下，已生效）
+## V3 Complex research and comparison of approaches (confirmed by the project lead on 2026-11-24: scope, thresholds and budget as below, in force)
 
-**用户任务**：需要两份以上文件的题——两家公司同一指标的比较；同一公司三年以上的趋势；跨公司排序。
-每个数的要求与 V2 相同（原文里的数，或程序算出、输入可追溯的数）。
+**User task**: questions that need two or more filings — comparing the same metric for two companies; the trend of one company over three or more years; ranking across companies.
+The requirement for every number is the same as in V2 (a number in the source text, or a number computed by the program whose inputs are traceable).
 
-**不做**：服务接口、后台任务、部署（V4）。
+**Not included**: the service API, background jobs, deployment (V4).
 
-**开工前先做（不占 V3 的门槛）**
+**To do before starting (not part of V3's thresholds)**
 
-1. 修 V2 验收暴露的三处缺陷：常数当作带出处的输入；回复里多余字段导致整题失败；取整金额的容差过宽。
-2. 提示缓存，把两次调用共用的上下文费用降下来。
-3. 在 V1 的 68 题上完整跑一次现在的配置，得到可以和 V1 的 0.111 直接比较的错误回答率（开发用途）。
+1. Fix the three defects exposed by V2 acceptance: a constant treated as an input that needs a source; an extra field in the reply making the whole question fail; too wide a tolerance for rounded amounts.
+2. Prompt caching, to bring down the cost of the context shared by the two calls.
+3. One complete run of the current configuration on V1's 68 questions, to get a wrong-answer rate directly comparable with V1's 0.111 (development use).
 
-**工作项**
+**Work items**
 
-1. 多文件范围的检索：题目涉及几家公司或几个年度时，每份文件各自的主表都进上下文，排序结果按文件分配名额。
-2. LangGraph Agent（不超过 6 步；工具：检索、计算），与固定流程用同一个模型、同一批工具、同一个验证器。
-3. 编排对比（R5.4）：同一批题上比较固定流程与 Agent 的正确率、错误回答率、费用、耗时；Agent 同配置跑 3 次报告波动。
-4. 检索对比表（R5.3）：关键词 / 向量 / 混合 × 是否定范围 × 是否主表优先，在同一批题上列出证据进入上下文的比例。
-5. 失败案例分析不少于 15 例，根因按固定分类统计（R5.6）；README 三张表（R5.8）。
+1. Retrieval over a multi-filing scope: when a question involves several companies or several years, each filing's own primary statements go into the context, and the ranked results are allotted slots per filing.
+2. LangGraph Agent (not more than 6 steps; tools: search, compute), using the same model, the same tools and the same validator as the fixed pipeline.
+3. Orchestration comparison (R5.4): accuracy, wrong-answer rate, cost and latency of the fixed pipeline and the Agent on the same questions; the Agent is run 3 times with the same configuration and the spread reported.
+4. Retrieval comparison table (R5.3): keyword / vector / hybrid × scoped or not × statements first or not, listing on the same questions the share whose evidence gets into the context.
+5. Failure-case analysis of at least 15 cases, root causes counted in fixed categories (R5.6); the README's three tables (R5.8).
 
-**测试集**
+**Test set**
 
-- 多文档题不少于 30 道，自写，参考答案由 XBRL 数值或报表行算出（沿用 V2 的做法，脚本读数，不手抄）；开发、保留各半，保留集在验收前不运行。
-- 第二个人出题或复核：负责人决定暂时不用。V3 的题仍由同一个人出题和评分，这一限制在报告里照实写明。
-- 负责人确认的是这份草案原样。2026-11-24 另提过的"扩语料、用没见过的 FinanceBench 题作保留集、门槛按来源分开"不在确认范围内，没有采纳；
-  "题目覆盖偏窄"和"V1 那类题没有重新验收"这两个限制因此仍然存在，V3 里只做范围内能做的两件事：出题前先定覆盖表；在 V1 的 68 题上完整跑一次（开发用途）。
-- V1、V2 的题全部作为回归材料。
+- At least 30 multi-document questions, self-written, reference answers computed from XBRL values or statement rows (following V2's practice: the script reads the figures, nothing is copied by hand); half development, half holdout, and the holdout set is not run before acceptance.
+- A second person to write or re-check questions: the project lead decided not for now. V3's questions are still written and graded by the same person, and the report states this limit as it is.
+- What the project lead confirmed is this draft as it stands. The ideas also raised on 2026-11-24 — "expand the corpus, use unseen FinanceBench questions as the holdout set, separate thresholds by source" — are outside what was confirmed and were not adopted;
+  the two limits "narrow question coverage" and "V1-type questions not accepted again" therefore remain, and V3 does only the two things possible within its scope: fix a coverage table before writing questions; make one complete run on V1's 68 questions (development use).
+- All V1 and V2 questions serve as regression material.
 
-**验收门槛**（确认后不再下调；达不到时报告差距和根因）
+**Acceptance thresholds** (not lowered after confirmation; if not met, the gap and root causes are reported)
 
-| # | 指标 | 口径 | 门槛 |
+| # | Metric | Definition | Threshold |
 |---|---|---|---|
-| V3-1 | 多文档题正确率 | 保留集，固定流程与 Agent 中较好的一个，3 轮中位数 | ≥ 0.60 |
-| V3-2 | 错误回答率 | 作答且判错 ÷ 保留集全部题目，同上 | ≤ 0.10 |
-| V3-3 | 编排对比有结论 | 两种编排在同一批题上的正确率、费用、耗时之差，以及 Agent 3 次运行的波动；写明多出来的复杂度是否值得 | 完成并附数据 |
-| V3-4 | 已有能力不退步 | V2 的 88 题（开发用途）上的计算题正确率、事实题正确率、拒答召回率 | 不低于 V2 验收值 0.10 以上 |
-| V3-5 | 失败案例分析 | 不少于 15 例，含根因分类 | 完成 |
+| V3-1 | Multi-document accuracy | holdout set, the better of the fixed pipeline and the Agent, median of 3 rounds | ≥ 0.60 |
+| V3-2 | Wrong-answer rate | answered and graded wrong ÷ all holdout questions, same as above | ≤ 0.10 |
+| V3-3 | Orchestration comparison reaches a conclusion | the differences in accuracy, cost and latency between the two orchestrations on the same questions, and the spread of the Agent's 3 runs; states whether the added complexity is worth it | done, with data |
+| V3-4 | No regression in existing capability | calculation accuracy, fact accuracy and abstention recall on V2's 88 questions (development use) | not more than 0.10 below the V2 acceptance values |
+| V3-5 | Failure-case analysis | at least 15 cases, with root-cause classification | done |
 
-**测试集的实际构成（2026-11-24，`eval/testset/v3.jsonl`，42 题；说明见 `eval/testset/README.md`）**：多文档题 36 道（两家公司 15，三家公司 7，
-同一公司跨文件 8，年报加季报 6），不可回答题 6 道；开发 21（18 + 3），保留 21（18 + 3）。输入由脚本从 XBRL 或报表行读取，保留集的参考答案算出后没有看过。
+**Actual composition of the test set (2026-11-24, `eval/testset/v3.jsonl`, 42 questions; notes in `eval/testset/README.md`)**: 36 multi-document questions (15 with two companies, 7 with three companies,
+8 across filings of one company, 6 annual report plus quarterly report), 6 unanswerable questions; development 21 (18 + 3), holdout 21 (18 + 3). Inputs are read by the script from XBRL or statement rows, and the holdout reference answers have not been looked at since they were computed.
 
-**验收做法（运行前写定，2026-11-24）**
+**How acceptance is done (written before the run, 2026-11-24)**
 
-- 系统代码冻结在 `8e936f0`（`app/` 之后没有改动）。两种编排：固定流程 `v3-fixed-k20-haiku55`，Agent `v3-agent-haiku55`（LangGraph 驱动）；
-  同一个模型、同一套提示词规则（v0.5）、同样的检索与计算工具、同一个验证器、同样开启提示缓存。
-- 保留集 21 题，每种编排各跑 3 轮；各轮分别计算，取中位数，并列出最小值和最大值作为波动。
-- 评分：关键数值按 1% 或四舍五入后相等自动判，题目要求的排序或方向逐题人工看；不可回答题按是否拒答判，答出"能答的那一半"也算作答（判错）。
-- V3-1、V3-2 取两种编排中较好的一个判定门槛；V3-3 报告两者在正确率、错误回答率、每题费用、调用次数、耗时上的差值。
-- V3-4：验收之后用同样两种配置在 V2 的 88 题上各跑一轮（这些题都跑过，属开发用途），与 V2 验收值比较。
-- 开发集上的结果（`v3-dev/20261124T212001Z_b20225c`，一轮）：两种编排都是 18 / 18 正确、3 / 3 拒答。题目对两者都偏容易，保留集上预计也接近上限；
-  这一点会照实写进报告。
+- System code frozen at `8e936f0` (no change to `app/` afterwards). Two orchestrations: fixed pipeline `v3-fixed-k20-haiku55`, Agent `v3-agent-haiku55` (driven by LangGraph);
+  the same model, the same prompt rules (v0.5), the same search and compute tools, the same validator, and prompt caching on for both.
+- The 21 holdout questions are run for 3 rounds with each orchestration; each round is computed separately, the median taken, and the minimum and maximum listed as the spread.
+- Grading: key values are graded automatically at 1% or equal after rounding, and the ranking or direction the question asks for is checked by hand question by question; unanswerable questions are graded on whether the system abstained, and answering "the half that can be answered" also counts as answering (graded wrong).
+- V3-1 and V3-2 are judged against the thresholds on the better of the two orchestrations; V3-3 reports the differences between the two in accuracy, wrong-answer rate, cost per question, number of calls and latency.
+- V3-4: after acceptance, one round with each of the same two configurations on V2's 88 questions (all of them have been run before, so this is development use), compared with the V2 acceptance values.
+- Result on the development set (`v3-dev/20261124T212001Z_b20225c`, one round): both orchestrations score 18 / 18 correct and 3 / 3 abstained. The questions are on the easy side for both, and the holdout set is expected to be near the ceiling as well;
+  this will be stated in the report as it is.
 
-**预算**：模型费用 $2.5（负责人确认）。Agent 每题多步调用，估计每题 $0.010–0.015；保留集 15 题 × 3 轮 × 两种编排约 $0.9，开发约 $1.2，回归约 $0.4。
-全项目累计届时约 $5.4（总估算约 $6），V4 的评估冒烟和压测用桩模型，另需约 $0.3。
+**Budget**: model cost $2.5 (confirmed by the project lead). The Agent makes several calls per question, estimated at $0.010–0.015 per question; holdout set 15 questions × 3 rounds × two orchestrations about $0.9, development about $1.2, regression about $0.4.
+The whole-project total will then be about $5.4 (overall estimate about $6); V4's evaluation smoke and load test use the stub model, and about $0.3 more is needed.
 
-**V3 验收结果（2026-11-24，`reports/v3-acceptance.md`）**
+**V3 acceptance result (2026-11-24, `reports/v3-acceptance.md`)**
 
-| # | 门槛 | 实际 | 结论 |
+| # | Threshold | Actual | Result |
 |---|---|---|---|
-| V3-1 | ≥ 0.60 | Agent 17/18 = 0.944；固定流程 16/18 = 0.889（3 轮每轮相同） | 达到 |
-| V3-2 | ≤ 0.10 | 两种编排都是 0/21 | 达到 |
-| V3-3 | 完成并附数据 | 固定流程每题 $0.0036、8.3 秒；Agent $0.0049、6.9 秒；结论：固定流程作默认，Agent 可选 | 完成 |
-| V3-4 | 不低于 V2 验收值 0.10 以上（计算 0.88、事实 1.00、拒答 1.00） | 固定流程 0.92 / 1.00 / 1.00；Agent 0.92 / 0.867 / 1.00 | 固定流程达到，**Agent 未达到**（事实题低 0.133） |
-| V3-5 | ≥ 15 例 | 59 例，11 个固定根因 | 完成 |
+| V3-1 | ≥ 0.60 | Agent 17/18 = 0.944; fixed pipeline 16/18 = 0.889 (the same in each of the 3 rounds) | met |
+| V3-2 | ≤ 0.10 | 0/21 for both orchestrations | met |
+| V3-3 | done, with data | fixed pipeline $0.0036 and 8.3 s per question; Agent $0.0049 and 6.9 s; conclusion: fixed pipeline as default, Agent optional | done |
+| V3-4 | not more than 0.10 below the V2 acceptance values (calculation 0.88, fact 1.00, abstention 1.00) | fixed pipeline 0.92 / 1.00 / 1.00; Agent 0.92 / 0.867 / 1.00 | fixed pipeline met, **Agent not met** (fact questions lower by 0.133) |
+| V3-5 | ≥ 15 cases | 59 cases, 11 fixed root causes | done |
 
-门槛没有调整。V3-4 没有写明按哪一种编排判定，两种都照实列出。验收后的三处修复（`2d8ed1e`）和两次复查属开发用途，不改上表。
-实际花费 $2.19（预算 $2.5）；全项目累计约 $5.04。
+The thresholds were not adjusted. V3-4 did not say which orchestration it is judged on, so both are listed as they are. The three fixes after acceptance (`2d8ed1e`) and the two re-checks are development use and do not change the table above.
+Actual cost $2.19 (budget $2.5); about $5.04 for the whole project so far.
 
-## V4 服务与运行质量
+## V4 Service and operating quality
 
-范围按原方案 A6、A7、A8。分成两段，因为后一段有三件事需要负责人决定（见本节末），前一段不依赖它们，先做。
+Scope as A6, A7 and A8 of the original plan. Split into two stages, because the later stage has three matters the project lead must decide (see the end of this section), and the earlier stage does not depend on them and is done first.
 
-**V4a 服务与可靠性（已交付，结果见本节后面的表）**
+**V4a Service and reliability (delivered; results in the table later in this section)**
 
-用户任务：通过 HTTP 上传一份报告、查询入库进度、提问并拿到带引用和计算过程的答案、查询历史答案和评估结果。
+User task: over HTTP, upload a report, query ingest progress, ask a question and get an answer with citations and the calculation steps, and query past answers and evaluation results.
 
-工作项（括号里是需求编号）：
+Work items (requirement numbers in parentheses):
 
-1. FastAPI 六个接口（R6.1）；输入校验（文件类型与大小、问题长度、筛选枚举）、结构化 JSON 日志、request_id 贯穿到任务和模型调用（R6.5）。
-2. 后台入库：解析和向量化两个任务，重试、指数退避、单任务超时（R6.3）；三层去重：`Idempotency-Key`、文件 sha256 唯一约束、排队锁（R6.4）。
-3. 模型调用失败处理接到服务层：超时、限流、5xx 分别处理，全部失败时返回明确错误状态，不返回半成品（R6.6）。
-4. 答案缓存：键 = 规范化问题 + 筛选条件 + 语料版本 + 模型配置；报告出新版本后缓存失效的测试进 CI（R7.3）。
-5. 追踪：一次提问分段计时（查询解析、检索、模型调用、工具调用、验证），OpenTelemetry（R7.4）。
-6. 压测（R7.1）：并发 1 / 5 / 10 / 20 / 50，固定延迟的桩模型；故障注入四项（R7.2）：模型超时、数据库断开、非法文件、工作进程被杀。
-7. CI：lint → 单元 → 集成 → 20 题评估冒烟（R6.8）。冒烟默认用录制的模型回复，不花钱；真实模型只在手动触发时用。
-8. `docker compose up` 起全套（数据库、API、工作进程）（R6.9）。
+1. Six FastAPI endpoints (R6.1); input validation (file type and size, question length, filter enumerations), structured JSON logs, request_id carried through to jobs and model calls (R6.5).
+2. Background ingest: two jobs, parsing and embedding, with retry, exponential backoff and a per-job timeout (R6.3); three layers of deduplication: `Idempotency-Key`, unique constraint on the file sha256, queue lock (R6.4).
+3. Model-call failure handling connected to the service layer: timeout, rate limit and 5xx handled separately; when everything fails a clear error status is returned and no half-finished output (R6.6).
+4. Answer cache: key = normalised question + filters + corpus version + model configuration; the test that the cache is invalidated when a new version of a report arrives goes into CI (R7.3).
+5. Tracing: segment timing of one question (query parsing, retrieval, model calls, tool calls, validation), OpenTelemetry (R7.4).
+6. Load test (R7.1): concurrency 1 / 5 / 10 / 20 / 50, stub model with a fixed delay; four fault injections (R7.2): model timeout, database disconnect, invalid file, worker killed.
+7. CI: lint → unit → integration → 20-question evaluation smoke (R6.8). The smoke uses recorded model replies by default and costs nothing; the real model is used only when triggered by hand.
+8. `docker compose up` starts everything (database, API, worker) (R6.9).
 
-技术取舍（范围内、可逆，自行决定）：
+Technical choices (within scope, reversible, decided by me):
 
-- 任务队列：原方案写 Procrastinate。先按它实现；如果它与现有的同步数据库层接不上，退到用 PostgreSQL `SELECT … FOR UPDATE SKIP LOCKED` 自己实现同样的语义（重试、退避、超时、排队锁），并在报告里写明。
-- 迁移：沿用现有的 SQL 迁移文件（`app/db/migrate.py`），不为了名义上用 Alembic 重写一遍；R6.2 照实标注。
-- 不从 Full Stack FastAPI Template 起项目（仓库已有自己的结构）；用户和 JWT 鉴权不做，接口用 API key（R8.1 需要的那一种）。
+- Job queue: the original plan says Procrastinate. Implement with it first; if it cannot be connected to the existing synchronous database layer, fall back to implementing the same semantics (retry, backoff, timeout, queue lock) with PostgreSQL `SELECT … FOR UPDATE SKIP LOCKED`, and say so in the report.
+- Migrations: keep the existing SQL migration files (`app/db/migrate.py`) rather than rewriting them just to use Alembic in name; R6.2 is marked as it is.
+- The project is not started from the Full Stack FastAPI Template (the repository already has its own structure); users and JWT authentication are not done, and the API uses an API key (the kind R8.1 needs).
 
-**V4a 验收门槛**（开工前写定；达不到时报告差距和根因，不下调）
+**V4a acceptance thresholds** (written before starting; if not met, the gap and root causes are reported, and the thresholds are not lowered)
 
-| # | 指标 | 口径 | 门槛 |
+| # | Metric | Definition | Threshold |
 |---|---|---|---|
-| V4-1 | 一条命令起全套 | CI 里 `docker compose up`，随后通过 HTTP 完成上传 → 入库成功 → 提问得到带引用的答案 | 通过，全程 ≤ 15 分钟 |
-| V4-2 | 并发重复上传 | 同一文件并发上传 10 次（一半带相同的 `Idempotency-Key`，一半不带） | `documents` 1 行，入库任务 1 个，10 个请求都得到同一个 job |
-| V4-3 | 故障注入 | 四项故障各自的期望行为（原方案 A7 表） | 4 / 4 符合；无重复入库、无丢失 |
-| V4-4 | 不返回半成品 | 模型超时、限流、5xx、回复不可解析时接口的返回 | 全部是明确的错误状态；`answers` 里没有状态为 answered 而未过验证的行 |
-| V4-5 | 压测（桩模型，固定延迟） | 并发 1 / 5 / 10 / 20 / 50，各 2 分钟，30 题循环 | 五档都跑完，错误率 ≤ 1%；报告吞吐、p50、p95；指出瓶颈并给出一次优化前后的数字 |
-| V4-6 | 服务不改变答案 | 20 题冒烟集经 API 得到的状态和答案，与直接调用流程的结果比较（同一批录制的模型回复） | 20 / 20 一致 |
-| V4-7 | 缓存失效 | 报告新版本入库后重问，引用指向新版本 | 测试在 CI 通过 |
-| V4-8 | 追踪 | 单次请求的分段耗时 | 六段都有记录，README 有一张分解图 |
+| V4-1 | One command starts everything | `docker compose up` in CI, then over HTTP: upload → ingest succeeds → a question gets an answer with citations | pass, ≤ 15 minutes in all |
+| V4-2 | Concurrent duplicate uploads | the same file uploaded 10 times concurrently (half with the same `Idempotency-Key`, half without) | 1 row in `documents`, 1 ingest job, all 10 requests get the same job |
+| V4-3 | Fault injection | the expected behaviour for each of the four faults (table in A7 of the original plan) | 4 / 4 as expected; no duplicate ingest, nothing lost |
+| V4-4 | No half-finished output | what the API returns on model timeout, rate limit, 5xx and an unparseable reply | all are clear error statuses; no row in `answers` with status answered that has not passed validation |
+| V4-5 | Load test (stub model, fixed delay) | concurrency 1 / 5 / 10 / 20 / 50, 2 minutes each, cycling 30 questions | all five levels complete, error rate ≤ 1%; throughput, p50 and p95 reported; the bottleneck identified and figures given before and after one optimisation |
+| V4-6 | The service does not change answers | the status and answer of the 20-question smoke set through the API, compared with calling the pipeline directly (the same recorded model replies) | 20 / 20 identical |
+| V4-7 | Cache invalidation | ask again after a new version of a report is ingested; citations point to the new version | test passes in CI |
+| V4-8 | Tracing | segment latency of a single request | all six segments recorded, a breakdown chart in the README |
 
-压测每档原方案写 5 分钟；CI 运行器上先按 2 分钟做（五档共 10 分钟），时长如实写在报告里。V4-5 的"错误率 ≤ 1%"是我按常见做法加的门槛，原方案没有给数字。
+The original plan says 5 minutes per load level; on the CI runner 2 minutes is used first (10 minutes for the five levels), and the duration is stated in the report as it is. The "error rate ≤ 1%" of V4-5 is a threshold I added following common practice; the original plan gives no figure.
 
-**V4a 结果（2026-11-25，`reports/v4a-service-and-reliability.md`）：八项门槛全部达到**
+**V4a result (2026-11-25, `reports/v4a-service-and-reliability.md`): all eight thresholds met**
 
-| # | 实际 |
+| # | Actual |
 |---|---|
-| V4-1 | 通过：启动 47 秒，到端到端检查结束 51 秒（CI，含构建镜像） |
-| V4-2 | `uploads=1 parse_jobs=1 documents=1`，10 个响应同一个 job |
-| V4-3 | 4 / 4，各一次；无重复无丢失 |
-| V4-4 | 504 / 503 / 502 / 502，只有错误；库里无半成品 |
-| V4-5 | 五档错误率 0；瓶颈在 BM25 查询；优化后 50 个并发 8.98 → 35.24 题/秒，p95 9.19 → 1.74 秒 |
-| V4-6 | 20 / 20 一致（桩模型） |
-| V4-7 | 测试在 CI 通过 |
-| V4-8 | 六段有记录，README 有图（图取自桩模型压测，其中工具和重排两段为空） |
+| V4-1 | pass: start-up 47 s, 51 s to the end of the end-to-end check (CI, including the image build) |
+| V4-2 | `uploads=1 parse_jobs=1 documents=1`, the same job in all 10 responses |
+| V4-3 | 4 / 4, once each; no duplicates, nothing lost |
+| V4-4 | 504 / 503 / 502 / 502, errors only; nothing half-finished in the database |
+| V4-5 | error rate 0 at all five levels; the bottleneck is the BM25 query; after the optimisation, at 50 concurrent users 8.98 → 35.24 questions/s, p95 9.19 → 1.74 s |
+| V4-6 | 20 / 20 identical (stub model) |
+| V4-7 | test passes in CI |
+| V4-8 | six segments recorded, chart in the README (taken from the stub-model load test, where the tool and reranking segments are empty) |
 
-门槛没有调整。读结果时要注意：经服务跑的是关键词检索加桩模型，验收过的 V3 配置没有经服务跑过；压测量的是服务自身开销；故障各只注入一次。
-与原方案不同的做法（未用 Procrastinate、Locust、Alembic、testcontainers）及理由见报告第 3 节。本版没有模型费用。
+The thresholds were not adjusted. Read the result with care: what ran through the service is keyword retrieval plus the stub model, and the accepted V3 configuration was not run through the service; the load test measures the service's own overhead; each fault was injected once only.
+Practices that differ from the original plan (Procrastinate, Locust, Alembic and testcontainers not used) and the reasons are in section 3 of the report. This version had no model cost.
 
-**V4b 第 1 项已办结（2026-11-25，负责人批准 a、b 都做）**：V3 配置经服务用真实模型运行，`v4-real/20261125T003906Z_69a2335/`。
-冒烟 20 / 20 正确（与直接调用的基线相同）；压测并发 1 和 5 各 120 秒，123 个请求无错，p95 12.5 / 9.6 秒；花费 $0.243，全项目累计约 $5.28。
-详见 `reports/v4a-service-and-reliability.md` 第 8 节。第 2 项（线上部署）负责人还在考虑；第 3 项（试用）依赖第 2 项。
+**V4b item 1 closed (2026-11-25, the project lead approved both a and b)**: the V3 configuration run through the service with the real model, `v4-real/20261125T003906Z_69a2335/`.
+Smoke 20 / 20 correct (the same as the baseline of direct calls); load test at concurrency 1 and 5, 120 seconds each, 123 requests with no errors, p95 12.5 / 9.6 s; cost $0.243, about $5.28 for the whole project so far.
+Details in `reports/v4a-service-and-reliability.md` section 8. Item 2 (online deployment) is still being considered by the project lead; item 3 (the trial) depends on item 2.
 
-**V4b 需要负责人决定的三件事**（准备工作先做，决定前不执行）
+**Three matters in V4b for the project lead to decide** (preparation is done first; nothing is executed before the decision)
 
-1. 真实模型经服务跑：(a) 20 题冒烟，把验收过的 V3 配置（向量 + Haiku 5.5）经接口跑通，约 $0.07；(b) 压测（R7.1 的另一组）：低并发 1 和 5，各 2 分钟，约 $0.6–0.9。
-   全项目累计约 $5.04：只做 (a) 到约 $5.1；都做到约 $5.7–6.0，贴近或略超 $6 的估算。
-2. 上线（R8.1）：需要一台云主机或托管平台账号（费用和凭据都要负责人提供），或者决定不做线上部署，以 `docker compose` 加 CI 验证作为交付。
-3. 试用（R8.3、R8.4）：5–10 位同学用两周，需要负责人找人，并且依赖第 2 项。
+1. The real model through the service: (a) 20-question smoke, running the accepted V3 configuration (vectors + Haiku 5.5) through the API, about $0.07; (b) load test (the other group of R7.1): low concurrency 1 and 5, 2 minutes each, about $0.6–0.9.
+   Whole-project total so far about $5.04: with (a) only, about $5.1; with both, about $5.7–6.0, close to or slightly above the $6 estimate.
+2. Going online (R8.1): needs a cloud host or a hosted-platform account (the project lead must provide both the money and the credentials), or a decision not to deploy online and to deliver with `docker compose` plus CI verification.
+3. Trial (R8.3, R8.4): 5–10 fellow students for two weeks; the project lead needs to find them, and it depends on item 2.
 
-**提前做的工程基础**（不等到 V4）：
+**Engineering groundwork done early** (not left until V4):
 
-- 数据库表结构从 V0 起就按原方案第 4 节建，用迁移管理。
-- CI 从现在起运行；V1 加入评估冒烟集。
-- V1 结束前做一次 `docker compose up` 可行性验证，避免到 V4 才发现部署问题。
+- The database schema has followed section 4 of the original plan since V0 and is managed with migrations.
+- CI runs from now on; V1 adds the evaluation smoke set.
+- A `docker compose up` feasibility check before the end of V1, to avoid discovering deployment problems only at V4.
 
-## 题目扩充：三套保留集的运行（方案 A，负责人 2026-11-25 批准，全项目上限 $8.2）
+## Test-set expansion: running the three holdout sets (plan A, approved by the project lead on 2026-11-25, whole-project cap $8.2)
 
-**状态：门槛为草案，待负责人确认；确认之前三套保留集都不运行。**
+**Status: the thresholds are a draft awaiting the project lead's confirmation; none of the three holdout sets is run before confirmation.**
 
-范围：默认固定流程（`v3-fixed-k20-haiku55`，Claude Haiku 5.5），每套各跑**一轮**（预算只够一轮，不取中位数）。运行时的代码版本在运行请求里固定；保留集运行之后的修改不计入这些数字。
+Scope: the default fixed pipeline (`v3-fixed-k20-haiku55`, Claude Haiku 5.5), **one round** per set (the budget allows only one round, so no median is taken). The code version at run time is fixed in the run request; changes made after a holdout run do not count towards these figures.
 
-| # | 题集 | 指标 | 口径 | 门槛（草案） | 依据 |
+| # | Question set | Metric | Definition | Threshold (draft) | Basis |
 |---|---|---|---|---|---|
-| X-1 | FinQA 保留 500 题 | 正确率 | 判对 ÷ 500 | ≥ 0.72 | 开发集 150 题两轮：0.70、0.78 |
-| X-2 | FinQA 保留 500 题 | 错误回答率 | 作答且判错 ÷ 500 | ≤ 0.17 | 开发集两轮：0.19、0.14 |
-| X-3 | FinanceBench 范围内 71 题 | 正确率 | 判对 ÷ 71，人工判分 | ≥ 0.60 | 没有开发数据；参照 V1-2（≥ 0.65，自有语料），新公司、PDF 文件放低 5 个点 |
-| X-4 | FinanceBench 范围内 71 题 | 错误回答率 | 作答且判错 ÷ 71 | ≤ 0.15 | 参照 V1-3（≤ 0.10，实测 0.111） |
-| X-5 | 扩增新题保留部分，可回答 60 题 | 正确率 | 自动判分 ÷ 60 | ≥ 0.80 | V2 自写计算题 0.88、V3 多文档题 16/18；开发部分 59 / 67 |
-| X-6 | 扩增不可回答保留 13 题 | 拒答数 | 拒答 ÷ 13 | ≥ 12 / 13 | V1-4 拒答召回 ≥ 0.90；开发部分 13 / 13 |
-| X-7 | 扩增保留 73 题 | 错误回答率 | 作答且判错（含对不可回答题作答）÷ 73 | ≤ 0.10 | 同 V1-3、V2-2 |
+| X-1 | FinQA holdout, 500 questions | Accuracy | graded right ÷ 500 | ≥ 0.72 | two rounds on the 150 development questions: 0.70, 0.78 |
+| X-2 | FinQA holdout, 500 questions | Wrong-answer rate | answered and graded wrong ÷ 500 | ≤ 0.17 | two development rounds: 0.19, 0.14 |
+| X-3 | FinanceBench in scope, 71 questions | Accuracy | graded right ÷ 71, graded by hand | ≥ 0.60 | no development data; taken from V1-2 (≥ 0.65, own corpus) and lowered by 5 points for new companies and PDF files |
+| X-4 | FinanceBench in scope, 71 questions | Wrong-answer rate | answered and graded wrong ÷ 71 | ≤ 0.15 | taken from V1-3 (≤ 0.10, measured 0.111) |
+| X-5 | Augmentation, new questions, holdout part, 60 answerable questions | Accuracy | graded automatically ÷ 60 | ≥ 0.80 | V2 self-written calculation questions 0.88, V3 multi-document questions 16/18; development part 59 / 67 |
+| X-6 | Augmentation, unanswerable, holdout, 13 questions | Number abstained | abstained ÷ 13 | ≥ 12 / 13 | V1-4 abstention recall ≥ 0.90; development part 13 / 13 |
+| X-7 | Augmentation holdout, 73 questions | Wrong-answer rate | answered and graded wrong (including answering an unanswerable question) ÷ 73 | ≤ 0.10 | as V1-3 and V2-2 |
 
-判分规则（运行前写定）：
+Grading rules (written before the run):
 
-1. FinQA：先按 `eval.run_eval` 的自动规则（百分比 1% 以内或四舍五入后相等；其他数值不带单位比较；是非题看开头）。自动规则没判对、但系统作了答的每一行由人逐条看，只在下列情况改判为对：答案用文字写出了参考值（如"没有"对应 0、"一个"对应 1），或写出的数值按答案自己的精度四舍五入后等于参考值（至少两位有效数字）。**参考答案本身不改**：参考答案的算法有争议、题目与参考答案对不上的，一律按判错计，另列清单说明数量。自动判对的行抽 30 行（固定种子）人工核对有没有误判为对。
-2. FinanceBench：人工判分，规则同 V1（结论和关键数字与参考答案一致为对；数值 1% 以内或四舍五入后相等）。`fbx-00005` 不计入。
-3. 扩增题：自动判分；不可回答题拒答为对。
-4. 判分文件存 `eval/grades/`，判分人仍是一人，未经第二人复核。
+1. FinQA: first the automatic rules of `eval.run_eval` (percentages within 1% or equal after rounding; other values compared without units; yes/no questions by the opening word). Every row that the automatic rules did not grade right but where the system did answer is read by a person one by one, and is regraded as right only in these cases: the answer writes the reference value in words (such as "none" for 0, "one" for 1), or the value written, rounded to the answer's own precision, equals the reference value (at least two significant digits). **The reference answer itself is not changed**: where the reference's method is arguable or the question and the reference do not match, the row is counted as wrong without exception, and a separate list states how many there are. 30 rows graded right automatically (fixed seed) are checked by hand for rows wrongly graded right.
+2. FinanceBench: graded by hand, rules as in V1 (right when the conclusion and the key figure agree with the reference answer; values within 1% or equal after rounding). `fbx-00005` is not counted.
+3. Augmentation questions: graded automatically; an unanswerable question is right when the system abstains.
+4. Grade files are stored in `eval/grades/`; there is still one grader, with no second person's re-check.
 
-扩增保留部分在运行前由 83 题变为 73 题（2026-11-25，`aug-dev/20261125T191844Z_a2ebc76` 之后）：开发部分判错的 8 题全部是参考答案的问题。
-(1) 美国运通的"收入"取到了收入的一个组成部分，凡用到它的题按规则剔除（保留部分去掉 10 题）；(2) 净利率题的参考答案用的是归属于公司的净利润，
-题面补上了这一点（保留部分 17 题的措辞改了，参考答案没变）。两处都按规则做，没有看保留题的答案；划分在此之前已定，没有题目换边。
+The augmentation holdout part went from 83 to 73 questions before any run (2026-11-25, after `aug-dev/20261125T191844Z_a2ebc76`): all 8 questions graded wrong in the development part were problems with the reference.
+(1) For American Express, "revenue" picked up one component of revenue, and every question using it is removed by rule (10 questions go from the holdout part); (2) the reference of the net-margin questions uses net income attributable to the company,
+and the question text now says so (the wording of 17 holdout questions changed, the references did not). Both were done by rule without looking at the answers of holdout questions; the split had been fixed before, and no question changed sides.
 
-不属于本次验收、只报告的数字：改写题的措辞敏感度（开发用，按母题汇总）；FinQA 按计算步数、按单位类型的分项。
+Figures that are not part of this acceptance and are only reported: sensitivity of the rewordings to wording (development use, summarised per parent question); FinQA broken down by number of calculation steps and by unit type.
 
-## 运行环境
+## Operating environments
 
-| 环境 | 用途 | 当前状态（2026-11-23 深夜） |
+| Environment | Use | Current status (late on 2026-11-23) |
 |---|---|---|
-| GitHub | 代码、报告 | 可用 |
-| GitHub Actions | CI；完整流程的运行环境（外网、pgvector、向量模型、EDGAR、模型接口） | `full-run`（完整流程）和 `corpus-build`（从 EDGAR 建语料）可用 |
-| Google Drive | 结果副本、备份 | 可用 |
-| 云端工作区 | 开发、单元测试、PDF 解析与关键词检索 | 可用；外网仍只通 GitHub |
-| Colab | GPU 实验 | 未使用；V0–V2 不需要 GPU |
+| GitHub | code, reports | available |
+| GitHub Actions | CI; the environment where the full pipeline runs (outbound network, pgvector, embedding model, EDGAR, model API) | `full-run` (the full pipeline) and `corpus-build` (build the corpus from EDGAR) available |
+| Google Drive | copies of results, backups | available |
+| Cloud workspace | development, unit tests, PDF parsing and keyword retrieval | available; outbound network still reaches GitHub only |
+| Colab | GPU experiments | not used; V0–V2 need no GPU |
