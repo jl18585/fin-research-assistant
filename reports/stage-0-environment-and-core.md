@@ -1,149 +1,149 @@
-# 阶段 0 报告：环境验证与不依赖外部数据的核心模块
+# Stage 0 report: environment verification and the core modules that need no external data
 
-日期：2026-11-23　代码版本：`d76f808`（仅本地提交，尚未推送，原因见 3.1）
+Date: 2026-11-23　Code version: `d76f808` (committed locally only, not pushed yet, for the reason in 3.1)
 
-## 1. 阶段目标与完成状态
+## 1. Stage goals and completion status
 
-本阶段两件事：（1）按项目要求在动手前验证 GitHub / Drive / Colab 的真实读、写、执行权限；（2）在平台阻塞期间，完成方案中不依赖外部数据和网络的部分。
+Two things in this stage: (1) as the project requires, verify the real read, write and execute permissions of GitHub / Drive / Colab before starting work; (2) while the platforms are blocked, complete the parts of the plan that depend on neither external data nor the network.
 
-| 验收条件 | 结果 |
+| Acceptance condition | Result |
 |---|---|
-| GitHub 读、写 | **未通过**。项目仓库不存在，本会话无法创建仓库 |
-| Drive 读、写 | **通过**。文本文件写入后读回一致；二进制文件（git bundle）写入后大小与本地一致，内容未做读回校验 |
-| Colab 执行 | **未通过**。页面可访问，但浏览器内未登录 Google；没有可用的 Colab 连接器 |
-| GitHub → Colab → Drive 最小端到端 | **未做**（被上面两项阻塞） |
-| A4 验收：≥20 个坏答案全部被验证器拦截 | **通过**（22/22），但只在合成块上 |
-| A3 `compute` 工具 | 已实现并测试；A3 的验收（两种编排跑完测试集）未开始 |
-| 真实财报上的任何指标 | **未测量** |
+| GitHub read and write | **Fail**. The project repository does not exist, and this session cannot create a repository |
+| Drive read and write | **Pass**. A text file reads back identical after writing; a binary file (git bundle) has the same size as the local one after writing, and its content was not read back for checking |
+| Colab execution | **Fail**. The page is reachable, but the browser is not signed in to Google; there is no usable Colab connector |
+| Minimal end to end GitHub → Colab → Drive | **Not done** (blocked by the two items above) |
+| A4 acceptance: ≥20 bad answers all blocked by the validator | **Pass** (22/22), but on synthetic chunks only |
+| A3 `compute` tool | implemented and tested; A3's acceptance (both orchestrations run over the test set) not started |
+| Any metric on real filings | **Not measured** |
 
-方案里的 A1–A8 目前没有任何一个阶段完成。本阶段交付的是其中若干阶段的纯逻辑部分。
+None of the plan's stages A1–A8 is complete at present. What this stage delivers is the pure-logic part of several of them.
 
-## 2. 实现与交付物
+## 2. Implementation and deliverables
 
-| 模块 | 内容 | 对应方案 |
+| Module | Content | Part of the plan |
 |---|---|---|
-| `app/tools/numparse.py` | 财报数字解析：千分位、括号负数、$、%、thousand/million/billion（含 `$1.2B` 写法） | A3 |
-| `app/tools/compute.py` | 白名单公式（yoy_growth、share、gross_margin、difference、cagr）+ 基于 `ast` 的受限表达式求值；每个输入必须带 chunk_id；统一换算到基本单位；Decimal 运算 | A3 |
-| `app/validation/` | `validate_answer()`：引用存在与引文核对、数字可追溯、证据不足拒答 | A4 |
-| `app/ingest/chunking.py` | 按章节切分，约 400 token，句子级重叠，不跨章节；表格整块不切 | A1（仅逻辑） |
-| `app/ingest/dedupe.py` | 文件 sha256；块级近重复（MinHash + 精确 Jaccard 复核 + 数字集合相同） | A1（仅逻辑） |
-| `app/retrieval/fusion.py`、`filters.py` | RRF 合并；从问题中解析公司、财年、季度、报告类型 | A2（仅逻辑） |
-| `eval/metrics.py` | Recall@k、数值判分、正确率、错误回答率、拒答精确率与召回率 | 第 6 节 |
-| `scripts/colab_bootstrap.sh` | Colab 环境重建脚本（PostgreSQL 16 + pgvector 放本地盘） | **未在 Colab 上运行过** |
-| `.github/workflows/ci.yml` | mypy + pytest，Python 3.11 / 3.13 | **未运行过**（没有仓库） |
+| `app/tools/numparse.py` | Parsing of numbers in filings: thousands separators, negatives in parentheses, $, %, thousand/million/billion (including the `$1.2B` form) | A3 |
+| `app/tools/compute.py` | Whitelisted formulas (yoy_growth, share, gross_margin, difference, cagr) + restricted expression evaluation based on `ast`; every input must carry a chunk_id; everything converted to base units; Decimal arithmetic | A3 |
+| `app/validation/` | `validate_answer()`: citations exist and quotes check out, numbers traceable, abstention when evidence is insufficient | A4 |
+| `app/ingest/chunking.py` | Splitting by section, about 400 tokens, sentence-level overlap, never across sections; a table is one chunk and is not cut | A1 (logic only) |
+| `app/ingest/dedupe.py` | File sha256; chunk-level near-duplicates (MinHash + exact Jaccard re-check + identical set of numbers) | A1 (logic only) |
+| `app/retrieval/fusion.py`, `filters.py` | RRF merging; parsing company, fiscal year, quarter and form type from the question | A2 (logic only) |
+| `eval/metrics.py` | Recall@k, numeric grading, accuracy, wrong-answer rate, abstention precision and recall | section 6 |
+| `scripts/colab_bootstrap.sh` | Script to rebuild the Colab environment (PostgreSQL 16 + pgvector on local disk) | **never run on Colab** |
+| `.github/workflows/ci.yml` | mypy + pytest, Python 3.11 / 3.13 | **never run** (no repository) |
 
-代码 1,718 行，测试 874 行。
+1,718 lines of code, 874 lines of tests.
 
-关键设计选择：
+Key design choices:
 
-- **验证器重新执行计算**。模型给出的 `result` 只需与重算结果相差 0.5% 以内；展示给用户的数字一律与重算值比对，不与模型自己写的值比对。
-- **量级是结论的一部分**。"$12.5 million" 不能被 "$12.5 billion" 支持，也不能被声明"in millions"的表格里的 `12,500` 支持。块内声明的单位（如 "In millions, except per share amounts"）会被识别并用于换算。
-- **答案可以四舍五入，不能凭空加精度**。容差是答案最后一位的半个单位：原文 7.8% 支持 "8%"，不支持 "7.83%"。
-- **未通过的结论被删除，答案文本由幸存结论重建**，不会把未验证的句子留在 `answered` 的结果里；`on_failure="fail"` 时整体判为失败。
-- **跨文档的近重复块不删除，只标同组**。按期间筛选的检索仍需要每份报告自己的那一份；删除会损害有筛选的检索。同一文档内的完全重复才删除。措辞相近但数字不同的块不算重复。
+- **The validator re-executes calculations.** The `result` the model gives only has to be within 0.5% of the recomputed result; numbers shown to the user are always compared with the recomputed value, not with the value the model wrote itself.
+- **Scale is part of the conclusion.** "$12.5 million" cannot be supported by "$12.5 billion", nor by `12,500` in a table declared "in millions". A unit declared inside a chunk (such as "In millions, except per share amounts") is recognised and used for conversion.
+- **An answer may round but may not add precision out of nothing.** The tolerance is half a unit of the answer's last digit: 7.8% in the source supports "8%" and does not support "7.83%".
+- **Conclusions that fail are deleted, and the answer text is rebuilt from the surviving conclusions**, so no unverified sentence is left in an `answered` result; with `on_failure="fail"` the whole is judged failed.
+- **Near-duplicate chunks across documents are not deleted, only marked as one group.** Retrieval filtered by period still needs each report's own copy; deleting would harm filtered retrieval. Only exact duplicates within the same document are deleted. Chunks with similar wording but different numbers are not duplicates.
 
-## 3. 问题与解决过程
+## 3. Problems and how they were solved
 
-### 3.1 GitHub：项目仓库不存在，且无法从本会话创建（未解决，需决策）
+### 3.1 GitHub: the project repository does not exist and cannot be created from this session (not solved, needs a decision)
 
-- 现象：`list_repos` 只返回 `jl18585/EEG_brain-to-language`；`add_repo jl18585/fin-research-assistant` 返回 not found / no access。
-- 根因：会话的 GitHub 凭据绑定到已配置的仓库，账号级 API 不可用（`api.github.com/users/...` 返回 "sessions are bound to their configured repositories"），`gh` 的 token 无效。因此既不能建仓库，也不能推送。
-- 处理：代码在本地 git 仓库提交，并以 git bundle 备份到 Drive。没有把代码推到 EEG 仓库，那是另一个项目。
-- 状态：阻塞。需要你创建仓库并授权。
+- Symptom: `list_repos` returns only `jl18585/EEG_brain-to-language`; `add_repo jl18585/fin-research-assistant` returns not found / no access.
+- Root cause: the session's GitHub credentials are bound to the configured repositories, the account-level API is unavailable (`api.github.com/users/...` returns "sessions are bound to their configured repositories"), and `gh`'s token is invalid. So a repository can neither be created nor pushed to.
+- Handling: the code is committed in a local git repository and backed up to Drive as a git bundle. The code was not pushed to the EEG repository, which is another project.
+- Status: blocked. You need to create the repository and grant access.
 
-### 3.2 Colab：没有执行通道（未解决，需决策）
+### 3.2 Colab: no way to execute (not solved, needs a decision)
 
-- 现象：没有 Colab 连接器；内置浏览器打开 colab.research.google.com 显示 "Sign in"。
-- 影响：数据处理、向量化、检索实验都无法运行。
-- 状态：阻塞。我不能代为输入密码，需要你在浏览器面板里登录一次。
+- Symptom: there is no Colab connector; the built-in browser shows "Sign in" on opening colab.research.google.com.
+- Effect: data processing, embedding and retrieval experiments cannot be run.
+- Status: blocked. I cannot enter a password on your behalf; you need to sign in once in the browser panel.
 
-### 3.3 云端工作区没有外网（部分影响）
+### 3.3 The cloud workspace has no outbound network (partial effect)
 
-- 现象：pypi.org、sec.gov、huggingface.co、raw.githubusercontent.com 均不可达；`pip install` 不可用；Docker 守护进程不存在。
-- 影响：这里无法下载财报、安装 PyMuPDF / EdgarTools / FastAPI / pgvector。可用的只有预装的 Python 3.13、pydantic、numpy、pytest、PostgreSQL 16（无 pgvector）。
-- 处理：本阶段只做了能在这里真实运行的部分。PDF/HTML 解析、数据库层没有写，因为写了也无法在这里验证。
+- Symptom: pypi.org, sec.gov, huggingface.co and raw.githubusercontent.com are all unreachable; `pip install` is unavailable; there is no Docker daemon.
+- Effect: filings cannot be downloaded here, nor PyMuPDF / EdgarTools / FastAPI / pgvector installed. Only the preinstalled Python 3.13, pydantic, numpy, pytest and PostgreSQL 16 (without pgvector) are available.
+- Handling: this stage did only what can really be run here. PDF/HTML parsing and the database layer were not written, because even if written they could not be verified here.
 
-### 3.4 验证器漏洞：正文中的裸数字被当作任意量级的来源（已修复）
+### 3.4 A hole in the validator: a bare number in body text was taken as a source at any scale (fixed)
 
-- 现象：变异测试中，把 "$3.1 billion" 改成 "$31 billion" 仍被放行，逃逸 20/740（2.70%）。
-- 根因：被引用块里有 "December 31, 2022"。旧规则对"没有声明单位的裸数字"允许按 1000 的任意次幂换算，于是 31 支持了 31 billion。
-- 修复：任意量级换算只对未带单位说明的**表格**块保留；正文里的裸数字只按字面值比对。
-- 验证：同一变异测试逃逸 0/740；新增两条回归测试。
+- Symptom: in the mutation test, changing "$3.1 billion" to "$31 billion" was still let through, with 20/740 escaping (2.70%).
+- Root cause: the cited chunk contains "December 31, 2022". The old rule allowed "a bare number with no declared unit" to be converted by any power of 1000, so 31 supported 31 billion.
+- Fix: conversion at any scale is kept only for **table** chunks without a unit caption; a bare number in body text is compared at face value only.
+- Verification: the same mutation test has 0/740 escaping; two regression tests added.
 
-### 3.5 首轮测试中 5 个失败均为测试用例本身写错
+### 3.5 All 5 failures in the first test round were mistakes in the test cases themselves
 
-引文长度（2 个 token 的引文本应被拒）、切分测试的样本太短（3 个）、数值判分对 0 的预期自相矛盾。逐个核对后修改的是测试，被测代码未改。
+Quote length (a quote of 2 tokens should have been rejected), samples too short in the chunking tests (3 cases), and a self-contradictory expectation about 0 in numeric grading. After checking each, the tests were changed and the code under test was not.
 
-## 4. 实际指标
+## 4. Actual metrics
 
-运行条件：云端沙箱，Python 3.13.18，2 vCPU，7 GB 内存，pydantic 2.13.5，numpy 2.5.3。证据：`reports/evidence/stage0_pytest.txt`。
+Run conditions: cloud sandbox, Python 3.13.18, 2 vCPU, 7 GB memory, pydantic 2.13.5, numpy 2.5.3. Evidence: `reports/evidence/stage0_pytest.txt`.
 
-| 指标 | 统计口径 | 目标 | 实际 | 样本 |
+| Metric | Definition | Target | Actual | Sample |
 |---|---|---|---|---|
-| 测试通过 | pytest | 全部 | 163 / 163 | 7 个测试文件 |
-| 类型检查 | mypy（非严格） | 无错误 | 0 错误 | 18 个源文件 |
-| 坏答案拦截 | 报告了预期问题码，且问题文本未出现在返回答案中 | 20 个全部拦截 | 22 / 22 | 合成块，手写用例 |
-| 好答案误拦 | 合法答案被改写、删结论或拒答 | 0 | 0 / 12 | 合成块，手写用例 |
-| 单数字篡改逃逸率 | 把合法答案里的一个数字改掉（改一位、换量级词、移小数点）后仍原样返回 | ≤ 5%（自定） | 0 / 740（修复前 20 / 740） | 12 个合成好答案 × 20 个随机种子 |
-| 表达式注入拒绝 | 22 种非算术表达式（import、属性访问、lambda、比较等） | 全部拒绝 | 22 / 22 | 手写用例 |
-| 近重复检测耗时 | 4,500 个 350 词的块 | 未设 | 4.3 秒，500/500 个完全重复被找到 | 随机文本 |
-| 切分耗时 | 2,000 个段落 → 680 块 | 未设 | 0.30 秒，最大 480 token | 合成文本 |
-| Recall@k、答案正确率、引用支持率、错误回答率、延迟、成本 | — | — | **未测量** | 无语料 |
+| Tests passing | pytest | all | 163 / 163 | 7 test files |
+| Type check | mypy (non-strict) | no errors | 0 errors | 18 source files |
+| Bad answers blocked | the expected issue code is reported and the offending text does not appear in the returned answer | all 20 blocked | 22 / 22 | synthetic chunks, hand-written cases |
+| Good answers wrongly blocked | a legitimate answer is rewritten, loses a conclusion or becomes an abstention | 0 | 0 / 12 | synthetic chunks, hand-written cases |
+| Escape rate for a single tampered number | one number in a legitimate answer is changed (one digit changed, scale word swapped, decimal point moved) and the answer is still returned as is | ≤ 5% (set by me) | 0 / 740 (20 / 740 before the fix) | 12 synthetic good answers × 20 random seeds |
+| Expression injection rejected | 22 kinds of non-arithmetic expression (import, attribute access, lambda, comparison and so on) | all rejected | 22 / 22 | hand-written cases |
+| Near-duplicate detection time | 4,500 chunks of 350 words | not set | 4.3 s, 500/500 exact duplicates found | random text |
+| Chunking time | 2,000 paragraphs → 680 chunks | not set | 0.30 s, maximum 480 tokens | synthetic text |
+| Recall@k, answer accuracy, citation support rate, wrong-answer rate, latency, cost | — | — | **not measured** | no corpus |
 
-这些数字说明什么、不说明什么：
+What these figures show and do not show:
 
-- 验证器的三道检查在构造的输入上按设计工作，量级错误和编造引用能被拦住。
-- **所有验证类指标的样本都是 2 家虚构公司的 4 个合成块和我自己写的答案**。它们不能代表真实模型输出：真实答案的措辞、真实表格的单位说明位置、真实财报里数字的密度都会不同。尤其是"好答案误拦率 0/12"几乎没有外推价值，真实误拦率要到 A5 才能测。
-- "数字出现在被引用的块里"是必要条件，不是支持的证明：任何含 12 的块都"支持"答案里的 12。语义层面的支持要靠 A5 的引用支持率来衡量。
-- token 计数用的是正则近似，不是真实分词器。"约 400 token"在接入向量模型的分词器后需要重新核对。
+- The validator's three checks work as designed on constructed input, and scale errors and fabricated citations are stopped.
+- **The sample for every validation metric is 4 synthetic chunks of 2 fictitious companies and answers I wrote myself.** They cannot represent real model output: the wording of real answers, the position of unit captions in real tables and the density of numbers in real filings will all differ. In particular the "good answers wrongly blocked 0/12" has almost no value for extrapolation; the real false-block rate can only be measured at A5.
+- "The number appears in the cited chunk" is a necessary condition, not proof of support: any chunk containing 12 "supports" a 12 in the answer. Support at the level of meaning has to be measured by A5's citation support rate.
+- Token counting uses a regex approximation, not a real tokenizer. "About 400 tokens" needs checking again once the embedding model's tokenizer is connected.
 
-## 5. 验证与复现
+## 5. Verification and reproduction
 
 ```bash
 pip install pydantic numpy pytest mypy
 python -m pytest -q                                   # 163 passed
-python -m pytest tests/test_validation_mutation.py -s # 打印变异逃逸率
+python -m pytest tests/test_validation_mutation.py -s # prints the mutation escape rate
 python -m mypy app eval --ignore-missing-imports
 ```
 
-从 Drive 备份恢复代码：`git clone fin-research-assistant-2026-11-23.bundle fin-research-assistant`（bundle 含本报告所在的提交）。
+To restore the code from the Drive backup: `git clone fin-research-assistant-2026-11-23.bundle fin-research-assistant` (the bundle contains the commit this report is in).
 
-测试覆盖：compute（公式、单位、拒绝条件、求值器安全）、数字解析、验证器（好答案、坏答案、覆盖度拒答、引文匹配、量级）、切分、去重、RRF、查询解析、指标。未覆盖：任何 I/O、数据库、网络、模型调用，因为这些代码还不存在。
+Test coverage: compute (formulas, units, rejection conditions, evaluator safety), number parsing, the validator (good answers, bad answers, coverage abstention, quote matching, scale), chunking, deduplication, RRF, query parsing, metrics. Not covered: any I/O, database, network or model call, because that code does not exist yet.
 
-## 6. 遗留问题与风险
+## 6. Open issues and risks
 
-| 问题 | 影响 | 处理时机 |
+| Issue | Effect | When to handle |
 |---|---|---|
-| 没有 GitHub 仓库 | 代码只有本地提交和 Drive 备份；CI 无法运行 | 需决策 |
-| 没有 Colab 执行通道 | A1 起所有数据与实验工作无法进行 | 需决策 |
-| 语料公司未选定 | 需要 FinanceBench 的公司与题目分布，这里下载不到 | A1 |
-| HTML 分节、PDF 解析未实现 | 真实财报的目录重复、交叉引用等问题只能对着真实文件解决 | A1 |
-| 表格单位说明常在表格上方的单独一行 | 解析时若不把它并入表格块，验证器会退回到较弱的"任意量级"规则 | A1 解析时处理，并在块上存 `unit_scale` |
-| 数字检查对小整数较严 | 答案里的 "3 个风险" 若块里没有 3 会被拒。目前只豁免问题里出现的数字、Item/Note 编号、表单名等 | A5 用真实输出测误拦率后调整 |
-| 含数字的公司名（3M）会被读成 3 million | 已提供 `ignore_terms`，需要在调用处传入语料公司名 | A3 接线时 |
-| 期间覆盖用"报告财年，或其后两年内的报告且文中出现该年份"判断 | 对 10-Q 的比较期间是近似 | A5 |
-| `colab_bootstrap.sh`、`ci.yml` 未运行 | 可能有错 | 首次在 Colab / GitHub 上运行时 |
-| SEC 要求请求带联系方式的 User-Agent | 我不会替你填邮箱 | 需决策 |
-| 生成与 Agent 用哪个模型 | 涉及费用 | 需决策，A3 前 |
+| No GitHub repository | the code exists only as local commits and a Drive backup; CI cannot run | needs a decision |
+| No way to execute on Colab | none of the data and experiment work from A1 on can proceed | needs a decision |
+| Corpus companies not chosen | FinanceBench's distribution of companies and questions is needed and cannot be downloaded here | A1 |
+| HTML sectioning and PDF parsing not implemented | problems of real filings such as repeated tables of contents and cross-references can only be solved against real files | A1 |
+| A table's unit caption is often on a separate line above the table | if parsing does not merge it into the table chunk, the validator falls back to the weaker "any scale" rule | handled during A1 parsing, storing `unit_scale` on the chunk |
+| The number check is strict on small integers | "3 risks" in an answer is rejected if the chunk has no 3. At present only numbers that appear in the question, Item/Note numbers, form names and the like are exempt | adjusted after A5 measures the false-block rate on real output |
+| A company name containing digits (3M) is read as 3 million | `ignore_terms` is provided, and the corpus company names need to be passed in at the call site | when A3 is wired up |
+| Period coverage is judged by "the report's fiscal year, or a report within the following two years whose text mentions that year" | an approximation for the comparison periods of a 10-Q | A5 |
+| `colab_bootstrap.sh` and `ci.yml` not run | may contain errors | on the first run on Colab / GitHub |
+| SEC requires requests to carry a User-Agent with contact details | I will not fill in an email address for you | needs a decision |
+| Which model for generation and the Agent | involves cost | needs a decision, before A3 |
 
-## 7. 下一阶段：A1 数据接入
+## 7. Next stage: A1 data ingestion
 
-目标：选定 8–10 家公司，下载并解析约 60–80 份文件，入库，完成方案中 A1 的三条验收。
+Goal: choose 8–10 companies, download and parse about 60–80 filings, ingest them, and complete the three acceptance items of A1 in the plan.
 
-依赖：GitHub 仓库、Colab 执行通道、SEC User-Agent 联系方式。
+Depends on: a GitHub repository, a way to execute on Colab, contact details for the SEC User-Agent.
 
-行动：
+Actions:
 
-1. 推送现有代码，确认 CI 在 3.11 / 3.13 上通过。
-2. 在 Colab 跑 `colab_bootstrap.sh`，完成 GitHub → Colab → Drive 的最小端到端验证。
-3. 用 FinanceBench 开源样本统计各公司题目数，选公司；抽几题核对页码是从 0 还是从 1 开始。
-4. 下载脚本、PDF 解析（PyMuPDF 与 Docling 在表格页上对比后选一个）、HTML 分节、表格转 Markdown 并并入单位说明。
-5. 数据库表结构与入库；重复入库测试；30 块人工抽检。
+1. Push the existing code and confirm that CI passes on 3.11 / 3.13.
+2. Run `colab_bootstrap.sh` on Colab and complete the minimal end-to-end check GitHub → Colab → Drive.
+3. Count the questions per company in the FinanceBench open sample and choose companies; sample a few questions to check whether page numbers start from 0 or from 1.
+4. Download script, PDF parsing (choose between PyMuPDF and Docling after comparing them on table pages), HTML sectioning, tables converted to Markdown with the unit caption merged in.
+5. Database schema and ingest; repeat-ingest test; hand check of a 30-chunk sample.
 
-需要决策的事项见对话。
+The matters needing a decision are in the conversation.
 
-## 补记（2026-11-23 晚）
+## Addendum (evening of 2026-11-23)
 
-- 负责人已创建仓库 `jl18585/fin-research-assistant`。`main` 已推送至 `5c85745`。
-- CI 首次运行通过：GitHub Actions run 45297265411，Python 3.11 与 3.13 两个任务均成功。上文"`ci.yml` 未运行过"和"GitHub 读、写未通过"两条因此不再成立。
-- Colab 与云端工作区外网的状态未变。
+- The project lead has created the repository `jl18585/fin-research-assistant`. `main` has been pushed up to `5c85745`.
+- CI passed on its first run: GitHub Actions run 45297265411, both the Python 3.11 and the 3.13 job succeeded. The two statements above, "`ci.yml` never run" and "GitHub read and write: fail", therefore no longer hold.
+- The state of Colab and of the cloud workspace's outbound network is unchanged.
