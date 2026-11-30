@@ -1,107 +1,107 @@
-# V4a 交付报告：服务与可靠性
+# V4a delivery report: service and reliability
 
-日期：2026-11-25（UTC）。代码：`dev` 分支，本报告提交时的版本见提交记录；各项结果对应的代码版本写在下表。
+Date: 2026-11-25 (UTC). Code: branch `dev`; for the version at the time this report was committed see the commit history; the code version behind each result is given in the table below.
 
-| 运行 | 位置 | 内容 |
+| Run | Location | Content |
 |---|---|---|
-| CI（每次推送） | GitHub Actions `ci`，例如运行 45515835108（代码 `5baa3e3`） | 385 个测试；`docker compose up` 后经 HTTP 的端到端检查；20 题冒烟 |
-| 第一次压测 | `ci-results` 分支 `v4-load/20261124T232408Z_6a60e48/` | 1 个与 4 个 API 进程 |
-| 优化前后压测 | `v4-load/20261124T235707Z_5c98b79/` | BM25 两种实现，同一台机器同一份数据 |
-| 故障注入 | `v4-faults/20261125T002001Z_c373d3a/` | 四项故障 |
-| 真实模型经服务（补充，第 8 节） | `v4-real/20261125T003906Z_69a2335/` | V3 配置经接口：20 题冒烟 + 并发 1 和 5 的压测 |
+| CI (every push) | GitHub Actions `ci`, for example run 45515835108 (code `5baa3e3`) | 385 tests; end-to-end check over HTTP after `docker compose up`; 20-question smoke |
+| First load test | `ci-results` branch `v4-load/20261124T232408Z_6a60e48/` | 1 and 4 API processes |
+| Load test before and after the optimisation | `v4-load/20261124T235707Z_5c98b79/` | two BM25 implementations, same machine, same data |
+| Fault injection | `v4-faults/20261125T002001Z_c373d3a/` | four faults |
+| Real model through the service (addition, section 8) | `v4-real/20261125T003906Z_69a2335/` | the V3 configuration through the API: 20-question smoke + load test at concurrency 1 and 5 |
 
-汇总文件：`reports/evidence/v4a-load-summary.json`、`v4a-load-first-summary.json`、`v4a-faults.json`、`v4b-real-model.json`。
-V4a 本身没有模型费用（全部用桩模型）；第 8 节的补充运行花费 $0.24。
+Summary files: `reports/evidence/v4a-load-summary.json`, `v4a-load-first-summary.json`, `v4a-faults.json`, `v4b-real-model.json`.
+V4a itself had no model cost (everything used the stub model); the additional run of section 8 cost $0.24.
 
-**2026-11-25 补充**：负责人批准后，验收过的 V3 配置已经经服务用真实模型跑过（第 8 节）。第 2、5、7 节里"还没有经服务跑过""真实模型一组没做"的说法是补充之前的状态，原文保留，结论以第 8 节为准。
+**Added 2026-11-25**: after the project lead's approval, the accepted V3 configuration has been run through the service with the real model (section 8). The statements in sections 2, 5 and 7 that it "has not been run through the service yet" and that "the real-model group was not done" describe the state before this addition; the original text is kept, and section 8 holds the conclusion.
 
-## 1. 目标与范围
+## 1. Goal and scope
 
-把 V0–V3 的离线流程包成服务，并用压测和故障注入的数据说明它可靠（原方案 A6、A7）：通过 HTTP 上传报告、查入库进度、提问并拿到带引用和计算过程的答案、查历史答案和评估结果。
-开工前写定了八项门槛（`docs/version-plan.md`，V4-1 … V4-8）。真实模型压测、线上部署、同学试用（V4b）需要负责人决定，不在本次交付里。
+Wrap the offline pipeline of V0–V3 as a service and show with load-test and fault-injection data that it is reliable (A6 and A7 of the original plan): over HTTP, upload a report, query ingest progress, ask a question and get an answer with citations and the calculation steps, and query past answers and evaluation results.
+Eight thresholds were written before starting (`docs/version-plan.md`, V4-1 … V4-8). The real-model load test, online deployment and the trial with fellow students (V4b) need the project lead's decision and are not part of this delivery.
 
-## 2. 完成状态与交付物
+## 2. Completion status and deliverables
 
-**八项门槛全部达到。** 有五点会影响怎么读这个结果，写在第 5 节表下，请一并看；其中最要紧的一点：**验收过的 V3 配置（混合检索 + 真实模型）还没有经服务跑过**，本版经服务跑的是关键词检索加桩模型。
+**All eight thresholds are met.** Five points affect how this result should be read; they are written under the table in section 5 and should be read with it. The most important one: **the accepted V3 configuration (hybrid retrieval + real model) has not been run through the service yet**; what ran through the service in this version is keyword retrieval plus the stub model.
 
-| 项目 | 状态 |
+| Item | Status |
 |---|---|
-| 六个接口、API key、请求号贯穿、统一错误格式（R6.1、R6.5） | 已验证（CI，FastAPI 测试客户端 + 整套容器） |
-| 后台入库：领取、重试退避、超时回收（R6.3） | 已验证；**没有用 Procrastinate**，见第 3 节 |
-| 三层去重（R6.4、R6.10） | 已验证：同一文件并发上传 10 次，1 个文档、1 个任务 |
-| 模型失败不返回半成品（R6.6） | 已验证（接口测试 + 故障注入） |
-| 答案缓存与过期（R7.3） | 已验证，测试在 CI 里 |
-| 分段计时（R7.4） | 六段有记录并随答案入库；OpenTelemetry 只接了 API，**没有配置 SDK 和导出器，导出没有验证** |
-| 压测（R7.1）与一次优化（R7.5） | 桩模型一组已完成；**真实模型一组没做**（等决策） |
-| 故障注入四项（R7.2） | 4 / 4 符合预期，各跑了一次 |
-| `docker compose up` 起全套（R6.9） | 已验证，CI 里从启动到端到端检查结束 51 秒 |
-| CI：类型检查 → 单元 → 集成 → 20 题冒烟（R6.8） | 已验证；冒烟用桩模型，检查的是管道，不是答案质量 |
-| 向量化任务 | 已实现，测试只在 CI（有 pgvector）里跑；整套容器默认不开向量 |
+| Six endpoints, API key, request id carried throughout, uniform error format (R6.1, R6.5) | Verified (CI, FastAPI test client + full set of containers) |
+| Background ingest: claiming, retry with backoff, reaping on timeout (R6.3) | Verified; **Procrastinate was not used**, see section 3 |
+| Three layers of deduplication (R6.4, R6.10) | Verified: the same file uploaded 10 times concurrently, 1 document, 1 job |
+| No half-finished output on model failure (R6.6) | Verified (API tests + fault injection) |
+| Answer cache and expiry (R7.3) | Verified, tests in CI |
+| Segment timing (R7.4) | six segments recorded and stored with the answer; OpenTelemetry is wired to the API only, **no SDK or exporter is configured, and export is not verified** |
+| Load test (R7.1) and one optimisation (R7.5) | the stub-model group is done; **the real-model group was not done** (awaiting a decision) |
+| Four fault injections (R7.2) | 4 / 4 as expected, each run once |
+| `docker compose up` starts everything (R6.9) | Verified, 51 s in CI from start to the end of the end-to-end check |
+| CI: type check → unit → integration → 20-question smoke (R6.8) | Verified; the smoke uses the stub model and checks the plumbing, not answer quality |
+| Embedding job | Implemented; its tests run only in CI (which has pgvector); the full set of containers has vectors off by default |
 
-代码：`app/service/`（`jobs.py`、`uploads.py`、`tasks.py`、`questions.py`、`runtime.py`、`log.py`）、`app/api/`、`app/worker.py`、`app/trace.py`、`app/llm/stub.py`、
-迁移 `0005_service.sql`、`0006_chunk_terms.sql`、`docker-compose.yml`、`loadtest/`、`scripts/e2e_http.py`、`scripts/api_smoke.py`、工作流 `service-run`。
+Code: `app/service/` (`jobs.py`, `uploads.py`, `tasks.py`, `questions.py`, `runtime.py`, `log.py`), `app/api/`, `app/worker.py`, `app/trace.py`, `app/llm/stub.py`,
+migrations `0005_service.sql`, `0006_chunk_terms.sql`, `docker-compose.yml`, `loadtest/`, `scripts/e2e_http.py`, `scripts/api_smoke.py`, workflow `service-run`.
 
-## 3. 实现与关键选择
+## 3. Implementation and key choices
 
-- **分层**。`app/service` 只依赖数据库抽象和普通值，不知道 HTTP，所以在开发机的 PostgreSQL 上就能测（开发机装不了 FastAPI）；`app/api` 是薄薄一层。
-- **任务队列放在 `ingest_jobs` 表里**。领取是一条 `UPDATE … FOR UPDATE SKIP LOCKED`；失败按 2、4、8 … 秒退避重试到上限；运行超过时限的任务视为工作进程已死，放回队列；
-  收尾只认"仍在运行且属于本进程"的任务，所以被回收后又醒来的进程改不了新一轮的结果；重连后的进程立即放回自己手里的任务。每个操作都是单条 SQL。
-- **三层去重**。`Idempotency-Key`（同一个键换了文件返回 409）；文件 sha256 唯一；每个上传同一类任务最多一个在排队或运行（部分唯一索引）。上传记录和第一个任务由同一条语句创建，
-  并发的相同请求要么两样都建，要么两样都查到。
-- **失败不出半成品**。模型调用失败或回复不可用时，接口返回 504 / 503 / 502 和固定的错误码，入库的行没有答案文本和结论，也不会被缓存。
-- **缓存键**含问题、配置和语料版本；语料版本由全部就绪文件的编号、版本号和哈希算出，任何文件入库或出新版本都会让旧答案失效。
-- **与原方案不同的地方**（都在范围内、可逆；理由如下）：
+- **Layering.** `app/service` depends only on the database abstraction and plain values and knows nothing of HTTP, so it can be tested on the development machine's PostgreSQL (FastAPI cannot be installed there); `app/api` is a thin layer.
+- **The job queue lives in the `ingest_jobs` table.** Claiming is one `UPDATE … FOR UPDATE SKIP LOCKED`; a failure is retried with backoff of 2, 4, 8 … seconds up to the limit; a job running past its time limit is taken to mean the worker has died and is put back in the queue;
+  finishing only recognises a job that is "still running and owned by this process", so a process that wakes up after being reaped cannot change the result of the new attempt; a process that has reconnected immediately puts back the jobs it holds. Every operation is a single SQL statement.
+- **Three layers of deduplication.** `Idempotency-Key` (the same key with a different file returns 409); unique file sha256; at most one job of a kind queued or running per upload (partial unique index). The upload record and its first job are created by the same statement,
+  so concurrent identical requests either create both or find both.
+- **No half-finished output on failure.** When a model call fails or the reply is unusable, the API returns 504 / 503 / 502 with a fixed error code, the stored row has no answer text or conclusions, and nothing is cached.
+- **The cache key** contains the question, the configuration and the corpus version; the corpus version is computed from the ids, version numbers and hashes of all ready filings, so any filing ingested or issued in a new version invalidates old answers.
+- **Where this differs from the original plan** (all within scope and reversible; reasons below):
 
-| 原方案 | 实际 | 理由 |
+| Original plan | Actual | Reason |
 |---|---|---|
-| Procrastinate | 自己在 PostgreSQL 里实现队列 | 开发机不能安装也不能运行它，只能靠 CI 来回调试；需要的语义（重试、退避、超时、排队锁）用 8 个测试覆盖（其中 7 个针对真实 PostgreSQL，含并发领取和并发入队） |
-| Locust | 标准库写的闭环压测脚本 | 模型相同（固定用户数，收到回复再发下一个），不用装东西，保留每个样本 |
-| Alembic | 沿用仓库里的 SQL 迁移执行器 | 已有 6 个迁移在用，不为名义重写 |
-| testcontainers | CI 的 PostgreSQL 服务容器 + 每个测试模块独立 schema | 同样是真实 PostgreSQL |
-| Full Stack FastAPI Template、用户与 JWT | 没有采用模板；用 API key | 仓库已有自己的结构；A8 要的也是按用户发 key |
-| 用 Toxiproxy 让模型接口超时 | 模型接口换成一个可以"接了请求不回"的替身服务，服务端仍走真实的 HTTP 客户端 | 不向真实接口发请求；数据库一侧用的是 Toxiproxy |
-| 压测每档 5 分钟 | 每档 2 分钟 | CI 运行器时间；五档两组共约 21 分钟 |
+| Procrastinate | a queue implemented by us in PostgreSQL | it can be neither installed nor run on the development machine, so debugging would have gone back and forth through CI; the semantics needed (retry, backoff, timeout, queue lock) are covered by 8 tests (7 of them against a real PostgreSQL, including concurrent claiming and concurrent enqueueing) |
+| Locust | a closed-loop load script written with the standard library | the same model (a fixed number of users, each sending the next request after receiving a reply), nothing to install, every sample kept |
+| Alembic | the repository's SQL migration runner is kept | 6 migrations are already in use; no rewrite for the sake of the name |
+| testcontainers | CI's PostgreSQL service container + a separate schema per test module | it is a real PostgreSQL all the same |
+| Full Stack FastAPI Template, users and JWT | the template was not used; an API key is used | the repository already has its own structure; what A8 asks for is also keys issued per user |
+| Using Toxiproxy to make the model API time out | the model API is replaced by a stand-in service that can "accept the request and not reply", while the server still goes through the real HTTP client | no requests are sent to the real API; Toxiproxy is used on the database side |
+| 5 minutes per load level | 2 minutes per level | CI runner time; five levels in two groups take about 21 minutes in all |
 
-## 4. 问题与解决过程
+## 4. Problems and how they were solved
 
-**(1) 吞吐在 20 个并发处封顶，瓶颈在 BM25 查询。**
-- 现象：第一次压测，1 个并发时每题 0.87 秒（其中模型固定 0.8 秒），到 20 个并发吞吐停在约 15 题/秒，50 个并发时 p95 为 5.0 秒。
-- 定位：分段计时里只有"检索"一段随并发增长（59 毫秒 → 473 毫秒 → 1.7 秒），模型和验证不变；API 进程从 1 个加到 4 个，数字不变，所以不是 API 进程或 GIL。
-  检索这一段几乎全是一条 BM25 查询：它把每个候选块的词表整个展开（每块约 90 个词）来数题目里那几个词的出现次数。
-- 尝试：加 API 进程（无效，见上）。
-- 解决：块入库时由触发器把词频写进 `chunk_terms` 表，BM25 只读题目用到的词的那些行（迁移 0006）。输入相同、公式相同。
-- 验证：本地 V1 语料上，三套测试集全部 198 题（209 条查询）新旧实现的块编号和分数完全相同；同一台 CI 机器、同一份数据上的前后压测见第 5 节：
-  50 个并发时吞吐 8.98 → 35.24 题/秒，p95 9.19 → 1.74 秒。
-- 代价：V1 语料上 136 万行、227 MB（块表本身 53 MB）；入库变慢（21 份文件 21.4 秒 → 35.5 秒，两次运行不在同一台机器上，只能看量级）。
+**(1) Throughput capped at 20 concurrent users; the bottleneck was the BM25 query.**
+- Symptom: in the first load test a question took 0.87 s at 1 concurrent user (of which the model is a fixed 0.8 s); by 20 concurrent users throughput stalled at about 15 questions/s, and at 50 concurrent users p95 was 5.0 s.
+- Locating it: in the segment timing only "retrieval" grew with concurrency (59 ms → 473 ms → 1.7 s), while model and validation did not change; raising the API processes from 1 to 4 left the figures unchanged, so it was not the API process or the GIL.
+  The retrieval segment is almost entirely one BM25 query: it unpacked the whole term list of every candidate chunk (about 90 terms per chunk) to count the occurrences of the few terms in the question.
+- Tried: more API processes (no effect, see above).
+- Solution: when a chunk is ingested a trigger writes its term frequencies to the `chunk_terms` table, and BM25 reads only the rows for the terms the question uses (migration 0006). Same input, same formula.
+- Verification: on the local V1 corpus, for all 198 questions of the three test sets (209 queries) the chunk ids and scores of the old and new implementations are exactly the same; the before/after load test on the same CI machine and the same data is in section 5:
+  at 50 concurrent users throughput 8.98 → 35.24 questions/s, p95 9.19 → 1.74 s.
+- Cost: on the V1 corpus 1.36 million rows and 227 MB (the chunk table itself is 53 MB); ingest is slower (21 filings 21.4 s → 35.5 s; the two runs were not on the same machine, so only the order of magnitude is meaningful).
 
-**(2) psql 后端不支持以数据修改 CTE 开头的查询。**开发机用的 `psql` 后端把查询包在自己的 CTE 里取 JSON，上传那条"建上传记录和任务"的语句因此报错。
-把查询自带的 CTE 提到与包装同级（`_split_ctes`），有单元测试；两种后端都在 CI 里跑。
+**(2) The psql backend does not support a query that begins with a data-modifying CTE.** The `psql` backend used on the development machine wraps a query in its own CTE to fetch JSON, and the upload statement that "creates the upload record and the job" therefore failed.
+The query's own CTEs are lifted to the same level as the wrapper (`_split_ctes`), with a unit test; both backends run in CI.
 
-**(3) 数据库断开后的在途任务要等到超时才重试。**最初的设计只靠"超时回收"。改为：工作进程重连成功后立即把自己名下还在"运行中"的任务放回队列（`jobs.release`）。
-故障注入里，入库中途断库 6 秒，任务在连接恢复后约 2 秒重试成功。
+**(3) After a database disconnect, in-flight jobs waited for the timeout before being retried.** The first design relied on "reaping on timeout" alone. Changed so that a worker, once reconnected, immediately puts the jobs still "running" under its name back in the queue (`jobs.release`).
+In fault injection, with the database cut for 6 seconds in the middle of ingest, the job was retried successfully about 2 seconds after the connection came back.
 
-**(4) 加密 PDF 的失败原因不易读。**故障注入里任务的错误是 `PdfminerException: PDFPasswordIncorrect`。已在前面加上一句人话（"the PDF is password-protected and cannot be read"），有测试；这一改动在故障注入运行之后，没有重新跑注入。
+**(4) The failure reason for an encrypted PDF was hard to read.** In fault injection the job's error was `PdfminerException: PDFPasswordIncorrect`. A plain sentence is now put in front ("the PDF is password-protected and cannot be read"), with a test; this change came after the fault-injection run, and the injection was not run again.
 
-没有解决的问题见第 7 节。
+Problems not solved are in section 7.
 
-## 5. 实际指标
+## 5. Actual metrics
 
-**门槛**
+**Thresholds**
 
-| # | 指标 | 口径 | 基线 | 目标 | 实际 | 运行条件 / 证据 |
+| # | Metric | Definition | Baseline | Target | Actual | Run conditions / evidence |
 |---|---|---|---|---|---|---|
-| V4-1 | 一条命令起全套 | `docker compose up` 后经 HTTP：上传 → 入库 → 带引用的回答 | V1 时只有数据库加冒烟脚本（42 秒） | 通过，≤ 15 分钟 | 通过；启动 47 秒，到检查结束 51 秒 | CI `compose` 任务，含构建镜像；同一数据卷上重启后再跑一遍也通过 |
-| V4-2 | 并发重复上传 | 同一文件并发 10 次，一半带同一个 `Idempotency-Key` | 无 | 1 个文档、1 个任务、10 个请求同一个 job | `uploads=1 parse_jobs=1 documents=1`，10 个响应同一个 job，其中 1 个 `created` | 每次 CI，经 HTTP；另有服务层和接口层测试各一个 |
-| V4-3 | 故障注入 | 四项故障各自的期望行为 | 无 | 4 / 4，无重复无丢失 | 4 / 4（见下表） | `v4a-faults.json`，各一次 |
-| V4-4 | 不返回半成品 | 超时、限流、5xx、回复不是 JSON | 流程层已有（V0） | 全部是明确错误；库里没有未过验证的 answered | 504 / 503 / 502 / 502，响应里只有错误；库里"失败行带答案"0 条、"answered 未验证"0 条 | 接口测试 4 例 + 故障注入 |
-| V4-5 | 压测 | 并发 1 / 5 / 10 / 20 / 50，各 120 秒，30 题循环，桩模型固定 0.8 秒 | 第一次压测 | 五档跑完，错误率 ≤ 1%；指出瓶颈并给一次优化前后 | 错误率 0；优化前后见下表 | 2 核 8 GB 的 CI 运行器，压测脚本与服务同机 |
-| V4-6 | 服务不改变答案 | 20 题经接口与直接调用流程比较 | 无 | 20 / 20 | 20 / 20 一致（19 作答、1 拒答；作答的 19 个都带引用和原文片段，都过验证） | CI，8 份真实文件，桩模型 |
-| V4-7 | 缓存失效 | 新版本入库后重问 | 无 | 测试在 CI 通过 | 通过：不走缓存，引用指向新版本的块，旧块已不存在 | `tests/test_service_questions.py`；端到端脚本经 HTTP 再验一次 |
-| V4-8 | 追踪 | 单次请求的分段耗时 | 流程里只有检索 / 模型 / 验证三个数 | 六段都有记录，README 有分解图 | 六段都有（带重排和计算的一次提问：解析、检索、重排、模型 ×2、工具、验证），互不重叠，随答案入库 | `tests/test_trace.py`；图取自压测 |
+| V4-1 | One command starts everything | over HTTP after `docker compose up`: upload → ingest → answer with citations | at V1 only the database plus a smoke script (42 s) | pass, ≤ 15 minutes | pass; start-up 47 s, 51 s to the end of the check | CI job `compose`, including the image build; a second pass after a restart on the same data volume also passes |
+| V4-2 | Concurrent duplicate uploads | the same file 10 times concurrently, half with the same `Idempotency-Key` | none | 1 document, 1 job, the same job for all 10 requests | `uploads=1 parse_jobs=1 documents=1`, the same job in all 10 responses, 1 of them `created` | every CI run, over HTTP; plus one test each at the service layer and the API layer |
+| V4-3 | Fault injection | the expected behaviour for each of the four faults | none | 4 / 4, no duplicates, nothing lost | 4 / 4 (see the table below) | `v4a-faults.json`, once each |
+| V4-4 | No half-finished output | timeout, rate limit, 5xx, reply that is not JSON | already there at the pipeline layer (V0) | all are clear errors; no unvalidated answered row in the database | 504 / 503 / 502 / 502, only the error in the response; in the database 0 "failed rows with an answer" and 0 "answered without validation" | 4 API test cases + fault injection |
+| V4-5 | Load test | concurrency 1 / 5 / 10 / 20 / 50, 120 s each, cycling 30 questions, stub model fixed at 0.8 s | the first load test | all five levels complete, error rate ≤ 1%; bottleneck identified and one before/after optimisation given | error rate 0; before and after in the table below | CI runner with 2 cores and 8 GB, load script on the same machine as the service |
+| V4-6 | The service does not change answers | 20 questions through the API compared with calling the pipeline directly | none | 20 / 20 | 20 / 20 identical (19 answered, 1 abstained; all 19 answers carry citations and quoted text and pass validation) | CI, 8 real filings, stub model |
+| V4-7 | Cache invalidation | ask again after a new version is ingested | none | test passes in CI | pass: the cache is not used, citations point to the chunks of the new version, the old chunks no longer exist | `tests/test_service_questions.py`; the end-to-end script checks it once more over HTTP |
+| V4-8 | Tracing | segment latency of a single request | the pipeline had only three numbers, retrieval / model / validation | all six segments recorded, breakdown chart in the README | all six present (one question with reranking and calculation: parsing, retrieval, reranking, model ×2, tools, validation), non-overlapping, stored with the answer | `tests/test_trace.py`; the chart is taken from the load test |
 
-**压测：同一台机器、同一份数据（21 份文件；同样的文件在开发机上解析出 4,503 块），优化前后**
+**Load test: same machine, same data (21 filings; the same filings parse into 4,503 chunks on the development machine), before and after the optimisation**
 
-| 并发 | 前：吞吐（题/秒） | 前：p50 / p95（秒） | 前：检索均值（毫秒） | 后：吞吐 | 后：p50 / p95 | 后：检索均值 |
+| Concurrency | Before: throughput (questions/s) | Before: p50 / p95 (s) | Before: mean retrieval (ms) | After: throughput | After: p50 / p95 | After: mean retrieval |
 |---|---|---|---|---|---|---|
 | 1 | 1.08 | 0.92 / 1.02 | 106 | 1.20 | 0.83 / 0.84 | 11 |
 | 5 | 4.92 | 0.99 / 1.30 | 186 | 5.83 | 0.86 / 0.91 | 18 |
@@ -109,120 +109,120 @@ V4a 本身没有模型费用（全部用桩模型）；第 8 节的补充运行�
 | 20 | 8.84 | 2.14 / 3.67 | 1,366 | 19.84 | 1.01 / 1.20 | 63 |
 | 50 | 8.98 | 5.47 / 9.19 | 3,546 | 35.24 | 1.39 / 1.74 | 102 |
 
-每档请求数 130–4,229，全部 HTTP 200。模型一段固定在 804–821 毫秒，验证 2–7 毫秒，解析不到 0.1 毫秒。
-第一次压测（另一台运行器，旧实现）：50 个并发时 15.2 题/秒、p95 5.0 秒，比上表的"前"好不少——同样的代码在不同运行器上差到 1.7 倍，所以前后对比只用同一次运行里的两组。
+130–4,229 requests per level, all HTTP 200. The model segment is fixed at 804–821 ms, validation 2–7 ms, parsing under 0.1 ms.
+The first load test (another runner, old implementation): at 50 concurrent users 15.2 questions/s and p95 5.0 s, a good deal better than "before" in the table above — the same code differs by up to 1.7 times between runners, so the before/after comparison uses only the two groups of the same run.
 
-![压测曲线](../docs/img/v4a-load.png)
+![Load-test curves](../docs/img/v4a-load.png)
 
-![单次请求耗时分解](../docs/img/v4a-request-breakdown.png)
+![Latency breakdown of a single request](../docs/img/v4a-request-breakdown.png)
 
-**故障注入**
+**Fault injection**
 
-| 故障 | 注入方式 | 期望 | 观察到的 | 恢复 |
+| Fault | How it was injected | Expected | Observed | Recovery |
 |---|---|---|---|---|
-| 模型接口不回 | 替身接口接了请求不回（客户端超时 3 秒，2 次尝试）；另测 429、500 | 重试后明确报错，不挂起，无半成品 | 8 / 8 个请求 504 `model_timeout`，每个 8.07 秒（3 + 2 + 3）；429 → 503，500 → 502；库里无半成品 | 接口恢复后下一个请求即成功（0.05 秒），之后 323 个请求无错 |
-| 数据库断开 | Toxiproxy 停止转发约 24 秒 | 快速失败，恢复后自动重连 | 3,865 / 3,865 个请求 503 `database_unavailable`，最长 0.02 秒；`/healthz` 503 | 恢复转发后 0.04 秒内成功，不需要重启；之后 320 个请求无错 |
-| 入库中途断库 | 工作进程解析一份 10-K 时断 6 秒 | 任务重试成功，只入库一次 | 任务第 2 次尝试成功；1 个文档、298 块、块序号无重复、1 个任务 | 连接恢复后约 2 秒 |
-| 非法文件 | 空文件、超过大小上限、HTML 改名 .pdf、加密 PDF | 任务 failed 且有可读原因，不影响其他任务 | 前三种在上传时就拒绝（422 / 413 / 415，带原因，不产生任务）；加密 PDF 的任务 1 次尝试后 failed 并带原因；同时上传的正常文件入库成功 | — |
-| 工作进程被杀 | 解析一份 4.9 MB 的 10-K 时 SIGKILL（任务时限 20 秒） | 任务被重新领取，只入库一次 | 被杀后任务仍显示运行中、文档 0 块；重启后第 2 次尝试成功；1 个文档、344 块、无重复 | 从被杀到成功 25.2 秒（其中 20 秒是时限） |
+| Model API does not reply | the stand-in API accepts the request and does not reply (client timeout 3 s, 2 attempts); 429 and 500 also tested | a clear error after retrying, no hang, nothing half-finished | 8 / 8 requests 504 `model_timeout`, 8.07 s each (3 + 2 + 3); 429 → 503, 500 → 502; nothing half-finished in the database | the next request after the API recovers succeeds at once (0.05 s), then 323 requests with no error |
+| Database disconnect | Toxiproxy stops forwarding for about 24 s | fail fast, reconnect automatically on recovery | 3,865 / 3,865 requests 503 `database_unavailable`, longest 0.02 s; `/healthz` 503 | success within 0.04 s of forwarding resuming, no restart needed; then 320 requests with no error |
+| Database cut in the middle of ingest | cut for 6 s while the worker parses a 10-K | the job is retried successfully and ingested once only | the job succeeds on attempt 2; 1 document, 298 chunks, no duplicate chunk numbers, 1 job | about 2 s after the connection comes back |
+| Invalid file | empty file, over the size limit, HTML renamed .pdf, encrypted PDF | the job is failed with a readable reason and other jobs are unaffected | the first three are rejected at upload (422 / 413 / 415, with a reason, no job created); the encrypted PDF's job is failed after 1 attempt, with a reason; a normal file uploaded at the same time is ingested successfully | — |
+| Worker killed | SIGKILL while parsing a 4.9 MB 10-K (job time limit 20 s) | the job is claimed again and ingested once only | after the kill the job still shows as running and the document has 0 chunks; after restart attempt 2 succeeds; 1 document, 344 chunks, no duplicates | 25.2 s from the kill to success (of which 20 s is the time limit) |
 
-注入前后各有一段稳定提问作对照：注入前 334 个请求无错，全部结束后 317 个请求无错。
+A stretch of steady questions before and after the injections serves as a control: 334 requests with no error before, 317 requests with no error after everything finished.
 
-**怎么读这些数字**
+**How to read these figures**
 
-1. **经服务跑的不是验收过的那套配置。**整套容器默认是关键词检索加桩模型；V3 验收的是混合检索（需要向量）加 Claude Haiku 5.5。两者共用同一条流程和同一个验证器，
-   V4-6 说明服务这一层不改变答案，但"服务 + 向量 + 真实模型"这条完整路径没有跑过。补上它需要一次真实模型冒烟（20 题约 $0.07），列在第 7 节的决策事项里。
-2. **压测量的是服务自身的开销。**模型被换成固定 0.8 秒的桩；真实模型每题 5–8 秒、有限流，那时瓶颈在模型一侧，本表的吞吐不能当作真实服务的容量。
-3. **机器很小，压测脚本与服务同机。**2 核的运行器上压测脚本自己也占 CPU；不同运行器之间差到 1.7 倍。数字只在同一次运行内可比。
-4. **故障注入各只跑了一次**，行为符合预期，但没有重复次数，谈不上恢复时间的分布。
-5. **非法文件的处理比原方案早一步**：四种里三种在上传时拒绝而不是变成失败的任务。这是有意的，但与原方案的表述不同。
+1. **What ran through the service is not the accepted configuration.** The full set of containers defaults to keyword retrieval plus the stub model; what V3 accepted is hybrid retrieval (which needs vectors) plus Claude Haiku 5.5. The two share the same pipeline and the same validator,
+   and V4-6 shows that the service layer does not change answers, but the complete path "service + vectors + real model" has not been run. Closing this needs one real-model smoke (20 questions, about $0.07), listed among the decision items in section 7.
+2. **The load test measures the service's own overhead.** The model is replaced by a stub fixed at 0.8 s; the real model takes 5–8 s per question and is rate-limited, at which point the bottleneck is on the model side, so the throughput in this table cannot be taken as the capacity of the real service.
+3. **The machine is small and the load script shares it with the service.** On a 2-core runner the load script itself uses CPU; runners differ by up to 1.7 times. Figures are comparable only within the same run.
+4. **Each fault was injected once only**; the behaviour was as expected, but with no repeats nothing can be said about the distribution of recovery time.
+5. **Invalid files are handled one step earlier than in the original plan**: three of the four kinds are rejected at upload instead of becoming failed jobs. This is deliberate, but it differs from the wording of the original plan.
 
-## 6. 验证与复现
+## 6. Verification and reproduction
 
 ```bash
-# 服务核心的测试（开发机，本地 PostgreSQL 16）：372 通过，5 跳过（需要 FastAPI / pgvector / langgraph；CI 上全部运行，运行 45515835108 是 385 通过，之后又加了 1 个）
+# Service-core tests (development machine, local PostgreSQL 16): 372 passed, 5 skipped (they need FastAPI / pgvector / langgraph; all run in CI, run 45515835108 has 385 passed, and 1 more was added afterwards)
 bash scripts/dev_db.sh
 FRA_TEST_DATABASE_URL=postgresql://fra:fra@127.0.0.1:5432/fra python -m pytest -q
 
-# 整套服务（需要 Docker）
+# The whole service (needs Docker)
 docker compose up -d --build --wait
-python scripts/e2e_http.py --base http://127.0.0.1:8000 --key local-dev-key        # V4-1、V4-2、V4-7
-python loadtest/seed.py --raw <corpus-raw 分支的检出目录> --tickers PEP VZ --limit 8
+python scripts/e2e_http.py --base http://127.0.0.1:8000 --key local-dev-key        # V4-1, V4-2, V4-7
+python loadtest/seed.py --raw <checkout of the corpus-raw branch> --tickers PEP VZ --limit 8
 python scripts/api_smoke.py --tickers PEP VZ --n 20                                 # V4-6
 
-# 压测与故障注入：改 runs/service/request.json 推到 dev，由 service-run 工作流执行；本地等价命令
+# Load test and fault injection: change runs/service/request.json and push to dev, executed by the service-run workflow; local equivalents
 python loadtest/drive.py --request runs/service/load-request-5c98b79.json --raw <corpus-raw> --out out/
 python loadtest/faults.py --raw <corpus-raw> --out out/
-python loadtest/plot.py <ci-results>/v4-load/20261124T235707Z_5c98b79/              # README 的两张图
+python loadtest/plot.py <ci-results>/v4-load/20261124T235707Z_5c98b79/              # the README's two charts
 
-# BM25 新旧实现切换
+# Switching between the old and new BM25 implementations
 FRA_BM25=unnest | terms
 ```
 
-接口：`POST /v1/documents`（multipart：file、company、ticker、form_type、fiscal_year，可选 fiscal_period、report_date、doc_key、source_url、aliases；可选 `Idempotency-Key`）→ 202 和 job；
-`GET /v1/jobs/{id}`；`POST /v1/questions`（`{"question": …, "orchestration": "fixed" | "agent"}`）；`GET /v1/answers/{id}`；`GET /v1/eval-runs`；`GET /healthz`。
-除 `/healthz` 外都要 API key（`Authorization: Bearer …` 或 `X-API-Key`）。环境变量见 `app/service/runtime.py` 开头。
+API: `POST /v1/documents` (multipart: file, company, ticker, form_type, fiscal_year, optional fiscal_period, report_date, doc_key, source_url, aliases; optional `Idempotency-Key`) → 202 and a job;
+`GET /v1/jobs/{id}`; `POST /v1/questions` (`{"question": …, "orchestration": "fixed" | "agent"}`); `GET /v1/answers/{id}`; `GET /v1/eval-runs`; `GET /healthz`.
+All except `/healthz` need an API key (`Authorization: Bearer …` or `X-API-Key`). Environment variables are at the top of `app/service/runtime.py`.
 
-代表性失败案例（都是注入出来的，原始记录在 `v4a-faults.json` 和同目录的 `logs_tail.txt`）：模型不回 → 8.07 秒后 504；断库 → 0.02 秒内 503；加密 PDF → 任务 failed。
+Representative failure cases (all injected; the raw records are in `v4a-faults.json` and `logs_tail.txt` in the same directory): model does not reply → 504 after 8.07 s; database cut → 503 within 0.02 s; encrypted PDF → job failed.
 
-## 7. 限制与下一步
+## 7. Limits and next steps
 
-**遗留缺陷与技术债**
+**Remaining defects and technical debt**
 
-- 并发超过 40 时请求在线程池外排队（50 个并发时处理耗时均值 0.96 秒，客户端看到的 p50 是 1.39 秒）；每个请求新建一个数据库连接，没有连接池。优化后这是下一个瓶颈，没有处理。
-- 任务超过时限但进程其实还活着时，另一个进程会开始同一份文件；迟到的那个收尾会被忽略，但两个进程同时写同一份文件的块没有测过。
-- 超时回收靠工作进程的循环或有人查询任务状态来触发；所有工作进程都停着时不会回收。
-- 真实模型模式下，检索词改写的结果缓存在进程内存里，没有上限。
-- 上传文件整个读进内存（上限 50 MB）；没有按用户的调用上限（A8 要求，属 V4b）。
-- OpenTelemetry 没有配置 SDK 和导出器。
-- `chunk_terms` 占的空间是块表的四倍多；没有试过去掉其中一个索引。
-- V3 报告里列的缺陷都还在（引用写到相邻块、两问式题目的结论句、速动比率口径等）。
+- Above 40 concurrent users requests queue outside the thread pool (at 50 concurrent users the mean handling time is 0.96 s while the client sees a p50 of 1.39 s); every request opens a new database connection and there is no connection pool. After the optimisation this is the next bottleneck; it has not been dealt with.
+- When a job exceeds its time limit but its process is in fact still alive, another process starts on the same file; the latecomer's finish is ignored, but two processes writing the chunks of the same file at once has not been tested.
+- Reaping on timeout is triggered by a worker's loop or by someone querying the job's status; nothing is reaped while all workers are stopped.
+- In real-model mode the results of search-term rewriting are cached in process memory with no upper bound.
+- An uploaded file is read into memory whole (limit 50 MB); there is no per-user call cap (required by A8, part of V4b).
+- OpenTelemetry has no SDK or exporter configured.
+- `chunk_terms` takes more than four times the space of the chunk table; dropping one of its indexes has not been tried.
+- The defects listed in the V3 report are all still there (citation pointing to a neighbouring chunk, the conclusion sentence of two-part questions, the definition of the quick ratio, and so on).
 
-**需要负责人决策的事项**（与 V3 汇报时提的三项相同，第 1 项的内容有补充）
+**Matters for the project lead to decide** (the same three as raised in the V3 report; item 1 has been filled out)
 
-1. **真实模型经服务跑一次**：(a) 20 题冒烟，把验收过的 V3 配置（向量 + Haiku 5.5）经接口跑通并与直接调用比较，约 $0.07；(b) 低并发压测（并发 1 和 5，各 2 分钟），约 $0.6–0.9。
-   全项目现在累计约 $5.04：只做 (a) 到约 $5.1；(a)(b) 都做到约 $5.7–6.0，贴近或略超 $6 的估算。
-2. **线上部署**（R8.1）：需要云主机或托管平台账号，费用和凭据都要负责人提供；或者决定不上线，以 `docker compose` 加 CI 验证作为交付。
-3. **5–10 人两周试用**（R8.3、R8.4）：需要负责人找人，依赖第 2 项。
+1. **One run of the real model through the service**: (a) 20-question smoke, running the accepted V3 configuration (vectors + Haiku 5.5) through the API and comparing with direct calls, about $0.07; (b) low-concurrency load test (concurrency 1 and 5, 2 minutes each), about $0.6–0.9.
+   The whole project now stands at about $5.04: with (a) only, about $5.1; with both (a) and (b), about $5.7–6.0, close to or slightly above the $6 estimate.
+2. **Online deployment** (R8.1): needs a cloud host or a hosted-platform account, with both the money and the credentials provided by the project lead; or a decision not to go online and to deliver with `docker compose` plus CI verification.
+3. **A two-week trial with 5–10 people** (R8.3, R8.4): the project lead needs to find them; depends on item 2.
 
-**下一步**（不依赖上述决策的）：连接池与线程池设置，并再测一次；验证器对"引用写到相邻块"的处理（V3 遗留）；整个项目对照需求清单的逐项核验。
+**Next steps** (those that do not depend on the decisions above): connection-pool and thread-pool settings, and another measurement; the validator's handling of "citation points to a neighbouring chunk" (left over from V3); the item-by-item check of the whole project against the requirement list.
 
-## 8. 补充：真实模型经服务运行（2026-11-25，负责人批准的 V4b 第 1 项 a、b）
+## 8. Addition: the real model run through the service (2026-11-25, V4b item 1 a and b, approved by the project lead)
 
-运行：`ci-results` 分支 `v4-real/20261125T003906Z_69a2335/`（代码 `69a2335`）。整套容器以 `FRA_LLM=anthropic`、`FRA_EMBEDDER=fastembed` 启动，
-配置就是 V3 验收的 `v3-fixed-k20-haiku55`（混合检索、模型改写检索词、主表置顶、跨文件规则、Claude Haiku 5.5、提示词 v0.5、验证开、提示缓存开）。
-经接口上传 PepsiCo、Verizon、AMD 的 21 份文件，工作进程解析并写入向量（4,503 块，全部取自评估运行留下的向量缓存，11 秒；没有缓存时需要现算）。
+Run: `ci-results` branch `v4-real/20261125T003906Z_69a2335/` (code `69a2335`). The full set of containers was started with `FRA_LLM=anthropic` and `FRA_EMBEDDER=fastembed`,
+and the configuration is the `v3-fixed-k20-haiku55` that V3 accepted (hybrid retrieval, search terms rewritten by the model, primary statements placed first, cross-filing rules, Claude Haiku 5.5, prompt v0.5, validation on, prompt caching on).
+21 filings of PepsiCo, Verizon and AMD were uploaded through the API, and the worker parsed them and wrote the vectors (4,503 chunks, all taken from the vector cache left by evaluation runs, 11 s; without the cache they would have to be computed).
 
-**(a) 20 题冒烟（逐题经 `POST /v1/questions`）**
+**(a) 20-question smoke (each question through `POST /v1/questions`)**
 
-| 指标 | 口径 | 基线（同一配置直接调用） | 经服务 |
+| Metric | Definition | Baseline (the same configuration called directly) | Through the service |
 |---|---|---|---|
-| 正确 | 9 道多文档题、8 道自写计算题按关键数值自动判并人工看排序和方向；3 道事实题人工判 | 20 / 20（`v3-postfix`、`v3-regress-v2` 两次评估运行） | **20 / 20** |
-| HTTP 200 / 作答 | | — | 20 / 20，全部 answered |
-| 费用 | 20 题合计 | $0.067 | $0.068（每题 $0.0034） |
-| 每题耗时 | 客户端计时 | 2.1–13.5 秒 | 1.9–10.2 秒，中位 5.7 秒 |
+| Correct | 9 multi-document questions and 8 self-written calculation questions graded automatically on the key values, with ranking and direction checked by hand; 3 fact questions graded by hand | 20 / 20 (the two evaluation runs `v3-postfix` and `v3-regress-v2`) | **20 / 20** |
+| HTTP 200 / answered | | — | 20 / 20, all answered |
+| Cost | total for the 20 questions | $0.067 | $0.068 ($0.0034 per question) |
+| Latency per question | timed at the client | 2.1–13.5 s | 1.9–10.2 s, median 5.7 s |
 
-库里记录的配置名是 `v3-fixed-k20-haiku55`、向量模型 `BAAI/bge-small-en-v1.5`；带计算的 16 题都是 3 次模型调用加 1 次工具调用，分段计时齐全。
-评分文件 `eval/grades/v4-real-smoke_20261125T003906Z_v3-fixed-k20-haiku55.json`。这 20 题都跑过，属开发用途；题目偏容易的限制与 V3 相同。
-两条路径各自调用模型，回复不是同一批，所以比的是对错，不是逐字相同（逐字相同由第 5 节 V4-6 的桩模型比较负责）。
+The configuration name recorded in the database is `v3-fixed-k20-haiku55` and the embedding model `BAAI/bge-small-en-v1.5`; the 16 questions with a calculation each took 3 model calls plus 1 tool call, and the segment timing is complete.
+Grade file `eval/grades/v4-real-smoke_20261125T003906Z_v3-fixed-k20-haiku55.json`. All 20 questions have been run before, so this is development use; the limit that the questions are on the easy side is the same as in V3.
+The two paths each call the model and the replies are not the same batch, so what is compared is right or wrong, not word-for-word identity (word-for-word identity is covered by the stub-model comparison of V4-6 in section 5).
 
-**(b) 压测（闭环，答案缓存关，30 题循环，每档 120 秒，请求总数上限 140）**
+**(b) Load test (closed loop, answer cache off, cycling 30 questions, 120 s per level, total request cap 140)**
 
-| 并发 | 请求 | 错误率 | 吞吐（题/秒） | p50 / p95 / 最大（秒） | 模型一段均值 | 检索均值 | 验证均值 |
+| Concurrency | Requests | Error rate | Throughput (questions/s) | p50 / p95 / max (s) | Mean model segment | Mean retrieval | Mean validation |
 |---|---|---|---|---|---|---|---|
-| 1 | 17 | 0 | 0.142 | 5.97 / 12.48 / 15.41 | 6.88 秒 | 164 毫秒 | 7 毫秒 |
-| 5 | 106 | 0 | 0.883 | 5.22 / 9.63 / 17.98 | 5.57 秒 | 203 毫秒 | 8 毫秒 |
+| 1 | 17 | 0 | 0.142 | 5.97 / 12.48 / 15.41 | 6.88 s | 164 ms | 7 ms |
+| 5 | 106 | 0 | 0.883 | 5.22 / 9.63 / 17.98 | 5.57 s | 203 ms | 8 ms |
 
-- 123 个请求全部 HTTP 200、全部 answered，没有遇到限流。
-- **每次成功回答的成本**（原方案口径：模型费用 ÷ 通过验证的 answered 数）：$0.175 ÷ 123 = **$0.0014**。比冒烟的 $0.0034 低，是因为 30 道题循环、同一题几分钟内重复出现，
-  共用的上下文按缓存价计费：按 token 数不计缓存估算是每题 $0.0039，实际 $0.0014。真实使用里问题不重复，应按 $0.003–0.004 估。
-- 时间的 97% 在模型调用；服务自身（检索加验证）约 0.2 秒。向量检索加改写检索词后，检索一段是关键词配置的十几倍（164 毫秒对 11 毫秒），但在模型面前仍然很小。
-- 并发 5 的吞吐是并发 1 的 6.2 倍（大于 5 倍）：并发 5 那一档缓存命中更多，单次调用更快。
+- All 123 requests returned HTTP 200 and were answered; no rate limiting was met.
+- **Cost per successful answer** (the original plan's definition: model cost ÷ number of answered results that passed validation): $0.175 ÷ 123 = **$0.0014**. It is lower than the smoke's $0.0034 because the 30 questions cycle and the same question recurs within minutes,
+  so the shared context is billed at the cache price: estimated from token counts without the cache it is $0.0039 per question, and the actual figure is $0.0014. In real use questions do not repeat, and $0.003–0.004 should be assumed.
+- 97% of the time is in model calls; the service itself (retrieval plus validation) takes about 0.2 s. With vector retrieval and search-term rewriting the retrieval segment is more than ten times that of the keyword configuration (164 ms versus 11 ms), but it is still small next to the model.
+- Throughput at concurrency 5 is 6.2 times that at concurrency 1 (more than 5 times): the concurrency-5 level had more cache hits, so single calls were faster.
 
-**费用**：本次运行 $0.243（冒烟 $0.068，压测 $0.175；预估 $0.67–0.97，实际低是因为上面说的缓存）。全项目累计约 **$5.28**。
+**Cost**: this run $0.243 (smoke $0.068, load test $0.175; the estimate was $0.67–0.97, and the actual figure is lower because of the caching described above). About **$5.28** for the whole project so far.
 
-**限制**：只跑了一次；并发最高 5、每档 2 分钟，样本 17 和 106 个，p95 只能看量级；没有测到限流出现的并发；压测里的回答没有判对错（只看状态）。
-Agent 编排没有经服务用真实模型跑。
+**Limits**: run once only; concurrency at most 5 and 2 minutes per level, samples of 17 and 106, so p95 shows only the order of magnitude; the concurrency at which rate limiting appears was not reached; the answers in the load test were not graded right or wrong (only the status was looked at).
+The Agent orchestration has not been run through the service with the real model.
 
-**对前文结论的更新**：第 2 节"验收过的 V3 配置还没有经服务跑过"、第 5 节"怎么读"第 1 点、R7.1 "真实模型一组没做"——现已完成，结果如上。
-第 7 节决策事项第 1 项已办结；第 2 项（线上部署）负责人还在考虑，第 3 项（试用）依赖第 2 项。
+**Update to the conclusions above**: section 2 "the accepted V3 configuration has not been run through the service yet", point 1 of "How to read these figures" in section 5, and R7.1 "the real-model group was not done" — now done, with the results above.
+Decision item 1 of section 7 is closed; item 2 (online deployment) is still being considered by the project lead, and item 3 (the trial) depends on item 2.
