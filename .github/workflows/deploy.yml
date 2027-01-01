@@ -1,0 +1,116 @@
+name: deploy
+# The public demo on Azure (infra/README.md).  Started by hand.  The first run parses and embeds the
+# 70 filings of corpus/v1.json, which takes one to three hours; later runs find them in the database.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+env:
+  PG_IMAGE: pgvector/pgvector:pg16
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      image: ${{ steps.name.outputs.image }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: name
+        run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_SHA::12}" >> "$GITHUB_OUTPUT"
+      - run: echo "$TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+        env:
+          TOKEN: ${{ github.token }}
+      - run: |
+          docker build --build-arg EXTRA_PIP="fastembed>=0.4" -t "${{ steps.name.outputs.image }}" \
+            --label "org.opencontainers.image.source=https://github.com/${{ github.repository }}" .
+          docker push "${{ steps.name.outputs.image }}"
+
+  deploy:
+    needs: image
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    environment:
+      name: production
+      url: ${{ steps.app.outputs.url }}
+    env:
+      GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      IMAGE: ${{ needs.image.outputs.image }}
+      DATABASE_PASSWORD: ${{ secrets.DATABASE_PASSWORD }}
+      OWNER_KEY: ${{ secrets.OWNER_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: settings are complete
+        run: |
+          for n in GROUP DATABASE_PASSWORD OWNER_KEY ANTHROPIC_API_KEY; do
+            [ -n "${!n}" ] || { echo "::error::$n is not set (infra/README.md, step 2)"; missing=1; }
+          done
+          [[ "$DATABASE_PASSWORD" =~ ^[A-Za-z0-9]+$ ]] || { echo "::error::DATABASE_PASSWORD must be letters and digits (it goes into a URL)"; missing=1; }
+          [ -z "${missing:-}" ]
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: database
+        run: |
+          az deployment group create -g "$GROUP" -n database -f infra/main.bicep -o none \
+            -p deployApp=false databasePassword="$DATABASE_PASSWORD" ownerKey="$OWNER_KEY"
+          q() { az deployment group show -g "$GROUP" -n database --query "properties.outputs.$1.value" -o tsv; }
+          echo "PG_SERVER=$(q server)" >> "$GITHUB_ENV"
+          echo "PG_HOST=$(q host)" >> "$GITHUB_ENV"
+      - name: let this runner reach the database, for the length of this job
+        run: |
+          ip=$(curl -fsS https://api.ipify.org)
+          az postgres flexible-server firewall-rule create -g "$GROUP" -n "$PG_SERVER" -r deploy-runner \
+            --start-ip-address "$ip" --end-ip-address "$ip" -o none
+      - name: are the filings there already
+        run: |
+          export PGPASSWORD="$DATABASE_PASSWORD"
+          echo "PGPASSWORD=$PGPASSWORD" >> "$GITHUB_ENV"
+          echo "AZ_DB=host=$PG_HOST user=fra dbname=fra sslmode=require" >> "$GITHUB_ENV"
+          az_db="host=$PG_HOST user=fra dbname=fra sslmode=require"
+          n=$(docker run --rm -e PGPASSWORD $PG_IMAGE psql "$az_db" -Atc "SELECT to_regclass('public.documents') IS NOT NULL")
+          if [ "$n" = t ]; then
+            n=$(docker run --rm -e PGPASSWORD $PG_IMAGE psql "$az_db" -Atc "SELECT count(*) FROM documents WHERE status = 'ready'")
+          else n=empty; fi
+          echo "documents: $n"; echo "DOCUMENTS=$n" >> "$GITHUB_ENV"
+      - name: build the filings database on the runner (first deployment only)
+        if: env.DOCUMENTS == 'empty'
+        run: |
+          # the same image that will serve them, so that the stored vectors and the queries come from one model version
+          docker run -d --name seed-db --network host -e POSTGRES_USER=fra -e POSTGRES_PASSWORD=fra -e POSTGRES_DB=fra $PG_IMAGE
+          for _ in $(seq 30); do docker exec seed-db pg_isready -h 127.0.0.1 -U fra -d fra && break; sleep 2; done
+          git clone --quiet --depth 1 --branch corpus-raw "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/corpus-raw"
+          docker run --rm --network host -v "$RUNNER_TEMP/corpus-raw:/corpus-raw:ro" \
+            -e FRA_DATABASE_URL=postgresql://fra:fra@127.0.0.1:5432/fra "$IMAGE" bash -ec '
+              python scripts/fetch_corpus.py --manifest corpus/v1.json --out /tmp/raw --edgar-cache /corpus-raw | tail -3
+              python scripts/ingest_corpus.py --manifest corpus/v1.json --raw /tmp/raw | tail -3
+              python scripts/embed_corpus.py'
+      - name: copy it to Azure in one transaction
+        if: env.DOCUMENTS == 'empty'
+        run: |
+          docker exec seed-db pg_dump -h 127.0.0.1 -U fra -d fra -Fc --no-owner --no-privileges --no-comments > filings.dump
+          ls -lh filings.dump
+          docker run --rm -i -e PGPASSWORD $PG_IMAGE pg_restore --no-owner --no-privileges --single-transaction --exit-on-error \
+            -d "$AZ_DB" < filings.dump
+          docker run --rm -e PGPASSWORD $PG_IMAGE psql "$AZ_DB" -c "ANALYZE" \
+            -c "SELECT count(*) AS chunks, count(embedding) AS with_vector FROM chunks"
+      - name: application
+        id: app
+        run: |
+          az deployment group create -g "$GROUP" -n app -f infra/main.bicep -o none \
+            -p image="$IMAGE" registryUsername="${{ github.actor }}" registryPassword="${{ secrets.GHCR_READ_TOKEN }}" \
+               databasePassword="$DATABASE_PASSWORD" anthropicApiKey="$ANTHROPIC_API_KEY" ownerKey="$OWNER_KEY"
+          url=$(az deployment group show -g "$GROUP" -n app --query properties.outputs.url.value -o tsv)
+          echo "url=$url" >> "$GITHUB_OUTPUT"; echo "$url" >> "$GITHUB_STEP_SUMMARY"
+      - name: it answers, with a citation (one paid question, about 0.004 USD)
+        run: python scripts/check_deployment.py "${{ steps.app.outputs.url }}"
+      - name: close the database to this runner
+        if: always() && env.PG_SERVER != ''
+        run: az postgres flexible-server firewall-rule delete -g "$GROUP" -n "$PG_SERVER" -r deploy-runner --yes -o none

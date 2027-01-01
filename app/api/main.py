@@ -1,4 +1,5 @@
-"""The six endpoints of plan A6.
+"""The six endpoints of plan A6, four read-only ones for the web interface and the MCP server, and the
+interface itself.
 
     POST /v1/documents     multipart: file + company, ticker, form_type, fiscal_year[, fiscal_period,
                            report_date, doc_key, source_url, aliases]; optional Idempotency-Key header -> 202 + job
@@ -8,6 +9,14 @@
     GET  /v1/answers/{id}  a stored answer
     GET  /v1/eval-runs     evaluation runs recorded in this database
     GET  /healthz          liveness, including the database
+    GET  /v1/config        what this deployment allows (no key needed)
+    GET  /v1/documents     the filings that can be asked about
+    GET  /v1/passages/{id} the passage a citation points to
+    POST /v1/search        {"query": ..., "limit": 1-20} -> passages; no model call
+    GET  /                 the web interface, when it has been built (web/)
+
+With FRA_PUBLIC_DEMO=1, asking, searching and reading filings work without a key, under the limits
+of app/service/demo.py.  Uploads, jobs, stored answers and evaluation runs always need one.
 
 Every response carries X-Request-ID (taken from the request when it sends one); the same id is
 written to the log lines of the request, stored with the job or the answer it creates, and bound
@@ -23,17 +32,19 @@ from __future__ import annotations
 import hmac
 import time
 import uuid
-from typing import Any, Callable, Iterator
+from contextlib import asynccontextmanager
+from typing import Any, AsyncIterator, Callable, Iterator
 
 from fastapi import Depends, FastAPI, File, Form, Header, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.db.client import Database, DatabaseError
 from app.db.client import connect as default_connect
-from app.service import jobs, questions, uploads
+from app.service import demo, jobs, library, questions, uploads
 from app.service.log import bind, current, log
 from app.service.questions import ORCHESTRATIONS, QuestionRejected, Runtime
 from app.service.runtime import Settings, make_runtimes
@@ -41,8 +52,8 @@ from app.service.uploads import MAX_UPLOAD_BYTES, UploadRejected
 
 
 class ApiError(Exception):
-    def __init__(self, status: int, code: str, message: str):
-        self.status, self.code, self.message = status, code, message
+    def __init__(self, status: int, code: str, message: str, headers: dict[str, str] | None = None):
+        self.status, self.code, self.message, self.headers = status, code, message, headers
 
 
 class QuestionIn(BaseModel):
@@ -50,8 +61,18 @@ class QuestionIn(BaseModel):
     orchestration: str = "fixed"
 
 
-def _error(status: int, code: str, message: str) -> JSONResponse:
-    return JSONResponse(status_code=status,
+class SearchIn(BaseModel):
+    query: str = Field(min_length=1, max_length=4000)
+    limit: int = Field(default=8, ge=1, le=20)
+
+
+SECURITY_HEADERS = {
+    "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+    "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer"}
+
+
+def _error(status: int, code: str, message: str, headers: dict[str, str] | None = None) -> JSONResponse:
+    return JSONResponse(status_code=status, headers=headers,
                         content={"error": {"code": code, "message": message}, "request_id": current("request_id")})
 
 
@@ -59,7 +80,21 @@ def create_app(settings: Settings | None = None, *, runtimes: dict[str, Runtime]
                connect: Callable[[str], Database] = default_connect) -> FastAPI:
     settings = settings or Settings.from_env()
     runtimes = runtimes or make_runtimes(settings)
-    app = FastAPI(title="Financial Research Assistant", version="0.4.0")
+    pool = None
+    if settings.db_pool > 0 and connect is default_connect:
+        from app.db.pool import Pool
+        pool = Pool(settings.database_url, settings.db_pool)
+    limiter = demo.RateLimiter(settings.public_rate)
+    if settings.public_demo:
+        demo.require_price(getattr(runtimes["fixed"].llm, "model", ""))
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+        yield
+        if pool is not None:
+            pool.close()
+
+    app = FastAPI(title="Financial Research Assistant", version="0.5.0", lifespan=lifespan)
     app.state.settings, app.state.runtimes = settings, runtimes
     if not settings.api_keys:
         log("auth_disabled", note="FRA_API_KEYS is not set: every request is accepted")
@@ -76,6 +111,8 @@ def create_app(settings: Settings | None = None, *, runtimes: dict[str, Runtime]
                 log("unhandled_error", error=f"{type(exc).__name__}: {exc}", path=request.url.path)
                 response = _error(500, "internal_error", "the request could not be completed")
             response.headers["X-Request-ID"] = rid
+            if not request.url.path.startswith(("/docs", "/redoc")):       # FastAPI's docs load scripts from a CDN
+                response.headers.update(SECURITY_HEADERS)
             log("request", method=request.method, path=request.url.path, status=response.status_code,
                 ms=int((time.perf_counter() - t0) * 1000), user=getattr(request.state, "user", None))
             return response
@@ -83,7 +120,7 @@ def create_app(settings: Settings | None = None, *, runtimes: dict[str, Runtime]
     # ------------------------------------------------------------------ errors, all in one shape
     @app.exception_handler(ApiError)
     async def api_error(_: Request, exc: ApiError) -> JSONResponse:
-        return _error(exc.status, exc.code, exc.message)
+        return _error(exc.status, exc.code, exc.message, exc.headers)
 
     @app.exception_handler(UploadRejected)
     async def upload_rejected(_: Request, exc: UploadRejected) -> JSONResponse:
@@ -122,9 +159,30 @@ def create_app(settings: Settings | None = None, *, runtimes: dict[str, Runtime]
                 return name
         raise ApiError(401, "unauthorized", "a valid API key is required (Authorization: Bearer ... or X-API-Key)")
 
+    def visitor(request: Request, authorization: str | None = Header(default=None),
+                x_api_key: str | None = Header(default=None)) -> str:
+        """A key's user, or anyone when the demo is public.  A wrong key is refused, not downgraded."""
+        if settings.public_demo and not authorization and not x_api_key:
+            request.state.user = demo.PUBLIC
+            return demo.PUBLIC
+        return user(request, authorization, x_api_key)
+
+    def limited(request: Request, who: str = Depends(visitor)) -> str:
+        if who == demo.PUBLIC:
+            address = demo.client_address(request.client.host if request.client else None,
+                                          request.headers.get("x-forwarded-for"), settings.proxy_hops)
+            wait = limiter.check(address)
+            if wait:
+                raise ApiError(429, "rate_limited", f"at most {settings.public_rate} requests a minute; "
+                               f"try again in {int(wait) + 1} s", {"Retry-After": str(int(wait) + 1)})
+        return who
+
+    def open_db() -> Database:
+        return pool.database() if pool is not None else connect(settings.database_url)
+
     def db() -> Iterator[Database]:
         try:
-            conn = connect(settings.database_url)
+            conn = open_db()
         except Exception as exc:                      # the driver's own error types are not ours to import here
             raise DatabaseError(f"connect failed: {type(exc).__name__}: {exc}") from exc
         try:
@@ -147,7 +205,7 @@ def create_app(settings: Settings | None = None, *, runtimes: dict[str, Runtime]
     @app.get("/healthz")
     def healthz() -> JSONResponse:
         try:
-            conn = connect(settings.database_url)
+            conn = open_db()
             try:
                 conn.query("SELECT 1 AS ok")
             finally:
@@ -191,11 +249,13 @@ def create_app(settings: Settings | None = None, *, runtimes: dict[str, Runtime]
         return job.public()
 
     @app.post("/v1/questions")
-    def post_question(body: QuestionIn, who: str = Depends(user), conn: Database = Depends(db)) -> JSONResponse:
+    def post_question(body: QuestionIn, who: str = Depends(limited), conn: Database = Depends(db)) -> JSONResponse:
         if body.orchestration not in ORCHESTRATIONS:
             raise ApiError(422, "invalid_orchestration", f"orchestration must be one of {', '.join(ORCHESTRATIONS)}")
+        budget = (lambda: demo.require_budget(conn, settings.public_budget_usd)) if who == demo.PUBLIC else None
         with bind(user=who):
-            served = guarded(lambda: questions.ask(conn, runtimes[body.orchestration], body.question))
+            served = guarded(lambda: questions.ask(conn, runtimes[body.orchestration], body.question, asked_by=who,
+                                                   before_model=budget))
         return JSONResponse(status_code=served.http_status, content=served.body,
                             headers={"X-Answer-ID": str(served.answer_id),
                                      "Server-Timing": ", ".join(f"{k};dur={v}" for k, v in served.timing.items())})
@@ -210,5 +270,31 @@ def create_app(settings: Settings | None = None, *, runtimes: dict[str, Runtime]
     @app.get("/v1/eval-runs")
     def get_eval_runs(limit: int = 50, who: str = Depends(user), conn: Database = Depends(db)) -> dict[str, Any]:
         return {"eval_runs": guarded(lambda: questions.list_eval_runs(conn, limit))}
+
+    @app.get("/v1/config")
+    def get_config() -> dict[str, Any]:
+        fixed = runtimes["fixed"]
+        return {"key_required": bool(settings.api_keys) and not settings.public_demo, "public_demo": settings.public_demo,
+                "model": getattr(fixed.llm, "model", "unknown"), "retrieval": fixed.config.search.mode,
+                "orchestrations": list(ORCHESTRATIONS), "max_question_chars": questions.MAX_QUESTION_CHARS,
+                "requests_per_minute": settings.public_rate if settings.public_demo else None}
+
+    @app.get("/v1/documents")
+    def get_documents(who: str = Depends(visitor), conn: Database = Depends(db)) -> dict[str, Any]:
+        return {"documents": guarded(lambda: library.list_documents(conn))}
+
+    @app.get("/v1/passages/{chunk_id}")
+    def get_passage(chunk_id: int, who: str = Depends(visitor), conn: Database = Depends(db)) -> dict[str, Any]:
+        found = guarded(lambda: library.get_passage(conn, chunk_id))
+        if found is None:
+            raise ApiError(404, "passage_not_found", f"there is no passage {chunk_id}")
+        return found
+
+    @app.post("/v1/search")
+    def post_search(body: SearchIn, who: str = Depends(limited), conn: Database = Depends(db)) -> dict[str, Any]:
+        return guarded(lambda: library.search_passages(conn, runtimes["fixed"], body.query, body.limit))
+
+    if settings.web_dir.is_dir():                   # last, so that it never hides an endpoint
+        app.mount("/", StaticFiles(directory=settings.web_dir, html=True), name="web")
 
     return app

@@ -59,6 +59,9 @@ def parse_queries(text: str) -> list[str]:
     return out[:MAX_QUERIES]
 
 
+MAX_CACHED = 5000
+
+
 class QueryExpander:
     """Calls the model once per distinct question and keeps the result.  A failed
     call or an unusable reply gives no extra queries: the search then runs on the
@@ -88,5 +91,7 @@ class QueryExpander:
             queries = []
         if not queries:
             self.failures += 1
+        if len(self.cache) >= MAX_CACHED:             # a long-running service sees unlimited distinct questions
+            self.cache.clear()
         self.cache[question] = queries
         return queries

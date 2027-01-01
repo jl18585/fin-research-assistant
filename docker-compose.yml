@@ -1,6 +1,6 @@
 # `docker compose up --build`: PostgreSQL with pgvector, the HTTP API and one ingest worker.
 #
-#   api     python -m app.api      applies the migrations, then serves on port 8000
+#   api     python -m app.api      applies the migrations, then serves the API and the web interface on port 8000
 #   worker  python -m app.worker   runs the ingest jobs the API queues
 #   smoke   (profile "smoke")      the V0 check: ingest a small filing, search, validate; then exits
 #
@@ -25,6 +25,11 @@ x-app-env: &app-env
   FRA_LLM_TIMEOUT_SECONDS: ${FRA_LLM_TIMEOUT_SECONDS:-120}
   FRA_LLM_MAX_ATTEMPTS: ${FRA_LLM_MAX_ATTEMPTS:-4}
   FRA_ANTHROPIC_URL: ${FRA_ANTHROPIC_URL:-}
+  FRA_DB_POOL: ${FRA_DB_POOL:-8}
+  FRA_PUBLIC_DEMO: ${FRA_PUBLIC_DEMO:-0}
+  FRA_PUBLIC_RATE: ${FRA_PUBLIC_RATE:-6}
+  FRA_PUBLIC_BUDGET_USD: ${FRA_PUBLIC_BUDGET_USD:-0.50}
+  FRA_PROXY_HOPS: ${FRA_PROXY_HOPS:-0}
   ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
 
 services:

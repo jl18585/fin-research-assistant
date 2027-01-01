@@ -12,6 +12,12 @@
     FRA_JOB_TIMEOUT_SECONDS time limit of an ingest job (default 600)
     FRA_JOB_MAX_ATTEMPTS    default 3
     FRA_LLM_TIMEOUT_SECONDS / FRA_LLM_MAX_ATTEMPTS   per model call (defaults 120 s, 4)
+    FRA_DB_POOL             connections the API shares; 0 (default) = one connection per request
+    FRA_PUBLIC_DEMO         1 = visitors without a key may ask and read filings (never upload); default 0
+    FRA_PUBLIC_RATE         questions and searches per minute and visitor (default 6)
+    FRA_PUBLIC_BUDGET_USD   what visitors' questions may cost per UTC day (default 0.50)
+    FRA_PROXY_HOPS          proxies in front of the API that append to X-Forwarded-For (default 0)
+    FRA_WEB_DIR             the built web interface (default web/dist; not served when missing)
     FRA_ANTHROPIC_URL       another messages endpoint (fault injection against a stand-in server)
 """
 
@@ -44,6 +50,12 @@ class Settings:
     job_max_attempts: int = 3
     stub_delay_ms: int = 0
     stub_fail: str | None = None
+    db_pool: int = 0
+    public_demo: bool = False
+    public_rate: int = 6
+    public_budget_usd: float = 0.50
+    proxy_hops: int = 0
+    web_dir: Path = Path("web/dist")
 
     @classmethod
     def from_env(cls, env: Mapping[str, str] | None = None) -> "Settings":
@@ -60,7 +72,10 @@ class Settings:
             pipeline=e.get("FRA_PIPELINE") or None, cache=e.get("FRA_CACHE", "1") != "0",
             job_timeout_seconds=int(e.get("FRA_JOB_TIMEOUT_SECONDS", "600")),
             job_max_attempts=int(e.get("FRA_JOB_MAX_ATTEMPTS", "3")),
-            stub_delay_ms=int(e.get("FRA_STUB_DELAY_MS", "0")), stub_fail=e.get("FRA_STUB_FAIL") or None)
+            stub_delay_ms=int(e.get("FRA_STUB_DELAY_MS", "0")), stub_fail=e.get("FRA_STUB_FAIL") or None,
+            db_pool=int(e.get("FRA_DB_POOL", "0")), public_demo=e.get("FRA_PUBLIC_DEMO", "0") == "1",
+            public_rate=int(e.get("FRA_PUBLIC_RATE", "6")), public_budget_usd=float(e.get("FRA_PUBLIC_BUDGET_USD", "0.50")),
+            proxy_hops=int(e.get("FRA_PROXY_HOPS", "0")), web_dir=Path(e.get("FRA_WEB_DIR", "web/dist")))
 
 
 def make_embedder(kind: str) -> Embedder | None:

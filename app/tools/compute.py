@@ -160,7 +160,7 @@ def _fn_avg(*xs: Decimal) -> Decimal:
 
 
 _FUNCTIONS: dict[str, Callable[..., Decimal]] = {
-    "abs": lambda x: abs(x),
+    "abs": lambda *xs: abs(*xs),
     "min": lambda *xs: min(xs),
     "max": lambda *xs: max(xs),
     "avg": _fn_avg,

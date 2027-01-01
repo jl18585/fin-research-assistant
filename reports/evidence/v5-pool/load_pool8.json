@@ -1,0 +1,98 @@
+{
+ "label": "pool8",
+ "base": "http://127.0.0.1:8028",
+ "cpus": 4,
+ "questions": 30,
+ "question_ids": [
+  "v1-fb-00735",
+  "v1-fb-00757",
+  "v1-fb-00859",
+  "v1-fb-00917",
+  "v1-fb-00995",
+  "v1-fb-01009",
+  "v1-fb-01198",
+  "v1-fb-01279",
+  "v1-fb-01328",
+  "v1-fb-02024",
+  "v1-fb-04980",
+  "v1-fb-00215",
+  "v1-fb-00216",
+  "v1-fb-00222",
+  "v1-fb-00563",
+  "v1-fb-00566",
+  "v1-fb-03620",
+  "v1-fb-04481",
+  "v2-c04",
+  "v2-c05",
+  "v2-c06",
+  "v2-c20",
+  "v2-c21",
+  "v2-c24",
+  "v2-c25",
+  "v2-c26",
+  "v2-t03",
+  "v2-t04",
+  "v2-t12",
+  "v2-t13"
+ ],
+ "warmup": {
+  "http": 200,
+  "status": "answered"
+ },
+ "levels": [
+  {
+   "users": 10,
+   "seconds": 20.5,
+   "requests": 222,
+   "ok": 222,
+   "error_rate": 0.0,
+   "errors": {},
+   "throughput_rps": 11.1,
+   "statuses": {
+    "answered": 222
+   },
+   "latency_s": {
+    "p50": 0.9302175045013428,
+    "p95": 0.9624105215072631,
+    "p99": 0.968036241531372,
+    "max": 0.9749300479888916,
+    "mean": 0.9208423683235237
+   },
+   "segments_mean_ms": {
+    "model": 816.1,
+    "parse": 0.0,
+    "retrieve": 34.5,
+    "total": 866.9,
+    "validate": 6.2
+   }
+  },
+  {
+   "users": 50,
+   "seconds": 21.1,
+   "requests": 831,
+   "ok": 831,
+   "error_rate": 0.0,
+   "errors": {},
+   "throughput_rps": 41.55,
+   "statuses": {
+    "answered": 831
+   },
+   "latency_s": {
+    "p50": 1.2291104793548584,
+    "p95": 1.5039539337158203,
+    "p99": 1.7025723218917848,
+    "max": 2.023404121398926,
+    "mean": 1.24417403802975
+   },
+   "segments_mean_ms": {
+    "model": 813.1,
+    "parse": 0.0,
+    "retrieve": 55.5,
+    "total": 899.2,
+    "validate": 5.6
+   }
+  }
+ ],
+ "requests_left_in_budget": null,
+ "peak_database_connections": 8
+}

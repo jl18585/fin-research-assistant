@@ -172,6 +172,13 @@ class PsycopgDatabase:
 
         self._conn = psycopg.connect(url, autocommit=True, row_factory=dict_row)
 
+    @classmethod
+    def wrap(cls, conn: Any) -> "PsycopgDatabase":
+        """Use an open connection (autocommit, dict rows) that somebody else owns and closes."""
+        db = cls.__new__(cls)
+        db._conn = conn
+        return db
+
     def query(self, sql: str, params: Mapping[str, Any] | None = None) -> list[dict[str, Any]]:
         with self._conn.cursor() as cur:
             cur.execute(sql, self._adapt(params))

@@ -129,7 +129,9 @@ def _sources(res: PipelineResult) -> list[dict[str, Any]]:
             for r in res.retrieved if str(r["chunk_id"]) in cited]
 
 
-def ask(db: Database, rt: Runtime, question: Any) -> Served:
+def ask(db: Database, rt: Runtime, question: Any, *, asked_by: str | None = None,
+        before_model: Callable[[], None] | None = None) -> Served:
+    """before_model runs after the cache lookup and before anything that costs money; it may raise."""
     t0 = time.perf_counter()
     q = check_question(question)
     request_id = current("request_id")
@@ -147,9 +149,9 @@ def ask(db: Database, rt: Runtime, question: Any) -> Served:
             total = int((time.perf_counter() - t0) * 1000)
             answer_id = int(db.query(
                 "INSERT INTO answers (question, answer_json, status, latency_ms, tokens_in, tokens_out, cost, request_id, "
-                "cache_key, served_from, corpus_version) VALUES (%(q)s::text, %(a)s::jsonb, %(s)s::text, %(l)s::int, 0, 0, 0, "
-                "%(rid)s::text, %(k)s::text, %(src)s::bigint, %(cv)s::text) RETURNING id",
-                {"q": q, "a": payload, "s": hit[0]["status"], "l": total, "rid": request_id, "k": key,
+                "cache_key, served_from, corpus_version, asked_by) VALUES (%(q)s::text, %(a)s::jsonb, %(s)s::text, %(l)s::int, 0, 0, 0, "
+                "%(rid)s::text, %(k)s::text, %(src)s::bigint, %(cv)s::text, %(by)s::text) RETURNING id",
+                {"by": asked_by, "q": q, "a": payload, "s": hit[0]["status"], "l": total, "rid": request_id, "k": key,
                  "src": hit[0]["id"], "cv": corpus})[0]["id"])
             log("question_answered", answer_id=answer_id, status=hit[0]["status"], cached=True, ms=total)
             timing = {"cache": total, "total": total}
@@ -158,6 +160,8 @@ def ask(db: Database, rt: Runtime, question: Any) -> Served:
             return Served(answer_id, hit[0]["status"], _body(answer_id, q, hit[0]["status"], payload, cached=True),
                           cached=True, timing=timing)
 
+    if before_model is not None:
+        before_model()
     with trace.collect() as spans:
         companies = load_companies(db)
         if rt.orchestration == "agent":
@@ -181,10 +185,10 @@ def ask(db: Database, rt: Runtime, question: Any) -> Served:
     stored["timing"] = {**segments, "total_ms": timing["total"]}
     answer_id = int(db.query(
         "INSERT INTO answers (question, answer_json, status, model_config_id, latency_ms, tokens_in, tokens_out, cost, "
-        "request_id, cache_key, error, corpus_version) VALUES (%(q)s::text, %(a)s::jsonb, %(s)s::text, %(c)s::bigint, "
-        "%(l)s::int, %(ti)s::int, %(to)s::int, %(cost)s::numeric, %(rid)s::text, %(k)s::text, %(e)s::text, %(cv)s::text) "
-        "RETURNING id",
-        {"q": q, "a": stored, "s": res.status, "c": _config_id(db, rt), "l": timing["total"], "ti": res.tokens_in,
+        "request_id, cache_key, error, corpus_version, asked_by) VALUES (%(q)s::text, %(a)s::jsonb, %(s)s::text, %(c)s::bigint, "
+        "%(l)s::int, %(ti)s::int, %(to)s::int, %(cost)s::numeric, %(rid)s::text, %(k)s::text, %(e)s::text, %(cv)s::text, "
+        "%(by)s::text) RETURNING id",
+        {"by": asked_by, "q": q, "a": stored, "s": res.status, "c": _config_id(db, rt), "l": timing["total"], "ti": res.tokens_in,
          "to": res.tokens_out, "cost": res.cost_usd, "rid": request_id, "k": key,
          "e": stored["error"]["code"] if res.status == "failed" else None, "cv": corpus})[0]["id"])
     if res.status != "failed":

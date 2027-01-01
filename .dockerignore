@@ -6,5 +6,8 @@ tests
 reports
 docs
 runs
+infra
+web/node_modules
+web/dist
 .mypy_cache
 .pytest_cache

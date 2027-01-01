@@ -1,6 +1,9 @@
 # Current status and how to pick up
 
-Updated: 2026-11-24. A new session starts reading here.
+Updated: 2027-01-01. A new session starts reading here.
+
+**V5 (2027-01-01, `reports/v5-online-service.md`)**: web interface, MCP server, public-demo mode, connection pool and the Azure
+deployment files are on `feature/online-service`. Open: the first deployment (`infra/README.md`, needs the project lead's Azure account).
 
 ## What exists
 

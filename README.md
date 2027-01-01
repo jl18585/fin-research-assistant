@@ -8,8 +8,8 @@ Plan: `project-a-financial-research-assistant.md`. Requirements and their status
 
 ## Status
 
-V0 to V3 and the service part of V4 (API, ingest worker, load and fault tests) are delivered; deployment
-and a user trial (V4b) wait for decisions. Each version has an acceptance
+V0 to V3 and the service part of V4 (API, ingest worker, load and fault tests) are delivered. V5 adds a web
+interface, an MCP server and a public-demo mode; its deployment to Azure is prepared but has not run yet (`infra/README.md`). Each version has an acceptance
 report in `reports/` with what was measured and how. Current state and how to pick up: `docs/STATUS.md`.
 
 | Version | Scope | Result |
@@ -19,6 +19,7 @@ report in `reports/` with what was measured and how. Current state and how to pi
 | V2 | calculations by a restricted tool, inputs traced to cited chunks | all 6 thresholds met (`reports/v2-acceptance.md`) |
 | V3 | questions that need several filings; fixed pipeline against a LangGraph agent | 4 of 5 thresholds met; the agent falls 0.13 short on V2's fact questions (`reports/v3-acceptance.md`) |
 | V4a | HTTP API, background ingest with dedupe, cache, tracing, load and fault tests | all 8 thresholds met with a stub model; afterwards the evaluated configuration was run through the service with the real model: 20 of 20 smoke questions correct (`reports/v4a-service-and-reliability.md`) |
+| V5 | TypeScript web interface, MCP server, public-demo limits, connection pool, Azure deployment | built and tested; not deployed (`reports/v5-online-service.md`) |
 
 The numbers below come from small, self-written or sampled question sets graded by one person. They show that the
 kinds of question listed can be answered and where the system fails; they are not an overall accuracy.
@@ -119,6 +120,19 @@ One run, small samples; no rate limiting was met at 5 users.
 | Empty file, file over the size limit, HTML named .pdf, password-protected PDF | first three refused at upload (422 / 413 / 415 with a reason); the PDF's job fails with the reason; a valid file sent alongside is ingested | n/a |
 | Worker killed (SIGKILL) while ingesting a 4.9 MB filing | job taken up again, second attempt succeeds; one document, 344 chunks, none twice | 25.2 s, of which 20 s is the job's time limit |
 
+### Service: database connections (V5)
+
+A request used to hold its own connection while it waited for the model. The pool lends one per statement
+instead. Development machine with 4 vCPU, same stub, filings and questions as the load test, 20 s per level:
+
+| 50 users | Connections at peak | Questions/s | p50 / p95 (s) | Errors |
+|---|---|---|---|---|
+| One connection per request | 50 | 42.1 | 1.20 / 1.52 | 0 |
+| Pool of 8 | 8 | 41.6 | 1.23 / 1.50 | 0 |
+
+It is not faster here; it makes a small managed database sufficient. The price: while the database is down, a
+request waits up to 2 s before its 503, where it used to fail within 0.02 s.
+
 ## Run the tests
 
 ```bash
@@ -126,18 +140,37 @@ pip install pydantic numpy pytest pdfplumber
 python -m pytest -q                                   # unit tests
 bash scripts/dev_db.sh reset                          # local PostgreSQL 16, role/database "fra"
 FRA_TEST_DATABASE_URL=postgresql://fra:fra@127.0.0.1:5432/fra python -m pytest -q   # + integration tests
+cd web && npm ci && npm test                          # web interface
 ```
 
 ## Run the service
 
 ```bash
-docker compose up -d --build --wait            # PostgreSQL + API (port 8000) + ingest worker; stub model, keyword retrieval
+docker compose up -d --build --wait            # PostgreSQL + API and web interface (port 8000) + ingest worker; stub model
 python scripts/e2e_http.py --key local-dev-key # upload, ingest, cited answer, cache, ten concurrent uploads, new version
 ```
 
-`POST /v1/documents`, `GET /v1/jobs/{id}`, `POST /v1/questions`, `GET /v1/answers/{id}`, `GET /v1/eval-runs`, `GET /healthz`.
+Open http://127.0.0.1:8000 and enter `local-dev-key`. For work on the interface: `cd web && npm run dev`.
+
+`POST /v1/documents`, `GET /v1/jobs/{id}`, `POST /v1/questions`, `GET /v1/answers/{id}`, `GET /v1/eval-runs`, `GET /healthz`,
+and for the two clients `GET /v1/config`, `GET /v1/documents`, `GET /v1/passages/{id}`, `POST /v1/search`.
 Settings are environment variables, listed at the top of `app/service/runtime.py` (`FRA_LLM=anthropic` with
 `ANTHROPIC_API_KEY` for real answers; `FRA_EMBEDDER=fastembed` for vector retrieval).
+
+## Use it from an MCP client
+
+`app/mcp_server.py` offers four read-only tools over stdio: `list_filings`, `ask_filings`, `search_filings`, `read_passage`.
+It calls the HTTP API, so the validator and the limits apply as they do in the browser. With `pip install "mcp>=2,<3"`,
+for Claude Code:
+
+```bash
+claude mcp add fin-research -e FRA_BASE_URL=http://127.0.0.1:8000 -e FRA_API_KEY=local-dev-key -e PYTHONPATH=$PWD -- python -m app.mcp_server
+```
+
+## Put a public demo online
+
+With `FRA_PUBLIC_DEMO=1` visitors can ask and read without a key, within a rate limit per address and a daily
+spending cap on model calls; uploads still need one. `infra/README.md` has the Azure setup and what it costs.
 
 ## Run an evaluation on the real filings
 
@@ -163,6 +196,9 @@ app/orchestration/ fixed_pipeline.py
 corpus/           v0.json (documents, sources, sha256)
 eval/             configs.py, run_retrieval_eval.py, run_eval.py, apply_grades.py, replay_validation.py,
                   metrics.py, testset/v0.jsonl, grades/
+web/              the web interface (React, TypeScript, Vite)
+infra/            main.bicep, azure_setup.sh: the public demo on Azure
+app/mcp_server.py the MCP server
 scripts/          run_all.sh, build_corpus.py, build_testset_v1.py, fetch_corpus.py, ingest_corpus.py, embed_corpus.py, check_page_alignment.py,
                   sample_tables.py, dump_document.py, dev_db.sh, colab_bootstrap.sh (never run)
 runs/full/        request.json (pushing a change starts the full-run workflow); runs/corpus/ starts corpus-build
