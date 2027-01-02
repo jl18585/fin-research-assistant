@@ -29,7 +29,7 @@ param ownerKey string
 param publicBudgetUsd string = '0.50'
 param publicRatePerMinute int = 6
 
-var server = '${name}-pg-${uniqueString(resourceGroup().id)}'
+var server = '${name}-pg-${uniqueString(resourceGroup().id, location)}'
 var admin = 'fra'
 
 resource pg 'Microsoft.DBforPostgreSQL/flexibleServers@2024-08-01' = {

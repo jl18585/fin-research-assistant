@@ -39,6 +39,7 @@ jobs:
       url: ${{ steps.app.outputs.url }}
     env:
       GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      REGIONS: ${{ vars.AZURE_REGIONS || 'westus3 mexicocentral uksouth belgiumcentral' }}
       IMAGE: ${{ needs.image.outputs.image }}
       DATABASE_PASSWORD: ${{ secrets.DATABASE_PASSWORD }}
       OWNER_KEY: ${{ secrets.OWNER_KEY }}
@@ -59,8 +60,18 @@ jobs:
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
       - name: database
         run: |
-          az deployment group create -g "$GROUP" -n database -f infra/main.bicep -o none \
-            -p deployApp=false databasePassword="$DATABASE_PASSWORD" ownerKey="$OWNER_KEY"
+          # A region can list this server size and still have none left, so try the next one.
+          region=$(az postgres flexible-server list -g "$GROUP" --query "[0].location" -o tsv | tr -d ' ' | tr '[:upper:]' '[:lower:]')
+          for r in ${region:-$REGIONS}; do
+            if az deployment group create -g "$GROUP" -n database -f infra/main.bicep -o none \
+                 -p deployApp=false location="$r" databasePassword="$DATABASE_PASSWORD" ownerKey="$OWNER_KEY" 2> error.txt
+            then done_in=$r; break; fi
+            cat error.txt >&2
+            grep -qE "SkuNotAvailable|CapacityNotAvailable|LocationIsOfferRestricted|restricted" error.txt || exit 1
+            echo "::warning::$r has no such server for this subscription"
+          done
+          [ -n "${done_in:-}" ] || { echo "::error::no region in '$REGIONS' had the server size"; exit 1; }
+          echo "REGION=$done_in" >> "$GITHUB_ENV"
           q() { az deployment group show -g "$GROUP" -n database --query "properties.outputs.$1.value" -o tsv; }
           echo "PG_SERVER=$(q server)" >> "$GITHUB_ENV"
           echo "PG_HOST=$(q host)" >> "$GITHUB_ENV"
@@ -105,7 +116,7 @@ jobs:
         id: app
         run: |
           az deployment group create -g "$GROUP" -n app -f infra/main.bicep -o none \
-            -p image="$IMAGE" registryUsername="${{ github.actor }}" registryPassword="${{ secrets.GHCR_READ_TOKEN }}" \
+            -p location="$REGION" image="$IMAGE" registryUsername="${{ github.actor }}" registryPassword="${{ secrets.GHCR_READ_TOKEN }}" \
                databasePassword="$DATABASE_PASSWORD" anthropicApiKey="$ANTHROPIC_API_KEY" ownerKey="$OWNER_KEY"
           url=$(az deployment group show -g "$GROUP" -n app --query properties.outputs.url.value -o tsv)
           echo "url=$url" >> "$GITHUB_OUTPUT"; echo "$url" >> "$GITHUB_STEP_SUMMARY"
