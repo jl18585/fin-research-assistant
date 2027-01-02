@@ -39,7 +39,7 @@ jobs:
       url: ${{ steps.app.outputs.url }}
     env:
       GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
-      REGIONS: ${{ vars.AZURE_REGIONS || 'westus3 mexicocentral uksouth belgiumcentral' }}
+      REGIONS: ${{ vars.AZURE_REGIONS || 'uksouth belgiumcentral mexicocentral westus3' }}
       IMAGE: ${{ needs.image.outputs.image }}
       DATABASE_PASSWORD: ${{ secrets.DATABASE_PASSWORD }}
       OWNER_KEY: ${{ secrets.OWNER_KEY }}
@@ -68,7 +68,7 @@ jobs:
                  -p deployApp=false location="$r" databasePassword="$DATABASE_PASSWORD" ownerKey="$OWNER_KEY" 2> error.txt
             then done_in=$r; break; fi
             cat error.txt >&2
-            grep -qE "SkuNotAvailable|CapacityNotAvailable|LocationIsOfferRestricted|restricted" error.txt || exit 1
+            grep -qE "SkuNotAvailable|CapacityNotAvailable|RegionalAllocationFailed|LocationIsOfferRestricted|restricted" error.txt || exit 1
             echo "::warning::$r has no such server for this subscription"
           done
           [ -n "${done_in:-}" ] || { echo "::error::no region in '$REGIONS' had the server size"; exit 1; }
