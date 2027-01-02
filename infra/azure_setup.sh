@@ -32,8 +32,17 @@ SUBSCRIPTION=$(az account show --query id -o tsv)
 TENANT=$(az account show --query tenantId -o tsv)
 az role assignment create --assignee-object-id "$PRINCIPAL" --assignee-principal-type ServicePrincipal \
   --role Contributor --scope "/subscriptions/$SUBSCRIPTION/resourceGroups/$GROUP" -o none
+# GitHub names a repository in the token by name and permanent id (owner@id/repo@id), so that a
+# deleted and re-registered name cannot inherit this access.  Repositories created before 2026-07-15
+# may still send the short form: run with SUBJECT=repo:<owner>/<repository>:environment:production.
+if [ -z "${SUBJECT:-}" ]; then
+  SUBJECT=$(curl -fsS "https://api.github.com/repos/$REPO" | python3 -c '
+import json, sys
+r = json.load(sys.stdin)
+print("repo:{}@{}/{}@{}:environment:production".format(r["owner"]["login"], r["owner"]["id"], r["name"], r["id"]))')
+fi
 az identity federated-credential create --name github --identity-name "$IDENTITY" --resource-group "$GROUP" \
-  --issuer https://token.actions.githubusercontent.com --subject "repo:$REPO:environment:production" \
+  --issuer https://token.actions.githubusercontent.com --subject "$SUBJECT" \
   --audiences api://AzureADTokenExchange -o none
 
 cat <<TXT
