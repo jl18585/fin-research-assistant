@@ -95,7 +95,9 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = if (deployApp) {
         {
           name: 'api'
           image: image
-          command: ['python', '-m', 'app.api']
+          // both: with `command` alone the image's default CMD is appended to it as arguments
+          command: ['python']
+          args: ['-m', 'app.api']
           resources: { cpu: json('0.5'), memory: '1Gi' }
           env: concat([
             { name: 'FRA_DATABASE_URL', secretRef: 'database-url' }
