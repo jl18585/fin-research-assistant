@@ -79,7 +79,7 @@ jobs:
       - name: let this runner reach the database, for the length of this job
         run: |
           ip=$(curl -fsS https://api.ipify.org)
-          az postgres flexible-server firewall-rule create -g "$GROUP" -n "$PG_SERVER" -r deploy-runner \
+          az postgres flexible-server firewall-rule create -g "$GROUP" --server-name "$PG_SERVER" --name deploy-runner \
             --start-ip-address "$ip" --end-ip-address "$ip" -o none
       - name: are the filings there already
         run: |
@@ -125,4 +125,4 @@ jobs:
         run: python scripts/check_deployment.py "${{ steps.app.outputs.url }}"
       - name: close the database to this runner
         if: always() && env.PG_SERVER != ''
-        run: az postgres flexible-server firewall-rule delete -g "$GROUP" -n "$PG_SERVER" -r deploy-runner --yes -o none
+        run: az postgres flexible-server firewall-rule delete -g "$GROUP" --server-name "$PG_SERVER" --name deploy-runner --yes -o none
