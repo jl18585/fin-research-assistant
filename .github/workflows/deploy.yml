@@ -61,7 +61,8 @@ jobs:
       - name: database
         run: |
           # A region can list this server size and still have none left, so try the next one.
-          region=$(az postgres flexible-server list -g "$GROUP" --query "[0].location" -o tsv | tr -d ' ' | tr '[:upper:]' '[:lower:]')
+          # Only a working server fixes the region: a refused one stays in the list for a while.
+          region=$(az postgres flexible-server list -g "$GROUP" --query "[?state=='Ready' || state=='Stopped'] | [0].location" -o tsv | tr -d ' ' | tr '[:upper:]' '[:lower:]')
           for r in ${region:-$REGIONS}; do
             if az deployment group create -g "$GROUP" -n database -f infra/main.bicep -o none \
                  -p deployApp=false location="$r" databasePassword="$DATABASE_PASSWORD" ownerKey="$OWNER_KEY" 2> error.txt
